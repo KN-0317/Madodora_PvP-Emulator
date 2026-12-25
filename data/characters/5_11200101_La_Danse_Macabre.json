@@ -6,6 +6,8 @@
   "name": "La Danse Macabre",
   "japaneseName": "ラ・ダンス・マカブル",
   "character": "Corbeau",
+  "characterJapaneseName": "コルボー",
+  "characterReading": "こるぼー",
   "element": "Void",
   "role": "Debuffer",
   "releaseDate": "2026-03-18",

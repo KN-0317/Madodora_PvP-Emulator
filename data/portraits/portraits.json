@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T07:17:44.791Z",
+  "generatedAt": "2026-12-25T16:02:10.903Z",
   "sourceFile": "data/raw_wiki/portraits/portraits_5star.md",
   "count": 216,
   "portraits": [
@@ -7,6 +7,7 @@
       "index": 1,
       "id": "001_dance_magica",
       "name": "Dance☆Magica",
+      "japaneseName": "DANCE☆MAGICA",
       "rarity": 5,
       "releaseDate": "2025-04-01",
       "stats": {
@@ -31,6 +32,7 @@
       "ability": {
         "raw": "Increases HP recovery amount by 10%.",
         "text": "Increases HP recovery amount by 10%.",
+        "japaneseText": "HP回復量+10%",
         "effects": [
           {
             "stat": "hp_recovery_amount",
@@ -53,6 +55,7 @@
       "index": 2,
       "id": "002_memories_in_full_bloom",
       "name": "Memories in Full Bloom",
+      "japaneseName": "満開の記憶",
       "rarity": 5,
       "releaseDate": "2026-04-01",
       "stats": {
@@ -77,6 +80,7 @@
       "ability": {
         "raw": "Increases light DMG dealt by 10%.",
         "text": "Increases light DMG dealt by 10%.",
+        "japaneseText": "光属性の与えるダメージ+10%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -100,6 +104,7 @@
       "index": 3,
       "id": "003_memories_from_past_travels",
       "name": "Memories from Past Travels",
+      "japaneseName": "旅の思い出",
       "rarity": 5,
       "releaseDate": "2026-04-01",
       "stats": {
@@ -124,6 +129,7 @@
       "ability": {
         "raw": "Increases break effect by 20%.",
         "text": "Increases break effect by 20%.",
+        "japaneseText": "ブレイク特効+20%",
         "effects": [
           {
             "stat": "break_effect",
@@ -146,6 +152,7 @@
       "index": 4,
       "id": "004_even_this_will_someday_fade",
       "name": "Even This Will Someday Fade",
+      "japaneseName": "いずれは色あせる思い出",
       "rarity": 5,
       "releaseDate": "2025-08-01",
       "stats": {
@@ -170,6 +177,7 @@
       "ability": {
         "raw": "Increases HP recovery amount by 15%.",
         "text": "Increases HP recovery amount by 15%.",
+        "japaneseText": "HP回復量+15%",
         "effects": [
           {
             "stat": "hp_recovery_amount",
@@ -192,6 +200,7 @@
       "index": 5,
       "id": "005_loser_gets_the_ink",
       "name": "Loser Gets the Ink",
+      "japaneseName": "負けたら墨でばつを！",
       "rarity": 5,
       "releaseDate": "2026-01-01",
       "stats": {
@@ -216,6 +225,7 @@
       "ability": {
         "raw": "Increases critical rate by 7.5%.",
         "text": "Increases critical rate by 7.5%.",
+        "japaneseText": "クリティカル率+7.5%",
         "effects": [
           {
             "stat": "crit_rate",
@@ -238,6 +248,7 @@
       "index": 6,
       "id": "006_2026_new_year_s_celebration",
       "name": "2026 New Year's Celebration",
+      "japaneseName": "2026年お正月記念",
       "rarity": 5,
       "releaseDate": "2026-01-01",
       "stats": {
@@ -262,6 +273,7 @@
       "ability": {
         "raw": "Increases SPD by 10%.",
         "text": "Increases SPD by 10%.",
+        "japaneseText": "スピード+10%",
         "effects": [
           {
             "stat": "spd",
@@ -284,6 +296,7 @@
       "index": 7,
       "id": "007_shared_interests",
       "name": "Shared Interests",
+      "japaneseName": "共通の趣味を発見！",
       "rarity": 5,
       "releaseDate": "2025-05-02",
       "stats": {
@@ -308,6 +321,7 @@
       "ability": {
         "raw": "Increases battle skill DMG dealt by 12.5%.",
         "text": "Increases battle skill DMG dealt by 12.5%.",
+        "japaneseText": "戦闘スキルで与えるダメージ+12.5%",
         "effects": [
           {
             "stat": "battle_skill_dmg_dealt",
@@ -330,6 +344,7 @@
       "index": 8,
       "id": "008_believe_in_yourself",
       "name": "Believe in Yourself",
+      "japaneseName": "自分を信じてあげようよ",
       "rarity": 5,
       "releaseDate": "2025-05-02",
       "stats": {
@@ -354,6 +369,7 @@
       "ability": {
         "raw": "Increases HP recovery amount by 15%.",
         "text": "Increases HP recovery amount by 15%.",
+        "japaneseText": "HP回復量+15%",
         "effects": [
           {
             "stat": "hp_recovery_amount",
@@ -376,6 +392,7 @@
       "index": 9,
       "id": "009_madoka_kaname_s_birthday_2025_celebration",
       "name": "Madoka Kaname's Birthday 2025 Celebration",
+      "japaneseName": "鹿目まどか2025年誕生日記念",
       "rarity": 5,
       "releaseDate": "2025-10-03",
       "stats": {
@@ -400,6 +417,7 @@
       "ability": {
         "raw": "Increases HP recovery amount by 10%.",
         "text": "Increases HP recovery amount by 10%.",
+        "japaneseText": "HP回復量+10%",
         "effects": [
           {
             "stat": "hp_recovery_amount",
@@ -422,6 +440,7 @@
       "index": 10,
       "id": "010_ribbons_of_devotion",
       "name": "Ribbons of Devotion",
+      "japaneseName": "真心のこもったリボン",
       "rarity": 5,
       "releaseDate": "2026-10-03",
       "stats": {
@@ -446,6 +465,7 @@
       "ability": {
         "raw": "Increases DEF by 7.5%.",
         "text": "Increases DEF by 7.5%.",
+        "japaneseText": "防御力+7.5%",
         "effects": [
           {
             "stat": "def",
@@ -468,6 +488,7 @@
       "index": 11,
       "id": "011_a_time_of_happiness",
       "name": "A Time of Happiness",
+      "japaneseName": "幸せな時間",
       "rarity": 5,
       "releaseDate": "2025-04-04",
       "stats": {
@@ -492,6 +513,7 @@
       "ability": {
         "raw": "On flame attack, increases DMG dealt by 12.5%.",
         "text": "On flame attack, increases DMG dealt by 12.5%.",
+        "japaneseText": "火属性で攻撃時、与えるダメージ+12.5%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -516,6 +538,7 @@
       "index": 12,
       "id": "012_determination_separation",
       "name": "Determination & Separation",
+      "japaneseName": "覚悟と決別",
       "rarity": 5,
       "releaseDate": "2025-04-04",
       "stats": {
@@ -540,6 +563,7 @@
       "ability": {
         "raw": "Increases max HP by 7.5%.",
         "text": "Increases max HP by 7.5%.",
+        "japaneseText": "最大HP+7.5%",
         "effects": [
           {
             "stat": "max_hp",
@@ -562,6 +586,7 @@
       "index": 13,
       "id": "013_noontide_in_a_sunken_city",
       "name": "Noontide in a Sunken City",
+      "japaneseName": "溺れた街の昼下がり",
       "rarity": 5,
       "releaseDate": "2026-10-04",
       "stats": {
@@ -586,6 +611,7 @@
       "ability": {
         "raw": "On aqua attack, increases DMG dealt by 20%.",
         "text": "On aqua attack, increases DMG dealt by 20%.",
+        "japaneseText": "水属性で攻撃時、与えるダメージ+20%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -610,6 +636,7 @@
       "index": 14,
       "id": "014_orbit_of_sora",
       "name": "Orbit of SORA",
+      "japaneseName": "宇宙なぞる軌道/Orbit of SORA",
       "rarity": 5,
       "releaseDate": "2026-10-04",
       "stats": {
@@ -634,6 +661,7 @@
       "ability": {
         "raw": "Increases SPD by 20%.",
         "text": "Increases SPD by 20%.",
+        "japaneseText": "スピード+20%",
         "effects": [
           {
             "stat": "spd",
@@ -656,6 +684,7 @@
       "index": 15,
       "id": "015_ichthyian_witch",
       "name": "Ichthyian Witch",
+      "japaneseName": "大魚人の魔女",
       "rarity": 5,
       "releaseDate": "2026-10-04",
       "stats": {
@@ -680,6 +709,7 @@
       "ability": {
         "raw": "Increases ATK by 15%.",
         "text": "Increases ATK by 15%.",
+        "japaneseText": "攻撃力+15%",
         "effects": [
           {
             "stat": "atk",
@@ -702,6 +732,7 @@
       "index": 16,
       "id": "016_monogatari_collab_celebration_1",
       "name": "Monogatari Collab Celebration 1",
+      "japaneseName": "〈物語〉コラボ記念①",
       "rarity": 5,
       "releaseDate": "2026-04-06",
       "stats": {
@@ -726,6 +757,7 @@
       "ability": {
         "raw": "Increases SPD by 10%.",
         "text": "Increases SPD by 10%.",
+        "japaneseText": "スピード+10%",
         "effects": [
           {
             "stat": "spd",
@@ -748,6 +780,7 @@
       "index": 17,
       "id": "017_monogatari_collab_celebration_2",
       "name": "Monogatari Collab Celebration 2",
+      "japaneseName": "〈物語〉コラボ記念②",
       "rarity": 5,
       "releaseDate": "2026-04-06",
       "stats": {
@@ -772,6 +805,7 @@
       "ability": {
         "raw": "Increases flame DMG dealt by 12.5%.<br>Equipped to [Attacker](https://exedra.wiki/wiki/Attacker \"Attacker\"):<br>Also increases ATK by 12.5%.",
         "text": "Increases flame DMG dealt by 12.5%.\nEquipped to Attacker:\nAlso increases ATK by 12.5%.",
+        "japaneseText": "火属性の与えるダメージ+12.5%\n[アタッカー装備時] 攻撃力+12.5%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -804,6 +838,7 @@
       "index": 18,
       "id": "018_as_long_as_you_re_by_my_side",
       "name": "As Long as You're by My Side",
+      "japaneseName": "あなたが傍にいてくれさえすれば",
       "rarity": 5,
       "releaseDate": "2026-02-06",
       "stats": {
@@ -828,6 +863,7 @@
       "ability": {
         "raw": "Increases HP recovery amount by 15%.",
         "text": "Increases HP recovery amount by 15%.",
+        "japaneseText": "HP回復量+15%",
         "effects": [
           {
             "stat": "hp_recovery_amount",
@@ -850,6 +886,7 @@
       "index": 19,
       "id": "019_rebellion_release_celebration",
       "name": "Rebellion Release Celebration",
+      "japaneseName": "[新編]叛逆の物語リリース記念",
       "rarity": 5,
       "releaseDate": "2026-02-06",
       "stats": {
@@ -874,6 +911,7 @@
       "ability": {
         "raw": "Increases max HP by 7.5%.<br>Equipped to [Healer](https://exedra.wiki/wiki/Healer \"Healer\"):<br>Also increases SPD by 10%.",
         "text": "Increases max HP by 7.5%.\nEquipped to Healer:\nAlso increases SPD by 10%.",
+        "japaneseText": "最大HP+7.5%\n[ヒーラー装備時] スピード+10%",
         "effects": [
           {
             "stat": "max_hp",
@@ -905,6 +943,7 @@
       "index": 20,
       "id": "020_magical_girl_pal",
       "name": "Magical Girl Pal",
+      "japaneseName": "友達は魔法少女",
       "rarity": 5,
       "releaseDate": "2025-06-06",
       "stats": {
@@ -929,6 +968,7 @@
       "ability": {
         "raw": "On dark attack, increases DMG dealt by 12.5%.",
         "text": "On dark attack, increases DMG dealt by 12.5%.",
+        "japaneseText": "闇属性で攻撃時、与えるダメージ+12.5%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -953,6 +993,7 @@
       "index": 21,
       "id": "021_cherished_memories",
       "name": "Cherished Memories",
+      "japaneseName": "思い出をこの胸に",
       "rarity": 5,
       "releaseDate": "2025-06-06",
       "stats": {
@@ -977,6 +1018,7 @@
       "ability": {
         "raw": "On light attack, increases DMG dealt by 12.5%.",
         "text": "On light attack, increases DMG dealt by 12.5%.",
+        "japaneseText": "光属性で攻撃時、与えるダメージ+12.5%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -1001,6 +1043,7 @@
       "index": 22,
       "id": "022_the_journey_s_not_over_yet",
       "name": "The Journey's Not Over Yet",
+      "japaneseName": "まだまだ旅は終わらないの！",
       "rarity": 5,
       "releaseDate": "2025-11-06",
       "stats": {
@@ -1025,6 +1068,7 @@
       "ability": {
         "raw": "Increases ATK by 12.5%.",
         "text": "Increases ATK by 12.5%.",
+        "japaneseText": "攻撃力+12.5%",
         "effects": [
           {
             "stat": "atk",
@@ -1047,6 +1091,7 @@
       "index": 23,
       "id": "023_right_by_your_side",
       "name": "Right By Your Side",
+      "japaneseName": "きっとそばにいる",
       "rarity": 5,
       "releaseDate": "2026-11-06",
       "stats": {
@@ -1071,6 +1116,7 @@
       "ability": {
         "raw": "Increases MP recovery rate by 3%.<br>Equipped to [Healer](https://exedra.wiki/wiki/Healer \"Healer\"):<br>Also increases HP recovery amount by 15%.",
         "text": "Increases MP recovery rate by 3%.\nEquipped to Healer:\nAlso increases HP recovery amount by 15%.",
+        "japaneseText": "MP回復効率+3%\n[ヒーラー装備時] HP回復量+15%",
         "effects": [
           {
             "stat": "mp_recovery_rate",
@@ -1102,6 +1148,7 @@
       "index": 24,
       "id": "024_our_future",
       "name": "Our Future",
+      "japaneseName": "わたしたちの未来",
       "rarity": 5,
       "releaseDate": "2026-10-08",
       "stats": {
@@ -1126,6 +1173,7 @@
       "ability": {
         "raw": "Increases max HP by 7.5%.<br>Equipped to [Buffer](https://exedra.wiki/wiki/Buffer \"Buffer\"):<br>Also increases SPD by 10%.",
         "text": "Increases max HP by 7.5%.\nEquipped to Buffer:\nAlso increases SPD by 10%.",
+        "japaneseText": "最大HP+7.5%\n[バッファー装備時] スピード+10%",
         "effects": [
           {
             "stat": "max_hp",
@@ -1157,6 +1205,7 @@
       "index": 25,
       "id": "025_counselor_of_curious_queries",
       "name": "Counselor of Curious Queries",
+      "japaneseName": "ちょっと変わったお悩み相談員",
       "rarity": 5,
       "releaseDate": "2025-09-08",
       "stats": {
@@ -1181,6 +1230,7 @@
       "ability": {
         "raw": "Increases critical rate by 7.5%.",
         "text": "Increases critical rate by 7.5%.",
+        "japaneseText": "クリティカル率+7.5%",
         "effects": [
           {
             "stat": "crit_rate",
@@ -1203,6 +1253,7 @@
       "index": 26,
       "id": "026_home_for_the_holidays",
       "name": "Home for the Holidays",
+      "japaneseName": "おかえりと特別な日",
       "rarity": 5,
       "releaseDate": "2026-12-09",
       "stats": {
@@ -1227,6 +1278,7 @@
       "ability": {
         "raw": "Increases critical rate by 7.5%.",
         "text": "Increases critical rate by 7.5%.",
+        "japaneseText": "クリティカル率+7.5%",
         "effects": [
           {
             "stat": "crit_rate",
@@ -1249,6 +1301,7 @@
       "index": 27,
       "id": "027_fight_for_the_favorite",
       "name": "Fight for the Favorite",
+      "japaneseName": "末っ子ポジション争奪戦",
       "rarity": 5,
       "releaseDate": "2026-01-09",
       "stats": {
@@ -1273,6 +1326,7 @@
       "ability": {
         "raw": "Increases critical DMG by 8.5%.",
         "text": "Increases critical DMG by 8.5%.",
+        "japaneseText": "クリティカルダメージ+8.5%",
         "effects": [
           {
             "stat": "crit_dmg",
@@ -1295,6 +1349,7 @@
       "index": 28,
       "id": "028_idols_of_mikazuki_villa",
       "name": "Idols of Mikazuki Villa",
+      "japaneseName": "みかづき荘のアイドルたち",
       "rarity": 5,
       "releaseDate": "2026-01-09",
       "stats": {
@@ -1319,6 +1374,7 @@
       "ability": {
         "raw": "Increases ailment RES by 20%.",
         "text": "Increases ailment RES by 20%.",
+        "japaneseText": "状態異常耐性+20%",
         "effects": [
           {
             "stat": "ailment_res",
@@ -1341,6 +1397,7 @@
       "index": 29,
       "id": "029_critic_witch_minion",
       "name": "Critic Witch Minion",
+      "japaneseName": "批評家の魔女の手下",
       "rarity": 5,
       "releaseDate": "2026-01-09",
       "stats": {
@@ -1365,6 +1422,7 @@
       "ability": {
         "raw": "Increases ailment RES by 15%.",
         "text": "Increases ailment RES by 15%.",
+        "japaneseText": "状態異常耐性+15%",
         "effects": [
           {
             "stat": "ailment_res",
@@ -1387,6 +1445,7 @@
       "index": 30,
       "id": "030_mitama_s_homemade_delights",
       "name": "Mitama's Homemade Delights",
+      "japaneseName": "みたまのおいしいお料理",
       "rarity": 5,
       "releaseDate": "2025-10-09",
       "stats": {
@@ -1411,6 +1470,7 @@
       "ability": {
         "raw": "Increases ailment RES by 12.5%.",
         "text": "Increases ailment RES by 12.5%.",
+        "japaneseText": "状態異常耐性+12.5%",
         "effects": [
           {
             "stat": "ailment_res",
@@ -1433,6 +1493,7 @@
       "index": 31,
       "id": "031_maiden_s_might",
       "name": "Maiden's Might",
+      "japaneseName": "『乙女』の一撃",
       "rarity": 5,
       "releaseDate": "2026-03-10",
       "stats": {
@@ -1457,6 +1518,7 @@
       "ability": {
         "raw": "Increases DEF by 12.5%.<br>Equipped to [Defender](https://exedra.wiki/wiki/Defender \"Defender\"):<br>Also increases MP recovery rate by 3%.",
         "text": "Increases DEF by 12.5%.\nEquipped to Defender:\nAlso increases MP recovery rate by 3%.",
+        "japaneseText": "防御力+12.5%\n[ディフェンダー装備時] MP回復効率+3%",
         "effects": [
           {
             "stat": "def",
@@ -1488,6 +1550,7 @@
       "index": 32,
       "id": "032_endless_sweet_bliss",
       "name": "Endless Sweet Bliss",
+      "japaneseName": "連なる甘さの口福タイム",
       "rarity": 5,
       "releaseDate": "2026-03-10",
       "stats": {
@@ -1512,6 +1575,7 @@
       "ability": {
         "raw": "Increases special attack DMG dealt by 20%.",
         "text": "Increases special attack DMG dealt by 20%.",
+        "japaneseText": "必殺技で与えるダメージ+20%",
         "effects": [
           {
             "stat": "special_attack_dmg_dealt",
@@ -1534,6 +1598,7 @@
       "index": 33,
       "id": "033_soldier",
       "name": "Soldier",
+      "japaneseName": "兵士",
       "rarity": 5,
       "releaseDate": "2026-03-10",
       "stats": {
@@ -1558,6 +1623,7 @@
       "ability": {
         "raw": "Increases DEF by 15%.",
         "text": "Increases DEF by 15%.",
+        "japaneseText": "防御力+15%",
         "effects": [
           {
             "stat": "def",
@@ -1580,6 +1646,7 @@
       "index": 34,
       "id": "034_never_letting_you_go",
       "name": "Never Letting You Go!",
+      "japaneseName": "Never let you go!",
       "rarity": 5,
       "releaseDate": "2026-09-10",
       "stats": {
@@ -1604,6 +1671,7 @@
       "ability": {
         "raw": "Increases critical rate by 7.5%.<br>Equipped to [Buffer](https://exedra.wiki/wiki/Buffer \"Buffer\"):<br>Also increases SPD by 10%.",
         "text": "Increases critical rate by 7.5%.\nEquipped to Buffer:\nAlso increases SPD by 10%.",
+        "japaneseText": "クリティカル率+7.5%\n[バッファー装備時] スピード+10%",
         "effects": [
           {
             "stat": "crit_rate",
@@ -1635,6 +1703,7 @@
       "index": 35,
       "id": "035_crossing_the_line",
       "name": "Crossing the Line",
+      "japaneseName": "線を踏み越える",
       "rarity": 5,
       "releaseDate": "2026-09-10",
       "stats": {
@@ -1659,6 +1728,7 @@
       "ability": {
         "raw": "Increases HP recovery amount by 15%.<br>Equipped to [Healer](https://exedra.wiki/wiki/Healer \"Healer\"):<br>Also increases max HP by 7.5%.",
         "text": "Increases HP recovery amount by 15%.\nEquipped to Healer:\nAlso increases max HP by 7.5%.",
+        "japaneseText": "HP回復量+15%\n[ヒーラー装備時] 最大HP+7.5%",
         "effects": [
           {
             "stat": "hp_recovery_amount",
@@ -1690,6 +1760,7 @@
       "index": 36,
       "id": "036_yakumo_detective_agency",
       "name": "Yakumo Detective Agency",
+      "japaneseName": "八雲探偵事務所へようこそ",
       "rarity": 5,
       "releaseDate": "2025-04-11",
       "stats": {
@@ -1714,6 +1785,7 @@
       "ability": {
         "raw": "Increases ailment RES by 12.5%.",
         "text": "Increases ailment RES by 12.5%.",
+        "japaneseText": "状態異常耐性+12.5%",
         "effects": [
           {
             "stat": "ailment_res",
@@ -1736,6 +1808,7 @@
       "index": 37,
       "id": "037_close_encounters_of_the_fifth_kind",
       "name": "Close Encounters of the Fifth Kind",
+      "japaneseName": "第５種接近遭遇",
       "rarity": 5,
       "releaseDate": "2025-04-11",
       "stats": {
@@ -1760,6 +1833,7 @@
       "ability": {
         "raw": "Increases MP recovery rate by 5%.",
         "text": "Increases MP recovery rate by 5%.",
+        "japaneseText": "MP回復効率+5%",
         "effects": [
           {
             "stat": "mp_recovery_rate",
@@ -1782,6 +1856,7 @@
       "index": 38,
       "id": "038_tag_team_revenge",
       "name": "Tag Team Revenge!",
+      "japaneseName": "リベンジ！　タッグマッチ！",
       "rarity": 5,
       "releaseDate": "2025-04-11",
       "stats": {
@@ -1806,6 +1881,7 @@
       "ability": {
         "raw": "Increases ailment hit rate by 30%.",
         "text": "Increases ailment hit rate by 30%.",
+        "japaneseText": "状態異常命中率+30%",
         "effects": [
           {
             "stat": "ailment_hit_rate",
@@ -1828,6 +1904,7 @@
       "index": 39,
       "id": "039_uwasa_of_the_anonymous_ai",
       "name": "Uwasa of the Anonymous AI",
+      "japaneseName": "名無し人工知能のウワサ",
       "rarity": 5,
       "releaseDate": "2025-04-11",
       "stats": {
@@ -1852,6 +1929,7 @@
       "ability": {
         "raw": "Increases ailment hit rate by 20%.",
         "text": "Increases ailment hit rate by 20%.",
+        "japaneseText": "状態異常命中率+20%",
         "effects": [
           {
             "stat": "ailment_hit_rate",
@@ -1874,6 +1952,7 @@
       "index": 40,
       "id": "040_belated_special_delivery",
       "name": "Belated Special Delivery",
+      "japaneseName": "１年遅れの特別便",
       "rarity": 5,
       "releaseDate": "2025-12-11",
       "stats": {
@@ -1898,6 +1977,7 @@
       "ability": {
         "raw": "Increases debuff hit rate by 10% and SPD by 10%.",
         "text": "Increases debuff hit rate by 10% and SPD by 10%.",
+        "japaneseText": "デバフ命中率+10%、スピード+10%",
         "effects": [
           {
             "stat": "debuff_hit_rate",
@@ -1926,6 +2006,7 @@
       "index": 41,
       "id": "041_that_same_stupid_moon",
       "name": "That Same Stupid Moon",
+      "japaneseName": "あの日と同じ嫌な月",
       "rarity": 5,
       "releaseDate": "2026-05-11",
       "stats": {
@@ -1950,6 +2031,7 @@
       "ability": {
         "raw": "Increases critical DMG by 8.5%.<br>Equipped to [Attacker](https://exedra.wiki/wiki/Attacker \"Attacker\"):<br>Also increases special attack DMG dealt by 12.5%.",
         "text": "Increases critical DMG by 8.5%.\nEquipped to Attacker:\nAlso increases special attack DMG dealt by 12.5%.",
+        "japaneseText": "クリティカルダメージ+8.5%\n[アタッカー装備時] 必殺技で与えるダメージ+12.5%",
         "effects": [
           {
             "stat": "crit_dmg",
@@ -1981,6 +2063,7 @@
       "index": 42,
       "id": "042_twin_ergy_in_synergy",
       "name": "Twin-ergy in Synergy",
+      "japaneseName": "双子の力をあわせれば",
       "rarity": 5,
       "releaseDate": "2025-06-12",
       "stats": {
@@ -2005,6 +2088,7 @@
       "ability": {
         "raw": "Increases DMG dealt when targeting elemental weakness by 12.5%.",
         "text": "Increases DMG dealt when targeting elemental weakness by 12.5%.",
+        "japaneseText": "弱点属性に対して与えるダメージ+12.5%",
         "effects": [
           {
             "stat": "weakness_dmg_dealt",
@@ -2027,6 +2111,7 @@
       "index": 43,
       "id": "043_rebellion_kv_part_1",
       "name": "-Rebellion- KV Part 1",
+      "japaneseName": "[新編]叛逆の物語 KV第1弾",
       "rarity": 5,
       "releaseDate": "2026-08-13",
       "stats": {
@@ -2051,6 +2136,7 @@
       "ability": {
         "raw": "Increases critical DMG by 8.5%.<br>Equipped to [Attacker](https://exedra.wiki/wiki/Attacker \"Attacker\"):<br>Also increases ATK by 12.5%.",
         "text": "Increases critical DMG by 8.5%.\nEquipped to Attacker:\nAlso increases ATK by 12.5%.",
+        "japaneseText": "クリティカルダメージ+8.5%\n[アタッカー装備時] 攻撃力+12.5%",
         "effects": [
           {
             "stat": "crit_dmg",
@@ -2082,6 +2168,7 @@
       "index": 44,
       "id": "044_rebellion_kv_part_2",
       "name": "-Rebellion- KV Part 2",
+      "japaneseName": "[新編]叛逆の物語 KV第2弾",
       "rarity": 5,
       "releaseDate": "2026-08-13",
       "stats": {
@@ -2106,6 +2193,7 @@
       "ability": {
         "raw": "Increases max HP by 7.5%.<br>Equipped to [Healer](https://exedra.wiki/wiki/Healer \"Healer\"):<br>Also increases HP recovery amount by 15%.",
         "text": "Increases max HP by 7.5%.\nEquipped to Healer:\nAlso increases HP recovery amount by 15%.",
+        "japaneseText": "最大HP+7.5%\n[ヒーラー装備時] HP回復量+15%",
         "effects": [
           {
             "stat": "max_hp",
@@ -2137,6 +2225,7 @@
       "index": 45,
       "id": "045_rebellion_kv_part_3",
       "name": "-Rebellion- KV Part 3",
+      "japaneseName": "[新編]叛逆の物語 KV第3弾",
       "rarity": 5,
       "releaseDate": "2026-08-13",
       "stats": {
@@ -2161,6 +2250,7 @@
       "ability": {
         "raw": "Increases SPD by 10%.<br>Equipped to [Defender](https://exedra.wiki/wiki/Defender \"Defender\"):<br>Also increases DEF by 12.5%.",
         "text": "Increases SPD by 10%.\nEquipped to Defender:\nAlso increases DEF by 12.5%.",
+        "japaneseText": "スピード+10%\n[ディフェンダー装備時] 防御力+12.5%",
         "effects": [
           {
             "stat": "spd",
@@ -2192,6 +2282,7 @@
       "index": 46,
       "id": "046_lunar_bungee_adventure",
       "name": "Lunar Bungee Adventure",
+      "japaneseName": "月面バンジージャンプ！",
       "rarity": 5,
       "releaseDate": "2026-11-13",
       "stats": {
@@ -2216,6 +2307,7 @@
       "ability": {
         "raw": "Increases debuff hit rate by 30%.",
         "text": "Increases debuff hit rate by 30%.",
+        "japaneseText": "デバフ命中率+30%",
         "effects": [
           {
             "stat": "debuff_hit_rate",
@@ -2238,6 +2330,7 @@
       "index": 47,
       "id": "047_elevator_girl_witch",
       "name": "Elevator Girl Witch",
+      "japaneseName": "エレベーターガールの魔女",
       "rarity": 5,
       "releaseDate": "2026-11-13",
       "stats": {
@@ -2262,6 +2355,7 @@
       "ability": {
         "raw": "Increases critical rate by 10%.",
         "text": "Increases critical rate by 10%.",
+        "japaneseText": "クリティカル率+10%",
         "effects": [
           {
             "stat": "crit_rate",
@@ -2284,6 +2378,7 @@
       "index": 48,
       "id": "048_lunar_excavator_witch",
       "name": "Lunar Excavator Witch",
+      "japaneseName": "掘削機の魔女",
       "rarity": 5,
       "releaseDate": "2026-11-13",
       "stats": {
@@ -2308,6 +2403,7 @@
       "ability": {
         "raw": "Increases max HP by 10%.",
         "text": "Increases max HP by 10%.",
+        "japaneseText": "最大HP+10%",
         "effects": [
           {
             "stat": "max_hp",
@@ -2330,6 +2426,7 @@
       "index": 49,
       "id": "049_1st_anniversary_senri_gan",
       "name": "1st Anniversary: Senri GAN",
+      "japaneseName": "１周年記念《千里GAN》",
       "rarity": 5,
       "releaseDate": "2026-04-14",
       "stats": {
@@ -2354,6 +2451,7 @@
       "ability": {
         "raw": "Increases debuff hit rate by 10%.",
         "text": "Increases debuff hit rate by 10%.",
+        "japaneseText": "デバフ命中率+10%",
         "effects": [
           {
             "stat": "debuff_hit_rate",
@@ -2376,6 +2474,7 @@
       "index": 50,
       "id": "050_1st_anniversary_fuji_fujino",
       "name": "1st Anniversary: Fuji Fujino",
+      "japaneseName": "１周年記念《富士フジノ》",
       "rarity": 5,
       "releaseDate": "2026-04-14",
       "stats": {
@@ -2400,6 +2499,7 @@
       "ability": {
         "raw": "Increases battle skill DMG dealt by 10%.",
         "text": "Increases battle skill DMG dealt by 10%.",
+        "japaneseText": "戦闘スキルで与えるダメージ+10%",
         "effects": [
           {
             "stat": "battle_skill_dmg_dealt",
@@ -2422,6 +2522,7 @@
       "index": 51,
       "id": "051_1st_anniversary_masugitsune_kawazu_ku",
       "name": "1st Anniversary: Masugitsune/Kawazu-ku",
+      "japaneseName": "１周年記念《枡狐／蛙空》",
       "rarity": 5,
       "releaseDate": "2026-04-14",
       "stats": {
@@ -2446,6 +2547,7 @@
       "ability": {
         "raw": "Increases special attack DMG dealt by 10%.",
         "text": "Increases special attack DMG dealt by 10%.",
+        "japaneseText": "必殺技で与えるダメージ+10%",
         "effects": [
           {
             "stat": "special_attack_dmg_dealt",
@@ -2468,6 +2570,7 @@
       "index": 52,
       "id": "052_monogatari_collab_celebration_3",
       "name": "Monogatari Collab Celebration 3",
+      "japaneseName": "〈物語〉コラボ記念③",
       "rarity": 5,
       "releaseDate": "2026-04-14",
       "stats": {
@@ -2492,6 +2595,7 @@
       "ability": {
         "raw": "Increases ATK by 7.5% and DEF by 7.5%.",
         "text": "Increases ATK by 7.5% and DEF by 7.5%.",
+        "japaneseText": "攻撃力+7.5%、防御力+7.5%",
         "effects": [
           {
             "stat": "atk",
@@ -2520,6 +2624,7 @@
       "index": 53,
       "id": "053_monogatari_collab_celebration_4",
       "name": "Monogatari Collab Celebration 4",
+      "japaneseName": "〈物語〉コラボ記念④",
       "rarity": 5,
       "releaseDate": "2026-04-14",
       "stats": {
@@ -2544,6 +2649,7 @@
       "ability": {
         "raw": "Increases forest DMG dealt by 12.5%.<br>Equipped to [Breaker](https://exedra.wiki/wiki/Breaker \"Breaker\"):<br>Also increases SPD by 10%.",
         "text": "Increases forest DMG dealt by 12.5%.\nEquipped to Breaker:\nAlso increases SPD by 10%.",
+        "japaneseText": "木属性の与えるダメージ+12.5%\n[ブレイカー装備時] スピード+10%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -2576,6 +2682,7 @@
       "index": 54,
       "id": "054_hot_corner_is_hyped",
       "name": "Hot☆Corner Is Hyped!",
+      "japaneseName": "ほっと☆コーナーは大繁盛！",
       "rarity": 5,
       "releaseDate": "2025-08-15",
       "stats": {
@@ -2600,6 +2707,7 @@
       "ability": {
         "raw": "On dark attack, increases DMG dealt by 12.5%.",
         "text": "On dark attack, increases DMG dealt by 12.5%.",
+        "japaneseText": "闇属性で攻撃時、与えるダメージ+12.5%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -2624,6 +2732,7 @@
       "index": 55,
       "id": "055_a_time_that_will_never_return",
       "name": "A Time That Will Never Return",
+      "japaneseName": "戻らないあの頃",
       "rarity": 5,
       "releaseDate": "2025-08-15",
       "stats": {
@@ -2648,6 +2757,7 @@
       "ability": {
         "raw": "Increases SPD by 12.5%.",
         "text": "Increases SPD by 12.5%.",
+        "japaneseText": "スピード+12.5%",
         "effects": [
           {
             "stat": "spd",
@@ -2670,6 +2780,7 @@
       "index": 56,
       "id": "056_a_brief_treat",
       "name": "A Brief Treat",
+      "japaneseName": "束の間のご褒美",
       "rarity": 5,
       "releaseDate": "2025-08-15",
       "stats": {
@@ -2694,6 +2805,7 @@
       "ability": {
         "raw": "Increases special attack DMG dealt by 20%.",
         "text": "Increases special attack DMG dealt by 20%.",
+        "japaneseText": "必殺技で与えるダメージ+20%",
         "effects": [
           {
             "stat": "special_attack_dmg_dealt",
@@ -2716,6 +2828,7 @@
       "index": 57,
       "id": "057_blessed_witch",
       "name": "Blessed Witch",
+      "japaneseName": "幸福な魔女",
       "rarity": 5,
       "releaseDate": "2025-08-15",
       "stats": {
@@ -2740,6 +2853,7 @@
       "ability": {
         "raw": "Increases special attack DMG dealt by 15%.",
         "text": "Increases special attack DMG dealt by 15%.",
+        "japaneseText": "必殺技で与えるダメージ+15%",
         "effects": [
           {
             "stat": "special_attack_dmg_dealt",
@@ -2762,6 +2876,7 @@
       "index": 58,
       "id": "058_taking_five_on_phobos",
       "name": "Taking Five on Phobos",
+      "japaneseName": "スキマ時間でフォボスツアー！",
       "rarity": 5,
       "releaseDate": "2026-12-15",
       "stats": {
@@ -2786,6 +2901,7 @@
       "ability": {
         "raw": "Increases max HP by 15%.",
         "text": "Increases max HP by 15%.",
+        "japaneseText": "最大HP+15%",
         "effects": [
           {
             "stat": "max_hp",
@@ -2808,6 +2924,7 @@
       "index": 59,
       "id": "059_speed_witch",
       "name": "Speed Witch",
+      "japaneseName": "疾走の魔女",
       "rarity": 5,
       "releaseDate": "2026-12-15",
       "stats": {
@@ -2832,6 +2949,7 @@
       "ability": {
         "raw": "Increases critical DMG by 15%.",
         "text": "Increases critical DMG by 15%.",
+        "japaneseText": "クリティカルダメージ+15%",
         "effects": [
           {
             "stat": "crit_dmg",
@@ -2854,6 +2972,7 @@
       "index": 60,
       "id": "060_fame_ready_photo",
       "name": "Fame-Ready Photo",
+      "japaneseName": "目指せ！SNS映え写真",
       "rarity": 5,
       "releaseDate": "2026-07-15",
       "stats": {
@@ -2878,6 +2997,7 @@
       "ability": {
         "raw": "Increases aqua DMG dealt by 12.5%.<br>Equipped to [Breaker](https://exedra.wiki/wiki/Breaker \"Breaker\"):<br>Also increases SPD by 10%.",
         "text": "Increases aqua DMG dealt by 12.5%.\nEquipped to Breaker:\nAlso increases SPD by 10%.",
+        "japaneseText": "水属性の与えるダメージ+12.5%\n[ブレイカー装備時] スピード+10%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -2910,6 +3030,7 @@
       "index": 61,
       "id": "061_midsummer_treat",
       "name": "Midsummer Treat",
+      "japaneseName": "盛夏のご褒美！",
       "rarity": 5,
       "releaseDate": "2025-07-16",
       "stats": {
@@ -2934,6 +3055,7 @@
       "ability": {
         "raw": "Increases special attack DMG dealt by 12.5%.",
         "text": "Increases special attack DMG dealt by 12.5%.",
+        "japaneseText": "必殺技で与えるダメージ+12.5%",
         "effects": [
           {
             "stat": "special_attack_dmg_dealt",
@@ -2956,6 +3078,7 @@
       "index": 62,
       "id": "062_commence_counterattack",
       "name": "Commence Counterattack!",
+      "japaneseName": "反撃開始！",
       "rarity": 5,
       "releaseDate": "2026-06-16",
       "stats": {
@@ -2980,6 +3103,7 @@
       "ability": {
         "raw": "Increases DEF by 12.5%.<br>Equipped to [Buffer](https://exedra.wiki/wiki/Buffer \"Buffer\"):<br>Also increases MP recovery rate by 3%.",
         "text": "Increases DEF by 12.5%.\nEquipped to Buffer:\nAlso increases MP recovery rate by 3%.",
+        "japaneseText": "防御力+12.5%\n[バッファー装備時] MP回復効率+3%",
         "effects": [
           {
             "stat": "def",
@@ -3011,6 +3135,7 @@
       "index": 63,
       "id": "063_seaside_summer_snapshot",
       "name": "Seaside Summer Snapshot",
+      "japaneseName": "海辺のサマースナップ",
       "rarity": 5,
       "releaseDate": "2026-06-16",
       "stats": {
@@ -3035,6 +3160,7 @@
       "ability": {
         "raw": "Increases SPD by 10%.",
         "text": "Increases SPD by 10%.",
+        "japaneseText": "スピード+10%",
         "effects": [
           {
             "stat": "spd",
@@ -3057,6 +3183,7 @@
       "index": 64,
       "id": "064_exedra_quest_chapter_1",
       "name": "Exedra Quest: Chapter 1",
+      "japaneseName": "エクセドラクエスト-1章-",
       "rarity": 5,
       "releaseDate": "2026-06-16",
       "stats": {
@@ -3081,6 +3208,7 @@
       "ability": {
         "raw": "Increases HP recovery amount by 15%.",
         "text": "Increases HP recovery amount by 15%.",
+        "japaneseText": "HP回復量+15%",
         "effects": [
           {
             "stat": "hp_recovery_amount",
@@ -3103,6 +3231,7 @@
       "index": 65,
       "id": "065_a_moment_of_hope",
       "name": "A Moment of Hope",
+      "japaneseName": "希望の瞬間を",
       "rarity": 5,
       "releaseDate": "2025-05-16",
       "stats": {
@@ -3127,6 +3256,7 @@
       "ability": {
         "raw": "Increases special attack DMG dealt by 12.5%.",
         "text": "Increases special attack DMG dealt by 12.5%.",
+        "japaneseText": "必殺技で与えるダメージ+12.5%",
         "effects": [
           {
             "stat": "special_attack_dmg_dealt",
@@ -3149,6 +3279,7 @@
       "index": 66,
       "id": "066_suspicious_seventeen",
       "name": "Suspicious Seventeen",
+      "japaneseName": "疑惑のセブンティーン☆彡",
       "rarity": 5,
       "releaseDate": "2025-05-16",
       "stats": {
@@ -3173,6 +3304,7 @@
       "ability": {
         "raw": "Increases SPD by 12.5%.",
         "text": "Increases SPD by 12.5%.",
+        "japaneseText": "スピード+12.5%",
         "effects": [
           {
             "stat": "spd",
@@ -3195,6 +3327,7 @@
       "index": 67,
       "id": "067_head_of_the_hotpot_s_privilege",
       "name": "Head of the Hotpot's Privilege!",
+      "japaneseName": "鍋奉行の特権！",
       "rarity": 5,
       "releaseDate": "2025-05-16",
       "stats": {
@@ -3219,6 +3352,7 @@
       "ability": {
         "raw": "Increases battle skill DMG dealt by 20%.",
         "text": "Increases battle skill DMG dealt by 20%.",
+        "japaneseText": "戦闘スキルで与えるダメージ+20%",
         "effects": [
           {
             "stat": "battle_skill_dmg_dealt",
@@ -3241,6 +3375,7 @@
       "index": 68,
       "id": "068_uwasa_of_the_chelation_land_ferris_wheel",
       "name": "Uwasa of the Chelation Land Ferris Wheel",
+      "japaneseName": "キレートビッグフェリスのウワサ",
       "rarity": 5,
       "releaseDate": "2025-05-16",
       "stats": {
@@ -3265,6 +3400,7 @@
       "ability": {
         "raw": "Increases HP recovery amount by 20%.",
         "text": "Increases HP recovery amount by 20%.",
+        "japaneseText": "HP回復量+20%",
         "effects": [
           {
             "stat": "hp_recovery_amount",
@@ -3287,6 +3423,7 @@
       "index": 69,
       "id": "069_candy_channel_streaming_now",
       "name": "Candy Channel streaming now!",
+      "japaneseName": "Candy Channel配信中！",
       "rarity": 5,
       "releaseDate": "2026-11-16",
       "stats": {
@@ -3311,6 +3448,7 @@
       "ability": {
         "raw": "Increases void DMG dealt by 12.5%.<br>Equipped to [Breaker](https://exedra.wiki/wiki/Breaker \"Breaker\"):<br>Also increases SPD by 10%.",
         "text": "Increases void DMG dealt by 12.5%.\nEquipped to Breaker:\nAlso increases SPD by 10%.",
+        "japaneseText": "無属性の与えるダメージ+12.5%\n[ブレイカー装備時] スピード+10%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -3343,6 +3481,7 @@
       "index": 70,
       "id": "070_where_the_story_begins",
       "name": "Where the Story Begins",
+      "japaneseName": "物語のはじまり",
       "rarity": 5,
       "releaseDate": "2026-10-16",
       "stats": {
@@ -3367,6 +3506,7 @@
       "ability": {
         "raw": "On void attack, increases DMG dealt by 12.5%.",
         "text": "On void attack, increases DMG dealt by 12.5%.",
+        "japaneseText": "無属性で攻撃時、与えるダメージ+12.5%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -3391,6 +3531,7 @@
       "index": 71,
       "id": "071_a_really_happy_halloween",
       "name": "A Really Happy Halloween",
+      "japaneseName": "素敵なハロウィンになりますように",
       "rarity": 5,
       "releaseDate": "2026-10-16",
       "stats": {
@@ -3415,6 +3556,7 @@
       "ability": {
         "raw": "Increases debuff hit rate by 10%.<br>Equipped to [Debuffer](https://exedra.wiki/wiki/Debuffer \"Debuffer\"):<br>Also increases SPD by 10%.",
         "text": "Increases debuff hit rate by 10%.\nEquipped to Debuffer:\nAlso increases SPD by 10%.",
+        "japaneseText": "デバフ命中率+10%\n[デバッファー装備時] スピード+10%",
         "effects": [
           {
             "stat": "debuff_hit_rate",
@@ -3446,6 +3588,7 @@
       "index": 72,
       "id": "072_freshly_made_magical_treats",
       "name": "Freshly Made Magical Treats",
+      "japaneseName": "魔法のお菓子をめしあがれ！",
       "rarity": 5,
       "releaseDate": "2026-02-17",
       "stats": {
@@ -3470,6 +3613,7 @@
       "ability": {
         "raw": "Increases critical rate by 7.5%.<br>Equipped to [Breaker](https://exedra.wiki/wiki/Breaker \"Breaker\"):<br>Also increases MP recovery rate by 3%.",
         "text": "Increases critical rate by 7.5%.\nEquipped to Breaker:\nAlso increases MP recovery rate by 3%.",
+        "japaneseText": "クリティカル率+7.5%\n[ブレイカー装備時] MP回復効率+3%",
         "effects": [
           {
             "stat": "crit_rate",
@@ -3501,6 +3645,7 @@
       "index": 73,
       "id": "073_madoka_s_plenty_bright",
       "name": "Madoka's Plenty Bright",
+      "japaneseName": "まどかはおバカなんかじゃない",
       "rarity": 5,
       "releaseDate": "2025-04-18",
       "stats": {
@@ -3525,6 +3670,7 @@
       "ability": {
         "raw": "Increases DEF by 12.5%.",
         "text": "Increases DEF by 12.5%.",
+        "japaneseText": "防御力+12.5%",
         "effects": [
           {
             "stat": "def",
@@ -3547,6 +3693,7 @@
       "index": 74,
       "id": "074_tracking_a_ghost",
       "name": "Tracking a Ghost",
+      "japaneseName": "白いおばけを追跡せよ！",
       "rarity": 5,
       "releaseDate": "2025-04-18",
       "stats": {
@@ -3571,6 +3718,7 @@
       "ability": {
         "raw": "Increases break effect by 25%.",
         "text": "Increases break effect by 25%.",
+        "japaneseText": "ブレイク特効+25%",
         "effects": [
           {
             "stat": "break_effect",
@@ -3593,6 +3741,7 @@
       "index": 75,
       "id": "075_magia_et_cetera_100_episodes",
       "name": "Magia Et Cetera 100 Episodes!",
+      "japaneseName": "マギトラ100話！",
       "rarity": 5,
       "releaseDate": "2026-08-18",
       "stats": {
@@ -3617,6 +3766,7 @@
       "ability": {
         "raw": "Increases ATK by 10%.",
         "text": "Increases ATK by 10%.",
+        "japaneseText": "攻撃力+10%",
         "effects": [
           {
             "stat": "atk",
@@ -3639,6 +3789,7 @@
       "index": 76,
       "id": "076_stardust_simulacrum",
       "name": "Stardust Simulacrum",
+      "japaneseName": "星屑のシミュラークル",
       "rarity": 5,
       "releaseDate": "2026-12-18",
       "stats": {
@@ -3663,6 +3814,7 @@
       "ability": {
         "raw": "Increases DEF by 12.5%.<br>Equipped to [Defender](https://exedra.wiki/wiki/Defender \"Defender\"):<br>Also increases max HP by 7.5%.",
         "text": "Increases DEF by 12.5%.\nEquipped to Defender:\nAlso increases max HP by 7.5%.",
+        "japaneseText": "防御力+12.5%\n[ディフェンダー装備時] 最大HP+7.5%",
         "effects": [
           {
             "stat": "def",
@@ -3694,6 +3846,7 @@
       "index": 77,
       "id": "077_hope_s_connection",
       "name": "Hope's Connection",
+      "japaneseName": "繋いだ希望",
       "rarity": 5,
       "releaseDate": "2025-11-18",
       "stats": {
@@ -3718,6 +3871,7 @@
       "ability": {
         "raw": "Increases follow-up attack and counterattack DMG dealt by 12.5%.",
         "text": "Increases follow-up attack and counterattack DMG dealt by 12.5%.",
+        "japaneseText": "追撃・反撃で与えるダメージ+12.5%",
         "effects": [
           {
             "stat": "followup_counter_dmg_dealt",
@@ -3740,6 +3894,7 @@
       "index": 78,
       "id": "078_a_future_rewritten_ending",
       "name": "A Future Rewritten: Ending",
+      "japaneseName": "まばゆの未来改変エンディング編",
       "rarity": 5,
       "releaseDate": "2025-11-18",
       "stats": {
@@ -3764,6 +3919,7 @@
       "ability": {
         "raw": "Increases debuff hit rate by 30%.",
         "text": "Increases debuff hit rate by 30%.",
+        "japaneseText": "デバフ命中率+30%",
         "effects": [
           {
             "stat": "debuff_hit_rate",
@@ -3786,6 +3942,7 @@
       "index": 79,
       "id": "079_mermaid_witch_scene_0",
       "name": "Mermaid Witch (Scene 0)",
+      "japaneseName": "人魚の魔女(scene0)",
       "rarity": 5,
       "releaseDate": "2025-11-18",
       "stats": {
@@ -3810,6 +3967,7 @@
       "ability": {
         "raw": "Increases debuff hit rate by 20%.",
         "text": "Increases debuff hit rate by 20%.",
+        "japaneseText": "デバフ命中率+20%",
         "effects": [
           {
             "stat": "debuff_hit_rate",
@@ -3832,6 +3990,7 @@
       "index": 80,
       "id": "080_parting_with_a_smile",
       "name": "Parting with a Smile",
+      "japaneseName": "笑顔の別れ",
       "rarity": 5,
       "releaseDate": "2025-09-18",
       "stats": {
@@ -3856,6 +4015,7 @@
       "ability": {
         "raw": "Increases max HP by 7.5%.",
         "text": "Increases max HP by 7.5%.",
+        "japaneseText": "最大HP+7.5%",
         "effects": [
           {
             "stat": "max_hp",
@@ -3878,6 +4038,7 @@
       "index": 81,
       "id": "081_help_me_momoko",
       "name": "Help Me Momoko!",
+      "japaneseName": "ももこさん助けてくださーい！",
       "rarity": 5,
       "releaseDate": "2025-09-18",
       "stats": {
@@ -3902,6 +4063,7 @@
       "ability": {
         "raw": "On forest attack, increases DMG dealt by 12.5%.",
         "text": "On forest attack, increases DMG dealt by 12.5%.",
+        "japaneseText": "木属性で攻撃時、与えるダメージ+12.5%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -3926,6 +4088,7 @@
       "index": 82,
       "id": "082_a_future_rewritten_interlude",
       "name": "A Future Rewritten: Interlude",
+      "japaneseName": "まばゆの未来改変 途中経過編",
       "rarity": 5,
       "releaseDate": "2025-09-18",
       "stats": {
@@ -3950,6 +4113,7 @@
       "ability": {
         "raw": "On void attack, increases DMG dealt by 20%.",
         "text": "On void attack, increases DMG dealt by 20%.",
+        "japaneseText": "無属性で攻撃時、与えるダメージ+20%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -3974,6 +4138,7 @@
       "index": 83,
       "id": "083_dessert_witch_scene_0",
       "name": "Dessert Witch (Scene 0)",
+      "japaneseName": "お菓子の魔女(scene0)",
       "rarity": 5,
       "releaseDate": "2025-09-18",
       "stats": {
@@ -3998,6 +4163,7 @@
       "ability": {
         "raw": "On void attack, increases DMG dealt by 15%.",
         "text": "On void attack, increases DMG dealt by 15%.",
+        "japaneseText": "無属性で攻撃時、与えるダメージ+15%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -4022,6 +4188,7 @@
       "index": 84,
       "id": "084_my_someday_prayer",
       "name": "My Someday Prayer",
+      "japaneseName": "いつかの祈り、私の祈り",
       "rarity": 5,
       "releaseDate": "2026-01-19",
       "stats": {
@@ -4046,6 +4213,7 @@
       "ability": {
         "raw": "Increases DEF by 12.5%.",
         "text": "Increases DEF by 12.5%.",
+        "japaneseText": "防御力+12.5%",
         "effects": [
           {
             "stat": "def",
@@ -4068,6 +4236,7 @@
       "index": 85,
       "id": "085_a_serene_symbiosis",
       "name": "A Serene Symbiosis",
+      "japaneseName": "幸せな依存",
       "rarity": 5,
       "releaseDate": "2026-05-20",
       "stats": {
@@ -4092,6 +4261,7 @@
       "ability": {
         "raw": "Increases critical DMG by 8.5%.<br>Equipped to [Breaker](https://exedra.wiki/wiki/Breaker \"Breaker\"):<br>Also increases MP recovery rate by 3%.",
         "text": "Increases critical DMG by 8.5%.\nEquipped to Breaker:\nAlso increases MP recovery rate by 3%.",
+        "japaneseText": "クリティカルダメージ+8.5%\n[ブレイカー装備時] MP回復効率+3%",
         "effects": [
           {
             "stat": "crit_dmg",
@@ -4123,6 +4293,7 @@
       "index": 86,
       "id": "086_after_school_moment",
       "name": "After-School Moment",
+      "japaneseName": "誰かが見た放課後",
       "rarity": 5,
       "releaseDate": "2025-10-20",
       "stats": {
@@ -4147,6 +4318,7 @@
       "ability": {
         "raw": "Increases critical rate by 7.5%.",
         "text": "Increases critical rate by 7.5%.",
+        "japaneseText": "クリティカル率+7.5%",
         "effects": [
           {
             "stat": "crit_rate",
@@ -4169,6 +4341,7 @@
       "index": 87,
       "id": "087_dawning_defiance",
       "name": "Dawning Defiance",
+      "japaneseName": "薄明のディファイアンス",
       "rarity": 5,
       "releaseDate": "2025-10-20",
       "stats": {
@@ -4193,6 +4366,7 @@
       "ability": {
         "raw": "Increases max HP by 5%, and increases ATK by 7.5%.",
         "text": "Increases max HP by 5%, and increases ATK by 7.5%.",
+        "japaneseText": "最大HP+5%、攻撃力+7.5%",
         "effects": [
           {
             "stat": "max_hp",
@@ -4221,6 +4395,7 @@
       "index": 88,
       "id": "088_unfamiliar_kindness",
       "name": "Unfamiliar Kindness",
+      "japaneseName": "慣れない甘さ",
       "rarity": 5,
       "releaseDate": "2025-10-20",
       "stats": {
@@ -4245,6 +4420,7 @@
       "ability": {
         "raw": "Increases DMG dealt by 15%.",
         "text": "Increases DMG dealt by 15%.",
+        "japaneseText": "与えるダメージ+15%",
         "effects": [
           {
             "stat": "dmg_dealt",
@@ -4267,6 +4443,7 @@
       "index": 89,
       "id": "089_magical_girls_before_the_dawn",
       "name": "Magical Girls Before the Dawn",
+      "japaneseName": "夜明け前の魔法少女たち",
       "rarity": 5,
       "releaseDate": "2025-10-20",
       "stats": {
@@ -4291,6 +4468,7 @@
       "ability": {
         "raw": "Increases max HP by 15%.",
         "text": "Increases max HP by 15%.",
+        "japaneseText": "最大HP+15%",
         "effects": [
           {
             "stat": "max_hp",
@@ -4313,6 +4491,7 @@
       "index": 90,
       "id": "090_bunny_eared_witch",
       "name": "Bunny Eared Witch",
+      "japaneseName": "立ち耳の魔女",
       "rarity": 5,
       "releaseDate": "2025-10-20",
       "stats": {
@@ -4337,6 +4516,7 @@
       "ability": {
         "raw": "Increases DMG dealt by 10%.",
         "text": "Increases DMG dealt by 10%.",
+        "japaneseText": "与えるダメージ+10%",
         "effects": [
           {
             "stat": "dmg_dealt",
@@ -4359,6 +4539,7 @@
       "index": 91,
       "id": "091_a_world_i_want_to_protect",
       "name": "A World I Want to Protect",
+      "japaneseName": "守りたい世界",
       "rarity": 5,
       "releaseDate": "2025-12-21",
       "stats": {
@@ -4383,6 +4564,7 @@
       "ability": {
         "raw": "Increases critical DMG by 7.5% and ATK by 10%.<br>Equipped to [Ultimate Madoka](https://exedra.wiki/wiki/Ultimate_Madoka \"Ultimate Madoka\"):<br>Increases battle skill DMG dealt by 10%.",
         "text": "Increases critical DMG by 7.5% and ATK by 10%.\nEquipped to Ultimate Madoka:\nIncreases battle skill DMG dealt by 10%.",
+        "japaneseText": "クリティカルダメージ+7.5%、攻撃力+10%\n[アルティメットまどか装備時] 戦闘スキルで与えるダメージ+10%",
         "effects": [
           {
             "stat": "crit_dmg",
@@ -4420,6 +4602,7 @@
       "index": 92,
       "id": "092_iroha_tamaki_s_birthday_2025",
       "name": "Iroha Tamaki's Birthday 2025",
+      "japaneseName": "環いろは2025年誕生日記念",
       "rarity": 5,
       "releaseDate": "2025-08-22",
       "stats": {
@@ -4444,6 +4627,7 @@
       "ability": {
         "raw": "Increases SPD by 10%.",
         "text": "Increases SPD by 10%.",
+        "japaneseText": "スピード+10%",
         "effects": [
           {
             "stat": "spd",
@@ -4466,6 +4650,7 @@
       "index": 93,
       "id": "093_happy_buh_buh_birthday",
       "name": "Happy Buh-Buh-Birthday!",
+      "japaneseName": "たん…たん…誕生日！",
       "rarity": 5,
       "releaseDate": "2026-08-22",
       "stats": {
@@ -4490,6 +4675,7 @@
       "ability": {
         "raw": "Increases special attack DMG dealt by 10%.",
         "text": "Increases special attack DMG dealt by 10%.",
+        "japaneseText": "必殺技で与えるダメージ+10%",
         "effects": [
           {
             "stat": "special_attack_dmg_dealt",
@@ -4512,6 +4698,7 @@
       "index": 94,
       "id": "094_christmas_magic",
       "name": "Christmas Magic",
+      "japaneseName": "クリスマスの魔法",
       "rarity": 5,
       "releaseDate": "2025-12-22",
       "stats": {
@@ -4536,6 +4723,7 @@
       "ability": {
         "raw": "Increases MP recovery rate by 5%.",
         "text": "Increases MP recovery rate by 5%.",
+        "japaneseText": "MP回復効率+5%",
         "effects": [
           {
             "stat": "mp_recovery_rate",
@@ -4558,6 +4746,7 @@
       "index": 95,
       "id": "095_a_future_rewritten_prologue",
       "name": "A Future Rewritten: Prologue",
+      "japaneseName": "まばゆの未来改変オープニング編",
       "rarity": 5,
       "releaseDate": "2025-07-23",
       "stats": {
@@ -4582,6 +4771,7 @@
       "ability": {
         "raw": "Increases DMG dealt when targeting elemental weakness by 20%.",
         "text": "Increases DMG dealt when targeting elemental weakness by 20%.",
+        "japaneseText": "弱点属性に対して与えるダメージ+20%",
         "effects": [
           {
             "stat": "weakness_dmg_dealt",
@@ -4604,6 +4794,7 @@
       "index": 96,
       "id": "096_farewell_to_a_future_unseen",
       "name": "Farewell to a Future Unseen",
+      "japaneseName": "歩めぬ未来を見送って",
       "rarity": 5,
       "releaseDate": "2025-07-23",
       "stats": {
@@ -4628,6 +4819,7 @@
       "ability": {
         "raw": "Increases critical rate by 15%.",
         "text": "Increases critical rate by 15%.",
+        "japaneseText": "クリティカル率+15%",
         "effects": [
           {
             "stat": "crit_rate",
@@ -4650,6 +4842,7 @@
       "index": 97,
       "id": "097_bovine_witch",
       "name": "Bovine Witch",
+      "japaneseName": "牛の魔女",
       "rarity": 5,
       "releaseDate": "2025-07-23",
       "stats": {
@@ -4674,6 +4867,7 @@
       "ability": {
         "raw": "Increases DMG dealt when targeting elemental weakness by 15%.",
         "text": "Increases DMG dealt when targeting elemental weakness by 15%.",
+        "japaneseText": "弱点属性に対して与えるダメージ+15%",
         "effects": [
           {
             "stat": "weakness_dmg_dealt",
@@ -4696,6 +4890,7 @@
       "index": 98,
       "id": "098_maiden_s_transcendence",
       "name": "Maiden's Transcendence",
+      "japaneseName": "『乙女』の覚醒",
       "rarity": 5,
       "releaseDate": "2026-04-24",
       "stats": {
@@ -4720,6 +4915,7 @@
       "ability": {
         "raw": "Increases follow-up attack and counterattack DMG dealt by 12.5%.<br>Equipped to [Debuffer](https://exedra.wiki/wiki/Debuffer \"Debuffer\"):<br>Also increases SPD by 6.",
         "text": "Increases follow-up attack and counterattack DMG dealt by 12.5%.\nEquipped to Debuffer:\nAlso increases SPD by 6.",
+        "japaneseText": "追撃・反撃で与えるダメージ+12.5%\n[デバッファー装備時] スピード+6",
         "effects": [
           {
             "stat": "followup_counter_dmg_dealt",
@@ -4751,6 +4947,7 @@
       "index": 99,
       "id": "099_illumination_of_geniuses",
       "name": "Illumination of Geniuses",
+      "japaneseName": "Illumination of Geniuses",
       "rarity": 5,
       "releaseDate": "2025-06-24",
       "stats": {
@@ -4775,6 +4972,7 @@
       "ability": {
         "raw": "Increases ATK by 7.5% and DEF by 7.5%.",
         "text": "Increases ATK by 7.5% and DEF by 7.5%.",
+        "japaneseText": "攻撃力+7.5%、防御力+7.5%",
         "effects": [
           {
             "stat": "atk",
@@ -4803,6 +5001,7 @@
       "index": 100,
       "id": "100_pride_on_the_line",
       "name": "Pride on the Line",
+      "japaneseName": "プライドを賭けた戦い",
       "rarity": 5,
       "releaseDate": "2025-04-25",
       "stats": {
@@ -4827,6 +5026,7 @@
       "ability": {
         "raw": "On void attack, increases DMG dealt by 12.5%.",
         "text": "On void attack, increases DMG dealt by 12.5%.",
+        "japaneseText": "無属性で攻撃時、与えるダメージ+12.5%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -4851,6 +5051,7 @@
       "index": 101,
       "id": "101_a_sunny_tomorrow",
       "name": "A Sunny Tomorrow",
+      "japaneseName": "明日もきっと、サニーデイ",
       "rarity": 5,
       "releaseDate": "2025-04-25",
       "stats": {
@@ -4875,6 +5076,7 @@
       "ability": {
         "raw": "Increases critical rate by 7.5%.",
         "text": "Increases critical rate by 7.5%.",
+        "japaneseText": "クリティカル率+7.5%",
         "effects": [
           {
             "stat": "crit_rate",
@@ -4897,6 +5099,7 @@
       "index": 102,
       "id": "102_a_sleepy_sunset",
       "name": "A Sleepy Sunset",
+      "japaneseName": "まどろみサンセット",
       "rarity": 5,
       "releaseDate": "2025-05-25",
       "stats": {
@@ -4921,6 +5124,7 @@
       "ability": {
         "raw": "Increases ATK by 7.5% and DEF by 7.5%.",
         "text": "Increases ATK by 7.5% and DEF by 7.5%.",
+        "japaneseText": "攻撃力+7.5%、防御力+7.5%",
         "effects": [
           {
             "stat": "atk",
@@ -4949,6 +5153,7 @@
       "index": 103,
       "id": "103_a_gift_of_halloween_art",
       "name": "A Gift of Halloween Art",
+      "japaneseName": "ハロウィンのアートにしてアゲル",
       "rarity": 5,
       "releaseDate": "2026-10-25",
       "stats": {
@@ -4973,6 +5178,7 @@
       "ability": {
         "raw": "Increases ailment RES by 12.5%.<br>Equipped to [Attacker](https://exedra.wiki/wiki/Attacker \"Attacker\"):<br>Also increases ongoing DMG dealt by 12.5%.",
         "text": "Increases ailment RES by 12.5%.\nEquipped to Attacker:\nAlso increases ongoing DMG dealt by 12.5%.",
+        "japaneseText": "状態異常耐性+12.5%\n[アタッカー装備時] 与える継続ダメージ+12.5%",
         "effects": [
           {
             "stat": "ailment_res",
@@ -5004,6 +5210,7 @@
       "index": 104,
       "id": "104_daydreaming_scientist",
       "name": "Daydreaming Scientist",
+      "japaneseName": "空想サイエンティスト",
       "rarity": 5,
       "releaseDate": "2025-06-26",
       "stats": {
@@ -5028,6 +5235,7 @@
       "ability": {
         "raw": "Increases follow-up attack and counterattack DMG dealt by 12.5%.",
         "text": "Increases follow-up attack and counterattack DMG dealt by 12.5%.",
+        "japaneseText": "追撃・反撃で与えるダメージ+12.5%",
         "effects": [
           {
             "stat": "followup_counter_dmg_dealt",
@@ -5050,6 +5258,7 @@
       "index": 105,
       "id": "105_miniature_creator",
       "name": "Miniature Creator",
+      "japaneseName": "箱庭クリエイター",
       "rarity": 5,
       "releaseDate": "2025-06-26",
       "stats": {
@@ -5074,6 +5283,7 @@
       "ability": {
         "raw": "Increases SPD by 12.5%.",
         "text": "Increases SPD by 12.5%.",
+        "japaneseText": "スピード+12.5%",
         "effects": [
           {
             "stat": "spd",
@@ -5096,6 +5306,7 @@
       "index": 106,
       "id": "106_the_greatest_pairing",
       "name": "The Greatest Pairing",
+      "japaneseName": "最強のマリアージュ",
       "rarity": 5,
       "releaseDate": "2026-02-27",
       "stats": {
@@ -5120,6 +5331,7 @@
       "ability": {
         "raw": "Increases HP recovery amount by 15%.<br>Equipped to [Healer](https://exedra.wiki/wiki/Healer \"Healer\"):<br>Also increases MP recovery rate by 3%.",
         "text": "Increases HP recovery amount by 15%.\nEquipped to Healer:\nAlso increases MP recovery rate by 3%.",
+        "japaneseText": "HP回復量+15%\n[ヒーラー装備時] MP回復効率+3%",
         "effects": [
           {
             "stat": "hp_recovery_amount",
@@ -5151,6 +5363,7 @@
       "index": 107,
       "id": "107_a_distant_ideal",
       "name": "A Distant Ideal",
+      "japaneseName": "描いた理想はまだ遠く",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -5175,6 +5388,7 @@
       "ability": {
         "raw": "Increases SPD by 10%.",
         "text": "Increases SPD by 10%.",
+        "japaneseText": "スピード+10%",
         "effects": [
           {
             "stat": "spd",
@@ -5197,6 +5411,7 @@
       "index": 108,
       "id": "108_best_friend_required",
       "name": "Best Friend Required",
+      "japaneseName": "持つべきものは親友",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -5221,6 +5436,7 @@
       "ability": {
         "raw": "Increases DEF by 20%.",
         "text": "Increases DEF by 20%.",
+        "japaneseText": "防御力+20%",
         "effects": [
           {
             "stat": "def",
@@ -5243,6 +5459,7 @@
       "index": 109,
       "id": "109_high_five_for_harmony",
       "name": "High Five for Harmony",
+      "japaneseName": "お手柄ハイタッチ",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -5267,6 +5484,7 @@
       "ability": {
         "raw": "On light attack, increases DMG dealt by 20%.",
         "text": "On light attack, increases DMG dealt by 20%.",
+        "japaneseText": "光属性で攻撃時、与えるダメージ+20%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -5291,6 +5509,7 @@
       "index": 110,
       "id": "110_a_city_ours_to_defend",
       "name": "A City Ours to Defend",
+      "japaneseName": "わたしたちの守るべき町",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -5315,6 +5534,7 @@
       "ability": {
         "raw": "Increases max HP by 15%.",
         "text": "Increases max HP by 15%.",
+        "japaneseText": "最大HP+15%",
         "effects": [
           {
             "stat": "max_hp",
@@ -5337,6 +5557,7 @@
       "index": 111,
       "id": "111_cake_baking_challenge",
       "name": "Cake Baking Challenge",
+      "japaneseName": "手作りケーキに挑戦中",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -5361,6 +5582,7 @@
       "ability": {
         "raw": "Increases ATK by 20%.",
         "text": "Increases ATK by 20%.",
+        "japaneseText": "攻撃力+20%",
         "effects": [
           {
             "stat": "atk",
@@ -5383,6 +5605,7 @@
       "index": 112,
       "id": "112_an_occasional_indulgence",
       "name": "An Occasional Indulgence",
+      "japaneseName": "たまには給仕を",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -5407,6 +5630,7 @@
       "ability": {
         "raw": "Increases DMG dealt by 15%.",
         "text": "Increases DMG dealt by 15%.",
+        "japaneseText": "与えるダメージ+15%",
         "effects": [
           {
             "stat": "dmg_dealt",
@@ -5429,6 +5653,7 @@
       "index": 113,
       "id": "113_each_hope_in_our_hearts",
       "name": "Each Hope in Our Hearts",
+      "japaneseName": "それぞれの想いを胸に",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -5453,6 +5678,7 @@
       "ability": {
         "raw": "Increases HP recovery amount by 30%.",
         "text": "Increases HP recovery amount by 30%.",
+        "japaneseText": "HP回復量+30%",
         "effects": [
           {
             "stat": "hp_recovery_amount",
@@ -5475,6 +5701,7 @@
       "index": 114,
       "id": "114_it_s_cake_party_time",
       "name": "It's Cake Party Time!",
+      "japaneseName": "レッツ・ケーキパーティー！",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -5499,6 +5726,7 @@
       "ability": {
         "raw": "Increases MP recovery rate by 15%.",
         "text": "Increases MP recovery rate by 15%.",
+        "japaneseText": "MP回復効率+15%",
         "effects": [
           {
             "stat": "mp_recovery_rate",
@@ -5521,6 +5749,7 @@
       "index": 115,
       "id": "115_surely_again_someday",
       "name": "Surely Again Someday",
+      "japaneseName": "きっとまたいつか",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -5545,6 +5774,7 @@
       "ability": {
         "raw": "Increases max HP by 15%.",
         "text": "Increases max HP by 15%.",
+        "japaneseText": "最大HP+15%",
         "effects": [
           {
             "stat": "max_hp",
@@ -5567,6 +5797,7 @@
       "index": 116,
       "id": "116_the_savior_s_apostle",
       "name": "The Savior's Apostle",
+      "japaneseName": "救世の使徒",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -5591,6 +5822,7 @@
       "ability": {
         "raw": "Increases ATK by 20%.",
         "text": "Increases ATK by 20%.",
+        "japaneseText": "攻撃力+20%",
         "effects": [
           {
             "stat": "atk",
@@ -5613,6 +5845,7 @@
       "index": 117,
       "id": "117_home_sweet_homebound",
       "name": "Home Sweet Homebound",
+      "japaneseName": "帰ろう、わたしたちの家へ",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -5637,6 +5870,7 @@
       "ability": {
         "raw": "Increases DEF by 20%.",
         "text": "Increases DEF by 20%.",
+        "japaneseText": "防御力+20%",
         "effects": [
           {
             "stat": "def",
@@ -5659,6 +5893,7 @@
       "index": 118,
       "id": "118_for_hope_that_lies_ahead",
       "name": "For Hope That Lies Ahead",
+      "japaneseName": "その先にある希望へ",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -5683,6 +5918,7 @@
       "ability": {
         "raw": "Increases SPD by 20%.",
         "text": "Increases SPD by 20%.",
+        "japaneseText": "スピード+20%",
         "effects": [
           {
             "stat": "spd",
@@ -5705,6 +5941,7 @@
       "index": 119,
       "id": "119_futures_felt_in_photographs",
       "name": "Futures Felt in Photographs",
+      "japaneseName": "アルバムを通して想う未来",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -5729,6 +5966,7 @@
       "ability": {
         "raw": "On aqua attack, increases DMG dealt by 20%.",
         "text": "On aqua attack, increases DMG dealt by 20%.",
+        "japaneseText": "水属性で攻撃時、与えるダメージ+20%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -5753,6 +5991,7 @@
       "index": 120,
       "id": "120_in_blissful_ignorance",
       "name": "In Blissful Ignorance",
+      "japaneseName": "彼女は知らない",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -5777,6 +6016,7 @@
       "ability": {
         "raw": "Increases break effect by 50%.",
         "text": "Increases break effect by 50%.",
+        "japaneseText": "ブレイク特効+50%",
         "effects": [
           {
             "stat": "break_effect",
@@ -5799,6 +6039,7 @@
       "index": 121,
       "id": "121_we_re_so_similar",
       "name": "We're So Similar?",
+      "japaneseName": "似たもの同士？",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -5823,6 +6064,7 @@
       "ability": {
         "raw": "Increases HP recovery amount by 30%.",
         "text": "Increases HP recovery amount by 30%.",
+        "japaneseText": "HP回復量+30%",
         "effects": [
           {
             "stat": "hp_recovery_amount",
@@ -5845,6 +6087,7 @@
       "index": 122,
       "id": "122_one_time_team_up",
       "name": "One Time Team-up!",
+      "japaneseName": "臨時共同戦線！",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -5869,6 +6112,7 @@
       "ability": {
         "raw": "On dark attack, increases DMG dealt by 20%.",
         "text": "On dark attack, increases DMG dealt by 20%.",
+        "japaneseText": "闇属性で攻撃時、与えるダメージ+20%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -5893,6 +6137,7 @@
       "index": 123,
       "id": "123_a_reluctant_coach_steps_up",
       "name": "A Reluctant Coach Steps Up",
+      "japaneseName": "なりゆきダンスコーチ",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -5917,6 +6162,7 @@
       "ability": {
         "raw": "On flame attack, increases DMG dealt by 20%.",
         "text": "On flame attack, increases DMG dealt by 20%.",
+        "japaneseText": "火属性で攻撃時、与えるダメージ+20%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -5941,6 +6187,7 @@
       "index": 124,
       "id": "124_a_dream_of_a_little_mermaid",
       "name": "A Dream of a Little Mermaid",
+      "japaneseName": "人魚姫の夢",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -5965,6 +6212,7 @@
       "ability": {
         "raw": "Increases critical DMG by 22.5%.",
         "text": "Increases critical DMG by 22.5%.",
+        "japaneseText": "クリティカルダメージ+22.5%",
         "effects": [
           {
             "stat": "crit_dmg",
@@ -5987,6 +6235,7 @@
       "index": 125,
       "id": "125_special_stage_persona",
       "name": "Special Stage Persona",
+      "japaneseName": "ステージでは別人",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -6011,6 +6260,7 @@
       "ability": {
         "raw": "On forest attack, increases DMG dealt by 20%.",
         "text": "On forest attack, increases DMG dealt by 20%.",
+        "japaneseText": "木属性で攻撃時、与えるダメージ+20%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -6035,6 +6285,7 @@
       "index": 126,
       "id": "126_new_specs_to_a_new_perspective",
       "name": "New Specs to a New Perspective",
+      "japaneseName": "たまにはいつもと違うメガネで",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -6059,6 +6310,7 @@
       "ability": {
         "raw": "Increases MP recovery rate by 15%.",
         "text": "Increases MP recovery rate by 15%.",
+        "japaneseText": "MP回復効率+15%",
         "effects": [
           {
             "stat": "mp_recovery_rate",
@@ -6081,6 +6333,7 @@
       "index": 127,
       "id": "127_meeting_within_a_dream",
       "name": "Meeting Within a Dream",
+      "japaneseName": "夢の中の出会い",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -6105,6 +6358,7 @@
       "ability": {
         "raw": "Increases DMG dealt by 15%.",
         "text": "Increases DMG dealt by 15%.",
+        "japaneseText": "与えるダメージ+15%",
         "effects": [
           {
             "stat": "dmg_dealt",
@@ -6127,6 +6381,7 @@
       "index": 128,
       "id": "128_rains_too_shall_pass",
       "name": "Rains Too Shall Pass",
+      "japaneseName": "いつか上がる雨",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -6151,6 +6406,7 @@
       "ability": {
         "raw": "Increases break effect by 50%.",
         "text": "Increases break effect by 50%.",
+        "japaneseText": "ブレイク特効+50%",
         "effects": [
           {
             "stat": "break_effect",
@@ -6173,6 +6429,7 @@
       "index": 129,
       "id": "129_proof_of_friends_again",
       "name": "Proof of Friends Again",
+      "japaneseName": "仲直りの証",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -6197,6 +6454,7 @@
       "ability": {
         "raw": "Increases SPD by 20%.",
         "text": "Increases SPD by 20%.",
+        "japaneseText": "スピード+20%",
         "effects": [
           {
             "stat": "spd",
@@ -6219,6 +6477,7 @@
       "index": 130,
       "id": "130_under_a_cherry_blossom_tree",
       "name": "Under a Cherry Blossom Tree",
+      "japaneseName": "桜の木の下で",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -6243,6 +6502,7 @@
       "ability": {
         "raw": "Increases MP recovery rate by 15%.",
         "text": "Increases MP recovery rate by 15%.",
+        "japaneseText": "MP回復効率+15%",
         "effects": [
           {
             "stat": "mp_recovery_rate",
@@ -6265,6 +6525,7 @@
       "index": 131,
       "id": "131_what_she_once_entrusted",
       "name": "What She Once Entrusted",
+      "japaneseName": "あの子に託されたもの",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -6289,6 +6550,7 @@
       "ability": {
         "raw": "Increases critical rate by 15%.",
         "text": "Increases critical rate by 15%.",
+        "japaneseText": "クリティカル率+15%",
         "effects": [
           {
             "stat": "crit_rate",
@@ -6311,6 +6573,7 @@
       "index": 132,
       "id": "132_in_a_dream",
       "name": "In a Dream",
+      "japaneseName": "夢の中で…",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -6335,6 +6598,7 @@
       "ability": {
         "raw": "Increases max HP by 5%.Increases DEF by 7.5%.",
         "text": "Increases max HP by 5%. Increases DEF by 7.5%.",
+        "japaneseText": "最大HP+5%、防御力+7.5%",
         "effects": [
           {
             "stat": "max_hp",
@@ -6363,6 +6627,7 @@
       "index": 133,
       "id": "133_once_the_battle_s_over",
       "name": "Once the Battle's Over",
+      "japaneseName": "この戦いが終わったら…",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -6387,6 +6652,7 @@
       "ability": {
         "raw": "Increases ATK by 7.5% and DEF by 7.5%.",
         "text": "Increases ATK by 7.5% and DEF by 7.5%.",
+        "japaneseText": "攻撃力+7.5%、防御力+7.5%",
         "effects": [
           {
             "stat": "atk",
@@ -6415,6 +6681,7 @@
       "index": 134,
       "id": "134_magic_for_someone_s_sake",
       "name": "Magic for Someone's Sake",
+      "japaneseName": "誰かのために使う魔法",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -6439,6 +6706,7 @@
       "ability": {
         "raw": "Increases DMG dealt by 5% and DEF by 7.5%.",
         "text": "Increases DMG dealt by 5% and DEF by 7.5%.",
+        "japaneseText": "与えるダメージ+5%、防御力+7.5%",
         "effects": [
           {
             "stat": "dmg_dealt",
@@ -6467,6 +6735,7 @@
       "index": 135,
       "id": "135_rose_garden_witch_minion",
       "name": "Rose Garden Witch Minion",
+      "japaneseName": "薔薇園の魔女の手下",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -6491,6 +6760,7 @@
       "ability": {
         "raw": "Increases DEF by 15%.",
         "text": "Increases DEF by 15%.",
+        "japaneseText": "防御力+15%",
         "effects": [
           {
             "stat": "def",
@@ -6513,6 +6783,7 @@
       "index": 136,
       "id": "136_rose_garden_witch",
       "name": "Rose Garden Witch",
+      "japaneseName": "薔薇園の魔女",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -6537,6 +6808,7 @@
       "ability": {
         "raw": "On light attack, increases DMG dealt by 15%.",
         "text": "On light attack, increases DMG dealt by 15%.",
+        "japaneseText": "光属性で攻撃時、与えるダメージ+15%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -6561,6 +6833,7 @@
       "index": 137,
       "id": "137_darkness_witch",
       "name": "Darkness Witch",
+      "japaneseName": "暗闇の魔女",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -6585,6 +6858,7 @@
       "ability": {
         "raw": "Increases max HP by 10%.",
         "text": "Increases max HP by 10%.",
+        "japaneseText": "最大HP+10%",
         "effects": [
           {
             "stat": "max_hp",
@@ -6607,6 +6881,7 @@
       "index": 138,
       "id": "138_dessert_witch",
       "name": "Dessert Witch",
+      "japaneseName": "お菓子の魔女",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -6631,6 +6906,7 @@
       "ability": {
         "raw": "Increases ATK by 15%.",
         "text": "Increases ATK by 15%.",
+        "japaneseText": "攻撃力+15%",
         "effects": [
           {
             "stat": "atk",
@@ -6653,6 +6929,7 @@
       "index": 139,
       "id": "139_box_witch",
       "name": "Box Witch",
+      "japaneseName": "ハコの魔女",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -6677,6 +6954,7 @@
       "ability": {
         "raw": "On aqua attack, increases DMG dealt by 15%.",
         "text": "On aqua attack, increases DMG dealt by 15%.",
+        "japaneseText": "水属性で攻撃時、与えるダメージ+15%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -6701,6 +6979,7 @@
       "index": 140,
       "id": "140_graffiti_witch",
       "name": "Graffiti Witch",
+      "japaneseName": "落書きの魔女",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -6725,6 +7004,7 @@
       "ability": {
         "raw": "Increases break effect by 30%.",
         "text": "Increases break effect by 30%.",
+        "japaneseText": "ブレイク特効+30%",
         "effects": [
           {
             "stat": "break_effect",
@@ -6747,6 +7027,7 @@
       "index": 141,
       "id": "141_silver_witch",
       "name": "Silver Witch",
+      "japaneseName": "銀の魔女",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -6771,6 +7052,7 @@
       "ability": {
         "raw": "Increases HP recovery amount by 20%.",
         "text": "Increases HP recovery amount by 20%.",
+        "japaneseText": "HP回復量+20%",
         "effects": [
           {
             "stat": "hp_recovery_amount",
@@ -6793,6 +7075,7 @@
       "index": 142,
       "id": "142_shadow_witch",
       "name": "Shadow Witch",
+      "japaneseName": "影の魔女",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -6817,6 +7100,7 @@
       "ability": {
         "raw": "On dark attack, increases DMG dealt by 15%.",
         "text": "On dark attack, increases DMG dealt by 15%.",
+        "japaneseText": "闇属性で攻撃時、与えるダメージ+15%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -6841,6 +7125,7 @@
       "index": 143,
       "id": "143_dog_witch",
       "name": "Dog Witch",
+      "japaneseName": "犬の魔女",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -6865,6 +7150,7 @@
       "ability": {
         "raw": "On flame attack, increases DMG dealt by 15%.",
         "text": "On flame attack, increases DMG dealt by 15%.",
+        "japaneseText": "火属性で攻撃時、与えるダメージ+15%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -6889,6 +7175,7 @@
       "index": 144,
       "id": "144_mermaid_witch",
       "name": "Mermaid Witch",
+      "japaneseName": "人魚の魔女",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -6913,6 +7200,7 @@
       "ability": {
         "raw": "Increases critical DMG by 15%.",
         "text": "Increases critical DMG by 15%.",
+        "japaneseText": "クリティカルダメージ+15%",
         "effects": [
           {
             "stat": "crit_dmg",
@@ -6935,6 +7223,7 @@
       "index": 145,
       "id": "145_artist_witch",
       "name": "Artist Witch",
+      "japaneseName": "芸術家の魔女",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -6959,6 +7248,7 @@
       "ability": {
         "raw": "On forest attack, increases DMG dealt by 15%.",
         "text": "On forest attack, increases DMG dealt by 15%.",
+        "japaneseText": "木属性で攻撃時、与えるダメージ+15%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -6983,6 +7273,7 @@
       "index": 146,
       "id": "146_chairperson_witch",
       "name": "Chairperson Witch",
+      "japaneseName": "委員長の魔女",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -7007,6 +7298,7 @@
       "ability": {
         "raw": "Increases MP recovery rate by 10%.",
         "text": "Increases MP recovery rate by 10%.",
+        "japaneseText": "MP回復効率+10%",
         "effects": [
           {
             "stat": "mp_recovery_rate",
@@ -7029,6 +7321,7 @@
       "index": 147,
       "id": "147_birdcage_witch",
       "name": "Birdcage Witch",
+      "japaneseName": "鳥かごの魔女",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -7053,6 +7346,7 @@
       "ability": {
         "raw": "Increases DMG dealt by 10%.",
         "text": "Increases DMG dealt by 10%.",
+        "japaneseText": "与えるダメージ+10%",
         "effects": [
           {
             "stat": "dmg_dealt",
@@ -7075,6 +7369,7 @@
       "index": 148,
       "id": "148_stage_witch",
       "name": "Stage Witch",
+      "japaneseName": "舞台装置の魔女",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -7099,6 +7394,7 @@
       "ability": {
         "raw": "Increases critical rate by 10%.",
         "text": "Increases critical rate by 10%.",
+        "japaneseText": "クリティカル率+10%",
         "effects": [
           {
             "stat": "crit_rate",
@@ -7121,6 +7417,7 @@
       "index": 149,
       "id": "149_needle_witch",
       "name": "Needle Witch",
+      "japaneseName": "針の魔女",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -7145,6 +7442,7 @@
       "ability": {
         "raw": "Increases DMG dealt by 10%.",
         "text": "Increases DMG dealt by 10%.",
+        "japaneseText": "与えるダメージ+10%",
         "effects": [
           {
             "stat": "dmg_dealt",
@@ -7167,6 +7465,7 @@
       "index": 150,
       "id": "150_sandbox_witch",
       "name": "Sandbox Witch",
+      "japaneseName": "砂場の魔女",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -7191,6 +7490,7 @@
       "ability": {
         "raw": "Increases break effect by 30%.",
         "text": "Increases break effect by 30%.",
+        "japaneseText": "ブレイク特効+30%",
         "effects": [
           {
             "stat": "break_effect",
@@ -7213,6 +7513,7 @@
       "index": 151,
       "id": "151_uwasa_of_the_commoner_s_horse",
       "name": "Uwasa of the Commoner's Horse",
+      "japaneseName": "マチビト馬のウワサ",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -7237,6 +7538,7 @@
       "ability": {
         "raw": "Increases SPD by 15%.",
         "text": "Increases SPD by 15%.",
+        "japaneseText": "スピード+15%",
         "effects": [
           {
             "stat": "spd",
@@ -7259,6 +7561,7 @@
       "index": 152,
       "id": "152_sensing_a_sparkling_sentiment",
       "name": "Sensing a Sparkling Sentiment!",
+      "japaneseName": "きらめく感動の気配！",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -7283,6 +7586,7 @@
       "ability": {
         "raw": "Increases max HP by 2.5% and DEF by 5%.",
         "text": "Increases max HP by 2.5% and DEF by 5%.",
+        "japaneseText": "最大HP+2.5%、防御力+5%",
         "effects": [
           {
             "stat": "max_hp",
@@ -7311,6 +7615,7 @@
       "index": 153,
       "id": "153_door_to_a_new_kioku",
       "name": "Door to a New Kioku",
+      "japaneseName": "新たなキオクへの扉",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -7335,6 +7640,7 @@
       "ability": {
         "raw": "Increases max HP by 2.5% and DEF by 5%.",
         "text": "Increases max HP by 2.5% and DEF by 5%.",
+        "japaneseText": "最大HP+2.5%、防御力+5%",
         "effects": [
           {
             "stat": "max_hp",
@@ -7363,6 +7669,7 @@
       "index": 154,
       "id": "154_glittering_memsparks",
       "name": "Glittering Memsparks",
+      "japaneseName": "輝け記憶の光たち",
       "rarity": 5,
       "releaseDate": "2025-03-27",
       "stats": {
@@ -7387,6 +7694,7 @@
       "ability": {
         "raw": "Increases max HP by 2.5% and DEF by 5%.",
         "text": "Increases max HP by 2.5% and DEF by 5%.",
+        "japaneseText": "最大HP+2.5%、防御力+5%",
         "effects": [
           {
             "stat": "max_hp",
@@ -7415,6 +7723,7 @@
       "index": 155,
       "id": "155_past_and_promise_kioku",
       "name": "Past and Promise Kioku",
+      "japaneseName": "これまでとこれからのキオク",
       "rarity": 5,
       "releaseDate": "2026-03-27",
       "stats": {
@@ -7439,6 +7748,7 @@
       "ability": {
         "raw": "Increases ATK by 7.5% and DEF by 7.5%.",
         "text": "Increases ATK by 7.5% and DEF by 7.5%.",
+        "japaneseText": "攻撃力+7.5%、防御力+7.5%",
         "effects": [
           {
             "stat": "atk",
@@ -7467,6 +7777,7 @@
       "index": 156,
       "id": "156_that_confusing_girl",
       "name": "That Confusing Girl",
+      "japaneseName": "わからないあの子",
       "rarity": 5,
       "releaseDate": "2026-03-27",
       "stats": {
@@ -7491,6 +7802,7 @@
       "ability": {
         "raw": "Increases critical rate by 7.5%.<br>Equipped to [Attacker](https://exedra.wiki/wiki/Attacker \"Attacker\"):<br>Also increases critical DMG by 8.5%.",
         "text": "Increases critical rate by 7.5%.\nEquipped to Attacker:\nAlso increases critical DMG by 8.5%.",
+        "japaneseText": "クリティカル率+7.5%\n[アタッカー装備時] クリティカルダメージ+8.5%",
         "effects": [
           {
             "stat": "crit_rate",
@@ -7522,6 +7834,7 @@
       "index": 157,
       "id": "157_a_precarious_prayer",
       "name": "A Precarious Prayer",
+      "japaneseName": "博打的な祈り",
       "rarity": 5,
       "releaseDate": "2026-03-27",
       "stats": {
@@ -7546,6 +7859,7 @@
       "ability": {
         "raw": "Increases dark DMG dealt by 12.5%.<br>Equipped to [Breaker](https://exedra.wiki/wiki/Breaker \"Breaker\"):<br>Also increases SPD by 10%.",
         "text": "Increases dark DMG dealt by 12.5%.\nEquipped to Breaker:\nAlso increases SPD by 10%.",
+        "japaneseText": "闇属性の与えるダメージ+12.5%\n[ブレイカー装備時] スピード+10%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -7578,6 +7892,7 @@
       "index": 158,
       "id": "158_journey_to_an_unknown_kioku",
       "name": "Journey to an Unknown Kioku",
+      "japaneseName": "未知なるキオクへの旅立ち",
       "rarity": 5,
       "releaseDate": "2026-03-27",
       "stats": {
@@ -7602,6 +7917,7 @@
       "ability": {
         "raw": "Increases follow-up attack and counterattack DMG dealt by 12.5%.",
         "text": "Increases follow-up attack and counterattack DMG dealt by 12.5%.",
+        "japaneseText": "追撃・反撃で与えるダメージ+12.5%",
         "effects": [
           {
             "stat": "followup_counter_dmg_dealt",
@@ -7624,6 +7940,7 @@
       "index": 159,
       "id": "159_1st_anniversary_papa",
       "name": "1st Anniversary: PAPA",
+      "japaneseName": "１周年記念《PAPA》",
       "rarity": 5,
       "releaseDate": "2026-03-27",
       "stats": {
@@ -7648,6 +7965,7 @@
       "ability": {
         "raw": "Increases ailment RES by 10%.",
         "text": "Increases ailment RES by 10%.",
+        "japaneseText": "状態異常耐性+10%",
         "effects": [
           {
             "stat": "ailment_res",
@@ -7670,6 +7988,7 @@
       "index": 160,
       "id": "160_1st_anniversary_hanokage",
       "name": "1st Anniversary: Hanokage",
+      "japaneseName": "１周年記念《ハノカゲ》",
       "rarity": 5,
       "releaseDate": "2026-03-27",
       "stats": {
@@ -7694,6 +8013,7 @@
       "ability": {
         "raw": "Increases break effect by 20%.",
         "text": "Increases break effect by 20%.",
+        "japaneseText": "ブレイク特効+20%",
         "effects": [
           {
             "stat": "break_effect",
@@ -7716,6 +8036,7 @@
       "index": 161,
       "id": "161_1st_anniversary_mura_kuroe",
       "name": "1st Anniversary: Mura Kuroe",
+      "japaneseName": "１周年記念《ムラ黒江》",
       "rarity": 5,
       "releaseDate": "2026-03-27",
       "stats": {
@@ -7740,6 +8061,7 @@
       "ability": {
         "raw": "Increases ailment hit rate by 10%.",
         "text": "Increases ailment hit rate by 10%.",
+        "japaneseText": "状態異常命中率+10%",
         "effects": [
           {
             "stat": "ailment_hit_rate",
@@ -7762,6 +8084,7 @@
       "index": 162,
       "id": "162_magia_exedra_1st_anniversary",
       "name": "Magia Exedra 1st Anniversary",
+      "japaneseName": "Magia Exedra １周年記念",
       "rarity": 5,
       "releaseDate": "2026-03-27",
       "stats": {
@@ -7786,6 +8109,7 @@
       "ability": {
         "raw": "Increases max HP by 5%, and increases ATK by 7.5%.",
         "text": "Increases max HP by 5%, and increases ATK by 7.5%.",
+        "japaneseText": "最大HP+5%、攻撃力+7.5%",
         "effects": [
           {
             "stat": "max_hp",
@@ -7814,6 +8138,7 @@
       "index": 163,
       "id": "163_a_dream_only_for_me",
       "name": "A Dream Only For Me",
+      "japaneseName": "私だけが見られる夢",
       "rarity": 5,
       "releaseDate": "2026-03-27",
       "stats": {
@@ -7838,6 +8163,7 @@
       "ability": {
         "raw": "Increases critical DMG by 24%.",
         "text": "Increases critical DMG by 24%.",
+        "japaneseText": "クリティカルダメージ+24%",
         "effects": [
           {
             "stat": "crit_dmg",
@@ -7860,6 +8186,7 @@
       "index": 164,
       "id": "164_critic_witch",
       "name": "Critic Witch",
+      "japaneseName": "批評家の魔女",
       "rarity": 5,
       "releaseDate": "2026-03-27",
       "stats": {
@@ -7884,6 +8211,7 @@
       "ability": {
         "raw": "On forest attack, increases DMG dealt by 15%.",
         "text": "On forest attack, increases DMG dealt by 15%.",
+        "japaneseText": "木属性で攻撃時、与えるダメージ+15%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -7908,6 +8236,7 @@
       "index": 165,
       "id": "165_my_friend",
       "name": "My Friend",
+      "japaneseName": "私の友だち",
       "rarity": 5,
       "releaseDate": "2026-09-27",
       "stats": {
@@ -7932,6 +8261,7 @@
       "ability": {
         "raw": "Increases flame DMG dealt by 12.5%.<br>Equipped to [Attacker](https://exedra.wiki/wiki/Attacker \"Attacker\"):<br>Also increases critical DMG by 8.5%.",
         "text": "Increases flame DMG dealt by 12.5%.\nEquipped to Attacker:\nAlso increases critical DMG by 8.5%.",
+        "japaneseText": "火属性の与えるダメージ+12.5%\n[アタッカー装備時] クリティカルダメージ+8.5%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -7964,6 +8294,7 @@
       "index": 166,
       "id": "166_walpurgisnacht_rising_kv_part_1_homura",
       "name": "Walpurgisnacht Rising KV Part 1 Homura",
+      "japaneseName": "ワルプルギスの廻天 KV第1弾ほむら",
       "rarity": 5,
       "releaseDate": "2026-09-27",
       "stats": {
@@ -7988,6 +8319,7 @@
       "ability": {
         "raw": "Increases battle skill DMG dealt by 12.5%.<br>Increases follow-up attack and counterattack DMG dealt by 12.5%.",
         "text": "Increases battle skill DMG dealt by 12.5%.\nIncreases follow-up attack and counterattack DMG dealt by 12.5%.",
+        "japaneseText": "戦闘スキルで与えるダメージ+12.5%、追撃・反撃で与えるダメージ+12.5%",
         "effects": [
           {
             "stat": "battle_skill_dmg_dealt",
@@ -8016,6 +8348,7 @@
       "index": 167,
       "id": "167_magia_day_2026_celebration",
       "name": "Magia Day 2026 Celebration",
+      "japaneseName": "Magia Day 2026開催記念",
       "rarity": 5,
       "releaseDate": "2026-09-27",
       "stats": {
@@ -8040,6 +8373,7 @@
       "ability": {
         "raw": "Increases ATK by 7.5%.<br>Increases SPD by 10%.",
         "text": "Increases ATK by 7.5%.\nIncreases SPD by 10%.",
+        "japaneseText": "攻撃力+7.5%、スピード+10%",
         "effects": [
           {
             "stat": "atk",
@@ -8068,6 +8402,7 @@
       "index": 168,
       "id": "168_echo_of_a_voice",
       "name": "Echo of a Voice",
+      "japaneseName": "声が聞こえた気がして",
       "rarity": 5,
       "releaseDate": "2025-08-28",
       "stats": {
@@ -8092,6 +8427,7 @@
       "ability": {
         "raw": "Increases MP recovery rate by 5%.",
         "text": "Increases MP recovery rate by 5%.",
+        "japaneseText": "MP回復効率+5%",
         "effects": [
           {
             "stat": "mp_recovery_rate",
@@ -8114,6 +8450,7 @@
       "index": 169,
       "id": "169_the_protected_ones",
       "name": "The Protected Ones",
+      "japaneseName": "守られた者たち",
       "rarity": 5,
       "releaseDate": "2025-08-28",
       "stats": {
@@ -8138,6 +8475,7 @@
       "ability": {
         "raw": "Increases DEF by 12.5%.",
         "text": "Increases DEF by 12.5%.",
+        "japaneseText": "防御力+12.5%",
         "effects": [
           {
             "stat": "def",
@@ -8160,6 +8498,7 @@
       "index": 170,
       "id": "170_magical_kawaii_duo",
       "name": "Magical Kawaii Duo",
+      "japaneseName": "ふたりはマジカルでKAWAII",
       "rarity": 5,
       "releaseDate": "2025-08-28",
       "stats": {
@@ -8184,6 +8523,7 @@
       "ability": {
         "raw": "Increases critical DMG by 24%.",
         "text": "Increases critical DMG by 24%.",
+        "japaneseText": "クリティカルダメージ+24%",
         "effects": [
           {
             "stat": "crit_dmg",
@@ -8206,6 +8546,7 @@
       "index": 171,
       "id": "171_we_keep_going_together",
       "name": "We Keep Going Together",
+      "japaneseName": "これからも、みんなで",
       "rarity": 5,
       "releaseDate": "2025-08-28",
       "stats": {
@@ -8230,6 +8571,7 @@
       "ability": {
         "raw": "Increases ATK by 20%.",
         "text": "Increases ATK by 20%.",
+        "japaneseText": "攻撃力+20%",
         "effects": [
           {
             "stat": "atk",
@@ -8252,6 +8594,7 @@
       "index": 172,
       "id": "172_witch_of_good_fortune",
       "name": "Witch of Good Fortune",
+      "japaneseName": "幸福の魔女",
       "rarity": 5,
       "releaseDate": "2025-08-28",
       "stats": {
@@ -8276,6 +8619,7 @@
       "ability": {
         "raw": "Increases critical DMG by 15%.",
         "text": "Increases critical DMG by 15%.",
+        "japaneseText": "クリティカルダメージ+15%",
         "effects": [
           {
             "stat": "crit_dmg",
@@ -8298,6 +8642,7 @@
       "index": 173,
       "id": "173_walpurgisnacht_rising_kv_part_1_madoka",
       "name": "Walpurgisnacht Rising KV Part 1 Madoka",
+      "japaneseName": "ワルプルギスの廻天 KV第1弾まどか",
       "rarity": 5,
       "releaseDate": "2026-08-28",
       "stats": {
@@ -8322,6 +8667,7 @@
       "ability": {
         "raw": "Increases break effect by 20%.<br>Increases HP recovery amount by 15%.",
         "text": "Increases break effect by 20%.\nIncreases HP recovery amount by 15%.",
+        "japaneseText": "ブレイク特効+20%、HP回復量+15%",
         "effects": [
           {
             "stat": "break_effect",
@@ -8350,6 +8696,7 @@
       "index": 174,
       "id": "174_heart_unwinding",
       "name": "Heart Unwinding",
+      "japaneseName": "心、ほどけて",
       "rarity": 5,
       "releaseDate": "2026-08-28",
       "stats": {
@@ -8374,6 +8721,7 @@
       "ability": {
         "raw": "Increases max HP by 7.5%.<br>Equipped to [Defender](https://exedra.wiki/wiki/Defender \"Defender\"):<br>Also increases MP recovery rate by 3%.",
         "text": "Increases max HP by 7.5%.\nEquipped to Defender:\nAlso increases MP recovery rate by 3%.",
+        "japaneseText": "最大HP+7.5%\n[ディフェンダー装備時] MP回復効率+3%",
         "effects": [
           {
             "stat": "max_hp",
@@ -8405,6 +8753,7 @@
       "index": 175,
       "id": "175_which_me_am_i",
       "name": "Which Me Am I?",
+      "japaneseName": "私はどっち…？",
       "rarity": 5,
       "releaseDate": "2026-08-28",
       "stats": {
@@ -8429,6 +8778,7 @@
       "ability": {
         "raw": "Increases light DMG dealt by 12.5%.<br>Equipped to [Debuffer](https://exedra.wiki/wiki/Debuffer \"Debuffer\"):<br>Also increases SPD by 10%.",
         "text": "Increases light DMG dealt by 12.5%.\nEquipped to Debuffer:\nAlso increases SPD by 10%.",
+        "japaneseText": "光属性の与えるダメージ+12.5%\n[デバッファー装備時] スピード+10%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -8461,6 +8811,7 @@
       "index": 176,
       "id": "176_that_which_took_my_heart",
       "name": "That Which Took My Heart",
+      "japaneseName": "私の心を囚えているもの",
       "rarity": 5,
       "releaseDate": "2025-09-28",
       "stats": {
@@ -8485,6 +8836,7 @@
       "ability": {
         "raw": "Increases battle skill DMG dealt by 12.5%.",
         "text": "Increases battle skill DMG dealt by 12.5%.",
+        "japaneseText": "戦闘スキルで与えるダメージ+12.5%",
         "effects": [
           {
             "stat": "battle_skill_dmg_dealt",
@@ -8507,6 +8859,7 @@
       "index": 177,
       "id": "177_magia_day_2025_celebration",
       "name": "Magia Day 2025 Celebration",
+      "japaneseName": "Magia Day 2025開催記念",
       "rarity": 5,
       "releaseDate": "2025-09-28",
       "stats": {
@@ -8531,6 +8884,7 @@
       "ability": {
         "raw": "Increases ATK by 7.5% and DEF by 7.5%.",
         "text": "Increases ATK by 7.5% and DEF by 7.5%.",
+        "japaneseText": "攻撃力+7.5%、防御力+7.5%",
         "effects": [
           {
             "stat": "atk",
@@ -8559,6 +8913,7 @@
       "index": 178,
       "id": "178_in_a_world_without_you",
       "name": "In a World Without You",
+      "japaneseName": "あなただけがいない世界で",
       "rarity": 5,
       "releaseDate": "2025-09-28",
       "stats": {
@@ -8583,6 +8938,7 @@
       "ability": {
         "raw": "On flame attack, increases DMG dealt by 20%.",
         "text": "On flame attack, increases DMG dealt by 20%.",
+        "japaneseText": "火属性で攻撃時、与えるダメージ+20%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -8607,6 +8963,7 @@
       "index": 179,
       "id": "179_even_if_memories_mislead_me",
       "name": "Even If Memories Mislead Me",
+      "japaneseName": "不確かな記憶に惑わされても",
       "rarity": 5,
       "releaseDate": "2025-09-28",
       "stats": {
@@ -8631,6 +8988,7 @@
       "ability": {
         "raw": "Increases battle skill DMG dealt by 20%.",
         "text": "Increases battle skill DMG dealt by 20%.",
+        "japaneseText": "戦闘スキルで与えるダメージ+20%",
         "effects": [
           {
             "stat": "battle_skill_dmg_dealt",
@@ -8653,6 +9011,7 @@
       "index": 180,
       "id": "180_feelings_that_never_falter",
       "name": "Feelings That Never Falter",
+      "japaneseName": "この想いは決して揺るがない",
       "rarity": 5,
       "releaseDate": "2025-09-28",
       "stats": {
@@ -8677,6 +9036,7 @@
       "ability": {
         "raw": "On forest attack, increases DMG dealt by 20%.",
         "text": "On forest attack, increases DMG dealt by 20%.",
+        "japaneseText": "木属性で攻撃時、与えるダメージ+20%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -8701,6 +9061,7 @@
       "index": 181,
       "id": "181_faith_we_ll_meet_again_someday",
       "name": "Faith We'll Meet Again Someday",
+      "japaneseName": "いつかまた出会えると信じて",
       "rarity": 5,
       "releaseDate": "2025-09-28",
       "stats": {
@@ -8725,6 +9086,7 @@
       "ability": {
         "raw": "Increases DMG dealt when targeting elemental weakness by 20%.",
         "text": "Increases DMG dealt when targeting elemental weakness by 20%.",
+        "japaneseText": "弱点属性に対して与えるダメージ+20%",
         "effects": [
           {
             "stat": "weakness_dmg_dealt",
@@ -8747,6 +9109,7 @@
       "index": 182,
       "id": "182_spindle_witch",
       "name": "Spindle Witch",
+      "japaneseName": "糸車の魔女",
       "rarity": 5,
       "releaseDate": "2025-09-28",
       "stats": {
@@ -8771,6 +9134,7 @@
       "ability": {
         "raw": "On flame attack, increases DMG dealt by 15%.",
         "text": "On flame attack, increases DMG dealt by 15%.",
+        "japaneseText": "火属性で攻撃時、与えるダメージ+15%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -8795,6 +9159,7 @@
       "index": 183,
       "id": "183_find_you_the_perfect_look",
       "name": "Find You the Perfect Look",
+      "japaneseName": "ガチで最高の１着を探して",
       "rarity": 5,
       "releaseDate": "2026-06-29",
       "stats": {
@@ -8819,6 +9184,7 @@
       "ability": {
         "raw": "Increases forest DMG dealt by 12.5%.<br>Equipped to [Debuffer](https://exedra.wiki/wiki/Debuffer \"Debuffer\"):<br>Also increases SPD by 6%.",
         "text": "Increases forest DMG dealt by 12.5%.\nEquipped to Debuffer:\nAlso increases SPD by 6%.",
+        "japaneseText": "木属性の与えるダメージ+12.5%\n[デバッファー装備時] スピード+6%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -8851,6 +9217,7 @@
       "index": 184,
       "id": "184_pool_prep_pals",
       "name": "Pool Prep Pals",
+      "japaneseName": "楽しいプール掃除",
       "rarity": 5,
       "releaseDate": "2026-06-29",
       "stats": {
@@ -8875,6 +9242,7 @@
       "ability": {
         "raw": "Increases follow-up attack and counterattack DMG dealt by 12.5%.<br>Equipped to [Attacker](https://exedra.wiki/wiki/Attacker \"Attacker\"):<br>Also increases critical DMG by 8.5%.",
         "text": "Increases follow-up attack and counterattack DMG dealt by 12.5%.\nEquipped to Attacker:\nAlso increases critical DMG by 8.5%.",
+        "japaneseText": "追撃・反撃で与えるダメージ+12.5%\n[アタッカー装備時] クリティカルダメージ+8.5%",
         "effects": [
           {
             "stat": "followup_counter_dmg_dealt",
@@ -8906,6 +9274,7 @@
       "index": 185,
       "id": "185_declaration_of_war",
       "name": "Declaration of War?",
+      "japaneseName": "宣戦布告？",
       "rarity": 5,
       "releaseDate": "2026-05-29",
       "stats": {
@@ -8930,6 +9299,7 @@
       "ability": {
         "raw": "Increases follow-up attack and counterattack DMG dealt by 12.5%.<br>Equipped to [Debuffer](https://exedra.wiki/wiki/Debuffer \"Debuffer\"):<br>Also increases MP recovery rate by 3%.",
         "text": "Increases follow-up attack and counterattack DMG dealt by 12.5%.\nEquipped to Debuffer:\nAlso increases MP recovery rate by 3%.",
+        "japaneseText": "追撃・反撃で与えるダメージ+12.5%\n[デバッファー装備時] MP回復効率+3%",
         "effects": [
           {
             "stat": "followup_counter_dmg_dealt",
@@ -8961,6 +9331,7 @@
       "index": 186,
       "id": "186_mission_complete",
       "name": "Mission Complete!",
+      "japaneseName": "MISSION COMPLETE！",
       "rarity": 5,
       "releaseDate": "2025-11-29",
       "stats": {
@@ -8985,6 +9356,7 @@
       "ability": {
         "raw": "Increases max HP by 5% and SPD by 10%.",
         "text": "Increases max HP by 5% and SPD by 10%.",
+        "japaneseText": "最大HP+5%、スピード+10%",
         "effects": [
           {
             "stat": "max_hp",
@@ -9013,6 +9385,7 @@
       "index": 187,
       "id": "187_maiden_s_prayer",
       "name": "Maiden's Prayer",
+      "japaneseName": "『乙女』の祈り",
       "rarity": 5,
       "releaseDate": "2026-04-30",
       "stats": {
@@ -9037,6 +9410,7 @@
       "ability": {
         "raw": "Increases light DMG dealt by 12.5%.<br>Equipped to [Attacker](https://exedra.wiki/wiki/Attacker \"Attacker\"):<br>Also increases critical DMG by 8.5%.",
         "text": "Increases light DMG dealt by 12.5%.\nEquipped to Attacker:\nAlso increases critical DMG by 8.5%.",
+        "japaneseText": "光属性の与えるダメージ+12.5%\n[アタッカー装備時] クリティカルダメージ+8.5%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -9069,6 +9443,7 @@
       "index": 188,
       "id": "188_the_light_that_dispels_the_darkness",
       "name": "The Light that Dispels the Darkness",
+      "japaneseName": "闇を払う光たらん",
       "rarity": 5,
       "releaseDate": "2026-04-30",
       "stats": {
@@ -9093,6 +9468,7 @@
       "ability": {
         "raw": "Increases ATK by 20%.",
         "text": "Increases ATK by 20%.",
+        "japaneseText": "攻撃力+20%",
         "effects": [
           {
             "stat": "atk",
@@ -9115,6 +9491,7 @@
       "index": 189,
       "id": "189_sisterly_symphony",
       "name": "Sisterly Symphony",
+      "japaneseName": "姉妹の合奏",
       "rarity": 5,
       "releaseDate": "2026-04-30",
       "stats": {
@@ -9139,6 +9516,7 @@
       "ability": {
         "raw": "On light attack, increases DMG dealt by 20%.",
         "text": "On light attack, increases DMG dealt by 20%.",
+        "japaneseText": "光属性で攻撃時、与えるダメージ+20%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -9163,6 +9541,7 @@
       "index": 190,
       "id": "190_crepuscule_de_la_reine",
       "name": "Crépuscule de la Reine",
+      "japaneseName": "女王の黄昏",
       "rarity": 5,
       "releaseDate": "2026-04-30",
       "stats": {
@@ -9187,6 +9566,7 @@
       "ability": {
         "raw": "Increases max HP by 10%.",
         "text": "Increases max HP by 10%.",
+        "japaneseText": "最大HP+10%",
         "effects": [
           {
             "stat": "max_hp",
@@ -9209,6 +9589,7 @@
       "index": 191,
       "id": "191_who_is_the_round_cake",
       "name": "Who Is the Round Cake?",
+      "japaneseName": "まあるいケーキはだあれ？",
       "rarity": 5,
       "releaseDate": "2026-01-30",
       "stats": {
@@ -9233,6 +9614,7 @@
       "ability": {
         "raw": "On dark attack, increases DMG dealt by 12.5%.",
         "text": "On dark attack, increases DMG dealt by 12.5%.",
+        "japaneseText": "闇属性で攻撃時、与えるダメージ+12.5%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -9257,6 +9639,7 @@
       "index": 192,
       "id": "192_puella_magi_holy_quintet",
       "name": "Puella Magi Holy Quintet",
+      "japaneseName": "Puella Magi Holy Quintet",
       "rarity": 5,
       "releaseDate": "2026-01-30",
       "stats": {
@@ -9281,6 +9664,7 @@
       "ability": {
         "raw": "Increases ATK by 12.5%.<br>Equipped to [Attacker](https://exedra.wiki/wiki/Attacker \"Attacker\"):<br>Also increases MP recovery rate by 3%.",
         "text": "Increases ATK by 12.5%.\nEquipped to Attacker:\nAlso increases MP recovery rate by 3%.",
+        "japaneseText": "攻撃力+12.5%\n[アタッカー装備時] MP回復効率+3%",
         "effects": [
           {
             "stat": "atk",
@@ -9312,6 +9696,7 @@
       "index": 193,
       "id": "193_because_i_m_not_alone_anymore",
       "name": "Because...I'm Not Alone Anymore",
+      "japaneseName": "私、ひとりぼっちじゃないもの",
       "rarity": 5,
       "releaseDate": "2026-01-30",
       "stats": {
@@ -9336,6 +9721,7 @@
       "ability": {
         "raw": "On dark attack, increases DMG dealt by 20%.",
         "text": "On dark attack, increases DMG dealt by 20%.",
+        "japaneseText": "闇属性で攻撃時、与えるダメージ+20%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -9360,6 +9746,7 @@
       "index": 194,
       "id": "194_cheese_scary",
       "name": "Cheese Scary!",
+      "japaneseName": "チーズ、コワイ！",
       "rarity": 5,
       "releaseDate": "2026-01-30",
       "stats": {
@@ -9384,6 +9771,7 @@
       "ability": {
         "raw": "Increases follow-up attack and counterattack DMG dealt by 20%.",
         "text": "Increases follow-up attack and counterattack DMG dealt by 20%.",
+        "japaneseText": "追撃・反撃で与えるダメージ+20%",
         "effects": [
           {
             "stat": "followup_counter_dmg_dealt",
@@ -9406,6 +9794,7 @@
       "index": 195,
       "id": "195_wishing_for_their_happiness",
       "name": "Wishing For Their Happiness",
+      "japaneseName": "ふたりの幸せを願って",
       "rarity": 5,
       "releaseDate": "2026-01-30",
       "stats": {
@@ -9430,6 +9819,7 @@
       "ability": {
         "raw": "Increases HP recovery amount by 30%.",
         "text": "Increases HP recovery amount by 30%.",
+        "japaneseText": "HP回復量+30%",
         "effects": [
           {
             "stat": "hp_recovery_amount",
@@ -9452,6 +9842,7 @@
       "index": 196,
       "id": "196_kyoko_s_everyday_life",
       "name": "Kyoko's Everyday Life",
+      "japaneseName": "なんでもない杏子の日常",
       "rarity": 5,
       "releaseDate": "2026-01-30",
       "stats": {
@@ -9476,6 +9867,7 @@
       "ability": {
         "raw": "Increases DEF by 20%.",
         "text": "Increases DEF by 20%.",
+        "japaneseText": "防御力+20%",
         "effects": [
           {
             "stat": "def",
@@ -9498,6 +9890,7 @@
       "index": 197,
       "id": "197_guided_by_your_hands",
       "name": "Guided by Your Hands",
+      "japaneseName": "あなたが手を引いてくれるから",
       "rarity": 5,
       "releaseDate": "2026-01-30",
       "stats": {
@@ -9522,6 +9915,7 @@
       "ability": {
         "raw": "Increases ongoing DMG dealt by 20%.",
         "text": "Increases ongoing DMG dealt by 20%.",
+        "japaneseText": "与える継続ダメージ+20%",
         "effects": [
           {
             "stat": "ongoing_dmg_dealt",
@@ -9544,6 +9938,7 @@
       "index": 198,
       "id": "198_ultimate_madoka_devil_homura",
       "name": "Ultimate Madoka & Devil Homura",
+      "japaneseName": "アルティメットまどか＆悪魔ほむら",
       "rarity": 5,
       "releaseDate": "2026-01-30",
       "stats": {
@@ -9568,6 +9963,7 @@
       "ability": {
         "raw": "Increases critical rate by 15%.",
         "text": "Increases critical rate by 15%.",
+        "japaneseText": "クリティカル率+15%",
         "effects": [
           {
             "stat": "crit_rate",
@@ -9590,6 +9986,7 @@
       "index": 199,
       "id": "199_yaginoko_no_yume",
       "name": "Yaginoko no Yume",
+      "japaneseName": "やぎのこのゆめ",
       "rarity": 5,
       "releaseDate": "2026-01-30",
       "stats": {
@@ -9614,6 +10011,7 @@
       "ability": {
         "raw": "Increases ongoing DMG dealt by 15%.",
         "text": "Increases ongoing DMG dealt by 15%.",
+        "japaneseText": "与える継続ダメージ+15%",
         "effects": [
           {
             "stat": "ongoing_dmg_dealt",
@@ -9636,6 +10034,7 @@
       "index": 200,
       "id": "200_nutcracker_witch",
       "name": "Nutcracker Witch",
+      "japaneseName": "くるみ割りの魔女",
       "rarity": 5,
       "releaseDate": "2026-01-30",
       "stats": {
@@ -9660,6 +10059,7 @@
       "ability": {
         "raw": "Increases follow-up attack and counterattack DMG dealt by 15%.",
         "text": "Increases follow-up attack and counterattack DMG dealt by 15%.",
+        "japaneseText": "追撃・反撃で与えるダメージ+15%",
         "effects": [
           {
             "stat": "followup_counter_dmg_dealt",
@@ -9682,6 +10082,7 @@
       "index": 201,
       "id": "201_captivated_by_where_you_stand",
       "name": "Captivated by Where You Stand",
+      "japaneseName": "その背中に目を奪われて",
       "rarity": 5,
       "releaseDate": "2025-03-30",
       "stats": {
@@ -9706,6 +10107,7 @@
       "ability": {
         "raw": "Increases ailment hit rate by 30%.",
         "text": "Increases ailment hit rate by 30%.",
+        "japaneseText": "状態異常命中率+30%",
         "effects": [
           {
             "stat": "ailment_hit_rate",
@@ -9728,6 +10130,7 @@
       "index": 202,
       "id": "202_to_be_an_ideal_magical_girl",
       "name": "To Be an Ideal Magical Girl",
+      "japaneseName": "理想の魔法少女になるために",
       "rarity": 5,
       "releaseDate": "2025-03-30",
       "stats": {
@@ -9752,6 +10155,7 @@
       "ability": {
         "raw": "Increases debuff hit rate by 30%.",
         "text": "Increases debuff hit rate by 30%.",
+        "japaneseText": "デバフ命中率+30%",
         "effects": [
           {
             "stat": "debuff_hit_rate",
@@ -9774,6 +10178,7 @@
       "index": 203,
       "id": "203_granting_impossible_miracles",
       "name": "Granting Impossible Miracles",
+      "japaneseName": "奇跡だって起こせる",
       "rarity": 5,
       "releaseDate": "2025-05-30",
       "stats": {
@@ -9798,6 +10203,7 @@
       "ability": {
         "raw": "Increases ailment RES by 12.5%.",
         "text": "Increases ailment RES by 12.5%.",
+        "japaneseText": "状態異常耐性+12.5%",
         "effects": [
           {
             "stat": "ailment_res",
@@ -9820,6 +10226,7 @@
       "index": 204,
       "id": "204_forgotten_antinomy",
       "name": "Forgotten Antinomy",
+      "japaneseName": "忘却のアンチノミー",
       "rarity": 5,
       "releaseDate": "2025-05-30",
       "stats": {
@@ -9844,6 +10251,7 @@
       "ability": {
         "raw": "Increases max HP by 5%.Increases DEF by 7.5%.",
         "text": "Increases max HP by 5%. Increases DEF by 7.5%.",
+        "japaneseText": "最大HP+5%、防御力+7.5%",
         "effects": [
           {
             "stat": "max_hp",
@@ -9872,6 +10280,7 @@
       "index": 205,
       "id": "205_surrender",
       "name": "Surrender!",
+      "japaneseName": "お縄につくのです！",
       "rarity": 5,
       "releaseDate": "2026-11-30",
       "stats": {
@@ -9896,6 +10305,7 @@
       "ability": {
         "raw": "Increases forest DMG dealt by 12.5%.<br>Equipped to [Buffer](https://exedra.wiki/wiki/Buffer \"Buffer\"):<br>Also increases MP recovery rate by 3%.",
         "text": "Increases forest DMG dealt by 12.5%.\nEquipped to Buffer:\nAlso increases MP recovery rate by 3%.",
+        "japaneseText": "木属性の与えるダメージ+12.5%\n[バッファー装備時] MP回復効率+3%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -9928,6 +10338,7 @@
       "index": 206,
       "id": "206_gem_tidying_time",
       "name": "Gem Tidying Time",
+      "japaneseName": "ジェム掃除の時間",
       "rarity": 5,
       "releaseDate": "2026-11-30",
       "stats": {
@@ -9952,6 +10363,7 @@
       "ability": {
         "raw": "Increases flame DMG dealt by 12.5%.<br>Equipped to [Breaker](https://exedra.wiki/wiki/Breaker \"Breaker\"):<br>Also increases SPD by 10%.",
         "text": "Increases flame DMG dealt by 12.5%.\nEquipped to Breaker:\nAlso increases SPD by 10%.",
+        "japaneseText": "火属性の与えるダメージ+12.5%\n[ブレイカー装備時] スピード+10%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -9984,6 +10396,7 @@
       "index": 207,
       "id": "207_endless_prayer",
       "name": "Endless Prayer",
+      "japaneseName": "エンドレスプレイヤー",
       "rarity": 5,
       "releaseDate": "2026-11-30",
       "stats": {
@@ -10008,6 +10421,7 @@
       "ability": {
         "raw": "Increases DMG dealt when targeting elemental weakness by 12.5%.",
         "text": "Increases DMG dealt when targeting elemental weakness by 12.5%.",
+        "japaneseText": "弱点属性に対して与えるダメージ+12.5%",
         "effects": [
           {
             "stat": "weakness_dmg_dealt",
@@ -10030,6 +10444,7 @@
       "index": 208,
       "id": "208_milkshake_handshake",
       "name": "Milkshake Handshake",
+      "japaneseName": "ミルクシェイクハンド",
       "rarity": 5,
       "releaseDate": "2026-11-30",
       "stats": {
@@ -10054,6 +10469,7 @@
       "ability": {
         "raw": "Increases ATK by 7.5% and DEF by 7.5%.",
         "text": "Increases ATK by 7.5% and DEF by 7.5%.",
+        "japaneseText": "攻撃力+7.5%、防御力+7.5%",
         "effects": [
           {
             "stat": "atk",
@@ -10082,6 +10498,7 @@
       "index": 209,
       "id": "209_spoonful_of_dreams",
       "name": "Spoonful of Dreams",
+      "japaneseName": "ユメイロスプーン",
       "rarity": 5,
       "releaseDate": "2026-11-30",
       "stats": {
@@ -10106,6 +10523,7 @@
       "ability": {
         "raw": "Increases battle skill DMG dealt by 20%.",
         "text": "Increases battle skill DMG dealt by 20%.",
+        "japaneseText": "戦闘スキルで与えるダメージ+20%",
         "effects": [
           {
             "stat": "battle_skill_dmg_dealt",
@@ -10128,6 +10546,7 @@
       "index": 210,
       "id": "210_hope_of_the_pleiades",
       "name": "Hope of the Pleiades",
+      "japaneseName": "共に背負う覚悟",
       "rarity": 5,
       "releaseDate": "2026-11-30",
       "stats": {
@@ -10152,6 +10571,7 @@
       "ability": {
         "raw": "Increases debuff hit rate by 30%.",
         "text": "Increases debuff hit rate by 30%.",
+        "japaneseText": "デバフ命中率+30%",
         "effects": [
           {
             "stat": "debuff_hit_rate",
@@ -10174,6 +10594,7 @@
       "index": 211,
       "id": "211_daybreak_s_lament",
       "name": "Daybreak's Lament",
+      "japaneseName": "暁の嘆姫",
       "rarity": 5,
       "releaseDate": "2026-11-30",
       "stats": {
@@ -10198,6 +10619,7 @@
       "ability": {
         "raw": "Increases break effect by 30%.",
         "text": "Increases break effect by 30%.",
+        "japaneseText": "ブレイク特効+30%",
         "effects": [
           {
             "stat": "break_effect",
@@ -10220,6 +10642,7 @@
       "index": 212,
       "id": "212_my_prankster_pal",
       "name": "My Prankster Pal",
+      "japaneseName": "イタズラっ子な私の友だち",
       "rarity": 5,
       "releaseDate": "2025-10-30",
       "stats": {
@@ -10244,6 +10667,7 @@
       "ability": {
         "raw": "Increases ongoing DMG dealt by 12.5%.",
         "text": "Increases ongoing DMG dealt by 12.5%.",
+        "japaneseText": "与える継続ダメージ+12.5%",
         "effects": [
           {
             "stat": "ongoing_dmg_dealt",
@@ -10266,6 +10690,7 @@
       "index": 213,
       "id": "213_ruler_of_halloween",
       "name": "Ruler of Halloween",
+      "japaneseName": "ハロウィンの王様なの！",
       "rarity": 5,
       "releaseDate": "2026-10-30",
       "stats": {
@@ -10290,6 +10715,7 @@
       "ability": {
         "raw": "Increases flame DMG dealt by 12.5%.<br>Equipped to [Debuffer](https://exedra.wiki/wiki/Debuffer \"Debuffer\"):<br>Also increases MP recovery rate by 3%.",
         "text": "Increases flame DMG dealt by 12.5%.\nEquipped to Debuffer:\nAlso increases MP recovery rate by 3%.",
+        "japaneseText": "火属性の与えるダメージ+12.5%\n[デバッファー装備時] MP回復効率+3%",
         "effects": [
           {
             "stat": "element_dmg_dealt",
@@ -10322,6 +10748,7 @@
       "index": 214,
       "id": "214_my_words_can_t_get_through",
       "name": "My Words Can't Get Through",
+      "japaneseName": "オレの言葉は届かない",
       "rarity": 5,
       "releaseDate": "2026-10-30",
       "stats": {
@@ -10346,6 +10773,7 @@
       "ability": {
         "raw": "Increases follow-up attack<br>and counterattack DMG dealt by 12.5%.<br>Equipped to [Breaker](https://exedra.wiki/wiki/Breaker \"Breaker\"):<br>Also increases SPD by 10%.",
         "text": "Increases follow-up attack and counterattack DMG dealt by 12.5%.\nEquipped to Breaker:\nAlso increases SPD by 10%.",
+        "japaneseText": "追撃・反撃で与えるダメージ+12.5%\n[ブレイカー装備時] スピード+10%",
         "effects": [
           {
             "stat": "followup_counter_dmg_dealt",
@@ -10377,6 +10805,7 @@
       "index": 215,
       "id": "215_friends_through_fables",
       "name": "Friends Through Fables",
+      "japaneseName": "本が繋いだ友情",
       "rarity": 5,
       "releaseDate": "2026-07-31",
       "stats": {
@@ -10401,6 +10830,7 @@
       "ability": {
         "raw": "Increases ATK by 12.5%.<br>Equipped to [Attacker](https://exedra.wiki/wiki/Attacker \"Attacker\"):<br>Also increases special attack DMG dealt by 12.5%.",
         "text": "Increases ATK by 12.5%.\nEquipped to Attacker:\nAlso increases special attack DMG dealt by 12.5%.",
+        "japaneseText": "攻撃力+12.5%\n[アタッカー装備時] 必殺技で与えるダメージ+12.5%",
         "effects": [
           {
             "stat": "atk",
@@ -10432,6 +10862,7 @@
       "index": 216,
       "id": "216_magia_et_cetera_vol_1",
       "name": "Magia Et Cetera Vol. 1",
+      "japaneseName": "マギア☆エトセトラ1巻",
       "rarity": 5,
       "releaseDate": "2026-03-31",
       "stats": {
@@ -10456,6 +10887,7 @@
       "ability": {
         "raw": "Increases ATK by 8.8% and DEF by 8.8%.",
         "text": "Increases ATK by 8.8% and DEF by 8.8%.",
+        "japaneseText": "攻撃力+8.8%、防御力+8.8%",
         "effects": [
           {
             "stat": "atk",

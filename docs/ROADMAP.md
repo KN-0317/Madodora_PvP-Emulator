@@ -10,7 +10,8 @@
 | ポートレイト（`data/portraits/portraits.json`） | 完了（★5） | ★5 216件生成済み。PNG（11.10 MB）→ WebP q=0.95（2.59 MB、-76.6%） |
 | 汎用クリスタリス（`data/crystals/crystals.json`） | 完了 | 汎用 29 系統 87 件 ＋ ブースト 10 系統 94 件 ＋ 固有 103/103 照合済み |
 | 共通マスターデータ（`data/master/master.json`） | 完了 | 6 属性 / 6 ロール / 12 サポート条件 / 23 統計マップ / 5 Field / 46 Unique State 統合検証済み |
-| PvP バトルエンジン・UI | 未着手 | Phase 3 以降で設計・実装 |
+| 編成画面（Party Builder UI） | 完了 | Vite + React + TypeScript 実装済み（味方/相手 10 枠、`data/parties/` 直接保存 API、`localStorage`、JSON DL/UL、重複検証、初期 SPD/行動値プレビュー、Vitest 11 件合格） |
+| PvP バトルエンジン・UI | 未着手 | Phase 3-1 以降で設計・実装 |
 
 ### 全 103 キオク生データ 検証結果（2026-12-25）
 
@@ -78,9 +79,9 @@
 
 > 進め方変更: 先に `docs/PARTY_BUILDER_SPEC.md` で仕様を確定して **編成画面（味方/相手 5 名・晶花最大 3・サポート・ポートレイト・JSON 保存/読込）** を作成し、その後に PvP 戦闘仕様・バトルエンジン実装へ進む。
 
-- [ ] **3-0. 編成画面（Party Builder）仕様確定・実装**
+- [x] **3-0. 編成画面（Party Builder）仕様確定・実装**
   - [x] `docs/PARTY_BUILDER_SPEC.md` の記入・仕様確定（Q1〜Q6 確定済み・未解消事項なし）
-  - [ ] 編成画面 UI ＋ JSON 保存/読込（味方/相手 10 枠＋`data/parties/` 直接保存 API＋`localStorage`＋ファイル DL/UL）＋ 重複バリデーション＋初期 SPD/行動値プレビュー実装
+  - [x] 編成画面 UI ＋ JSON 保存/読込（味方/相手 10 枠＋`data/parties/` 直接保存 API＋`localStorage`＋ファイル DL/UL）＋ 重複バリデーション＋初期 SPD/行動値プレビュー実装（`npm test` 11/11 合格・`npm run build` 成功）
 
 - [ ] **3-1. `docs/PVP_SPEC.md` 作成：進行・リソース・ブレイク**
   - タイムライン・行動順（SPD / AV、行動順短縮・遅延）

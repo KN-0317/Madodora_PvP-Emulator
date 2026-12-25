@@ -6,6 +6,8 @@
   "name": "Meteor Punch",
   "japaneseName": "メテオ・フィスト",
   "character": "Himika Mao",
+  "characterJapaneseName": "眞尾ひみか",
+  "characterReading": "まおひみか",
   "element": "Flame",
   "role": "Debuffer",
   "releaseDate": "2025-03-27",

@@ -30,6 +30,11 @@ const KIOKU_DIR = path.join(REPO_ROOT, KIOKU_DIR_REL);
 const OUTPUT_DIR = path.join(REPO_ROOT, OUTPUT_DIR_REL);
 const INDEX_PATH = path.join(REPO_ROOT, INDEX_REL);
 const CATALOG_PATH = path.join(REPO_ROOT, CATALOG_REL);
+const CHAR_NAMES_JA_PATH = path.join(REPO_ROOT, 'data/master/character_names_ja.json');
+
+const CHARACTER_NAMES_JA = fs.existsSync(CHAR_NAMES_JA_PATH)
+  ? JSON.parse(fs.readFileSync(CHAR_NAMES_JA_PATH, 'utf8'))
+  : {};
 
 const RARITY_ICON_RE =
   /!\[\]\(https:\/\/exedra\.wiki\/w\/images\/thumb\/e\/ef\/Rarity_Icon\.png\/20px-Rarity_Icon\.png\)/g;
@@ -651,6 +656,13 @@ function parseKiokuFile(filename, warnings) {
   const skills = parseSkills(content, filename);
   const ascensions = parseAscensions(content, filename);
 
+  const jaMeta = CHARACTER_NAMES_JA[character];
+  if (!jaMeta) {
+    warnings.push(`${filename}: Missing Japanese character name mapping for "${character}".`);
+  }
+  const characterJapaneseName = jaMeta?.japaneseName || character;
+  const characterReading = jaMeta?.reading || '';
+
   return {
     key,
     id,
@@ -659,6 +671,8 @@ function parseKiokuFile(filename, warnings) {
     name,
     japaneseName,
     character,
+    characterJapaneseName,
+    characterReading,
     element,
     role,
     releaseDate,

@@ -1,0 +1,128 @@
+:root {
+  --bg-app: #0d1017;
+  --bg-panel: #131722;
+  --bg-card: #181d2a;
+  --bg-card-hover: #1e2435;
+  --bg-elevated: #21283a;
+  --bg-input: #0f131c;
+  --border-subtle: #252c3f;
+  --border-strong: #37415c;
+
+  --text-primary: #eef2f9;
+  --text-secondary: #b0bdd4;
+  --text-muted: #7e8ca6;
+
+  --accent-ally: #38bdf8;
+  --accent-ally-dim: rgba(56, 189, 248, 0.18);
+  --accent-enemy: #f87171;
+  --accent-enemy-dim: rgba(248, 113, 113, 0.18);
+  --accent-gold: #fbbf24;
+  --accent-green: #34d399;
+  --accent-warn: #f59e0b;
+  --accent-danger: #ef4444;
+  --accent-purple: #a78bfa;
+
+  /* Element colors */
+  --el-flame: #f97316;
+  --el-aqua: #38bdf8;
+  --el-forest: #4ade80;
+  --el-light: #facc15;
+  --el-dark: #c084fc;
+  --el-void: #cbd5e1;
+
+  /* Crystal tone colors */
+  --tone-offense-bg: rgba(239, 68, 68, 0.12);
+  --tone-offense-border: rgba(248, 113, 113, 0.58);
+  --tone-offense-hover: rgba(239, 68, 68, 0.22);
+  --tone-offense-text: #fca5a5;
+
+  --tone-defense-bg: rgba(16, 185, 129, 0.12);
+  --tone-defense-border: rgba(52, 211, 153, 0.58);
+  --tone-defense-hover: rgba(16, 185, 129, 0.22);
+  --tone-defense-text: #6ee7b7;
+
+  --tone-utility-bg: rgba(234, 179, 8, 0.12);
+  --tone-utility-border: rgba(250, 204, 21, 0.58);
+  --tone-utility-hover: rgba(234, 179, 8, 0.22);
+  --tone-utility-text: #fde047;
+
+  --tone-ex-bg: rgba(56, 189, 248, 0.16);
+  --tone-ex-border: rgba(56, 189, 248, 0.72);
+  --tone-ex-hover: rgba(56, 189, 248, 0.26);
+  --tone-ex-text: #bae6fd;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.68);
+
+  --font-sans: "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "Consolas", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.48;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (min-width: 1920px) {
+  html,
+  body {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 2400px) {
+  html,
+  body {
+    font-size: 18px;
+  }
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-app);
+}
+::-webkit-scrollbar-thumb {
+  background: #333e58;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #485678;
+}

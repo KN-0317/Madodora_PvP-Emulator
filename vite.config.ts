@@ -1,0 +1,400 @@
+import fs from 'node:fs';
+import type { IncomingMessage, ServerResponse } from 'node:http';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import react from '@vitejs/plugin-react';
+import { defineConfig, type Plugin } from 'vite';
+import { ScreenshotWorkerBridge } from './scripts/viteScreenshotBridge';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const DATA_DIR = path.resolve(__dirname, 'data');
+const PARTIES_DIR = path.resolve(DATA_DIR, 'parties');
+const screenshotBridge = new ScreenshotWorkerBridge(__dirname);
+
+const MIME_TYPES: Record<string, string> = {
+  '.json': 'application/json; charset=utf-8',
+  '.webp': 'image/webp',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.gif': 'image/gif',
+  '.svg': 'image/svg+xml',
+  '.txt': 'text/plain; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8',
+};
+
+function sanitizePartyFilename(rawName: string): string | null {
+  let decoded = rawName;
+  try {
+    decoded = decodeURIComponent(rawName);
+  } catch {
+    return null;
+  }
+  const base = path.basename(decoded).trim();
+  if (!base || base === '.' || base === '..') return null;
+  // Remove Windows forbidden characters and control chars while keeping Japanese names
+  const cleaned = base
+    .replace(/[<>:"/\\|?*\x00-\x1f]/g, '_')
+    .replace(/\.+$/g, '')
+    .trim();
+  if (!cleaned) return null;
+  return cleaned.toLowerCase().endsWith('.json') ? cleaned : `${cleaned}.json`;
+}
+
+function resolveInside(baseDir: string, relPath: string): string | null {
+  const resolved = path.resolve(baseDir, relPath);
+  const normalizedBase = path.resolve(baseDir) + path.sep;
+  if (resolved === path.resolve(baseDir) || resolved.startsWith(normalizedBase)) {
+    return resolved;
+  }
+  return null;
+}
+
+function sendJson(res: ServerResponse, status: number, payload: unknown): void {
+  const body = JSON.stringify(payload, null, 2);
+  res.statusCode = status;
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+  res.end(body);
+}
+
+function readRequestBody(req: IncomingMessage, maxBytes = 10 * 1024 * 1024): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const chunks: Buffer[] = [];
+    let totalBytes = 0;
+    req.on('data', (chunk: Buffer) => {
+      totalBytes += chunk.length;
+      if (totalBytes > maxBytes) {
+        reject(new Error('Payload too large'));
+        req.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+    req.on('error', reject);
+  });
+}
+
+function detectFileKind(parsed: unknown): 'party' | 'matchup' | 'all_presets' | 'unknown' {
+  if (!parsed || typeof parsed !== 'object') return 'unknown';
+  const obj = parsed as Record<string, unknown>;
+  if (obj.kind === 'all_presets' && Array.isArray(obj.allies) && Array.isArray(obj.enemies)) {
+    return 'all_presets';
+  }
+  if (obj.kind === 'matchup' && obj.ally && obj.enemy) {
+    return 'matchup';
+  }
+  if (Array.isArray(obj.slots)) {
+    return 'party';
+  }
+  return 'unknown';
+}
+
+function attachMadodoraMiddleware(
+  middlewares: {
+    use: (
+      handler: (req: IncomingMessage, res: ServerResponse, next: () => void) => void,
+    ) => void;
+  },
+): void {
+  middlewares.use((req, res, next) => {
+    const rawUrl = req.url ?? '/';
+    const qIndex = rawUrl.indexOf('?');
+    const pathname = qIndex >= 0 ? rawUrl.slice(0, qIndex) : rawUrl;
+    const method = (req.method ?? 'GET').toUpperCase();
+
+    // Serve /data/* directly from repository data/ directory (no duplication to public/)
+    if (pathname.startsWith('/data/') && (method === 'GET' || method === 'HEAD')) {
+      let relPath = pathname.slice('/data/'.length);
+      try {
+        relPath = decodeURIComponent(relPath);
+      } catch {
+        sendJson(res, 400, { error: 'Invalid URL encoding' });
+        return;
+      }
+      const target = resolveInside(DATA_DIR, relPath);
+      if (!target) {
+        sendJson(res, 403, { error: 'Forbidden path' });
+        return;
+      }
+      if (!fs.existsSync(target) || !fs.statSync(target).isFile()) {
+        sendJson(res, 404, { error: 'Data file not found' });
+        return;
+      }
+      const ext = path.extname(target).toLowerCase();
+      const mime = MIME_TYPES[ext] ?? 'application/octet-stream';
+      const stat = fs.statSync(target);
+      res.statusCode = 200;
+      res.setHeader('Content-Type', mime);
+      res.setHeader('Content-Length', stat.size);
+      res.setHeader('Cache-Control', ext === '.json' ? 'no-cache' : 'public, max-age=3600');
+      if (method === 'HEAD') {
+        res.end();
+        return;
+      }
+      fs.createReadStream(target).pipe(res);
+      return;
+    }
+
+    // Screenshot Import API
+    if (pathname === '/api/import/status' && method === 'GET') {
+      void (async () => {
+        try {
+          const resp = await screenshotBridge.request({ action: 'ping' });
+          if (!resp.ok) {
+            sendJson(res, 200, {
+              ok: false,
+              captureSupported: false,
+              screenAiAvailable: false,
+              error: resp.error ?? 'ワーカー初期化に失敗しました',
+            });
+            return;
+          }
+          sendJson(res, 200, {
+            ok: true,
+            captureSupported: Boolean(resp.captureSupported),
+            screenAiAvailable: Boolean(resp.screenAiAvailable),
+          });
+        } catch (err) {
+          sendJson(res, 200, {
+            ok: false,
+            captureSupported: false,
+            screenAiAvailable: false,
+            error: err instanceof Error ? err.message : 'Python ワーカーを起動できませんでした',
+          });
+        }
+      })();
+      return;
+    }
+
+    if (pathname === '/api/import/analyze' && method === 'POST') {
+      void (async () => {
+        try {
+          const rawBody = await readRequestBody(req, 30 * 1024 * 1024);
+          const parsed = JSON.parse(rawBody) as {
+            images?: Array<{ filename?: string; dataUrl?: string }>;
+          };
+          const images = Array.isArray(parsed.images) ? parsed.images : [];
+          if (images.length === 0) {
+            sendJson(res, 400, { ok: false, error: '画像データがありません。' });
+            return;
+          }
+          const results: unknown[] = [];
+          for (const item of images) {
+            const dataUrl = typeof item?.dataUrl === 'string' ? item.dataUrl : '';
+            if (!dataUrl) {
+              results.push({
+                screenType: 'unknown',
+                suggestedSide: 'ally',
+                slots: [],
+                warnings: [],
+                error: '空の画像データです。',
+                sourceFilename: item?.filename,
+              });
+              continue;
+            }
+            const resp = await screenshotBridge.request({
+              action: 'analyze',
+              imageBase64: dataUrl,
+              filename: item?.filename ?? undefined,
+            });
+            if (!resp.ok) {
+              results.push({
+                screenType: 'unknown',
+                suggestedSide: 'ally',
+                slots: [],
+                warnings: [],
+                error: resp.error ?? '解析エラーが発生しました。',
+                sourceFilename: item?.filename,
+              });
+            } else {
+              results.push(resp.result);
+            }
+          }
+          sendJson(res, 200, { ok: true, results });
+        } catch (err) {
+          sendJson(res, 500, {
+            ok: false,
+            error: err instanceof Error ? err.message : '画像解析 API でエラーが発生しました。',
+          });
+        }
+      })();
+      return;
+    }
+
+    if (pathname === '/api/import/capture-game' && method === 'POST') {
+      void (async () => {
+        try {
+          const resp = await screenshotBridge.request({ action: 'capture_game' });
+          if (!resp.ok) {
+            sendJson(res, 200, {
+              ok: false,
+              error: resp.error ?? 'ゲームウィンドウの撮影に失敗しました。',
+            });
+            return;
+          }
+          sendJson(res, 200, {
+            ok: true,
+            result: resp.result,
+            previewDataUrl: resp.previewDataUrl ?? null,
+          });
+        } catch (err) {
+          sendJson(res, 200, {
+            ok: false,
+            error: err instanceof Error ? err.message : 'ゲームウィンドウの撮影に失敗しました。',
+          });
+        }
+      })();
+      return;
+    }
+
+    // CRUD API for data/parties/*.json
+    if (pathname === '/api/parties' && method === 'GET') {
+      try {
+        fs.mkdirSync(PARTIES_DIR, { recursive: true });
+        const entries = fs.readdirSync(PARTIES_DIR, { withFileTypes: true });
+        const files = entries
+          .filter((e) => e.isFile() && e.name.toLowerCase().endsWith('.json'))
+          .map((e) => {
+            const fullPath = path.join(PARTIES_DIR, e.name);
+            const stat = fs.statSync(fullPath);
+            let kind: 'party' | 'matchup' | 'all_presets' | 'unknown' = 'unknown';
+            let name = e.name.replace(/\.json$/i, '');
+            let updatedAt = stat.mtime.toISOString();
+            try {
+              const parsed = JSON.parse(fs.readFileSync(fullPath, 'utf8')) as Record<string, unknown>;
+              kind = detectFileKind(parsed);
+              if (typeof parsed.name === 'string' && parsed.name.trim()) {
+                name = parsed.name;
+              }
+              if (typeof parsed.updatedAt === 'string' && parsed.updatedAt.trim()) {
+                updatedAt = parsed.updatedAt;
+              }
+            } catch {
+              // keep defaults if JSON is malformed
+            }
+            return {
+              filename: e.name,
+              kind,
+              name,
+              updatedAt,
+              size: stat.size,
+            };
+          })
+          .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+        sendJson(res, 200, { files });
+      } catch (err) {
+        sendJson(res, 500, {
+          error: err instanceof Error ? err.message : 'Failed to list parties',
+        });
+      }
+      return;
+    }
+
+    if (pathname.startsWith('/api/parties/')) {
+      const rawFilename = pathname.slice('/api/parties/'.length);
+      if (rawFilename.includes('/')) {
+        sendJson(res, 400, { error: 'Nested paths are not allowed' });
+        return;
+      }
+      const safeName = sanitizePartyFilename(rawFilename);
+      if (!safeName) {
+        sendJson(res, 400, { error: 'Invalid filename' });
+        return;
+      }
+      const target = resolveInside(PARTIES_DIR, safeName);
+      if (!target) {
+        sendJson(res, 403, { error: 'Forbidden path' });
+        return;
+      }
+
+      if (method === 'GET') {
+        if (!fs.existsSync(target) || !fs.statSync(target).isFile()) {
+          sendJson(res, 404, { error: 'Saved party not found' });
+          return;
+        }
+        try {
+          const text = fs.readFileSync(target, 'utf8');
+          const parsed = JSON.parse(text);
+          sendJson(res, 200, { filename: safeName, data: parsed });
+        } catch (err) {
+          sendJson(res, 500, {
+            error: err instanceof Error ? err.message : 'Failed to read party',
+          });
+        }
+        return;
+      }
+
+      if (method === 'PUT') {
+        void (async () => {
+          try {
+            const rawBody = await readRequestBody(req);
+            const parsed = JSON.parse(rawBody);
+            fs.mkdirSync(PARTIES_DIR, { recursive: true });
+            const formatted = JSON.stringify(parsed, null, 2) + '\n';
+            fs.writeFileSync(target, formatted, 'utf8');
+            const stat = fs.statSync(target);
+            sendJson(res, 200, {
+              ok: true,
+              filename: safeName,
+              size: stat.size,
+              updatedAt: stat.mtime.toISOString(),
+            });
+          } catch (err) {
+            sendJson(res, 400, {
+              error: err instanceof Error ? err.message : 'Failed to save party',
+            });
+          }
+        })();
+        return;
+      }
+
+      if (method === 'DELETE') {
+        if (!fs.existsSync(target)) {
+          sendJson(res, 404, { error: 'Saved party not found' });
+          return;
+        }
+        try {
+          fs.unlinkSync(target);
+          sendJson(res, 200, { ok: true, filename: safeName });
+        } catch (err) {
+          sendJson(res, 500, {
+            error: err instanceof Error ? err.message : 'Failed to delete party',
+          });
+        }
+        return;
+      }
+
+      sendJson(res, 405, { error: 'Method not allowed' });
+      return;
+    }
+
+    next();
+  });
+}
+
+function madodoraDataPlugin(): Plugin {
+  return {
+    name: 'madodora-data-and-party-api',
+    configureServer(server) {
+      attachMadodoraMiddleware(server.middlewares);
+    },
+    configurePreviewServer(server) {
+      attachMadodoraMiddleware(server.middlewares);
+    },
+  };
+}
+
+export default defineConfig({
+  plugins: [react(), madodoraDataPlugin()],
+  server: {
+    port: 5173,
+    strictPort: false,
+  },
+  preview: {
+    port: 4173,
+    strictPort: false,
+  },
+});

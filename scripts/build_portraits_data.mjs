@@ -22,6 +22,32 @@ const IMAGES_DIR_REL = 'data/portraits/images';
 
 const INPUT_PATH = path.join(REPO_ROOT, INPUT_REL);
 const OUTPUT_PATH = path.join(REPO_ROOT, OUTPUT_REL);
+const PORTRAIT_NAMES_JA_PATH = path.join(REPO_ROOT, 'data/master/portrait_names_ja.json');
+const PORTRAIT_NAMES_JA = fs.existsSync(PORTRAIT_NAMES_JA_PATH)
+  ? JSON.parse(fs.readFileSync(PORTRAIT_NAMES_JA_PATH, 'utf8'))
+  : {};
+const CHARACTER_NAMES_JA_PATH = path.join(REPO_ROOT, 'data/master/character_names_ja.json');
+const CHARACTER_NAMES_JA = fs.existsSync(CHARACTER_NAMES_JA_PATH)
+  ? JSON.parse(fs.readFileSync(CHARACTER_NAMES_JA_PATH, 'utf8'))
+  : {};
+
+const ROLE_JP = {
+  Attacker: 'アタッカー',
+  Breaker: 'ブレイカー',
+  Buffer: 'バッファー',
+  Debuffer: 'デバッファー',
+  Defender: 'ディフェンダー',
+  Healer: 'ヒーラー',
+};
+
+const ELEMENT_JP = {
+  Flame: '火',
+  Aqua: '水',
+  Forest: '木',
+  Light: '光',
+  Dark: '闇',
+  Void: '無',
+};
 
 const EXPECTED_ROW_COUNT = 216;
 const TABLE_HEADER = '|Image|Name|Rarity|HP|ATK|DEF|Ability|Release Date|';
@@ -239,6 +265,95 @@ function parseAbility(rawAbility) {
   return { raw, text, effects, unparsed };
 }
 
+function formatPortraitConditionJa(condition) {
+  if (!condition) return '';
+  if (condition.type === 'role') {
+    return ROLE_JP[condition.value] ?? condition.value;
+  }
+  if (condition.type === 'element') {
+    return `${ELEMENT_JP[condition.value] ?? condition.value}属性`;
+  }
+  if (condition.type === 'character') {
+    return CHARACTER_NAMES_JA[condition.value]?.japaneseName ?? condition.value;
+  }
+  return condition.value;
+}
+
+function formatPortraitEffectJa(effect) {
+  const v = effect.value;
+  const u = effect.unit === 'percent' ? '%' : '';
+  const el = effect.element ? ELEMENT_JP[effect.element] ?? effect.element : '';
+
+  switch (effect.stat) {
+    case 'max_hp':
+      return `最大HP+${v}${u}`;
+    case 'atk':
+      return `攻撃力+${v}${u}`;
+    case 'def':
+      return `防御力+${v}${u}`;
+    case 'spd':
+      return `スピード+${v}${u}`;
+    case 'crit_rate':
+      return `クリティカル率+${v}${u}`;
+    case 'crit_dmg':
+      return `クリティカルダメージ+${v}${u}`;
+    case 'dmg_dealt':
+      return `与えるダメージ+${v}${u}`;
+    case 'weakness_dmg_dealt':
+      return `弱点属性に対して与えるダメージ+${v}${u}`;
+    case 'battle_skill_dmg_dealt':
+      return `戦闘スキルで与えるダメージ+${v}${u}`;
+    case 'special_attack_dmg_dealt':
+      return `必殺技で与えるダメージ+${v}${u}`;
+    case 'followup_counter_dmg_dealt':
+      return `追撃・反撃で与えるダメージ+${v}${u}`;
+    case 'ongoing_dmg_dealt':
+      return `与える継続ダメージ+${v}${u}`;
+    case 'element_dmg_dealt':
+      if (effect.trigger === 'on_element_attack') {
+        return `${el}属性で攻撃時、与えるダメージ+${v}${u}`;
+      }
+      return `${el}属性の与えるダメージ+${v}${u}`;
+    case 'hp_recovery_amount':
+      return `HP回復量+${v}${u}`;
+    case 'mp_recovery_rate':
+      return `MP回復効率+${v}${u}`;
+    case 'break_effect':
+      return `ブレイク特効+${v}${u}`;
+    case 'ailment_hit_rate':
+      return `状態異常命中率+${v}${u}`;
+    case 'ailment_res':
+      return `状態異常耐性+${v}${u}`;
+    case 'debuff_hit_rate':
+      return `デバフ命中率+${v}${u}`;
+    default:
+      throw new Error(`Unknown portrait effect stat: "${effect.stat}"`);
+  }
+}
+
+function formatPortraitAbilityJa(effects) {
+  const groups = [];
+  const groupByKey = new Map();
+
+  for (const eff of effects) {
+    const key = eff.condition ? `${eff.condition.type}:${eff.condition.value}` : '__none__';
+    let group = groupByKey.get(key);
+    if (!group) {
+      group = { condition: eff.condition ?? null, texts: [] };
+      groupByKey.set(key, group);
+      groups.push(group);
+    }
+    group.texts.push(formatPortraitEffectJa(eff));
+  }
+
+  return groups
+    .map((g) => {
+      const body = g.texts.join('、');
+      return g.condition ? `[${formatPortraitConditionJa(g.condition)}装備時] ${body}` : body;
+    })
+    .join('\n');
+}
+
 function main() {
   const { dryRun } = parseArgs(process.argv.slice(2));
 
@@ -368,10 +483,16 @@ function main() {
       unparsedReport.push({ rowNum, name, clauses: ability.unparsed, raw: ability.raw });
     }
 
+    const jpName = PORTRAIT_NAMES_JA[id];
+    if (!jpName) {
+      console.warn(`WARN: Row ${rowNum} (${id} / ${name}) missing Japanese name mapping.`);
+    }
+
     portraits.push({
       index: rowNum,
       id,
       name,
+      japaneseName: jpName || name,
       rarity,
       releaseDate: dateCol,
       stats: { hp, atk, def },
@@ -379,6 +500,7 @@ function main() {
       ability: {
         raw: ability.raw,
         text: ability.text,
+        japaneseText: formatPortraitAbilityJa(ability.effects),
         effects: ability.effects,
       },
       image: {
