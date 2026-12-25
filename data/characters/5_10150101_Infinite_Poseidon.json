@@ -1,0 +1,508 @@
+{
+  "key": "5_10150101_Infinite_Poseidon",
+  "id": "10150101",
+  "characterId": "1015",
+  "rarity": 5,
+  "name": "Infinite Poseidon",
+  "japaneseName": "インフィニットポセイドン",
+  "character": "Rena Minami",
+  "element": "Aqua",
+  "role": "Breaker",
+  "releaseDate": "2025-04-11",
+  "howToObtain": "Permanent",
+  "breakGaugePvp": 150,
+  "targetingWeight": 5,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10150101_Infinite_Poseidon.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Infinite_Poseidon",
+    "oldid": "125466",
+    "lastModified": "2026年12月25日 (金) 04:12"
+  },
+  "image": {
+    "filename": "5_10150101_Infinite_Poseidon.png",
+    "localPath": "data/characters/images/5_10150101_Infinite_Poseidon.png",
+    "webpFilename": "5_10150101_Infinite_Poseidon.webp",
+    "webpPath": "data/characters/images/5_10150101_Infinite_Poseidon.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/5/51/Infinite_Poseidon_Kioku_Artwork.png/299px-Infinite_Poseidon_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/5/51/Infinite_Poseidon_Kioku_Artwork.png/600px-Infinite_Poseidon_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Infinite_Poseidon_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 321,
+      "atk": 92,
+      "def": 107,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 108
+    },
+    "level": {
+      "hp": 6640,
+      "atk": 2028,
+      "def": 2350,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 664,
+      "atk": 202,
+      "def": 235,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 10724,
+      "atk": 3586,
+      "def": 3941,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 108
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "Single-Target Attack",
+      "name": "Infinite Poseidon",
+      "japaneseName": "インフィニットポセイドン",
+      "description": "On special attack, increases own break gauge depletion.\nDeals 360% aqua DMG to a single enemy.\nIf an enemy in break is attacked, delays target's action order by 20%.",
+      "breakGaugeDepletion": {
+        "raw": "180",
+        "mode": "single",
+        "values": [
+          180
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 75,
+      "effectTags": [
+        "DMG (ATK)",
+        "Slow"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Target",
+              "Damage": "360%",
+              "Break Gauge Depletion": "180"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "EachTarget.IsBreak",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "SLOW",
+            "params": {
+              "Range": "Target",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "Single-Target Attack",
+      "name": "Aphrodite Bubble",
+      "japaneseName": "アフロディーテバブル",
+      "description": "Deals 195% aqua DMG to a single enemy.\nAdvances own action order by 25%.",
+      "breakGaugeDepletion": {
+        "raw": "63",
+        "mode": "single",
+        "values": [
+          63
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Haste"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Target",
+              "Damage": "195%",
+              "Break Gauge Depletion": "63"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "25%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% aqua DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "24",
+        "mode": "single",
+        "values": [
+          24
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Target",
+              "Damage": "100%",
+              "Break Gauge Depletion": "24"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Accele Breakage",
+      "japaneseName": "アクセルブレイカブル",
+      "description": "Increases break effect by 180%, grants 50 MP at battle start, and on enemy break, grants 5 MP.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "MP Gained",
+        "Break Effect+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_EFFECT",
+            "params": {
+              "Range": "Self",
+              "Amount": "180%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "50"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Accele",
+      "japaneseName": "アクセル",
+      "description": "Equipped to Aqua:\nGrants 15 MP at battle start, and on enemy break, grants 2 MP.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Aqua",
+      "effectTags": [
+        "MP Gained"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "15"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "2"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "I Want to Be Someone Else",
+      "japaneseName": "レナは、変わりたい",
+      "description": "On enemy break, advances own action order by 20%.\nOn basic attack, increases SPD by 10% (1 turn).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Haste",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Basic Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases break gauge depletion (5), and on enemy break, increases SPD by 20% (2 turns).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Break Gauge Depletion+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases break effect by 100%, and after special attack activation, increases break gauge depletion (10) (2 turns).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Break Effect+",
+        "Break Gauge Depletion+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_EFFECT",
+            "params": {
+              "Range": "Self",
+              "Amount": "100%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "10"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn enemy break, advances all allies' action order by 20%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Haste"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "All",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

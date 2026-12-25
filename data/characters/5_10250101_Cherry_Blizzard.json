@@ -1,0 +1,711 @@
+{
+  "key": "5_10250101_Cherry_Blizzard",
+  "id": "10250101",
+  "characterId": "1025",
+  "rarity": 5,
+  "name": "Cherry Blizzard",
+  "japaneseName": "桜隠れ",
+  "character": "Tsukuyo Amane",
+  "element": "Dark",
+  "role": "Breaker",
+  "releaseDate": "2025-06-12",
+  "howToObtain": "Permanent",
+  "breakGaugePvp": 150,
+  "targetingWeight": 5,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10250101_Cherry_Blizzard.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Cherry_Blizzard",
+    "oldid": "125442",
+    "lastModified": "2026年10月2日 (金) 10:22"
+  },
+  "image": {
+    "filename": "5_10250101_Cherry_Blizzard.png",
+    "localPath": "data/characters/images/5_10250101_Cherry_Blizzard.png",
+    "webpFilename": "5_10250101_Cherry_Blizzard.webp",
+    "webpPath": "data/characters/images/5_10250101_Cherry_Blizzard.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/a/af/Cherry_Blizzard_Kioku_Artwork.png/299px-Cherry_Blizzard_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/a/af/Cherry_Blizzard_Kioku_Artwork.png/600px-Cherry_Blizzard_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Cherry_Blizzard_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 323,
+      "atk": 96,
+      "def": 108,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 108
+    },
+    "level": {
+      "hp": 6665,
+      "atk": 2114,
+      "def": 2365,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 666,
+      "atk": 211,
+      "def": 236,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 10751,
+      "atk": 3681,
+      "def": 3957,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 108
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "All-Target Attack",
+      "name": "Cherry Blizzard",
+      "japaneseName": "桜隠れ",
+      "description": "Deals 280% dark DMG to all enemies. Consumes 12 Magic.\nIf at 6 Magic or higher:\nIncreases break gauge depletion, and advances own action order by 20%.\nAt 12 Magic:\nFurther increases break gauge depletion, increases break bonus by 60% (2 turns), and advances own action order by 10%.",
+      "breakGaugeDepletion": {
+        "raw": "113, 118, 128",
+        "mode": "sequence",
+        "values": [
+          113,
+          118,
+          128
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 75,
+      "effectTags": [
+        "Magic Consumed",
+        "DMG (ATK)",
+        "Haste",
+        "Break Multiplier UP"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic < 6"
+              ]
+            ],
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Damage": "280%",
+              "Break Gauge Depletion": "113"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "CONSUME_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "12"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 6",
+                "Self.Magic < 12"
+              ]
+            ],
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Damage": "280%",
+              "Break Gauge Depletion": "118"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 6",
+                "Self.Magic < 12"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 12"
+              ]
+            ],
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Damage": "280%",
+              "Break Gauge Depletion": "128"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 12"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 12"
+              ]
+            ],
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "60%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "All-Target Attack",
+      "name": "Twilight Refrain",
+      "japaneseName": "宵闇の調べ",
+      "description": "Deals 150% dark DMG to all enemies. Increases targets' light DMG taken by 5% (2 turns) and dark DMG taken by 5% (2 turns).\nIncreases own SPD by 30% (1 turn) and grants 2 Magic.",
+      "breakGaugeDepletion": {
+        "raw": "42",
+        "mode": "single",
+        "values": [
+          42
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Magic Added",
+        "DMG Taken+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Damage": "150%",
+              "Break Gauge Depletion": "42"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_AIM_RCV_DMG_RATIO",
+            "params": {
+              "Element": "Light",
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_AIM_RCV_DMG_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "2"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% dark DMG to a single enemy.\nGrants 1 Magic to self.",
+      "breakGaugeDepletion": {
+        "raw": "24",
+        "mode": "single",
+        "values": [
+          24
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Magic Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "Target",
+              "Damage": "100%",
+              "Break Gauge Depletion": "24"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Accele Breakage",
+      "japaneseName": "アクセルブレイカブル",
+      "description": "Increases break effect by 180%.\n0 Magic at battle start.\n\nWhen 2 or more debuffs are applied to enemies:\nOn DMG dealt to an enemy, grants 1 Magic.\n\nWhen 5 or more debuffs are applied to enemies:\nOn DMG dealt to an enemy, also grants 2 Magic and 5 MP.\nMax 12 Magic.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Generate Magic",
+        "Magic Added",
+        "MP Gained",
+        "Break Effect+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_EFFECT",
+            "params": {
+              "Range": "Self",
+              "Amount": "180%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "CHARGE",
+            "params": {
+              "Range": "Self",
+              "Max Stacks": "12"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.TotalDebuffs >= 2",
+                "OpponentTeam.TotalDamage >= 1",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.TotalDebuffs >= 5",
+                "OpponentTeam.TotalDamage >= 1",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "2"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.TotalDebuffs >= 5",
+                "OpponentTeam.TotalDamage >= 1",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Haste Accele",
+      "japaneseName": "ヘイストアクセル",
+      "description": "Equipped to Breaker:\nOn DMG dealt to an enemy when 2 or more debuffs are applied to enemies, grants 2 MP.\nIncreases SPD by 20%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Breaker",
+      "effectTags": [
+        "MP Gained",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.TotalDebuffs >= 2",
+                "OpponentTeam.TotalDamage >= 1",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "2"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "Do Not Underestimate Us",
+      "japaneseName": "あまりナメないでほしいでございます",
+      "description": "On DMG dealt to an enemy, grants 1 Magic.\nWhen 5 or more debuffs are applied to enemies, increases SPD by 15%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Magic Added",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.TotalDamage >= 1",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.TotalDebuffs >= 5"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases break gauge depletion (5), and on enemy break, increases SPD by 20% (2 turns).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Break Gauge Depletion+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nWhen 5 or more debuffs are applied to enemies:\nIncreases break gauge depletion (Effect increases for each additional debuff; max 8).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Break Gauge Depletion+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "10"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.TotalDebuffs >= 5"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.TotalDebuffs >= 6"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.TotalDebuffs >= 7"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.TotalDebuffs >= 8"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn enemy break, advances all allies' action order by 20%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Haste"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "All",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

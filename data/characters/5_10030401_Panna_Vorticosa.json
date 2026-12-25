@@ -1,0 +1,682 @@
+{
+  "key": "5_10030401_Panna_Vorticosa",
+  "id": "10030401",
+  "characterId": "1003",
+  "rarity": 5,
+  "name": "Panna Vorticosa",
+  "japaneseName": "パンナ・ヴォルティコーザ",
+  "character": "Mami Tomoe",
+  "element": "Forest",
+  "role": "Healer",
+  "releaseDate": "2026-02-27",
+  "howToObtain": "Exclusive",
+  "breakGaugePvp": 180,
+  "targetingWeight": 10,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10030401_Panna_Vorticosa.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Panna_Vorticosa",
+    "oldid": "132448",
+    "lastModified": "2026年11月19日 (木) 19:46"
+  },
+  "image": {
+    "filename": "5_10030401_Panna_Vorticosa.png",
+    "localPath": "data/characters/images/5_10030401_Panna_Vorticosa.png",
+    "webpFilename": "5_10030401_Panna_Vorticosa.webp",
+    "webpPath": "data/characters/images/5_10030401_Panna_Vorticosa.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/f/f4/Panna_Vorticosa_Kioku_Artwork.png/299px-Panna_Vorticosa_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/f/f4/Panna_Vorticosa_Kioku_Artwork.png/600px-Panna_Vorticosa_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Panna_Vorticosa_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 379,
+      "atk": 81,
+      "def": 109,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 109
+    },
+    "level": {
+      "hp": 7824,
+      "atk": 1786,
+      "def": 2387,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 782,
+      "atk": 178,
+      "def": 238,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 12026,
+      "atk": 3320,
+      "def": 3981,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 109
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "Restore HP",
+      "name": "Panna Vorticosa",
+      "japaneseName": "パンナ・ヴォルティコーザ",
+      "description": "Deals 280% forest DMG to all enemies.\nRestores all allies' HP by 27% of user's HP +1200 and removes 1 debuff.\nAlso increases all allies' special attack DMG dealt by 10% (2 turns).",
+      "breakGaugeDepletion": {
+        "raw": "25",
+        "mode": "single",
+        "values": [
+          25
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 90,
+      "effectTags": [
+        "DMG (ATK)",
+        "HP Restoration",
+        "Debuff Removed",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "All",
+              "Damage": "280%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "RECOVERY_HP",
+            "params": {
+              "Range": "All",
+              "Amount": "27%",
+              "Base": "1200"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "REMOVE_ALL_DEBUFF",
+            "params": {
+              "Range": "All",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "All-Target Attack",
+      "name": "Goccia di Panna",
+      "japaneseName": "ゴッチャ・ディ・パンナ",
+      "description": "Deals 135% forest DMG to all enemies.\nRestores all allies' HP by 10% of user's HP +400.\nApplies Donut of Love (2 turns) and Regain (ATK 8% / 2 turns) to all allies.\n\nDonut of Love:\nIncreases SPD by 10%.\nIncreases DMG dealt when targeting elemental weakness by 10%.\nWhen applied to a forest ally, increases DMG dealt when targeting elemental weakness by 10%.",
+      "breakGaugeDepletion": {
+        "raw": "12",
+        "mode": "single",
+        "values": [
+          12
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "HP Restoration",
+        "Regain",
+        "Unique Buff",
+        "SPD+",
+        "Elemental Weakness DMG+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "All",
+              "Damage": "135%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "RECOVERY_HP",
+            "params": {
+              "Range": "All",
+              "Amount": "10%",
+              "Base": "400"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_BUFF",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Unique Skill ID": "12"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "REGAIN_ATK",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "8%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% forest DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Assault Benefit",
+      "japaneseName": "アサルトベネフィット",
+      "description": "Increases all allies' HP recovery amount by 20% (Effect increases as target HP decreases, max 40%).\n\nOn receiving HP recovery effect to self:\nAdvances own action order by 5%.\nIncreases all allies' ATK by 2% (Stacks 5 times).\n* Only applies to recovery effects activated by basic attack / battle skill / special attack / follow-up attack / counterattack / assist.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Haste",
+        "ATK+",
+        "Recovery Amount+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_HEAL_RATE_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 91%"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_HEAL_RATE_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "25%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 51%",
+                "Self.HP% < 91%"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_HEAL_RATE_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 25%",
+                "Self.HP% < 51%"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_HEAL_RATE_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "40%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% < 25%"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END",
+              "TURN_START"
+            ],
+            "condition": [
+              [
+                "Self.IsRecovery"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END",
+              "TURN_START"
+            ],
+            "condition": [
+              [
+                "Self.IsRecovery"
+              ]
+            ],
+            "opcode": "UP_ATK_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "2%",
+              "Max Stacks": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Donut of Love in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_WEAK_ELEMENT_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Donut of Love in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_WEAK_ELEMENT_DMG_RATIO",
+            "params": {
+              "Element": "Forest",
+              "Range": "All",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Donut of Love in Self.UniqueState"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Haste Toughness",
+      "japaneseName": "ヘイストタフネス",
+      "description": "Equipped to Healer:\nIncreases max HP by 10% and HP recovery amount by 12%.\nOn special attack, increases own SPD by 10 (1 turn).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Healer",
+      "effectTags": [
+        "Recovery Amount+",
+        "Max HP+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_HP_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_HEAL_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "12%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "UP_SPD_FIXED",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "10"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "Don't Sneak Any Bites",
+      "japaneseName": "つまみ食いは禁止",
+      "description": "On basic attack, advances action order by 5%.\nWhile Donut of Love is applied, decreases DMG taken by 10%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG Taken-",
+        "Haste"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Basic Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Donut of Love in Self.UniqueState"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases MP recovery rate by 30%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Recovery Rate UP"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_EP_RECOVER_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nRemoves 1 extra debuff effect from all allies on special attack.\nAdds 1 turn to the duration of Regain and Donut of Love applied by self.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Buff Turn Added",
+        "Debuff Removed"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "REMOVE_ALL_DEBUFF",
+            "params": {
+              "Range": "All",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ADD_BUFF_TURN",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases max HP by 10%, and on special attack, grants 1 SP.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "SP Obtained",
+        "Max HP+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_HP_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_SP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

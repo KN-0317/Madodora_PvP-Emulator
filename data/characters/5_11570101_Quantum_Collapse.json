@@ -1,0 +1,1072 @@
+{
+  "key": "5_11570101_Quantum_Collapse",
+  "id": "11570101",
+  "characterId": "1157",
+  "rarity": 5,
+  "name": "Quantum Collapse",
+  "japaneseName": "クォンタム・コラプス",
+  "character": "Akina Abiora Azunika",
+  "element": "Flame",
+  "role": "Defender",
+  "releaseDate": "2026-12-18",
+  "howToObtain": "Exclusive",
+  "breakGaugePvp": 195,
+  "targetingWeight": 15,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_11570101_Quantum_Collapse.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Quantum_Collapse",
+    "oldid": "138561",
+    "lastModified": "2026年12月24日 (木) 21:52"
+  },
+  "image": {
+    "filename": "5_11570101_Quantum_Collapse.png",
+    "localPath": "data/characters/images/5_11570101_Quantum_Collapse.png",
+    "webpFilename": "5_11570101_Quantum_Collapse.webp",
+    "webpPath": "data/characters/images/5_11570101_Quantum_Collapse.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/e/e2/Quantum_Collapse_Kioku_Artwork.png/299px-Quantum_Collapse_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/e/e2/Quantum_Collapse_Kioku_Artwork.png/600px-Quantum_Collapse_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Quantum_Collapse_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 318,
+      "atk": 70,
+      "def": 140,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 100
+    },
+    "level": {
+      "hp": 6578,
+      "atk": 1540,
+      "def": 3080,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 657,
+      "atk": 154,
+      "def": 308,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 10655,
+      "atk": 3050,
+      "def": 4744,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 100
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "All-Target Attack",
+      "name": "Quantum Collapse",
+      "japaneseName": "クォンタム・コラプス",
+      "description": "Deals 300% flame DMG to all enemies.\nIncreases all allies' SPD by 10% (2 turns) and critical DMG by 25% (2 turns).\nGrants 1 Crafting Cluster.\nTriggers a follow-up attack.",
+      "breakGaugeDepletion": {
+        "raw": "25",
+        "mode": "single",
+        "values": [
+          25
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 90,
+      "effectTags": [
+        "DMG (ATK)",
+        "Magic Added",
+        "Crit DMG+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Damage": "300%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_CTD_FIXED",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "25%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "All-Target Attack",
+      "name": "Steam 'n Crush",
+      "japaneseName": "スチーム＆クラッシュ",
+      "description": "Deals 150% flame DMG to all enemies.\nIncreases all allies' critical rate by 15% (2 turns), and applies a barrier (64% of user's DEF +405) (3 turns).\nApplies 2 Full Throttle to self (Max 15 stacks), and grants 1 Crafting Cluster.\n\nWhen at 4 Crafting Clusters:\nThis battle skill also consumes 0 SP.\nConsumes 4 Crafting Clusters.\n* Crafting Clusters do not increase.",
+      "breakGaugeDepletion": {
+        "raw": "12",
+        "mode": "single",
+        "values": [
+          12
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "Barrier",
+        "DMG (ATK)",
+        "Magic Added",
+        "Unique Buff (Stacks)",
+        "Crit Rate+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Damage": "150%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "BARRIER",
+            "params": {
+              "Range": "All",
+              "Turn": "3",
+              "Amount": "64%",
+              "Base": "405"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_BUFF_ACCUM",
+            "params": {
+              "Range": "Self",
+              "Unique Skill ID": "42",
+              "Max Stacks": "15"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% flame DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Guard Chase",
+      "japaneseName": "ガードチェイス",
+      "description": "At battle start, sets Crafting Clusters to 0 (Max 4), and triggers a follow-up attack.\n\nOn own or ally's critical hit, increases all allies' DEF by 3% (Max 5 stacks).\nOn flame DMG dealt by that critical hit, increases all allies' critical DMG by 2% (Max 5 stacks), and grants 5 MP to self.\n* Only applies to basic attack / battle skill / special attack.\n\nWhen self or ally is attacked by an enemy (Max 1 time per attack):\nApplies 1 Full Throttle to self (Max 15 stacks).\n* This effect only activates when Full Throttle is applied to self.\n\nFull Throttle:\nIncreases SPD by 20%.\nWhen Full Throttle is at max stacks, removes Full throttle and triggers a follow-up attack.\n\nFollow-Up Attack:\nDeals 60% flame DMG to all enemies.\nApplies barrier (21% of user's DEF +135) to all allies (3 turns).\nGrants 1 SP.\nApplies 1 Full Throttle to self (Max 15 stacks).",
+      "breakGaugeDepletion": {
+        "raw": "5, 5, 5",
+        "mode": "sequence",
+        "values": [
+          5,
+          5,
+          5
+        ]
+      },
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Follow-Up Attack",
+        "Barrier",
+        "Generate Magic",
+        "DMG (ATK)",
+        "MP Gained",
+        "SP Obtained",
+        "Unique Buff Stack Removed",
+        "Battle Skill Switch",
+        "Unique Buff (Stacks)",
+        "Crit DMG+",
+        "DEF+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "CHARGE",
+            "params": {
+              "Range": "Self",
+              "Max Stacks": "4"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "654910",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.IsFriend",
+                "ActorSkillType == Basic Attack",
+                "OpponentTeam.CritHitUnitCount >= 1"
+              ],
+              [
+                "Actor.IsFriend",
+                "ActorSkillType == Battle Skill",
+                "OpponentTeam.CritHitUnitCount >= 1"
+              ],
+              [
+                "Actor.IsFriend",
+                "ActorSkillType == Special Attack",
+                "OpponentTeam.CritHitUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_DEF_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "3%",
+              "Max Stacks": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.Element == Flame",
+                "Actor.IsFriend",
+                "ActorSkillType == Basic Attack",
+                "OpponentTeam.CritHitUnitCount >= 1"
+              ],
+              [
+                "Actor.Element == Flame",
+                "Actor.IsFriend",
+                "ActorSkillType == Battle Skill",
+                "OpponentTeam.CritHitUnitCount >= 1"
+              ],
+              [
+                "Actor.Element == Flame",
+                "Actor.IsFriend",
+                "ActorSkillType == Special Attack",
+                "OpponentTeam.CritHitUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_CTD_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "2%",
+              "Max Stacks": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.Element == Flame",
+                "Actor.IsFriend",
+                "ActorSkillType == Basic Attack",
+                "OpponentTeam.CritHitUnitCount >= 1"
+              ],
+              [
+                "Actor.Element == Flame",
+                "Actor.IsFriend",
+                "ActorSkillType == Battle Skill",
+                "OpponentTeam.CritHitUnitCount >= 1"
+              ],
+              [
+                "Actor.Element == Flame",
+                "Actor.IsFriend",
+                "ActorSkillType == Special Attack",
+                "OpponentTeam.CritHitUnitCount >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.IsOpponent",
+                "MainTarget.IsAttacked",
+                "Full Throttle in Self.UniqueState"
+              ]
+            ],
+            "opcode": "UNIQUE_BUFF_ACCUM",
+            "params": {
+              "Range": "Self",
+              "Unique Skill ID": "42",
+              "Max Stacks": "15"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "TURN_START",
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.UniqueStateStacks(Full Throttle) == 15"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "655110",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Full Throttle in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "SWITCH_SKILL",
+            "params": {
+              "Range": "Self",
+              "Switches To": "Steam 'n Crush",
+              "Replaces": "Battle Skill"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic == 4"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "655010",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Damage": "60%",
+              "Break Gauge Depletion": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "RESET_UNIQUE_BUFF",
+            "params": {
+              "Range": "Self",
+              "Unique Skill ID": "42"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "BARRIER",
+            "params": {
+              "Range": "All",
+              "Turn": "3",
+              "Amount": "21%",
+              "Base": "135"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_SP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_BUFF_ACCUM",
+            "params": {
+              "Range": "Self",
+              "Unique Skill ID": "42",
+              "Max Stacks": "15"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": [
+          {
+            "skillId": "655010",
+            "label": "Follow-up",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Flame",
+                  "Range": "All",
+                  "Damage": "60%",
+                  "Break Gauge Depletion": "5"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "BARRIER",
+                "params": {
+                  "Range": "All",
+                  "Turn": "3",
+                  "Amount": "21%",
+                  "Base": "135"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "GAIN_SP_FIXED",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "1"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UNIQUE_BUFF_ACCUM",
+                "params": {
+                  "Range": "Self",
+                  "Unique Skill ID": "42",
+                  "Max Stacks": "15"
+                },
+                "effectConditions": null
+              }
+            ]
+          },
+          {
+            "skillId": "7014",
+            "label": "Steam 'n Crush - Switch Skill, replaces Battle Skill",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Flame",
+                  "Range": "All",
+                  "Damage": "150%"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UP_CTR_FIXED",
+                "params": {
+                  "Range": "All",
+                  "Turn": "2",
+                  "Amount": "15%"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "BARRIER",
+                "params": {
+                  "Range": "All",
+                  "Turn": "3",
+                  "Amount": "64%",
+                  "Base": "405"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UNIQUE_BUFF_ACCUM",
+                "params": {
+                  "Range": "Self",
+                  "Unique Skill ID": "42",
+                  "Max Stacks": "15"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "CONSUME_CHARGE_POINT",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "4"
+                },
+                "effectConditions": null
+              }
+            ]
+          },
+          {
+            "skillId": "654910",
+            "label": "Follow-up",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Flame",
+                  "Range": "All",
+                  "Damage": "60%",
+                  "Break Gauge Depletion": "5"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "RESET_UNIQUE_BUFF",
+                "params": {
+                  "Range": "Self",
+                  "Unique Skill ID": "42"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "BARRIER",
+                "params": {
+                  "Range": "All",
+                  "Turn": "3",
+                  "Amount": "21%",
+                  "Base": "135"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "GAIN_SP_FIXED",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "1"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UNIQUE_BUFF_ACCUM",
+                "params": {
+                  "Range": "Self",
+                  "Unique Skill ID": "42",
+                  "Max Stacks": "15"
+                },
+                "effectConditions": null
+              }
+            ]
+          },
+          {
+            "skillId": "655110",
+            "label": "Follow-up",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Flame",
+                  "Range": "All",
+                  "Damage": "60%",
+                  "Break Gauge Depletion": "5"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "RESET_UNIQUE_BUFF",
+                "params": {
+                  "Range": "Self",
+                  "Unique Skill ID": "42"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "BARRIER",
+                "params": {
+                  "Range": "All",
+                  "Turn": "3",
+                  "Amount": "21%",
+                  "Base": "135"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "GAIN_SP_FIXED",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "1"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UNIQUE_BUFF_ACCUM",
+                "params": {
+                  "Range": "Self",
+                  "Unique Skill ID": "42",
+                  "Max Stacks": "15"
+                },
+                "effectConditions": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Guard Haste",
+      "japaneseName": "ガードヘイスト",
+      "description": "Equipped to Defender:\nIncreases SPD by 15% and DEF by 10%.\nIncreases critical rate for all allies with a barrier by 5%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Defender",
+      "effectTags": [
+        "Crit Rate+",
+        "DEF+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEF_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "BARRIER in Self.AbilityEffect"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "A Little Detour Never Hurt Anybody",
+      "japaneseName": "行き当たりばったり、バンザイ！",
+      "description": "Decreases all allies' all-target DMG taken from enemies by 10%.\nIncreases all allies' DMG dealt by 15%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG Taken-",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Actor.IsOpponent",
+                "ActorSkillRange == All"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn taking at least 1 DMG from an enemy attack, grants 5 MP. At battle start, applies shield to self (20% / 2 times).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Gained",
+        "Shield Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.DMGTaken >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "SHIELD",
+            "params": {
+              "Range": "Self",
+              "RemainCount": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nAt battle start, grants 50 MP to self.\nOn own follow-up attack, grants 10 MP.\nOn own special attack, grants 1 Crafting Cluster.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Magic Added",
+        "MP Gained"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "50"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Follow-up"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "10"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn taking at least 1 DMG from an enemy attack, grants 5 MP.\nIncreases all allies' DEF by 20%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Gained",
+        "DEF+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.DMGTaken >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEF_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

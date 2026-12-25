@@ -1,0 +1,507 @@
+{
+  "key": "5_10220101_Luce_della_Speranza",
+  "id": "10220101",
+  "characterId": "1022",
+  "rarity": 5,
+  "name": "Luce della Speranza",
+  "japaneseName": "ルーチェ・スペランツァー",
+  "character": "Ui Tamaki",
+  "element": "Dark",
+  "role": "Buffer",
+  "releaseDate": "2025-08-28",
+  "howToObtain": "Permanent",
+  "breakGaugePvp": 165,
+  "targetingWeight": 10,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10220101_Luce_della_Speranza.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Luce_della_Speranza",
+    "oldid": "125481",
+    "lastModified": "2026年10月2日 (金) 10:23"
+  },
+  "image": {
+    "filename": "5_10220101_Luce_della_Speranza.png",
+    "localPath": "data/characters/images/5_10220101_Luce_della_Speranza.png",
+    "webpFilename": "5_10220101_Luce_della_Speranza.webp",
+    "webpPath": "data/characters/images/5_10220101_Luce_della_Speranza.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/0/0d/Luce_della_Speranza_Kioku_Artwork.png/299px-Luce_della_Speranza_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/0/0d/Luce_della_Speranza_Kioku_Artwork.png/600px-Luce_della_Speranza_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Luce_della_Speranza_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 308,
+      "atk": 100,
+      "def": 104,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 119
+    },
+    "level": {
+      "hp": 6355,
+      "atk": 2189,
+      "def": 2288,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 635,
+      "atk": 218,
+      "def": 228,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 10410,
+      "atk": 3763,
+      "def": 3872,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 119
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "Swallow's Providence",
+      "name": "Luce della Speranza",
+      "japaneseName": "ルーチェ・スペランツァー",
+      "description": "Deals 320% dark DMG to all enemies, and applies Swallow's Providence to self (1 turn).\n\nSwallow's Providence:\nDecreases own SPD by 50%.\nFor all allies other than self, increases SPD by 30% and ATK by 40%.\nOn attack by allies other than self, deals 40% additional DMG. (Additional DMG is based on the applying unit's ATK. / Additional DMG element is based on the attacker's own element.)",
+      "breakGaugeDepletion": {
+        "raw": "25",
+        "mode": "single",
+        "values": [
+          25
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 100,
+      "effectTags": [
+        "Additional DMG",
+        "DMG (ATK)",
+        "Swallow's Providence",
+        "Swallow's Providence",
+        "ATK+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Damage": "320%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "TSUBAME_CORE",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "SPD%-": "50%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "TSUBAME_LINK",
+            "params": {
+              "Range": "All",
+              "SPD%+": "30%",
+              "ATK%+": "40%",
+              "Additional DMG%+": "40%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "DMG Dealt UP",
+      "name": "Gemme Piccine",
+      "japaneseName": "ジェンメ・ピッチーネ",
+      "description": "Increases all allies' DMG dealt by 40% (2 turns), and also increases dark DMG dealt by 10% (2 turns).",
+      "breakGaugeDepletion": null,
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG Dealt+",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "40%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_ELEMENT_DMG_RATE_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% dark DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Blast Accele",
+      "japaneseName": "ブラストアクセル",
+      "description": "On DMG dealt by allies other than self, grants 5 MP to self.\nIncreases all allies' follow-up attack and counterattack DMG dealt by 30%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "MP Gained",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.TotalDamage >= 1",
+                "Not Self.IsActor",
+                "Actor.IsFriend"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Follow-up"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Blast Accele",
+      "japaneseName": "ブラストアクセル",
+      "description": "Equipped to Buffer:\nIncreases all allies' follow-up attack and counterattack DMG dealt by 15%.\nOn DMG dealt by allies other than self, grants 1 MP to self.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Buffer",
+      "effectTags": [
+        "MP Gained",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Follow-up"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.TotalDamage >= 1",
+                "Not Self.IsActor",
+                "Actor.IsFriend"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "I Think I'd Like to Help People",
+      "japaneseName": "誰かの役に立てるような人になれたらいいな",
+      "description": "Increases MP recovery rate by 10%.\nWhile Swallow's Providence is applied to self, decreases DMG taken by 10%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG Taken-",
+        "MP Recovery Rate UP"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "TSUBAME in Self.AbilityEffect"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_EP_RECOVER_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nAdds 1 turn to the duration of buff effects applied.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Buff Turn Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ADD_BUFF_TURN",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn battle skill use, advances all allies' action order by 10%\nWhile Swallow's Providence is applied to self, increases all allies' DMG dealt when targeting elemental weakness by 15%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Haste",
+        "Elemental Weakness DMG+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "All",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_WEAK_ELEMENT_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "TSUBAME in Self.AbilityEffect"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases buff effects applied by 50% (* excluding MP recovery and action order advance effects), and on special attack, grants 1 SP.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "SP Obtained",
+        "Buff Effect+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_SP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BUFF_EFFECT_VALUE",
+            "params": {
+              "Range": "Self",
+              "Amount": "50%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

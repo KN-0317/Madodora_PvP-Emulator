@@ -1,0 +1,599 @@
+{
+  "key": "5_10200101_My_Creations",
+  "id": "10200101",
+  "characterId": "1020",
+  "rarity": 5,
+  "name": "My Creations",
+  "japaneseName": "創造の子どもたち",
+  "character": "Nemu Hiiragi",
+  "element": "Forest",
+  "role": "Debuffer",
+  "releaseDate": "2025-06-26",
+  "howToObtain": "Permanent",
+  "breakGaugePvp": 165,
+  "targetingWeight": 10,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10200101_My_Creations.md",
+    "wikiUrl": "https://exedra.wiki/wiki/My_Creations",
+    "oldid": "131154",
+    "lastModified": "2026年11月15日 (日) 12:26"
+  },
+  "image": {
+    "filename": "5_10200101_My_Creations.png",
+    "localPath": "data/characters/images/5_10200101_My_Creations.png",
+    "webpFilename": "5_10200101_My_Creations.webp",
+    "webpPath": "data/characters/images/5_10200101_My_Creations.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/e/e6/My_Creations_Kioku_Artwork.png/299px-My_Creations_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/e/e6/My_Creations_Kioku_Artwork.png/600px-My_Creations_Kioku_Artwork.png",
+    "rawManualFilename": "600px-My_Creations_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 348,
+      "atk": 110,
+      "def": 85,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 121
+    },
+    "level": {
+      "hp": 6603,
+      "atk": 1998,
+      "def": 2504,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 660,
+      "atk": 199,
+      "def": 250,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 10683,
+      "atk": 3553,
+      "def": 4110,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 121
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "Proximity Attack",
+      "name": "My Creations",
+      "japaneseName": "創造の子どもたち",
+      "description": "Deals 320% forest DMG to a single enemy and 230% forest DMG to enemies in proximity.\nIncreases targets' forest DMG taken by 30% (2 turns).\nAlso consumes all remaining turns of ongoing DMG effects on targets and immediately deals their total DMG.",
+      "breakGaugeDepletion": {
+        "raw": "30/20",
+        "mode": "proximity",
+        "values": [
+          30,
+          20
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 90,
+      "effectTags": [
+        "DMG (ATK)",
+        "Instant DOT DMG Burst",
+        "DMG Taken+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "Proximity",
+              "Damage": "320%",
+              "Proximity Damage": "230%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_AIM_RCV_DMG_RATIO",
+            "params": {
+              "Element": "Forest",
+              "Range": "Proximity",
+              "Turn": "2",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "IMM_SLIP_DMG",
+            "params": {
+              "Range": "Proximity"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "Poison",
+      "name": "Sundown Story",
+      "japaneseName": "物語る斜陽",
+      "description": "Deals 180% forest DMG to a single enemy and 135% forest DMG to enemies in proximity.\nDecreases targets' DEF by 20% (2 turns), and 100% chance to poison (60% / 2 turns) targets.",
+      "breakGaugeDepletion": {
+        "raw": "15/10",
+        "mode": "proximity",
+        "values": [
+          15,
+          10
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "DEF-",
+        "Poison"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "Proximity",
+              "Damage": "180%",
+              "Proximity Damage": "135%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "POISON_ATK",
+            "params": {
+              "Range": "Proximity",
+              "Turn": "2",
+              "Damage": "60%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DWN_DEF_RATIO",
+            "params": {
+              "Range": "Proximity",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% forest DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Accele Chase",
+      "japaneseName": "アクセルチェイス",
+      "description": "When a poisoned enemy is present:\nAt turn start, grants 5 MP.\n\nOn special attack, triggers a follow-up attack.\nFollow-Up Attack:\nDeals 90% forest DMG to a single enemy and 70% forest DMG to enemies in proximity.\n100% chance to poison (60% / 2 turns) targets.\nAlso increases targets' DMG taken by 10% (2 turns).",
+      "breakGaugeDepletion": {
+        "raw": "5/2",
+        "mode": "proximity",
+        "values": [
+          5,
+          2
+        ]
+      },
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Follow-Up Attack",
+        "DMG (ATK)",
+        "MP Gained",
+        "Poison",
+        "DMG Taken+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "TURN_START"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.AbilityEffectUnitCount(effect=POISON) >= 1",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "650710",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "Proximity",
+              "Damage": "90%",
+              "Proximity Damage": "70%",
+              "Break Gauge Depletion": "5",
+              "Proximity Break Gauge Depletion": "2"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "POISON_ATK",
+            "params": {
+              "Range": "Proximity",
+              "Turn": "2",
+              "Damage": "60%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Proximity",
+              "Turn": "2",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": [
+          {
+            "skillId": "650710",
+            "label": "Follow-up",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Forest",
+                  "Range": "Proximity",
+                  "Damage": "90%",
+                  "Proximity Damage": "70%",
+                  "Break Gauge Depletion": "5",
+                  "Proximity Break Gauge Depletion": "2"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "POISON_ATK",
+                "params": {
+                  "Range": "Proximity",
+                  "Turn": "2",
+                  "Damage": "60%"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UP_RCV_DMG_RATIO",
+                "params": {
+                  "Range": "Proximity",
+                  "Turn": "2",
+                  "Amount": "10%"
+                },
+                "effectConditions": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Blast Injection",
+      "japaneseName": "ブラストインジェクト",
+      "description": "Equipped to Debuffer:\nIncreases DMG dealt by 10% and ailment hit rate by 30%, and decreases DMG taken from enemies with at least 1 ailment by 5%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Debuffer",
+      "effectTags": [
+        "DMG Taken-",
+        "Ailment Hit Rate+",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ABNORMAL_HIT_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "Actor.IsOpponent",
+                "Actor.AbnormalStateCount >= 1"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "Whatever I Can Do as a Teller of Tales",
+      "japaneseName": "言の葉を紡ぐ僕にしかできないこと",
+      "description": "When at least 2 poisoned enemies are present, grants 5 MP at turn start.\nIncreases DMG dealt by self-applied ailments by 15%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "MP Gained",
+        "Ongoing DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "TURN_START"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.AbilityEffectUnitCount(effect=POISON) >= 2",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_SLIP_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nAdds 1 turn to the duration of ailment and debuff effects applied (* excluding ailments that block actions).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Debuff Turn Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ADD_DEBUFF_TURN",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases all allies' DMG dealt to poisoned enemies by 30%.\nIncreases own SPD by 10%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "DMG Dealt+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "POISON in EachTarget.AbilityEffect"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases ailment and debuff effects applied by 30% (* excluding action order delay effects).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Debuff Effect+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEBUFF_EFFECT_VALUE",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

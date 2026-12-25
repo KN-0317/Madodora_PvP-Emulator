@@ -1,0 +1,1053 @@
+{
+  "key": "5_10160201_Evergreen_Bloom",
+  "id": "10160201",
+  "characterId": "1016",
+  "rarity": 5,
+  "name": "Evergreen Bloom",
+  "japaneseName": "エヴァーグリーンブルーム",
+  "character": "Kaede Akino",
+  "element": "Forest",
+  "role": "Breaker",
+  "releaseDate": "2026-11-30",
+  "howToObtain": "Exclusive",
+  "breakGaugePvp": 150,
+  "targetingWeight": 5,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10160201_Evergreen_Bloom.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Evergreen_Bloom",
+    "oldid": "136698",
+    "lastModified": "2026年12月24日 (木) 21:50"
+  },
+  "image": {
+    "filename": "5_10160201_Evergreen_Bloom.png",
+    "localPath": "data/characters/images/5_10160201_Evergreen_Bloom.png",
+    "webpFilename": "5_10160201_Evergreen_Bloom.webp",
+    "webpPath": "data/characters/images/5_10160201_Evergreen_Bloom.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/1/18/Evergreen_Bloom_Kioku_Artwork.png/299px-Evergreen_Bloom_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/1/18/Evergreen_Bloom_Kioku_Artwork.png/600px-Evergreen_Bloom_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Evergreen_Bloom_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 348,
+      "atk": 87,
+      "def": 113,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 115
+    },
+    "level": {
+      "hp": 7192,
+      "atk": 1914,
+      "def": 2486,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 719,
+      "atk": 191,
+      "def": 248,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 11331,
+      "atk": 3461,
+      "def": 4090,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 115
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "All-Target Attack",
+      "name": "Evergreen Bloom",
+      "japaneseName": "エヴァーグリーンブルーム",
+      "description": "Deals 280% forest DMG to all enemies.\nIncreases all allies' critical DMG by 20% (2 turns).\n\nOn attack to an enemy in break:\nIncreases Attacker allies' SPD by 20% (2 turns).",
+      "breakGaugeDepletion": {
+        "raw": "113",
+        "mode": "single",
+        "values": [
+          113
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 75,
+      "effectTags": [
+        "DMG (ATK)",
+        "Crit DMG+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "All",
+              "Damage": "280%",
+              "Break Gauge Depletion": "113"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_CTD_FIXED",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "OpponentTeam.BrokenUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "role": "Attacker",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "All-Target Attack",
+      "name": "Sapling Needle",
+      "japaneseName": "サップリングニードル",
+      "description": "Deals 135% forest DMG to all enemies, and applies Forest Drive to targets (2 turns).\nIncreases all allies' critical rate by 10% (2 turns), and applies Holy Thorns (2 turns).\nIncreases own SPD by 30% (2 turns) and charge by 20%.\n\nForest Drive Lvl. 1 (Max Lvl. 3):\nIncreases break gauge depletion (Lvl. 1: 15, Lvl. 2: 30, Lvl. 3: 50) from allied forest Breakers' special attacks against affected targets.\nOver break bonus effect (Max 100%).\n\nHoly Thorns:\nIncreases critical DMG by 15%.\nIncreases battle skill and special attack critical rate by 15%.",
+      "breakGaugeDepletion": {
+        "raw": "42",
+        "mode": "single",
+        "values": [
+          42
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Magic Added",
+        "Unique Buff",
+        "Drive",
+        "Crit DMG+",
+        "Crit Rate+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "All",
+              "Damage": "135%",
+              "Break Gauge Depletion": "42"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_ELEMENT_DRIVE",
+            "params": {
+              "Element": "Forest",
+              "Range": "All",
+              "Turn": "2",
+              "role": "Breaker",
+              "Unique Skill ID": "30002",
+              "Level Group": "30002",
+              "Levels per Special Attack (matching role; others +1)": "3"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_BUFF",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Unique Skill ID": "40"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "200"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% forest DMG to a single enemy.\nIncreases own charge by 10%.",
+      "breakGaugeDepletion": {
+        "raw": "24",
+        "mode": "single",
+        "values": [
+          24
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Magic Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "Target",
+              "Damage": "100%",
+              "Break Gauge Depletion": "24"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "100"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Accele Chase",
+      "japaneseName": "アクセルチェイス",
+      "description": "At battle start, sets charge to 0% (Max 100%), grants 50 MP, and increases break bonus by 150%.\n\nOn critical hit by allies other than self, increases charge by 10%.\nOn forest DMG dealt by that critical hit, increases charge by an additional 5%, and grants 3 MP.\n* Only applies to basic attack / battle skill / special attack.\n\nWhen charge reaches 100%, triggers a follow-up attack.\nWhen an enemy is defeated, triggers a follow-up attack (This follow-up attack does not consume charge).\n* Follow-up attack will trigger for each condition.\n\nFollow-Up Attack:\nDeals 75% forest DMG to all enemies, and applies Forest Drive to targets (2 turns).\nIncreases all allies' special attack DMG dealt by 2% (2 turns / Max 10 stacks).\nDecreases own charge by 100%.\n\nOn own attack to an enemy in break:\nGrants 10 MP.",
+      "breakGaugeDepletion": {
+        "raw": "50, 50",
+        "mode": "sequence",
+        "values": [
+          50,
+          50
+        ]
+      },
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Follow-Up Attack",
+        "Generate Magic",
+        "Magic Consumed",
+        "DMG (ATK)",
+        "Magic Added",
+        "MP Gained",
+        "Drive",
+        "Break Multiplier UP",
+        "Crit Rate+",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "CHARGE",
+            "params": {
+              "Range": "Self",
+              "Max Stacks": "1000"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "50"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "150%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.IsFriend",
+                "Not Self.IsActor",
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "ActorSkillType == Basic Attack"
+              ],
+              [
+                "Actor.IsFriend",
+                "Not Self.IsActor",
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "ActorSkillType == Battle Skill"
+              ],
+              [
+                "Actor.IsFriend",
+                "Not Self.IsActor",
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "100"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.IsFriend",
+                "Not Self.IsActor",
+                "Actor.Element == Forest",
+                "ActorSkillType == Basic Attack",
+                "OpponentTeam.CritHitUnitCount >= 1"
+              ],
+              [
+                "Actor.IsFriend",
+                "Not Self.IsActor",
+                "Actor.Element == Forest",
+                "ActorSkillType == Battle Skill",
+                "OpponentTeam.CritHitUnitCount >= 1"
+              ],
+              [
+                "Actor.IsFriend",
+                "Not Self.IsActor",
+                "Actor.Element == Forest",
+                "ActorSkillType == Special Attack",
+                "OpponentTeam.CritHitUnitCount >= 1"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "50"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.IsFriend",
+                "Not Self.IsActor",
+                "Actor.Element == Forest",
+                "ActorSkillType == Basic Attack",
+                "OpponentTeam.CritHitUnitCount >= 1"
+              ],
+              [
+                "Actor.IsFriend",
+                "Not Self.IsActor",
+                "Actor.Element == Forest",
+                "ActorSkillType == Battle Skill",
+                "OpponentTeam.CritHitUnitCount >= 1"
+              ],
+              [
+                "Actor.IsFriend",
+                "Not Self.IsActor",
+                "Actor.Element == Forest",
+                "ActorSkillType == Special Attack",
+                "OpponentTeam.CritHitUnitCount >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "3"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "AFTER_PROCESS"
+            ],
+            "condition": [
+              [
+                "Self.Magic >= 1000"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "654710",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "TURN_START",
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.KilledUnitCount >= 1"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "654810",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "OpponentTeam.BrokenUnitsAttacked >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "10"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DRIVE_UP_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Element": "Forest",
+              "Range": "All",
+              "role": "Breaker",
+              "Needs Drive Level": "1",
+              "Break Gauge Depletion +": "15",
+              "Attack Type": "Special Attack"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DRIVE_UP_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Element": "Forest",
+              "Range": "All",
+              "role": "Breaker",
+              "Needs Drive Level": "2",
+              "Break Gauge Depletion +": "30",
+              "Attack Type": "Special Attack"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DRIVE_UP_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Element": "Forest",
+              "Range": "All",
+              "role": "Breaker",
+              "Needs Drive Level": "3",
+              "Break Gauge Depletion +": "50",
+              "Attack Type": "Special Attack"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "OVER_BREAK_DAMAGE_RECEIVE_RATE_DRIVE",
+            "params": {
+              "Element": "Forest",
+              "Range": "All",
+              "role": "Breaker",
+              "Over Break Cap (break DMG rate +)": "100%",
+              "Over Break per Special Attack (matching role)": "100%",
+              "Over Break per Special Attack (other roles)": "100%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTD_FIXED",
+            "params": {
+              "Range": "All",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "Holy Thorns in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "All",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "Holy Thorns in Self.UniqueState",
+                "ActorSkillType == Battle Skill"
+              ],
+              [
+                "Holy Thorns in Self.UniqueState",
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "All",
+              "Damage": "75%",
+              "Break Gauge Depletion": "50"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_GIV_DMG_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "2%",
+              "Max Stacks": "10"
+            },
+            "effectConditions": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_ELEMENT_DRIVE",
+            "params": {
+              "Element": "Forest",
+              "Range": "All",
+              "Turn": "2",
+              "role": "Breaker",
+              "Unique Skill ID": "30002",
+              "Level Group": "30002",
+              "Levels per Special Attack (matching role; others +1)": "3"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "CONSUME_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1000"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": [
+          {
+            "skillId": "654810",
+            "label": "Follow-up",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Forest",
+                  "Range": "All",
+                  "Damage": "75%",
+                  "Break Gauge Depletion": "50"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UP_GIV_DMG_ACCUM_RATIO",
+                "params": {
+                  "Range": "All",
+                  "Turn": "2",
+                  "Amount": "2%",
+                  "Max Stacks": "10"
+                },
+                "effectConditions": [
+                  [
+                    "Self.IsActor",
+                    "ActorSkillType == Special Attack"
+                  ]
+                ]
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UNIQUE_ELEMENT_DRIVE",
+                "params": {
+                  "Element": "Forest",
+                  "Range": "All",
+                  "Turn": "2",
+                  "role": "Breaker",
+                  "Unique Skill ID": "30002",
+                  "Level Group": "30002",
+                  "Levels per Special Attack (matching role; others +1)": "3"
+                },
+                "effectConditions": null
+              }
+            ]
+          },
+          {
+            "skillId": "654710",
+            "label": "Follow-up",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Forest",
+                  "Range": "All",
+                  "Damage": "75%",
+                  "Break Gauge Depletion": "50"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UP_GIV_DMG_ACCUM_RATIO",
+                "params": {
+                  "Range": "All",
+                  "Turn": "2",
+                  "Amount": "2%",
+                  "Max Stacks": "10"
+                },
+                "effectConditions": [
+                  [
+                    "Self.IsActor",
+                    "ActorSkillType == Special Attack"
+                  ]
+                ]
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UNIQUE_ELEMENT_DRIVE",
+                "params": {
+                  "Element": "Forest",
+                  "Range": "All",
+                  "Turn": "2",
+                  "role": "Breaker",
+                  "Unique Skill ID": "30002",
+                  "Level Group": "30002",
+                  "Levels per Special Attack (matching role; others +1)": "3"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "CONSUME_CHARGE_POINT",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "1000"
+                },
+                "effectConditions": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Haste Technique",
+      "japaneseName": "ヘイストテクニカル",
+      "description": "Equipped to Breaker:\nIncreases SPD by 20%, and increases break gauge depletion (2).\nOn own special attack, increases own critical rate by 10% (2 turns).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Breaker",
+      "effectTags": [
+        "Crit Rate+",
+        "Break Gauge Depletion+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "2"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "Gifts for All Wrapped and Ready",
+      "japaneseName": "みんなに贈るプレゼントも用意できた…！",
+      "description": "At battle start, increases SPD by 40% (1 turn).\nIncreases SPD by 10%, and increases break gauge depletion (5).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Break Gauge Depletion+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "40%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases break gauge depletion (5), and on enemy break, increases SPD by 20% (2 turns).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Break Gauge Depletion+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nAdds 1 turn to the duration of buff effects applied by battle skills.\nOn attack to an enemy in break, increases charge by 10%.\n\nOn maxed enemy break bonus:\nGrants 10 MP.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Buff Turn Added",
+        "Magic Added",
+        "MP Gained"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ADD_BUFF_TURN",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "OpponentTeam.BrokenUnitsAttacked >= 1"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "100"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakBonusBecameMaxUnitCount >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "10"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn enemy break, advances all allies' action order by 20%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Haste"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "All",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

@@ -1,0 +1,474 @@
+{
+  "key": "4_10180101_Ryushin_Spiral_Fury",
+  "id": "10180101",
+  "characterId": "1018",
+  "rarity": 4,
+  "name": "Ryushin Spiral Fury",
+  "japaneseName": "竜真螺旋咆撃",
+  "character": "Asuka Tatsuki",
+  "element": "Aqua",
+  "role": "Attacker",
+  "releaseDate": "2025-03-27",
+  "howToObtain": "Permanent",
+  "breakGaugePvp": 125,
+  "targetingWeight": 5,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/4_10180101_Ryushin_Spiral_Fury.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Ryushin_Spiral_Fury",
+    "oldid": "125510",
+    "lastModified": "2026年10月2日 (金) 10:24"
+  },
+  "image": {
+    "filename": "4_10180101_Ryushin_Spiral_Fury.png",
+    "localPath": "data/characters/images/4_10180101_Ryushin_Spiral_Fury.png",
+    "webpFilename": "4_10180101_Ryushin_Spiral_Fury.webp",
+    "webpPath": "data/characters/images/4_10180101_Ryushin_Spiral_Fury.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/4/4b/Ryushin_Spiral_Fury_Kioku_Artwork.png/299px-Ryushin_Spiral_Fury_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/4/4b/Ryushin_Spiral_Fury_Kioku_Artwork.png/600px-Ryushin_Spiral_Fury_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Ryushin_Spiral_Fury_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 232,
+      "atk": 120,
+      "def": 79,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 99
+    },
+    "level": {
+      "hp": 4788,
+      "atk": 2629,
+      "def": 1731,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 478,
+      "atk": 262,
+      "def": 173,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 2840,
+      "atk": 1104,
+      "def": 1104,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 8376,
+      "atk": 4115,
+      "def": 3128,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 99
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "Single-Target Attack",
+      "name": "Ryushin Spiral Fury",
+      "japaneseName": "竜真螺旋咆撃",
+      "description": "Deals 400% aqua DMG to a single enemy.\nAdvances own action order by 50%.",
+      "breakGaugeDepletion": {
+        "raw": "35",
+        "mode": "single",
+        "values": [
+          35
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 90,
+      "effectTags": [
+        "DMG (ATK)",
+        "Haste"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Target",
+              "Damage": "400%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "50%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "Single-Target Attack",
+      "name": "Ryushin Torrent Slash",
+      "japaneseName": "竜真瀑水斬",
+      "description": "Deals 200% aqua DMG to a single enemy.\nIncreases own DMG dealt by 20% (1 turn).",
+      "breakGaugeDepletion": {
+        "raw": "20",
+        "mode": "single",
+        "values": [
+          20
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Target",
+              "Damage": "200%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% aqua DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Assault Guard",
+      "japaneseName": "アサルトガード",
+      "description": "At turn end, increases ATK by 5% (Stacks 3 times), and if under 50% HP, increases DEF by 40%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "ATK+",
+        "DEF+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_ATK_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%",
+              "Max Stacks": "3"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEF_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "40%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% < 50%"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Assault",
+      "japaneseName": "アサルト",
+      "description": "Equipped to Aqua:\nIncreases ATK by 10%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Aqua",
+      "effectTags": [
+        "ATK+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "Let's Fight Fair and Square!",
+      "japaneseName": "いざ尋常に勝負！",
+      "description": "If under 50% HP, increases ATK by 10% (Effect scales based on how low HP is; max 30%).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "ATK+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% < 50%",
+                "Self.HP% >= 36%"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% < 36%",
+                "Self.HP% >= 11%"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% < 11%"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nAt battle start, increases MP by 25%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Gained (%)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "GAIN_EP_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "25%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases ATK by 10%.\nAt turn end, increases SPD by 10% (Stacks 3 times).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "ATK+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_SPD_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%",
+              "Max Stacks": "3"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn enemy break, advances action order by 20%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Haste"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

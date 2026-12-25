@@ -1,0 +1,773 @@
+{
+  "key": "5_11390101_Tiro_Finale_Liberation",
+  "id": "11390101",
+  "characterId": "1139",
+  "rarity": 5,
+  "name": "Tiro Finale Liberation",
+  "japaneseName": "ティロフィナーレリベレーション",
+  "character": "Holy Mami",
+  "element": "Dark",
+  "role": "Attacker",
+  "releaseDate": "2025-08-15",
+  "howToObtain": "Permanent",
+  "breakGaugePvp": 150,
+  "targetingWeight": 5,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_11390101_Tiro_Finale_Liberation.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Tiro_Finale_Liberation",
+    "oldid": "133772",
+    "lastModified": "2026年12月25日 (金) 04:20"
+  },
+  "image": {
+    "filename": "5_11390101_Tiro_Finale_Liberation.png",
+    "localPath": "data/characters/images/5_11390101_Tiro_Finale_Liberation.png",
+    "webpFilename": "5_11390101_Tiro_Finale_Liberation.webp",
+    "webpPath": "data/characters/images/5_11390101_Tiro_Finale_Liberation.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/d/d6/Tiro_Finale_Liberation_Kioku_Artwork.png/299px-Tiro_Finale_Liberation_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/d/d6/Tiro_Finale_Liberation_Kioku_Artwork.png/600px-Tiro_Finale_Liberation_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Tiro_Finale_Liberation_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 269,
+      "atk": 127,
+      "def": 90,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 97
+    },
+    "level": {
+      "hp": 5549,
+      "atk": 2783,
+      "def": 1980,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 554,
+      "atk": 278,
+      "def": 198,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 9523,
+      "atk": 4417,
+      "def": 3534,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 97
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "Random Attack",
+      "name": "Tiro Finale Liberation",
+      "japaneseName": "ティロフィナーレリベレーション",
+      "description": "Deals 260% dark DMG to all enemies, and deals additional DMG 10 times (Each time a random enemy is targeted, dealing 26% dark DMG).",
+      "breakGaugeDepletion": {
+        "raw": "25, 1 * 10",
+        "mode": "sequence",
+        "values": [
+          25,
+          {
+            "perHit": 1,
+            "hits": 10
+          }
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 90,
+      "effectTags": [
+        "DMG (ATK)",
+        "Random Attack"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Damage": "260%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_RANDOM",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Damage": "26%",
+              "Hits": "10",
+              "Break Gauge Depletion": "1",
+              "Break Bonus Growth": "0.1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "Random Attack",
+      "name": "Luce di Salvezza",
+      "japaneseName": "ルーチェ・サルヴェッツァ",
+      "description": "Deals 150% dark DMG to all enemies, and deals additional DMG 3 times (Each time a random enemy is targeted, dealing 15% dark DMG).\nIncreases own DMG dealt when targeting elemental weakness by 20% (2 turns).",
+      "breakGaugeDepletion": {
+        "raw": "12, 1 * 3",
+        "mode": "sequence",
+        "values": [
+          12,
+          {
+            "perHit": 1,
+            "hits": 3
+          }
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Random Attack",
+        "Elemental Weakness DMG+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Damage": "150%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_RANDOM",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Damage": "15%",
+              "Hits": "3",
+              "Break Gauge Depletion": "1",
+              "Break Bonus Growth": "0.1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_WEAK_ELEMENT_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% dark DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Assault Blast",
+      "japaneseName": "アサルトブラスト",
+      "description": "Increases special attack DMG dealt by 20%.\nWhen at least 1 enemy is present, increases ATK by 5%, plus 5% for each additional enemy (max 25%).\n\nOn enemy break:\nIncreases DMG dealt when targeting elemental weakness by 30% (2 turns).\nIncreases SPD by 35% (2 turns).\nIncreases MP recovery rate by 10% (2 turns).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "ATK+",
+        "MP Recovery Rate UP",
+        "DMG Dealt+",
+        "SPD+",
+        "Elemental Weakness DMG+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount >= 2"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount >= 3"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount >= 4"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount >= 5"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_WEAK_ELEMENT_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "35%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_EP_RECOVER_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Assault Blast",
+      "japaneseName": "アサルトブラスト",
+      "description": "Equipped to Dark:\nWhen at least 1 enemy is present, increases ATK by 3%, plus 3% for each additional enemy (max 15%).\nOn battle skill use, increases DMG dealt when targeting elemental weakness by 25% (2 turns).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Dark",
+      "effectTags": [
+        "ATK+",
+        "Elemental Weakness DMG+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "3%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "3%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount >= 2"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "3%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount >= 3"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "3%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount >= 4"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "3%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount >= 5"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_WEAK_ELEMENT_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "25%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "Allow Me to Guide You!",
+      "japaneseName": "私が導いてあげる！",
+      "description": "Increases special attack DMG dealt by 25%.\nOn basic attack, decreases DMG taken by 10% (1 turn).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG Taken-",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "25%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Basic Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn enemy break, increases MP by 10%, and increases ATK by 20% (2 turns).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Gained (%)",
+        "ATK+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nWhen at least 1 enemy is present, increases DMG dealt by 10%, plus 10% for each additional enemy (max 50%).\nOn enemy break, advances action order by 20%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Haste",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount >= 2",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount >= 3",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount >= 4",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount >= 5",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn maxed enemy break bonus, gain an additional turn.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Additional Turn"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakBonusBecameMaxUnitCount >= 1"
+              ]
+            ],
+            "opcode": "ADDITIONAL_TURN_UNIT_ACT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

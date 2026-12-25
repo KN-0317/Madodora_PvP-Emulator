@@ -1,0 +1,901 @@
+{
+  "key": "5_10800201_Sacred_Gift",
+  "id": "10800201",
+  "characterId": "1080",
+  "rarity": 5,
+  "name": "Sacred Gift",
+  "japaneseName": "セイクリッド・ギフト",
+  "character": "Ren Isuzu",
+  "element": "Aqua",
+  "role": "Breaker",
+  "releaseDate": "2025-12-22",
+  "howToObtain": "Exclusive",
+  "breakGaugePvp": 150,
+  "targetingWeight": 5,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10800201_Sacred_Gift.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Sacred_Gift",
+    "oldid": "136191",
+    "lastModified": "2026年12月24日 (木) 12:08"
+  },
+  "image": {
+    "filename": "5_10800201_Sacred_Gift.png",
+    "localPath": "data/characters/images/5_10800201_Sacred_Gift.png",
+    "webpFilename": "5_10800201_Sacred_Gift.webp",
+    "webpPath": "data/characters/images/5_10800201_Sacred_Gift.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/9/99/Sacred_Gift_Kioku_Artwork.png/299px-Sacred_Gift_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/9/99/Sacred_Gift_Kioku_Artwork.png/600px-Sacred_Gift_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Sacred_Gift_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 347,
+      "atk": 91,
+      "def": 109,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 111
+    },
+    "level": {
+      "hp": 7167,
+      "atk": 2009,
+      "def": 2402,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 716,
+      "atk": 200,
+      "def": 240,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 11303,
+      "atk": 3565,
+      "def": 3998,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 111
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "All-Target Attack",
+      "name": "Sacred Gift",
+      "japaneseName": "セイクリッド・ギフト",
+      "description": "Deals 280% aqua DMG to all enemies.\nAdvances own action order by 20%.\n\nWhile Midwinter Blessing is applied:\nOn special attack, increases own break gauge depletion (10).\nIncreases all allies' special attack DMG dealt by 30% (2 turns).",
+      "breakGaugeDepletion": {
+        "raw": "113",
+        "mode": "single",
+        "values": [
+          113
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 75,
+      "effectTags": [
+        "DMG (ATK)",
+        "Haste",
+        "Break Gauge Depletion+",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "All",
+              "Damage": "280%",
+              "Break Gauge Depletion": "113"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Midwinter Blessing in Self.UniqueState"
+              ]
+            ],
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "All-Target Attack",
+      "name": "Snowflake Dream",
+      "japaneseName": "スノウフレーク・ドリーム",
+      "description": "Deals 135% aqua DMG to all enemies, with a 100% chance to weaken targets (2 turns).\nApplies Midwinter Blessing to self (2 turns).\n\nMidwinter Blessing:\nIncreases break gauge depletion (20), and increases break bonus by 100%.\nIf HP 50% or higher, increases break gauge depletion (50%-69% (4), 70%-79% (8), 80%-89% (12), 90%-99% (16), 100% (20)).\nIf HP 50% or higher, increases break bonus by 10% (Effect increases the higher the remaining HP; max 50%).",
+      "breakGaugeDepletion": {
+        "raw": "42",
+        "mode": "single",
+        "values": [
+          42
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Unique Buff",
+        "Weaken"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "All",
+              "Damage": "135%",
+              "Break Gauge Depletion": "42"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "WEAKNESS",
+            "params": {
+              "Range": "All",
+              "Turn": "2"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_BUFF",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Unique Skill ID": "6"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% aqua DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "24",
+        "mode": "single",
+        "values": [
+          24
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Target",
+              "Damage": "100%",
+              "Break Gauge Depletion": "24"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Accele Fragility",
+      "japaneseName": "アクセルフラジール",
+      "description": "If HP 50% or higher, increases ailment hit rate by 25%.\nOn DMG dealt by self to weakened enemies using basic attack or battle skill, grants 5 MP.\nOn enemy break, 100% chance to weaken (1 turn) all enemies, and increases own break bonus by 30% (2 turns).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "MP Gained",
+        "Ailment Hit Rate+",
+        "Break Multiplier UP",
+        "Weaken"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ABNORMAL_HIT_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "25%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 50%"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "AllTargets.AbilityEffectAndDamage(effect=WEAKNESS) >= 1",
+                "Self.IsActor",
+                "ActorSkillType == Basic Attack"
+              ],
+              [
+                "AllTargets.AbilityEffectAndDamage(effect=WEAKNESS) >= 1",
+                "Self.IsActor",
+                "ActorSkillType == Battle Skill"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "WEAKNESS",
+            "params": {
+              "Range": "All",
+              "Turn": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "20"
+            },
+            "effectConditions": [
+              [
+                "Midwinter Blessing in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "100%"
+            },
+            "effectConditions": [
+              [
+                "Midwinter Blessing in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "4"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 50%",
+                "Midwinter Blessing in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "4"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 70%",
+                "Midwinter Blessing in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "4"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 80%",
+                "Midwinter Blessing in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "4"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 90%",
+                "Midwinter Blessing in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "4"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 100%",
+                "Midwinter Blessing in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 50%",
+                "Midwinter Blessing in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 70%",
+                "Midwinter Blessing in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 80%",
+                "Midwinter Blessing in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 90%",
+                "Midwinter Blessing in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 100%",
+                "Midwinter Blessing in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "10"
+            },
+            "effectConditions": [
+              [
+                "Midwinter Blessing in Self.UniqueState",
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Haste Technique",
+      "japaneseName": "ヘイストテクニカル",
+      "description": "Equipped to Breaker:\nIncreases SPD by 20%.\nIf HP 50% or higher, increases break gauge depletion (50%-59% (1), 60%-79% (2), 80%-99% (3), 100% (4)).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Breaker",
+      "effectTags": [
+        "Break Gauge Depletion+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 50%"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 60%"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 80%"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 100%"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "May Everyone Enjoy a Happy Holiday",
+      "japaneseName": "幸せな時間を過ごせますように",
+      "description": "Decreases DMG taken by 10%.\nIncreases SPD by 4% (Effect scales with the number of enemies; max 20%).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG Taken-",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "4%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount == 1"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "8%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount == 2"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "12%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount == 3"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "16%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount == 4"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount == 5"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases break gauge depletion (5), and on enemy break, increases SPD by 20% (2 turns).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Break Gauge Depletion+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nAdds 1 turn to the duration of Midwinter Blessing's effects.\nWhile Midwinter Blessing is applied, increases break gauge depletion (10).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Buff Turn Added",
+        "Break Gauge Depletion+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ADD_BUFF_TURN",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "10"
+            },
+            "effectConditions": [
+              [
+                "Midwinter Blessing in Self.UniqueState"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn enemy break, advances all allies' action order by 20%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Haste"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "All",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

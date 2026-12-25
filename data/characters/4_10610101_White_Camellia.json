@@ -1,0 +1,450 @@
+{
+  "key": "4_10610101_White_Camellia",
+  "id": "10610101",
+  "characterId": "1061",
+  "rarity": 4,
+  "name": "White Camellia",
+  "japaneseName": "白椿",
+  "character": "Nanaka Tokiwa",
+  "element": "Forest",
+  "role": "Attacker",
+  "releaseDate": "2025-03-27",
+  "howToObtain": "Permanent",
+  "breakGaugePvp": 125,
+  "targetingWeight": 5,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/4_10610101_White_Camellia.md",
+    "wikiUrl": "https://exedra.wiki/wiki/White_Camellia",
+    "oldid": "132459",
+    "lastModified": "2026年11月19日 (木) 19:47"
+  },
+  "image": {
+    "filename": "4_10610101_White_Camellia.png",
+    "localPath": "data/characters/images/4_10610101_White_Camellia.png",
+    "webpFilename": "4_10610101_White_Camellia.webp",
+    "webpPath": "data/characters/images/4_10610101_White_Camellia.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/d/d9/White_Camellia_Kioku_Artwork.png/299px-White_Camellia_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/d/d9/White_Camellia_Kioku_Artwork.png/600px-White_Camellia_Kioku_Artwork.png",
+    "rawManualFilename": "600px-White_Camellia_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 235,
+      "atk": 121,
+      "def": 76,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 97
+    },
+    "level": {
+      "hp": 4849,
+      "atk": 2663,
+      "def": 1677,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 484,
+      "atk": 266,
+      "def": 167,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 2840,
+      "atk": 1104,
+      "def": 1104,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 8443,
+      "atk": 4153,
+      "def": 3068,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 97
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "Single-Target Attack",
+      "name": "White Camellia",
+      "japaneseName": "白椿",
+      "description": "Deals 400% forest DMG to a single enemy.\nIf target's break bonus is 200% or higher, increases DMG dealt by 20%.",
+      "breakGaugeDepletion": {
+        "raw": "35",
+        "mode": "single",
+        "values": [
+          35
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 90,
+      "effectTags": [
+        "DMG (ATK)",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "Target",
+              "Damage": "400%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "Single-Target Attack",
+      "name": "Tiger Lily",
+      "japaneseName": "鬼百合",
+      "description": "Deals 200% forest DMG to a single enemy.\nIncreases own critical rate by 20% (2 turns).",
+      "breakGaugeDepletion": {
+        "raw": "20",
+        "mode": "single",
+        "values": [
+          20
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Crit Rate+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "Target",
+              "Damage": "200%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% forest DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Edge Strike",
+      "japaneseName": "シャープストライク",
+      "description": "Increases critical rate by 20%, and on special attack, increases critical DMG by 20%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Crit DMG+",
+        "Crit Rate+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTD_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Self.IsActor",
+                "EachTarget.BreakBonus >= 200%",
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Edge",
+      "japaneseName": "シャープ",
+      "description": "Equipped to Attacker:\nIncreases critical rate by 5%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Attacker",
+      "effectTags": [
+        "Crit Rate+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "Battle Is Not Governed by Strength Alone",
+      "japaneseName": "戦いは力だけに在らず",
+      "description": "On battle skill use, increases critical rate by 5% (Stacks 3 times).\nOn critical hit, advances action order by 10%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Haste",
+        "Crit Rate+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_CTR_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%",
+              "Max Stacks": "3"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nAt battle start, increases MP by 25%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Gained (%)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "GAIN_EP_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "25%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn critical hit, grants 5 MP.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Gained"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn enemy break, advances action order by 20%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Haste"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

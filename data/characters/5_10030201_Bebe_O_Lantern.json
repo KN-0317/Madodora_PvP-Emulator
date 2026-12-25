@@ -1,0 +1,570 @@
+{
+  "key": "5_10030201_Bebe_O_Lantern",
+  "id": "10030201",
+  "characterId": "1003",
+  "rarity": 5,
+  "name": "Bebe-O'-Lantern",
+  "japaneseName": "ベベ・オー・ランタン",
+  "character": "Mami Tomoe",
+  "element": "Dark",
+  "role": "Debuffer",
+  "releaseDate": "2025-10-30",
+  "howToObtain": "Exclusive",
+  "breakGaugePvp": 165,
+  "targetingWeight": 10,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10030201_Bebe_O_Lantern.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Bebe-O%27-Lantern",
+    "oldid": "132432",
+    "lastModified": "2026年11月19日 (木) 19:45"
+  },
+  "image": {
+    "filename": "5_10030201_Bebe_O_Lantern.png",
+    "localPath": "data/characters/images/5_10030201_Bebe_O_Lantern.png",
+    "webpFilename": "5_10030201_Bebe_O_Lantern.webp",
+    "webpPath": "data/characters/images/5_10030201_Bebe_O_Lantern.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/1/11/Bebe-O%27-Lantern_Kioku_Artwork.png/299px-Bebe-O%27-Lantern_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/1/11/Bebe-O%27-Lantern_Kioku_Artwork.png/600px-Bebe-O%27-Lantern_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Bebe-O'-Lantern_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 306,
+      "atk": 119,
+      "def": 95,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 111
+    },
+    "level": {
+      "hp": 6324,
+      "atk": 2618,
+      "def": 2090,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 632,
+      "atk": 261,
+      "def": 209,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 10376,
+      "atk": 4235,
+      "def": 3655,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 111
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "Single-Target Attack",
+      "name": "Bebe-O'-Lantern",
+      "japaneseName": "ベベ・オー・ランタン",
+      "description": "Deals 300% dark DMG to a single enemy, with 100% chance to curse (60% / 2 turns) target.\nAlso increases target's DMG taken by 40% (2 turns).",
+      "breakGaugeDepletion": {
+        "raw": "35",
+        "mode": "single",
+        "values": [
+          35
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 75,
+      "effectTags": [
+        "Curse",
+        "DMG (ATK)",
+        "DMG Taken+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "Target",
+              "Damage": "300%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "CURSE_ATK",
+            "params": {
+              "Range": "Target",
+              "Turn": "2",
+              "Damage": "60%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Target",
+              "Turn": "2",
+              "Amount": "40%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "Single-Target Attack",
+      "name": "Rondo di Dolcetti",
+      "japaneseName": "ロンド・ディ・ドルチェッティ",
+      "description": "Deals 225% dark DMG to a single enemy, and decreases DEF by 25% (2 turns).\nAlso, applies Candyholic (2 turns) to target.\n\nCandyholic:\nWhen cursed, decreases DEF by 15%, and increases DMG taken by 10%.",
+      "breakGaugeDepletion": {
+        "raw": "20",
+        "mode": "single",
+        "values": [
+          20
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "DEF-",
+        "Unique Debuff",
+        "DMG Taken+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "Target",
+              "Damage": "225%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DWN_DEF_RATIO",
+            "params": {
+              "Range": "Target",
+              "Turn": "2",
+              "Amount": "25%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_DEBUFF",
+            "params": {
+              "Range": "Target",
+              "Turn": "2",
+              "Unique Skill ID": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% dark DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Blast Curse",
+      "japaneseName": "ブラストカース",
+      "description": "On own attack to Candyholic enemy, 100% chance to curse (60% / 2 turns).\nWhen a Candyholic enemy is present, increases all allies' ongoing DMG dealt by 40%.\nOn own special attack, decreases all enemies' SPD by 3% (2 turns; max 3 stacks).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Curse",
+        "SPD-",
+        "Ongoing DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "Candyholic in EachTarget.UniqueState",
+                "EachTarget.IsAttacked"
+              ]
+            ],
+            "opcode": "CURSE_ATK",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Damage": "60%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_SLIP_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "40%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.UnitCountWithUniqueState(Candyholic) >= 1"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "DWN_SPD_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "3%",
+              "Max Stacks": "3"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Candyholic in Self.UniqueState",
+                "CURSE in Self.AbilityEffect"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_DEF_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "Candyholic in Self.UniqueState",
+                "CURSE in Self.AbilityEffect"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Blast Haste",
+      "japaneseName": "ブラストヘイスト",
+      "description": "Equipped to Debuffer:\nIncreases own ongoing DMG dealt by 15%.\nIncreases SPD by 15%.\nOn own basic attack, grants 2 MP.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Debuffer",
+      "effectTags": [
+        "MP Gained",
+        "Ongoing DMG Dealt+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_SLIP_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Basic Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "2"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "Would You Like a Sweet Treat?",
+      "japaneseName": "お菓子はいかが？",
+      "description": "Increases ongoing DMG dealt by 40%.\nOn attack to Candyholic enemy, increases own ATK by 2% (2 turns; max 10 stacks).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "ATK+",
+        "Ongoing DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_SLIP_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "40%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Candyholic in MainTarget.UniqueState",
+                "MainTarget.IsAttacked",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_ATK_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "2%",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nAdds 1 turn to the duration of ailment and debuff effects applied (* excluding ailments that block actions).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Debuff Turn Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ADD_DEBUFF_TURN",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nWhen a Candyholic enemy is present, increases SPD by 10%.\nOn special attack, advances action order by 20%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Haste",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.UnitCountWithUniqueState(Candyholic) >= 1"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases ailment and debuff effects applied by 30% (* excluding action order delay effects).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Debuff Effect+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEBUFF_EFFECT_VALUE",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

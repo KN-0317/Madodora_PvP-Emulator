@@ -1,0 +1,1043 @@
+{
+  "key": "5_10050601_All_Souls_Repose",
+  "id": "10050601",
+  "characterId": "1005",
+  "rarity": 5,
+  "name": "All Souls' Repose",
+  "japaneseName": "万霊調伏",
+  "character": "Kyoko Sakura",
+  "element": "Dark",
+  "role": "Healer",
+  "releaseDate": "2026-11-06",
+  "howToObtain": "Exclusive",
+  "breakGaugePvp": 180,
+  "targetingWeight": 10,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10050601_All_Souls_Repose.md",
+    "wikiUrl": "https://exedra.wiki/wiki/All_Souls%27_Repose",
+    "oldid": "132400",
+    "lastModified": "2026年12月24日 (木) 16:02"
+  },
+  "image": {
+    "filename": "5_10050601_All_Souls_Repose.png",
+    "localPath": "data/characters/images/5_10050601_All_Souls_Repose.png",
+    "webpFilename": "5_10050601_All_Souls_Repose.webp",
+    "webpPath": "data/characters/images/5_10050601_All_Souls_Repose.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/8/88/All_Souls%27_Repose_Kioku_Artwork.png/299px-All_Souls%27_Repose_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/8/88/All_Souls%27_Repose_Kioku_Artwork.png/600px-All_Souls%27_Repose_Kioku_Artwork.png",
+    "rawManualFilename": "600px-All_Souls'_Repose_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 369,
+      "atk": 97,
+      "def": 96,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 107
+    },
+    "level": {
+      "hp": 7626,
+      "atk": 2136,
+      "def": 2112,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 762,
+      "atk": 213,
+      "def": 211,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 11808,
+      "atk": 3705,
+      "def": 3679,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 107
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "All-Target Attack",
+      "name": "All Souls' Repose",
+      "japaneseName": "万霊調伏",
+      "description": "Deals 280% dark DMG to all enemies, with 100% chance to curse (40% / 2 turns) targets.\nRestores all allies' HP by 45% of the user's ATK +1200, and removes 1 debuff.\n\nAlso decreases dark RES of targets with Spirit-Sealing Hairpin count of 20 by 10% (2 turns).",
+      "breakGaugeDepletion": {
+        "raw": "25",
+        "mode": "single",
+        "values": [
+          25
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 90,
+      "effectTags": [
+        "Curse",
+        "DMG (ATK)",
+        "Element RES-",
+        "HP Restoration",
+        "Debuff Removed"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Damage": "280%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "CURSE_ATK",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Damage": "40%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "RECOVERY_HP_ATK",
+            "params": {
+              "Range": "All",
+              "Amount": "45%",
+              "Base": "1200"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "REMOVE_ALL_DEBUFF",
+            "params": {
+              "Range": "All",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "EachTarget.UniqueStateStacks(Spirit-Sealing Hairpin) == 20"
+              ]
+            ],
+            "opcode": "DWN_ELEMENT_RESIST_ACCUM_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "10%",
+              "Max Stacks": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "All-Target Attack",
+      "name": "Jadefire Rite",
+      "japaneseName": "碧燐の禊祓",
+      "description": "Deals 135% dark DMG to all enemies, applies Spirit-Sealing Hairpin to targets (2 turns / Max 20 stacks per enemy), with 100% chance to apply curse (40% / 2 turns).\nRestores all allies' HP by 12% of the user's ATK +400.\n\nSpirit-Sealing Hairpin:\nDecreases ATK by 5%.\nIncreases DMG taken by 1% (Max 20 stacks).\nWhen the total Spirit-Sealing Hairpin count across all enemies is 20 or higher, decreases SPD by 5%.",
+      "breakGaugeDepletion": {
+        "raw": "12",
+        "mode": "single",
+        "values": [
+          12
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "Curse",
+        "DMG (ATK)",
+        "HP Restoration",
+        "Unique Debuff (Stacks)",
+        "DMG Taken+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Damage": "135%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_DEBUFF_ACCUM",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Unique Skill ID": "34",
+              "Max Stacks": "20"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "CURSE_ATK",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Damage": "40%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "RECOVERY_HP_ATK",
+            "params": {
+              "Range": "All",
+              "Amount": "12%",
+              "Base": "400"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% dark DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Assault Haste",
+      "japaneseName": "アサルトヘイスト",
+      "description": "At battle start, increases own ailment hit rate by 25%, and advances action order 70%.\n\nOn DMG dealt to a cursed enemy by self or ally:\nRestores all allies' HP by 5% of user's ATK.\nIncreases target's Spirit-Sealing Hairpin stacks by 1.\n* This effect only activates when the Spirit-Sealing Hairpin is applied.\n\nWhen a cursed enemy is present:\nIncreases own ATK by 10% and SPD by 10%.\nIncreases all allies' ongoing DMG dealt by 30%.\n\nWhen an enemy takes ongoing DMG or is defeated:\nGrants 5 MP to self.\n* Triggers for each condition.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "ATK-",
+        "SPD-",
+        "MP Gained",
+        "Haste",
+        "HP Restoration",
+        "Unique Debuff (Stacks)",
+        "Ailment Hit Rate+",
+        "ATK+",
+        "Ongoing DMG Dealt+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ABNORMAL_HIT_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "25%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.AbilityEffectAndDamage(effect=CURSE) >= 1",
+                "Actor.IsFriend"
+              ]
+            ],
+            "opcode": "RECOVERY_HP_ATK",
+            "params": {
+              "Range": "All",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.AbilityEffectAndDamage(effect=CURSE) >= 1",
+                "EachTarget.DMGTaken >= 1",
+                "Spirit-Sealing Hairpin in EachTarget.UniqueState",
+                "Actor.IsFriend"
+              ]
+            ],
+            "opcode": "UNIQUE_DEBUFF_ACCUM",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Unique Skill ID": "34",
+              "Max Stacks": "20"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AbilityEffectUnitCount(effect=CURSE) >= 1"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AbilityEffectUnitCount(effect=CURSE) >= 1"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_SLIP_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AbilityEffectUnitCount(effect=CURSE) >= 1"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "TURN_START",
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.OngoingDamageUnitCount >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "TURN_START",
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.KilledUnitCount >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_ATK_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "Spirit-Sealing Hairpin in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "1%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Spirit-Sealing Hairpin) == 1"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "2%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Spirit-Sealing Hairpin) == 2"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "3%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Spirit-Sealing Hairpin) == 3"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "4%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Spirit-Sealing Hairpin) == 4"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Spirit-Sealing Hairpin) == 5"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "6%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Spirit-Sealing Hairpin) == 6"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "7%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Spirit-Sealing Hairpin) == 7"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "8%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Spirit-Sealing Hairpin) == 8"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "9%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Spirit-Sealing Hairpin) == 9"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Spirit-Sealing Hairpin) == 10"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "11%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Spirit-Sealing Hairpin) == 11"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "12%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Spirit-Sealing Hairpin) == 12"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "13%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Spirit-Sealing Hairpin) == 13"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "14%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Spirit-Sealing Hairpin) == 14"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Spirit-Sealing Hairpin) == 15"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "16%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Spirit-Sealing Hairpin) == 16"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "17%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Spirit-Sealing Hairpin) == 17"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "18%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Spirit-Sealing Hairpin) == 18"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "19%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Spirit-Sealing Hairpin) == 19"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Spirit-Sealing Hairpin) == 20"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_SPD_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "FriendTeam.TotalStacksOfUniqueState(Spirit-Sealing Hairpin) >= 20",
+                "Spirit-Sealing Hairpin in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "70%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Haste Toughness",
+      "japaneseName": "ヘイストタフネス",
+      "description": "Equipped to Healer:\nIncreases max HP by 10% and SPD by 12%.\nOn basic attack, advances action order by 10%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Healer",
+      "effectTags": [
+        "Haste",
+        "Max HP+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_HP_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "12%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Basic Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "I Do What a Gatekeeper Must",
+      "japaneseName": "門番としてやるべきことをやるだけさ",
+      "description": "Increases ATK by 20%.\nWhen the total Spirit-Sealing Hairpin count across all enemies is 10 or higher:\nIncreases SPD by 10%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "ATK+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.TotalStacksOfUniqueState(Spirit-Sealing Hairpin) >= 10"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases MP recovery rate by 30%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Recovery Rate UP"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_EP_RECOVER_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nRemoves 1 extra debuff effect from all allies on special attack.\n\nOn ongoing DMG dealt to an enemy:\nRestores all allies' HP by 5% of user's ATK.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "HP Restoration",
+        "Debuff Removed"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "REMOVE_ALL_DEBUFF",
+            "params": {
+              "Range": "All",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "TURN_START",
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.OngoingDamageUnitCount >= 1"
+              ]
+            ],
+            "opcode": "RECOVERY_HP_ATK",
+            "params": {
+              "Range": "All",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases max HP by 10%, and on special attack, grants 1 SP.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "SP Obtained",
+        "Max HP+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_HP_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_SP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

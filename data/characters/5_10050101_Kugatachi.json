@@ -1,0 +1,526 @@
+{
+  "key": "5_10050101_Kugatachi",
+  "id": "10050101",
+  "characterId": "1005",
+  "rarity": 5,
+  "name": "Kugatachi",
+  "japaneseName": "盟神抉槍",
+  "character": "Kyoko Sakura",
+  "element": "Flame",
+  "role": "Attacker",
+  "releaseDate": "2025-04-04",
+  "howToObtain": "Permanent",
+  "breakGaugePvp": 150,
+  "targetingWeight": 5,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10050101_Kugatachi.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Kugatachi",
+    "oldid": "132440",
+    "lastModified": "2026年12月25日 (金) 04:19"
+  },
+  "image": {
+    "filename": "5_10050101_Kugatachi.png",
+    "localPath": "data/characters/images/5_10050101_Kugatachi.png",
+    "webpFilename": "5_10050101_Kugatachi.webp",
+    "webpPath": "data/characters/images/5_10050101_Kugatachi.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/3/3a/Kugatachi_Kioku_Artwork.png/299px-Kugatachi_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/3/3a/Kugatachi_Kioku_Artwork.png/600px-Kugatachi_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Kugatachi_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 265,
+      "atk": 131,
+      "def": 87,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 86
+    },
+    "level": {
+      "hp": 5475,
+      "atk": 2882,
+      "def": 1910,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 547,
+      "atk": 288,
+      "def": 191,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 9442,
+      "atk": 4526,
+      "def": 3457,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 86
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "Single-Target Attack",
+      "name": "Kugatachi",
+      "japaneseName": "盟神抉槍",
+      "description": "Deals 500% flame DMG to a single enemy.\nIf target's break bonus is 350% or higher, increases DMG dealt by 30%.",
+      "breakGaugeDepletion": {
+        "raw": "35",
+        "mode": "single",
+        "values": [
+          35
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 90,
+      "effectTags": [
+        "DMG (ATK)",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "Target",
+              "Damage": "500%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "Single-Target Attack",
+      "name": "Crimson Lotus Spear",
+      "japaneseName": "紅蓮の槍",
+      "description": "Deals 270% flame DMG to a single enemy.\nIf an enemy not in break is attacked, increases own SPD by 30% (2 turns).\nIf an enemy in break is attacked, increases own ATK by 20% (2 turns).",
+      "breakGaugeDepletion": {
+        "raw": "20",
+        "mode": "single",
+        "values": [
+          20
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "ATK+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "Target",
+              "Damage": "270%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "MainTarget.IsBreak"
+              ]
+            ],
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Not MainTarget.IsBreak"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% flame DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Assault Haste",
+      "japaneseName": "アサルトヘイスト",
+      "description": "If HP 80% or higher, increases SPD by 30%.\nIf HP 50% or higher, increases ATK by 20%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "ATK+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 80%"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 50%"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack",
+                "MainTarget.BreakBonus >= 350%"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Assault Blast",
+      "japaneseName": "アサルトブラスト",
+      "description": "Equipped to Flame:\nIncreases ATK by 15%, and if target in break, increases DMG dealt by 12%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Flame",
+      "effectTags": [
+        "ATK+",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "12%"
+            },
+            "effectConditions": [
+              [
+                "EachTarget.IsBreak",
+                "Self.IsActor"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "I Know You Don't Want to Be Alone",
+      "japaneseName": "独りぼっちはさびしいもんな",
+      "description": "On battle skill use, decreases DMG taken by 20% (2 turns).\nIncreases DMG dealt when targeting an enemy's elemental weakness by 25%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG Taken-",
+        "Elemental Weakness DMG+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_WEAK_ELEMENT_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "25%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn enemy break, increases MP by 10%, and increases ATK by 20% (2 turns).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Gained (%)",
+        "ATK+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases DMG dealt to enemies in break by 20%, and on attack to enemy with lower than 350% break bonus, advances action order by 20%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Haste",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "EachTarget.IsBreak"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "MainTarget.BreakBonus < 350%",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn maxed enemy break bonus, gain an additional turn.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Additional Turn"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakBonusBecameMaxUnitCount >= 1"
+              ]
+            ],
+            "opcode": "ADDITIONAL_TURN_UNIT_ACT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

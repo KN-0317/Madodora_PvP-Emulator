@@ -1,0 +1,1142 @@
+{
+  "key": "5_10040601_Venusta_Dissonanza",
+  "id": "10040601",
+  "characterId": "1004",
+  "rarity": 5,
+  "name": "Venusta Dissonanza",
+  "japaneseName": "ヴェヌスタ・ディソナンツァ",
+  "character": "Sayaka Miki",
+  "element": "Void",
+  "role": "Attacker",
+  "releaseDate": "2026-10-16",
+  "howToObtain": "Exclusive",
+  "breakGaugePvp": 150,
+  "targetingWeight": 5,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10040601_Venusta_Dissonanza.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Venusta_Dissonanza",
+    "oldid": "132457",
+    "lastModified": "2026年12月25日 (金) 04:18"
+  },
+  "image": {
+    "filename": "5_10040601_Venusta_Dissonanza.png",
+    "localPath": "data/characters/images/5_10040601_Venusta_Dissonanza.png",
+    "webpFilename": "5_10040601_Venusta_Dissonanza.webp",
+    "webpPath": "data/characters/images/5_10040601_Venusta_Dissonanza.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/6/67/Venusta_Dissonanza_Kioku_Artwork.png/299px-Venusta_Dissonanza_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/6/67/Venusta_Dissonanza_Kioku_Artwork.png/600px-Venusta_Dissonanza_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Venusta_Dissonanza_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 281,
+      "atk": 138,
+      "def": 85,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 103
+    },
+    "level": {
+      "hp": 5797,
+      "atk": 3036,
+      "def": 1861,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 579,
+      "atk": 303,
+      "def": 186,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 9796,
+      "atk": 4695,
+      "def": 3403,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 103
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "All-Target Attack",
+      "name": "Venusta Dissonanza",
+      "japaneseName": "ヴェヌスタ・ディソナンツァ",
+      "description": "Deals 230% void DMG to all enemies, and deals additional DMG 10 times (Each time a random enemy is targeted, dealing 10% void DMG).\nIncreases own battle skill DMG dealt by 30% (2 turns), and restores HP by 30% of user's ATK.",
+      "breakGaugeDepletion": {
+        "raw": "25, 1 * 10",
+        "mode": "sequence",
+        "values": [
+          25,
+          {
+            "perHit": 1,
+            "hits": 10
+          }
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 150,
+      "effectTags": [
+        "DMG (ATK)",
+        "Random Attack",
+        "HP Restoration",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Void",
+              "Range": "All",
+              "Damage": "230%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_RANDOM",
+            "params": {
+              "Element": "Void",
+              "Range": "All",
+              "Damage": "10%",
+              "Hits": "10"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "RECOVERY_HP_ATK",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "All-Target Attack",
+      "name": "Pesante Risonanza",
+      "japaneseName": "ペザンテ・リゾナンツァ",
+      "description": "Deals 180% void DMG to all enemies.\nIncreases own special attack DMG dealt by 2% (Max 15 stacks), applies 1 Cadence Echo (Max 4 stacks), and consumes 5% of user's max HP.\n\nCadence Echo:\nIncreases follow-up attack DMG dealt by 80%.\nWhen Cadence Echo is at max stacks, triggers a follow-up attack.\n\nFollow-up attack:\nDeals 80% void DMG to all enemies, and removes own Cadence Echo.\nIncreases own special attack DMG dealt by 2% (Max 10 stacks), applies 1 Cadence Echo (Max 4 stacks), grants 1 SP, and restores HP by 15% of user's ATK.\n\nTrance: Consumes 2 SP.\nDeals 200% void DMG to all enemies.\nIncreases own special attack DMG dealt by 2% (Max 15 stacks / Stacks by 2), applies 2 Cadence Echo (Max 4 stacks), and consumes 15% of user's max HP.\n\nTrance +: Consumes 3 SP.\nDeals 220% void DMG to all enemies, and deals additional DMG 5 times (Each time a random enemy is targeted, dealing 10% void DMG).\nIncreases own special attack DMG dealt by 2% (Max 15 stacks / Stacks by 5), increases SPD by 30% (1 turn), applies 3 Cadence Echo (Max 4 stacks), and consumes 30% of user's max HP.",
+      "breakGaugeDepletion": {
+        "raw": "12",
+        "mode": "single",
+        "values": [
+          12
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "Follow-Up Attack",
+        "Consume HP",
+        "DMG (ATK)",
+        "SP Obtained",
+        "Zone Stack Gained",
+        "Unique Buff (Stacks)",
+        "Dark Field",
+        "DMG Dealt+",
+        "Zone Deployed"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Void",
+              "Range": "All",
+              "Damage": "180%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_GIV_DMG_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "2%",
+              "Max Stacks": "15"
+            },
+            "effectConditions": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "CONSUME_SELF_HP",
+            "params": {
+              "Range": "Self",
+              "HP Cost (% of max HP)": "5%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.FieldIsUp(Void Field)"
+              ]
+            ],
+            "opcode": "GAIN_ZONE_STACK",
+            "params": {
+              "Range": "Self",
+              "Amount": "2"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Not Self.FieldIsUp(Void Field)"
+              ]
+            ],
+            "opcode": "ZONE_EXPAND",
+            "params": {
+              "Element": "Void",
+              "Range": "Self",
+              "Field ID": "10005"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Not Self.FieldIsUp(Void Field)"
+              ]
+            ],
+            "opcode": "UNIQUE_ZONE",
+            "params": {
+              "Range": "Self",
+              "Field ID": "10005",
+              "Applies To": "All allies"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_BUFF_ACCUM",
+            "params": {
+              "Range": "Self",
+              "Unique Skill ID": "35",
+              "Max Stacks": "4"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% void DMG to a single enemy.\nDecreases own DMG taken by 10% (1 turn).",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "Zone Stack Consumed",
+        "DMG (ATK)",
+        "DMG Taken-"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Void",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "CONSUME_ZONE_STACK",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Assault Haste",
+      "japaneseName": "アサルトヘイスト",
+      "description": "On void DMG dealt to an enemy by self or ally, increases own DMG dealt by 3% (Max 10 stacks) and grants 5 MP.\nOn own HP consumption, increases ATK by 2% (Max 10 stacks) and increases SPD by 2% (Max 10 stacks).\n* Only applies to basic attack / battle skill / special attack.\nDecreases DMG taken by 20% as own HP decreases (Max 50%).\n\nWhen own void field inactive:\nOn own battle skill use, activates void field (Stock Gained: 3).\n\nVoid Field:\nIncreases all allies' void DMG dealt by 30% and void critical rate by 30%.\nMax Stock: 3; on user's battle skill use, grants 2 stock, and on user's basic attack, consumes 1 stock.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "DMG Taken-",
+        "MP Gained",
+        "HP Restoration",
+        "Unique Buff Stack Removed",
+        "Level Enhance",
+        "Unique Buff (Stacks)",
+        "ATK+",
+        "Crit Rate+",
+        "DMG Dealt+",
+        "DMG Dealt+",
+        "DMG Dealt+",
+        "SPD+",
+        "Zone Stack"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.Element == Void",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Basic Attack"
+              ],
+              [
+                "Actor.Element == Void",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Battle Skill"
+              ],
+              [
+                "Actor.Element == Void",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "UP_GIV_DMG_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "3%",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.Element == Void",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Basic Attack"
+              ],
+              [
+                "Actor.Element == Void",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Battle Skill"
+              ],
+              [
+                "Actor.Element == Void",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.ConsumedHp",
+                "ActorSkillType == Basic Attack"
+              ],
+              [
+                "Self.ConsumedHp",
+                "ActorSkillType == Battle Skill"
+              ],
+              [
+                "Self.ConsumedHp",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "UP_ATK_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "2%",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.ConsumedHp",
+                "ActorSkillType == Basic Attack"
+              ],
+              [
+                "Self.ConsumedHp",
+                "ActorSkillType == Battle Skill"
+              ],
+              [
+                "Self.ConsumedHp",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "UP_SPD_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "2%",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 70%"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "26%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 45%",
+                "Self.HP% < 70%"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "33%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 30%",
+                "Self.HP% < 45%"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "41%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 11%",
+                "Self.HP% < 30%"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "50%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% < 11%"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ZONE_STACK",
+            "params": {
+              "Range": "Self",
+              "Max Stacks": "3"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ELEMENT_DMG_RATE_RATIO",
+            "params": {
+              "Element": "Void",
+              "Range": "All",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "Self.FieldIsUp(Void Field)"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Element": "Void",
+              "Range": "All",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "Self.FieldIsUp(Void Field)"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "STEP_UP_SKILL",
+            "params": {
+              "Range": "Self",
+              "Step": "1",
+              "Step Skill": "Clamorosa Risonanza"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "STEP_UP_SKILL",
+            "params": {
+              "Range": "Self",
+              "Step": "2",
+              "Step Skill": "Clamorosa Risonanza +"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "80%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Follow-up",
+                "Self.IsActor",
+                "Cadence Echo in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "TURN_START",
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.UniqueStateStacks(Cadence Echo) == 4"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "653901",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": [
+          {
+            "skillId": "653901",
+            "label": "Follow-up",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Void",
+                  "Range": "All",
+                  "Damage": "80%"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "RESET_UNIQUE_BUFF",
+                "params": {
+                  "Range": "Self",
+                  "Unique Skill ID": "35"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UP_GIV_DMG_ACCUM_RATIO",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "2%",
+                  "Max Stacks": "10"
+                },
+                "effectConditions": [
+                  [
+                    "ActorSkillType == Special Attack",
+                    "Self.IsActor"
+                  ]
+                ]
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "RECOVERY_HP_ATK",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "15%"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "GAIN_SP_FIXED",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "1"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UNIQUE_BUFF_ACCUM",
+                "params": {
+                  "Range": "Self",
+                  "Unique Skill ID": "35",
+                  "Max Stacks": "4"
+                },
+                "effectConditions": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Defense Blast",
+      "japaneseName": "ディフェンドブラスト",
+      "description": "Equipped to Attacker:\nDecreases DMG taken by 10% and increases SPD by 10%.\nOn special attack, increases battle skill DMG dealt by 25% (2 turns).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Attacker",
+      "effectTags": [
+        "DMG Taken-",
+        "DMG Dealt+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "25%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "Surely Joy and Dismay Balance Out",
+      "japaneseName": "幸福と不幸は差し引きゼロ…でしょ？",
+      "description": "Increases ATK by 10% and HP recovery amount by 10%.\nOn follow-up attack, increases SPD by 2% (Max 10 stacks).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "ATK+",
+        "Recovery Amount+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_HEAL_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Follow-up"
+              ]
+            ],
+            "opcode": "UP_SPD_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "2%",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn enemy break, increases MP by 10%, and increases ATK by 20% (2 turns).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Gained (%)",
+        "ATK+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nAt battle start, increases MP by 50%.\nOn special attack, triggers a follow-up attack.\n* This follow-up attack does not remove Cadence Echo.\n* Follow-up attack will trigger for each condition.\n\nWhile own void field active:\nIncreases own special attack DMG dealt by 30%, and on taking at least 1 DMG from an enemy attack, advances action order by 5%.\nBreak: 5",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Follow-Up Attack",
+        "DMG (ATK)",
+        "MP Gained (%)",
+        "SP Obtained",
+        "Haste",
+        "HP Restoration",
+        "Unique Buff (Stacks)",
+        "DMG Dealt+",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "GAIN_EP_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "50%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "654201",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "Self.FieldIsUp(Void Field)",
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.FieldIsUp(Void Field)",
+                "Self.DMGTaken >= 1"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Void",
+              "Range": "All",
+              "Damage": "80%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_GIV_DMG_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "2%",
+              "Max Stacks": "10"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "RECOVERY_HP_ATK",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_SP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_BUFF_ACCUM",
+            "params": {
+              "Range": "Self",
+              "Unique Skill ID": "35",
+              "Max Stacks": "4"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn follow-up attack, grants 10 MP.\n\nWhile Cadence Echo is applied:\nOn own special attack, grants extra action to self.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Gained",
+        "Extra Action"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Follow-up"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "10"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Cadence Echo in Self.UniqueState",
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "RE_ACTION_TURN_UNIT_ACT",
+            "params": {
+              "Range": "Self",
+              "Actions": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

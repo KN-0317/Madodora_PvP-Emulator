@@ -1,0 +1,579 @@
+{
+  "key": "5_10100201_Thunderous_Waltz",
+  "id": "10100201",
+  "characterId": "1010",
+  "rarity": 5,
+  "name": "Thunderous Waltz",
+  "japaneseName": "ウワサの雷扇痺舞",
+  "character": "Uwasa Tsuruno",
+  "element": "Flame",
+  "role": "Defender",
+  "releaseDate": "2026-08-28",
+  "howToObtain": "Permanent",
+  "breakGaugePvp": 195,
+  "targetingWeight": 15,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10100201_Thunderous_Waltz.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Thunderous_Waltz",
+    "oldid": "134641",
+    "lastModified": "2026年11月20日 (金) 05:24"
+  },
+  "image": {
+    "filename": "5_10100201_Thunderous_Waltz.png",
+    "localPath": "data/characters/images/5_10100201_Thunderous_Waltz.png",
+    "webpFilename": "5_10100201_Thunderous_Waltz.webp",
+    "webpPath": "data/characters/images/5_10100201_Thunderous_Waltz.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/0/05/Thunderous_Waltz_Kioku_Artwork.png/299px-Thunderous_Waltz_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/0/05/Thunderous_Waltz_Kioku_Artwork.png/600px-Thunderous_Waltz_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Thunderous_Waltz_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 297,
+      "atk": 72,
+      "def": 135,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 87
+    },
+    "level": {
+      "hp": 6138,
+      "atk": 1586,
+      "def": 2970,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 613,
+      "atk": 158,
+      "def": 297,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 10171,
+      "atk": 3100,
+      "def": 4623,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 87
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "All-Target Attack",
+      "name": "Thunderous Waltz",
+      "japaneseName": "ウワサの雷扇痺舞",
+      "description": "Deals 300% flame DMG to all enemies.\nDecreases targets' DMG dealt by 20% (1 turn).\n\nWhen 3 or more debuffs are applied to enemies:\nAlso increases targets' special attack DMG taken by 20% (2 turns).",
+      "breakGaugeDepletion": {
+        "raw": "25",
+        "mode": "single",
+        "values": [
+          25
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 75,
+      "effectTags": [
+        "DMG (ATK)",
+        "DMG Dealt-",
+        "DMG Taken+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Damage": "300%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DWN_GIV_DMG_CONSUME_RATIO",
+            "params": {
+              "Range": "All",
+              "RemainCount": "1",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "OpponentTeam.TotalDebuffs >= 3"
+              ]
+            ],
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "All-Target Attack",
+      "name": "Cerulean Waltz",
+      "japaneseName": "蒼炎扇舞",
+      "description": "Deals 150% flame DMG to all enemies.\nDecreases targets' ATK by 10% (2 turns) and flame RES by 10% (2 turns).\nApplies barrier (61% of user's DEF +385) to all allies (2 turns).\n\nWhen 2 or more debuffs are applied to enemies:\nAlso applies shield to all allies (10% / 1 time).",
+      "breakGaugeDepletion": {
+        "raw": "12",
+        "mode": "single",
+        "values": [
+          12
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "Barrier",
+        "DMG (ATK)",
+        "ATK-",
+        "Element RES-",
+        "Shield Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Damage": "150%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DWN_ATK_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DWN_ELEMENT_RESIST_ACCUM_RATIO",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "BARRIER",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "61%",
+              "Base": "385"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "OpponentTeam.TotalDebuffs >= 2"
+              ]
+            ],
+            "opcode": "SHIELD",
+            "params": {
+              "Range": "All",
+              "RemainCount": "1",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% flame DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Blast Haste",
+      "japaneseName": "ブラストヘイスト",
+      "description": "At battle start, increases SPD by 50% (1 turn).\n\nIncreases DMG dealt by 15% for all allies with a barrier.\n\nWhen 2 or more debuffs are applied to enemies:\nIncreases SPD by 15%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG Dealt+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "50%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "BARRIER in Self.AbilityEffect"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.TotalDebuffs >= 2"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Defense Haste",
+      "japaneseName": "ディフェンドヘイスト",
+      "description": "Equipped to Defender:\nIncreases SPD by 10.\nOn own special attack, decreases DMG taken by 12% (2 turns).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Defender",
+      "effectTags": [
+        "DMG Taken-",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "10"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "12%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "Don't Push Until You Break",
+      "japaneseName": "張り切りすぎはよくないねー",
+      "description": "Increases DEF by 15%.\nOn own battle skill use, increases SPD by 10 (1 turn).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DEF+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEF_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_SPD_FIXED",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "10"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn taking at least 1 DMG from an enemy attack, grants 5 MP. At battle start, applies shield to self (20% / 2 times).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Gained",
+        "Shield Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.DMGTaken >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "SHIELD",
+            "params": {
+              "Range": "Self",
+              "RemainCount": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nAt battle start, increases MP by 40.\nIncreases ATK by 10% for all allies with a barrier.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Gained",
+        "ATK+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "40"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "BARRIER in Self.AbilityEffect"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn taking at least 1 DMG from an enemy attack, grants 5 MP.\nIncreases all allies' DEF by 20%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Gained",
+        "DEF+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.DMGTaken >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEF_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

@@ -1,0 +1,996 @@
+{
+  "key": "5_11550101_Overdrive_Impulse",
+  "id": "11550101",
+  "characterId": "1155",
+  "rarity": 5,
+  "name": "Overdrive Impulse",
+  "japaneseName": "オーバードライブ・インパルス",
+  "character": "Lilly Candy",
+  "element": "Void",
+  "role": "Breaker",
+  "releaseDate": "2026-11-16",
+  "howToObtain": "Exclusive",
+  "breakGaugePvp": 150,
+  "targetingWeight": 5,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_11550101_Overdrive_Impulse.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Overdrive_Impulse",
+    "oldid": "131970",
+    "lastModified": "2026年12月24日 (木) 15:48"
+  },
+  "image": {
+    "filename": "5_11550101_Overdrive_Impulse.png",
+    "localPath": "data/characters/images/5_11550101_Overdrive_Impulse.png",
+    "webpFilename": "5_11550101_Overdrive_Impulse.webp",
+    "webpPath": "data/characters/images/5_11550101_Overdrive_Impulse.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/c/c2/Overdrive_Impulse_Kioku_Artwork.png/299px-Overdrive_Impulse_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/c/c2/Overdrive_Impulse_Kioku_Artwork.png/600px-Overdrive_Impulse_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Overdrive_Impulse_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 337,
+      "atk": 93,
+      "def": 111,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 114
+    },
+    "level": {
+      "hp": 6956,
+      "atk": 2037,
+      "def": 2446,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 695,
+      "atk": 203,
+      "def": 244,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 11071,
+      "atk": 3596,
+      "def": 4046,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 114
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "All-Target Attack",
+      "name": "Overdrive Impulse",
+      "japaneseName": "オーバードライブ・インパルス",
+      "description": "Deals 280% void DMG to all enemies.\nIncreases all allies' DMG dealt when targeting elemental weakness by 20% (2 turns).\nWhen applied to a void ally, increases DMG dealt when targeting elemental weakness by a further 5% (2 turns).\n\nWhile Poppin' Candy is applied:\nAlso increases own SPD by 30% (2 turns), and grants 1 Web Cluster.",
+      "breakGaugeDepletion": {
+        "raw": "123",
+        "mode": "single",
+        "values": [
+          123
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 75,
+      "effectTags": [
+        "DMG (ATK)",
+        "Magic Added",
+        "DMG Dealt+",
+        "SPD+",
+        "Elemental Weakness DMG+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Void",
+              "Range": "All",
+              "Damage": "280%",
+              "Break Gauge Depletion": "123"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_WEAK_ELEMENT_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_WEAK_ELEMENT_DMG_RATIO",
+            "params": {
+              "Element": "Void",
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack",
+                "Poppin' Candy in Self.UniqueState"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack",
+                "Poppin' Candy in Self.UniqueState"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "All-Target Attack",
+      "name": "Spinfluence",
+      "japaneseName": "バズ・レコード",
+      "description": "Deals 135% void DMG to all enemies, and applies Void Drive to targets (2 turns).\nApplies Poppin' Candy to self (2 turns), and grants 1 Web Cluster.\n\nVoid Drive Lvl. 1 (Max Lvl. 3):\nIncreases break gauge depletion (Lvl. 1: 15, Lvl. 2: 30, Lvl. 3: 50) from allied void Breakers' special attacks against targets.\nOver break bonus effect (Max 100%).\n\nPoppin' Candy:\nIncreases break gauge depletion (5), and increases follow-up attack's break bonus by 150%.\nOn DMG dealt to an enemy, increases all allies' special attack DMG dealt by 5% (Max 4 stacks).\nOn DMG dealt to an enemy, increases own SPD by 5% (Max 4 stacks).",
+      "breakGaugeDepletion": {
+        "raw": "52",
+        "mode": "single",
+        "values": [
+          52
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Magic Added",
+        "Unique Buff",
+        "Drive"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Void",
+              "Range": "All",
+              "Damage": "135%",
+              "Break Gauge Depletion": "52"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_ELEMENT_DRIVE",
+            "params": {
+              "Element": "Void",
+              "Range": "All",
+              "Turn": "2",
+              "role": "Breaker",
+              "Unique Skill ID": "30001",
+              "Level Group": "30001",
+              "Levels per Special Attack (matching role; others +1)": "3"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_BUFF",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Unique Skill ID": "36"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% void DMG to a single enemy.\nGrants 1 Web Cluster.",
+      "breakGaugeDepletion": {
+        "raw": "32",
+        "mode": "single",
+        "values": [
+          32
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Magic Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Void",
+              "Range": "Target",
+              "Damage": "100%",
+              "Break Gauge Depletion": "32"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Assault Chase",
+      "japaneseName": "アサルトチェイス",
+      "description": "At battle start, sets Web Clusters to 0 (Max 4), increases break gauge depletion (5), and increases break bonus by 150%.\nOn void DMG dealt to an enemy by self or ally, grants 3 MP.\n* Only applies to basic attack / battle skill / special attack.\n\nOn receiving buff effect, grants 1 Web Cluster.\n* Only buffs applied on battle skill activation have an effect.\n\nWhen at 4 Web Clusters, triggers a follow-up attack.\nWhen an enemy is defeated, triggers a follow-up attack (This follow-up attack does not consume Web Clusters).\n* Follow-up attack will trigger for each condition.\n\nFollow-up Attack:\nDeals 75% void DMG to all enemies, and applies Void Drive to targets (2 turns).\nIncreases all allies' ATK by 5% (2 turns / Max 4 stacks).\nConsumes 4 Web Clusters.\n\nOn maxed enemy break bonus:\nGrants 15 MP to self.",
+      "breakGaugeDepletion": {
+        "raw": "30, 30",
+        "mode": "sequence",
+        "values": [
+          30,
+          30
+        ]
+      },
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Follow-Up Attack",
+        "Generate Magic",
+        "Magic Consumed",
+        "DMG (ATK)",
+        "Magic Added",
+        "MP Gained",
+        "Drive",
+        "ATK+",
+        "Break Multiplier UP",
+        "Break Gauge Depletion+",
+        "DMG Dealt+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "CHARGE",
+            "params": {
+              "Range": "Self",
+              "Max Stacks": "4"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "150%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.Element == Void",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Basic Attack"
+              ],
+              [
+                "Actor.Element == Void",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Battle Skill"
+              ],
+              [
+                "Actor.Element == Void",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "3"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.IsFriend",
+                "ActorSkillType == Battle Skill",
+                "Self.RemovableBuffsReceived >= 1"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "AFTER_PROCESS"
+            ],
+            "condition": [
+              [
+                "Self.Magic == 4"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "654310",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "TURN_START",
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.KilledUnitCount >= 1"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "654410",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakBonusBecameMaxUnitCount >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "15"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": [
+              [
+                "Poppin' Candy in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Poppin' Candy in Self.UniqueState",
+                "Self.IsActor",
+                "OpponentTeam.TotalDamage >= 1"
+              ]
+            ],
+            "opcode": "UP_GIV_DMG_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "5%",
+              "Max Stacks": "4"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Poppin' Candy in Self.UniqueState",
+                "Self.IsActor",
+                "OpponentTeam.TotalDamage >= 1"
+              ]
+            ],
+            "opcode": "UP_SPD_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%",
+              "Max Stacks": "4"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DRIVE_UP_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Element": "Void",
+              "Range": "All",
+              "role": "Breaker",
+              "Needs Drive Level": "1",
+              "Break Gauge Depletion +": "15",
+              "Attack Type": "Special Attack"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DRIVE_UP_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Element": "Void",
+              "Range": "All",
+              "role": "Breaker",
+              "Needs Drive Level": "2",
+              "Break Gauge Depletion +": "30",
+              "Attack Type": "Special Attack"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DRIVE_UP_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Element": "Void",
+              "Range": "All",
+              "role": "Breaker",
+              "Needs Drive Level": "3",
+              "Break Gauge Depletion +": "50",
+              "Attack Type": "Special Attack"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "OVER_BREAK_DAMAGE_RECEIVE_RATE_DRIVE",
+            "params": {
+              "Element": "Void",
+              "Range": "All",
+              "role": "Breaker",
+              "Over Break Cap (break DMG rate +)": "100%",
+              "Over Break per Special Attack (matching role)": "100%",
+              "Over Break per Special Attack (other roles)": "100%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "150%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Follow-up",
+                "Poppin' Candy in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Void",
+              "Range": "All",
+              "Damage": "75%",
+              "Break Gauge Depletion": "30"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_ATK_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "5%",
+              "Max Stacks": "4"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_ELEMENT_DRIVE",
+            "params": {
+              "Element": "Void",
+              "Range": "All",
+              "Turn": "2",
+              "role": "Breaker",
+              "Unique Skill ID": "30001",
+              "Level Group": "30001",
+              "Levels per Special Attack (matching role; others +1)": "3"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "CONSUME_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "4"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": [
+          {
+            "skillId": "654410",
+            "label": "Follow-up",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Void",
+                  "Range": "All",
+                  "Damage": "75%",
+                  "Break Gauge Depletion": "30"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UP_ATK_ACCUM_RATIO",
+                "params": {
+                  "Range": "All",
+                  "Turn": "2",
+                  "Amount": "5%",
+                  "Max Stacks": "4"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UNIQUE_ELEMENT_DRIVE",
+                "params": {
+                  "Element": "Void",
+                  "Range": "All",
+                  "Turn": "2",
+                  "role": "Breaker",
+                  "Unique Skill ID": "30001",
+                  "Level Group": "30001",
+                  "Levels per Special Attack (matching role; others +1)": "3"
+                },
+                "effectConditions": null
+              }
+            ]
+          },
+          {
+            "skillId": "654310",
+            "label": "Follow-up",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Void",
+                  "Range": "All",
+                  "Damage": "75%",
+                  "Break Gauge Depletion": "30"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UP_ATK_ACCUM_RATIO",
+                "params": {
+                  "Range": "All",
+                  "Turn": "2",
+                  "Amount": "5%",
+                  "Max Stacks": "4"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UNIQUE_ELEMENT_DRIVE",
+                "params": {
+                  "Element": "Void",
+                  "Range": "All",
+                  "Turn": "2",
+                  "role": "Breaker",
+                  "Unique Skill ID": "30001",
+                  "Level Group": "30001",
+                  "Levels per Special Attack (matching role; others +1)": "3"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "CONSUME_CHARGE_POINT",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "4"
+                },
+                "effectConditions": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Haste Technique",
+      "japaneseName": "ヘイストテクニカル",
+      "description": "Equipped to Breaker:\nIncreases SPD by 20% and break bonus by 25%.\nOn own battle skill use, increases break gauge depletion (5) (2 turns).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Breaker",
+      "effectTags": [
+        "Break Multiplier UP",
+        "Break Gauge Depletion+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "25%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "A Sweet Moment from Me to You!",
+      "japaneseName": "あなたの心にあまーいひととき！",
+      "description": "At battle start, grants 1 Web Cluster.\n\nOn enemy break:\nIncreases SPD by 10% (1 turn).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Magic Added",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases break gauge depletion (5), and on enemy break, increases SPD by 20% (2 turns).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Break Gauge Depletion+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nAt battle start, grants 2 Web Clusters.\n\nOn enemy in break attacked by self:\nIncreases all allies' battle skill DMG dealt by 30% (1 turn).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Magic Added",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "2"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "OpponentTeam.BrokenUnitsAttacked >= 1"
+              ]
+            ],
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "1",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Battle Skill"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn enemy break, advances all allies' action order by 20%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Haste"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "All",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

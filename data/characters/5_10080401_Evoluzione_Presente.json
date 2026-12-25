@@ -1,0 +1,1068 @@
+{
+  "key": "5_10080401_Evoluzione_Presente",
+  "id": "10080401",
+  "characterId": "1008",
+  "rarity": 5,
+  "name": "Evoluzione Presente",
+  "japaneseName": "エヴォルツィオーネ・プレゼンテ",
+  "character": "Iroha Tamaki",
+  "element": "Aqua",
+  "role": "Attacker",
+  "releaseDate": "2026-06-29",
+  "howToObtain": "Exclusive",
+  "breakGaugePvp": 150,
+  "targetingWeight": 5,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10080401_Evoluzione_Presente.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Evoluzione_Presente",
+    "oldid": "132410",
+    "lastModified": "2026年11月19日 (木) 19:39"
+  },
+  "image": {
+    "filename": "5_10080401_Evoluzione_Presente.png",
+    "localPath": "data/characters/images/5_10080401_Evoluzione_Presente.png",
+    "webpFilename": "5_10080401_Evoluzione_Presente.webp",
+    "webpPath": "data/characters/images/5_10080401_Evoluzione_Presente.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/a/a7/Evoluzione_Presente_Kioku_Artwork.png/299px-Evoluzione_Presente_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/a/a7/Evoluzione_Presente_Kioku_Artwork.png/600px-Evoluzione_Presente_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Evoluzione_Presente_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 284,
+      "atk": 134,
+      "def": 87,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 102
+    },
+    "level": {
+      "hp": 5871,
+      "atk": 2950,
+      "def": 1921,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 587,
+      "atk": 295,
+      "def": 192,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 9878,
+      "atk": 4601,
+      "def": 3469,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 102
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "All-Target Attack",
+      "name": "Evoluzione Presente",
+      "japaneseName": "エヴォルツィオーネ・プレゼンテ",
+      "description": "On special attack, increases own critical rate by 20%.\nDeals 320% aqua DMG to all enemies.\nIncreases own and Breaker allies' SPD by 10% (2 turns).\n\nWhile Magical Floatie is applied:\nGrants 30 MP to self, and increases own and Breaker allies' DMG dealt by 30% (2 turns).",
+      "breakGaugeDepletion": {
+        "raw": "25",
+        "mode": "single",
+        "values": [
+          25
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 150,
+      "effectTags": [
+        "DMG (ATK)",
+        "MP Gained",
+        "Crit Rate+",
+        "DMG Dealt+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "All",
+              "Damage": "320%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "role": "Breaker",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor",
+                "Magical Floatie in Self.UniqueState"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "30"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor",
+                "Magical Floatie in Self.UniqueState"
+              ]
+            ],
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor",
+                "Magical Floatie in Self.UniqueState"
+              ]
+            ],
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "role": "Breaker",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "All-Target Attack",
+      "name": "Frecce Marina",
+      "japaneseName": "フレッチェ・マリーナ",
+      "description": "Deals 180% aqua DMG to all enemies.\nIncreases own critical DMG by 20% (2 turns), and applies Magical Floatie (2 turns).\n\nMagical Floatie:\nIncreases own DEF by 30%, critical rate by 20%, and SPD by 10%.",
+      "breakGaugeDepletion": {
+        "raw": "12",
+        "mode": "single",
+        "values": [
+          12
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Unique Buff",
+        "Crit DMG+",
+        "DEF+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "All",
+              "Damage": "180%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_CTD_FIXED",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_BUFF",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Unique Skill ID": "23"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% aqua DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "Zone Stack Consumed",
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "CONSUME_ZONE_STACK",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Strike Chase",
+      "japaneseName": "ストライクチェイス",
+      "description": "On aqua DMG dealt to an enemy by self or ally, increases own critical DMG by 2% (Stacks 10 times), and grants 6 MP.\n* Only applies to basic attack / battle skill / special attack.\n\nOn own or Breaker allies' special attack:\nTriggers a follow-up attack.\n* Follow-up attack will trigger for each condition.\n\nFollow-Up Attack:\nDeals 60% aqua DMG to all enemies.\nIncreases own ATK by 5% (Stacks 5 times) and DMG dealt when targeting elemental weakness by 5% (Stacks 5 times).\nWhen own aqua field inactive:\nAlso activates own aqua field (Stock Gained: 3).\n\nAqua Field:\nIncreases all allies' aqua DMG dealt by 30% and aqua critical rate by 30%.\nMax Stock: 3; on user's follow-up attack, grants 1 stock and on basic attack, consumes 1 stock.",
+      "breakGaugeDepletion": {
+        "raw": "5, 5",
+        "mode": "sequence",
+        "values": [
+          5,
+          5
+        ]
+      },
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Follow-Up Attack",
+        "DMG (ATK)",
+        "MP Gained",
+        "Zone Stack Gained",
+        "Dark Field",
+        "ATK+",
+        "Crit DMG+",
+        "Crit Rate+",
+        "DMG Dealt+",
+        "SPD+",
+        "Elemental Weakness DMG+",
+        "Zone Deployed",
+        "Zone Stack"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ZONE_STACK",
+            "params": {
+              "Range": "Self",
+              "Max Stacks": "3"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.Element == Aqua",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Basic Attack"
+              ],
+              [
+                "Actor.Element == Aqua",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Battle Skill"
+              ],
+              [
+                "Actor.Element == Aqua",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "UP_CTD_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "2%",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.Element == Aqua",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Basic Attack"
+              ],
+              [
+                "Actor.Element == Aqua",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Battle Skill"
+              ],
+              [
+                "Actor.Element == Aqua",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "6"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "653010",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Not Self.IsActor",
+                "ActorSkillType == Special Attack",
+                "Actor.Role == Breaker",
+                "Actor.IsFriend"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "653110",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEF_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "Magical Floatie in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Magical Floatie in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Magical Floatie in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ELEMENT_DMG_RATE_RATIO",
+            "params": {
+              "Element": "Aqua",
+              "Range": "All",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "Self.FieldIsUp(Aqua Field)"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Element": "Aqua",
+              "Range": "All",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "Self.FieldIsUp(Aqua Field)"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "All",
+              "Damage": "60%",
+              "Break Gauge Depletion": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_ATK_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%",
+              "Max Stacks": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_WEAK_ELEMENT_DMG_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%",
+              "Max Stacks": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.FieldIsUp(Aqua Field)"
+              ]
+            ],
+            "opcode": "GAIN_ZONE_STACK",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "ActorSkillType == Follow-up",
+                "Not Self.FieldIsUp(Aqua Field)"
+              ]
+            ],
+            "opcode": "ZONE_EXPAND",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Self",
+              "Field ID": "10003"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "ActorSkillType == Follow-up",
+                "Not Self.FieldIsUp(Aqua Field)"
+              ]
+            ],
+            "opcode": "UNIQUE_ZONE",
+            "params": {
+              "Range": "Self",
+              "Field ID": "10003",
+              "Applies To": "All allies"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": [
+          {
+            "skillId": "653010",
+            "label": "Follow-up",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Aqua",
+                  "Range": "All",
+                  "Damage": "60%",
+                  "Break Gauge Depletion": "5"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UP_ATK_ACCUM_RATIO",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "5%",
+                  "Max Stacks": "5"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UP_WEAK_ELEMENT_DMG_ACCUM_RATIO",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "5%",
+                  "Max Stacks": "5"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": [
+                  [
+                    "Self.FieldIsUp(Aqua Field)"
+                  ]
+                ],
+                "opcode": "GAIN_ZONE_STACK",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "1"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": [
+                  [
+                    "ActorSkillType == Follow-up",
+                    "Not Self.FieldIsUp(Aqua Field)"
+                  ]
+                ],
+                "opcode": "ZONE_EXPAND",
+                "params": {
+                  "Element": "Aqua",
+                  "Range": "Self",
+                  "Field ID": "10003"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": [
+                  [
+                    "ActorSkillType == Follow-up",
+                    "Not Self.FieldIsUp(Aqua Field)"
+                  ]
+                ],
+                "opcode": "UNIQUE_ZONE",
+                "params": {
+                  "Range": "Self",
+                  "Field ID": "10003",
+                  "Applies To": "All allies"
+                },
+                "effectConditions": null
+              }
+            ]
+          },
+          {
+            "skillId": "653110",
+            "label": "Follow-up",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Aqua",
+                  "Range": "All",
+                  "Damage": "60%",
+                  "Break Gauge Depletion": "5"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UP_ATK_ACCUM_RATIO",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "5%",
+                  "Max Stacks": "5"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UP_WEAK_ELEMENT_DMG_ACCUM_RATIO",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "5%",
+                  "Max Stacks": "5"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": [
+                  [
+                    "Self.FieldIsUp(Aqua Field)"
+                  ]
+                ],
+                "opcode": "GAIN_ZONE_STACK",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "1"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": [
+                  [
+                    "ActorSkillType == Follow-up",
+                    "Not Self.FieldIsUp(Aqua Field)"
+                  ]
+                ],
+                "opcode": "ZONE_EXPAND",
+                "params": {
+                  "Element": "Aqua",
+                  "Range": "Self",
+                  "Field ID": "10003"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": [
+                  [
+                    "ActorSkillType == Follow-up",
+                    "Not Self.FieldIsUp(Aqua Field)"
+                  ]
+                ],
+                "opcode": "UNIQUE_ZONE",
+                "params": {
+                  "Range": "Self",
+                  "Field ID": "10003",
+                  "Applies To": "All allies"
+                },
+                "effectConditions": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Haste Edge",
+      "japaneseName": "ヘイストシャープ",
+      "description": "Equipped to Attacker:\nIncreases critical rate by 10% and SPD by 10%.\nOn battle skill use or special attack, increases DMG dealt when targeting elemental weakness by 10% (Stacks 2 times / 2 turns).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Attacker",
+      "effectTags": [
+        "Crit Rate+",
+        "SPD+",
+        "Elemental Weakness DMG+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ],
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_WEAK_ELEMENT_DMG_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "10%",
+              "Max Stacks": "2"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "That's a New Personal Best",
+      "japaneseName": "やった！ 自己新記録達成！",
+      "description": "On own follow-up attack, increases critical DMG by 10% (2 turns) and SPD by 10% (2 turns).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Crit DMG+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Follow-up"
+              ]
+            ],
+            "opcode": "UP_CTD_FIXED",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Follow-up"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn enemy break, increases MP by 10%, and increases ATK by 20% (2 turns).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Gained (%)",
+        "ATK+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases follow-up attack DMG dealt by 15%.\n\nWhile Magical Floatie is applied:\nIncreases battle skill and follow-up attack critical rate by 20%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Crit Rate+",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Follow-up"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Magical Floatie in Self.UniqueState",
+                "ActorSkillType == Follow-up"
+              ],
+              [
+                "Magical Floatie in Self.UniqueState",
+                "ActorSkillType == Battle Skill"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn maxed enemy break bonus, gain an additional turn.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Additional Turn"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakBonusBecameMaxUnitCount >= 1"
+              ]
+            ],
+            "opcode": "ADDITIONAL_TURN_UNIT_ACT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

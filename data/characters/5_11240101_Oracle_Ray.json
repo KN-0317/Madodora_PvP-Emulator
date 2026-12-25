@@ -1,0 +1,838 @@
+{
+  "key": "5_11240101_Oracle_Ray",
+  "id": "11240101",
+  "characterId": "1124",
+  "rarity": 5,
+  "name": "Oracle Ray",
+  "japaneseName": "オラクルレイ",
+  "character": "Oriko Mikuni",
+  "element": "Light",
+  "role": "Attacker",
+  "releaseDate": "2025-03-27",
+  "howToObtain": "Permanent",
+  "breakGaugePvp": 150,
+  "targetingWeight": 5,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_11240101_Oracle_Ray.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Oracle_Ray",
+    "oldid": "125501",
+    "lastModified": "2026年12月25日 (金) 04:22"
+  },
+  "image": {
+    "filename": "5_11240101_Oracle_Ray.png",
+    "localPath": "data/characters/images/5_11240101_Oracle_Ray.png",
+    "webpFilename": "5_11240101_Oracle_Ray.webp",
+    "webpPath": "data/characters/images/5_11240101_Oracle_Ray.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/e/e4/Oracle_Ray_Kioku_Artwork.png/299px-Oracle_Ray_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/e/e4/Oracle_Ray_Kioku_Artwork.png/600px-Oracle_Ray_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Oracle_Ray_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 256,
+      "atk": 135,
+      "def": 86,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 96
+    },
+    "level": {
+      "hp": 5282,
+      "atk": 2972,
+      "def": 1888,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 528,
+      "atk": 297,
+      "def": 188,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 9230,
+      "atk": 4625,
+      "def": 3432,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 96
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "All-Target Attack",
+      "name": "Oracle Ray",
+      "japaneseName": "オラクルレイ",
+      "description": "Deals 320% light DMG to all enemies, and when fewer than 5 enemies are present, deals 10% of special attack DMG as light DMG (count increases with fewer enemies; max 4 times).",
+      "breakGaugeDepletion": {
+        "raw": "25, 1, 1, 1, 1",
+        "mode": "sequence",
+        "values": [
+          25,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 100,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "All",
+              "Damage": "320%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "OpponentTeam.AliveUnitCount < 5"
+              ]
+            ],
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "All",
+              "Damage": "32%",
+              "Break Gauge Depletion": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "OpponentTeam.AliveUnitCount < 4"
+              ]
+            ],
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "All",
+              "Damage": "32%",
+              "Break Gauge Depletion": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "OpponentTeam.AliveUnitCount < 3"
+              ]
+            ],
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "All",
+              "Damage": "32%",
+              "Break Gauge Depletion": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "OpponentTeam.AliveUnitCount < 2"
+              ]
+            ],
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "All",
+              "Damage": "32%",
+              "Break Gauge Depletion": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "All-Target Attack",
+      "name": "Judgement Ray",
+      "japaneseName": "ジャッジメントレイ",
+      "description": "Deals 135% light DMG to all enemies, and when fewer than 5 enemies are present, deals 10% of battle skill as light DMG (count increases with fewer enemies; max 4 times).\nWith 2 or more enemies present, grants 5 MP to self, plus an additional 5 MP for each enemy above 2.",
+      "breakGaugeDepletion": {
+        "raw": "12, 1, 1, 1, 1",
+        "mode": "sequence",
+        "values": [
+          12,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "MP Gained"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "All",
+              "Damage": "135%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "OpponentTeam.AliveUnitCount >= 2",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "OpponentTeam.AliveUnitCount >= 3",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "OpponentTeam.AliveUnitCount >= 4",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "OpponentTeam.AliveUnitCount >= 5",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "OpponentTeam.AliveUnitCount < 5"
+              ]
+            ],
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "All",
+              "Damage": "13.5%",
+              "Break Gauge Depletion": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "OpponentTeam.AliveUnitCount < 4"
+              ]
+            ],
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "All",
+              "Damage": "13.5%",
+              "Break Gauge Depletion": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "OpponentTeam.AliveUnitCount < 3"
+              ]
+            ],
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "All",
+              "Damage": "13.5%",
+              "Break Gauge Depletion": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "OpponentTeam.AliveUnitCount < 2"
+              ]
+            ],
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "All",
+              "Damage": "13.5%",
+              "Break Gauge Depletion": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% light DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Blast",
+      "japaneseName": "ブラスト",
+      "description": "When at least 2 enemies are present, increases DMG dealt by 15%, plus an additional 15% for each enemy above 2.\nAlso increases DMG dealt to enemies with a break bonus of 200% or higher by 30%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "EachTarget.BreakBonus >= 200%"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount >= 2",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount >= 3",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount >= 4",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount >= 5",
+                "Self.IsActor"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Blast Enchantment",
+      "japaneseName": "ブラストエンチャント",
+      "description": "Equipped to Attacker:\nIncreases DMG dealt when targeting elemental weakness by 25%.\nWith 2 or more enemies present, increases DMG dealt by 5%, plus an additional 5% for each enemy above 2.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Attacker",
+      "effectTags": [
+        "DMG Dealt+",
+        "Elemental Weakness DMG+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_WEAK_ELEMENT_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "25%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount >= 2",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount >= 3",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount >= 4",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount >= 5",
+                "Self.IsActor"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "I Did It to Protect My World",
+      "japaneseName": "わたしの世界を守るためよ",
+      "description": "Increases DMG dealt by 3% (Effect scales based on how many enemies there are; max 15%).\nOn special attack, increases ATK by 3% (Stacks 5 times).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "ATK+",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "3%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount == 1"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "6%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount == 2"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "9%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount == 3"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "12%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount == 4"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AliveUnitCount == 5"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_ATK_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "3%",
+              "Max Stacks": "5"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn enemy break, increases MP by 10%, and increases ATK by 20% (2 turns).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Gained (%)",
+        "ATK+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases MP recovery rate by 10% and special attack DMG dealt by 50%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Recovery Rate UP",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "50%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_EP_RECOVER_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn maxed enemy break bonus, gain an additional turn.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Additional Turn"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakBonusBecameMaxUnitCount >= 1"
+              ]
+            ],
+            "opcode": "ADDITIONAL_TURN_UNIT_ACT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

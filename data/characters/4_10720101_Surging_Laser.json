@@ -1,0 +1,501 @@
+{
+  "key": "4_10720101_Surging_Laser",
+  "id": "10720101",
+  "characterId": "1072",
+  "rarity": 4,
+  "name": "Surging Laser",
+  "japaneseName": "ディスクリート・レーザー",
+  "character": "Kokoro Awane",
+  "element": "Light",
+  "role": "Defender",
+  "releaseDate": "2025-03-27",
+  "howToObtain": "Permanent",
+  "breakGaugePvp": 162,
+  "targetingWeight": 15,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/4_10720101_Surging_Laser.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Surging_Laser",
+    "oldid": "131157",
+    "lastModified": "2026年11月15日 (日) 12:27"
+  },
+  "image": {
+    "filename": "4_10720101_Surging_Laser.png",
+    "localPath": "data/characters/images/4_10720101_Surging_Laser.png",
+    "webpFilename": "4_10720101_Surging_Laser.webp",
+    "webpPath": "data/characters/images/4_10720101_Surging_Laser.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/0/0e/Surging_Laser_Kioku_Artwork.png/299px-Surging_Laser_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/0/0e/Surging_Laser_Kioku_Artwork.png/600px-Surging_Laser_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Surging_Laser_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 277,
+      "atk": 63,
+      "def": 120,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 85
+    },
+    "level": {
+      "hp": 5720,
+      "atk": 1380,
+      "def": 2647,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 572,
+      "atk": 138,
+      "def": 264,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 2840,
+      "atk": 1104,
+      "def": 1104,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 9402,
+      "atk": 2742,
+      "def": 4135,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 85
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "DMG Taken DOWN",
+      "name": "Surging Laser",
+      "japaneseName": "ディスクリート・レーザー",
+      "description": "Deals 270% light DMG to a single enemy and 200% light DMG to enemies in proximity.\nDecreases all allies' DMG taken by 20% (2 turns).",
+      "breakGaugeDepletion": {
+        "raw": "30/20",
+        "mode": "proximity",
+        "values": [
+          30,
+          20
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 120,
+      "effectTags": [
+        "DMG (ATK)",
+        "DMG Taken-"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "Proximity",
+              "Damage": "270%",
+              "Proximity Damage": "200%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "Barrier",
+      "name": "Shielding Stake",
+      "japaneseName": "シールディングステーク",
+      "description": "Deals 200% light DMG to a single enemy.\nApplies barrier (47% of user's DEF +405) to all allies (3 turns).",
+      "breakGaugeDepletion": {
+        "raw": "20",
+        "mode": "single",
+        "values": [
+          20
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "Barrier",
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "Target",
+              "Damage": "200%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "BARRIER",
+            "params": {
+              "Range": "All",
+              "Turn": "3",
+              "Amount": "47%",
+              "Base": "405"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% light DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Haste Accele",
+      "japaneseName": "ヘイストアクセル",
+      "description": "At battle start, increases SPD by 100% (1 turn), Increases chance of being targeted (30), and when barrier takes DMG, grants 5 MP.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "MP Gained",
+        "Target Priority+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_HATE",
+            "params": {
+              "Range": "Self",
+              "Amount": "30"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsBarrierAttacked"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "100%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Guard",
+      "japaneseName": "ガード",
+      "description": "Equipped to Defender:\nIncreases DEF by 10%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Defender",
+      "effectTags": [
+        "DEF+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEF_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "I Won't Ignore My Heart Anymore",
+      "japaneseName": "もう自分の心を無視しない",
+      "description": "Increases DEF by 10%.\nIf under 40% HP, decreases DMG taken by 20%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG Taken-",
+        "DEF+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEF_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% < 40%"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases DEF by 20%, and on taking at least 1 DMG from an enemy attack, increases MP by 5.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Gained",
+        "DEF+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEF_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.DMGTaken >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nAt battle start, applies shield (50% / 2 times).\nOn taking at least 1 DMG from an enemy attack, advances action order by 5%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Haste",
+        "Shield Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "SHIELD",
+            "params": {
+              "Range": "Self",
+              "RemainCount": "2",
+              "Amount": "50%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.DMGTaken >= 1"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nIf under 50% HP, restores 10% of HP at turn start.\nIf under 50% HP, decreases DMG taken by 30%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "DMG Taken-",
+        "HP Restoration"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% < 50%"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "TURN_START"
+            ],
+            "condition": [
+              [
+                "Self.HP% < 50%",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "RECOVERY_HP",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

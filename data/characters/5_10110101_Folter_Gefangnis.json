@@ -1,0 +1,524 @@
+{
+  "key": "5_10110101_Folter_Gefangnis",
+  "id": "10110101",
+  "characterId": "1011",
+  "rarity": 5,
+  "name": "Folter Gefängnis",
+  "japaneseName": "フォルターゲフェングニス",
+  "character": "Sana Futaba",
+  "element": "Forest",
+  "role": "Defender",
+  "releaseDate": "2025-03-27",
+  "howToObtain": "Permanent",
+  "breakGaugePvp": 195,
+  "targetingWeight": 15,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10110101_Folter_Gefangnis.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Folter_Gef%C3%A4ngnis",
+    "oldid": "125457",
+    "lastModified": "2026年10月2日 (金) 10:22"
+  },
+  "image": {
+    "filename": "5_10110101_Folter_Gefangnis.png",
+    "localPath": "data/characters/images/5_10110101_Folter_Gefangnis.png",
+    "webpFilename": "5_10110101_Folter_Gefangnis.webp",
+    "webpPath": "data/characters/images/5_10110101_Folter_Gefangnis.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/1/1e/Folter_Gef%C3%A4ngnis_Kioku_Artwork.png/299px-Folter_Gef%C3%A4ngnis_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/1/1e/Folter_Gef%C3%A4ngnis_Kioku_Artwork.png/600px-Folter_Gef%C3%A4ngnis_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Folter_Gefängnis_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 307,
+      "atk": 68,
+      "def": 135,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 83
+    },
+    "level": {
+      "hp": 6349,
+      "atk": 1500,
+      "def": 2977,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 634,
+      "atk": 150,
+      "def": 297,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 10403,
+      "atk": 3006,
+      "def": 4630,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 83
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "DMG Taken DOWN",
+      "name": "Folter Gefängnis",
+      "japaneseName": "フォルターゲフェングニス",
+      "description": "Deals 300% forest DMG to a single enemy.\nDecreases all allies' DMG taken by 30% (2 turns).\nRestores 20% of own HP.",
+      "breakGaugeDepletion": {
+        "raw": "35",
+        "mode": "single",
+        "values": [
+          35
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 75,
+      "effectTags": [
+        "DMG (ATK)",
+        "DMG Taken-",
+        "HP Restoration"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "Target",
+              "Damage": "300%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "RECOVERY_HP",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "Barrier",
+      "name": "Morning Star",
+      "japaneseName": "モルゲンステルン",
+      "description": "Deals 225% forest DMG to a single enemy.\nApplies barrier (84% of user's DEF +527) to all allies (2 turns).",
+      "breakGaugeDepletion": {
+        "raw": "20",
+        "mode": "single",
+        "values": [
+          20
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "Barrier",
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "Target",
+              "Damage": "225%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "BARRIER",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "84%",
+              "Base": "527"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% forest DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Guard Edge",
+      "japaneseName": "ガードシャープ",
+      "description": "At battle start, increases SPD by 50 (1 turn).\nIncreases critical rate of all allies with a barrier by 15%.\nOn critical hit, increases all allies' DEF by 3% (Stacks 10 times).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Crit Rate+",
+        "DEF+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "All",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "BARRIER in Self.AbilityEffect"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_FIXED",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "50"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_DEF_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "3%",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Defense Provocation",
+      "japaneseName": "ディフェンドプロヴォーク",
+      "description": "Equipped to Defender:\nIncreases chance of being targeted (5).\nDecreases DMG taken by 10%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Defender",
+      "effectTags": [
+        "DMG Taken-",
+        "Target Priority+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_HATE",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "I'll Protect My New Home",
+      "japaneseName": "私の新しい家を守るために",
+      "description": "Applies the effect \"If own HP 80% or higher, increases DEF by 10%\" to all allies.\nAt battle start, advances action order by 30%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Haste",
+        "DEF+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEF_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 80%"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn taking at least 1 DMG from an enemy attack, grants 5 MP. At battle start, applies shield to self (20% / 2 times).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Gained",
+        "Shield Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.DMGTaken >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "SHIELD",
+            "params": {
+              "Range": "Self",
+              "RemainCount": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases chance of being targeted (15).\nIncreases critical DMG of all allies with a barrier by 20%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Crit DMG+",
+        "Target Priority+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_HATE",
+            "params": {
+              "Range": "Self",
+              "Amount": "15"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTD_FIXED",
+            "params": {
+              "Range": "All",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "BARRIER in Self.AbilityEffect"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn taking at least 1 DMG from an enemy attack, grants 5 MP.\nIncreases all allies' DEF by 20%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Gained",
+        "DEF+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.DMGTaken >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEF_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

@@ -1,0 +1,819 @@
+{
+  "key": "5_11070201_Carnival_Cuddleboom",
+  "id": "11070201",
+  "characterId": "1107",
+  "rarity": 5,
+  "name": "Carnival Cuddleboom",
+  "japaneseName": "デンジャラスグロかわカーニバル",
+  "character": "Ashley Taylor",
+  "element": "Void",
+  "role": "Buffer",
+  "releaseDate": "2026-09-10",
+  "howToObtain": "Exclusive",
+  "breakGaugePvp": 165,
+  "targetingWeight": 10,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_11070201_Carnival_Cuddleboom.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Carnival_Cuddleboom",
+    "oldid": "132434",
+    "lastModified": "2026年12月24日 (木) 21:50"
+  },
+  "image": {
+    "filename": "5_11070201_Carnival_Cuddleboom.png",
+    "localPath": "data/characters/images/5_11070201_Carnival_Cuddleboom.png",
+    "webpFilename": "5_11070201_Carnival_Cuddleboom.webp",
+    "webpPath": "data/characters/images/5_11070201_Carnival_Cuddleboom.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/b/b5/Carnival_Cuddleboom_Kioku_Artwork.png/299px-Carnival_Cuddleboom_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/b/b5/Carnival_Cuddleboom_Kioku_Artwork.png/600px-Carnival_Cuddleboom_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Carnival_Cuddleboom_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 333,
+      "atk": 95,
+      "def": 111,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 122
+    },
+    "level": {
+      "hp": 6888,
+      "atk": 2079,
+      "def": 2431,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 688,
+      "atk": 207,
+      "def": 243,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 10996,
+      "atk": 3642,
+      "def": 4030,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 122
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "All-Target Attack",
+      "name": "Carnival Cuddleboom",
+      "japaneseName": "デンジャラスグロかわカーニバル",
+      "description": "Deals 300% void DMG to all enemies.\nIncreases all allies' DMG dealt when targeting elemental weakness by 25% (2 turns).\nWhen applied to a void ally, increases DMG dealt when targeting elemental weakness by a further 15% (2 turns).\nIncreases own charge by 10%.\n\nWhen charge is 100%:\nIncreases all allies' critical DMG by 40% (2 turns).\nWhen applied to a void ally, increases critical DMG by a further 30% (2 turns).\nDecreases own charge by 50%.",
+      "breakGaugeDepletion": {
+        "raw": "25",
+        "mode": "single",
+        "values": [
+          25
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 75,
+      "effectTags": [
+        "Magic Consumed",
+        "DMG (ATK)",
+        "Magic Added",
+        "Crit DMG+",
+        "Elemental Weakness DMG+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Void",
+              "Range": "All",
+              "Damage": "300%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_WEAK_ELEMENT_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "25%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_WEAK_ELEMENT_DMG_RATIO",
+            "params": {
+              "Element": "Void",
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "100"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 1000"
+              ]
+            ],
+            "opcode": "UP_CTD_FIXED",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "40%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 1000"
+              ]
+            ],
+            "opcode": "UP_CTD_FIXED",
+            "params": {
+              "Element": "Void",
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 1000"
+              ]
+            ],
+            "opcode": "CONSUME_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "500"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "Plushie Cheer",
+      "name": "Peppy Bubbly Beam",
+      "japaneseName": "ポップンチアフルスマイル",
+      "description": "Increases all allies' critical rate by 30% (2 turns) and ATK by 30% (2 turns).\nApplies Plushie Cheer to all void allies (2 turns).\nIncreases own charge by 10%.\n\nPlushie Cheer:\nIncreases critical rate by 10% and DMG dealt when targeting elemental weakness by 10%.\nOn critical hit by target, grants 5 MP.\n* Only applies to basic attack / battle skill / special attack.",
+      "breakGaugeDepletion": null,
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "Magic Added",
+        "MP Gained",
+        "Unique Buff",
+        "ATK+",
+        "Crit Rate+",
+        "Elemental Weakness DMG+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "EachTarget.Element == Void"
+              ]
+            ],
+            "opcode": "UNIQUE_BUFF",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Unique Skill ID": "31"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "100"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% void DMG to a single enemy.\nIncreases own charge by 5%.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Magic Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Void",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "50"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Haste",
+      "japaneseName": "ヘイスト",
+      "description": "At battle start, sets charge to 0% (Max 100%), and increases all allies' SPD by 10%.\n\nOn critical hit by allies other than self, increases own charge by 10%.\nOn void DMG dealt by that attack, increases own charge by a further 5%.\n* Only applies to basic attack / battle skill / special attack.\n\nWhen own charge is 10% or higher:\nIncreases own SPD by 3% (Effect increases each time charge increases by 10%; max 15%).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Generate Magic",
+        "Magic Added",
+        "Crit Rate+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "CHARGE",
+            "params": {
+              "Range": "Self",
+              "Max Stacks": "1000"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.IsFriend",
+                "Not Self.IsActor",
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "ActorSkillType == Basic Attack"
+              ],
+              [
+                "Actor.IsFriend",
+                "Not Self.IsActor",
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "ActorSkillType == Battle Skill"
+              ],
+              [
+                "Actor.IsFriend",
+                "Not Self.IsActor",
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "100"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.IsFriend",
+                "Not Self.IsActor",
+                "Actor.Element == Void",
+                "ActorSkillType == Basic Attack",
+                "OpponentTeam.TotalDamage >= 1"
+              ],
+              [
+                "Actor.IsFriend",
+                "Not Self.IsActor",
+                "Actor.Element == Void",
+                "ActorSkillType == Battle Skill",
+                "OpponentTeam.TotalDamage >= 1"
+              ],
+              [
+                "Actor.IsFriend",
+                "Not Self.IsActor",
+                "Actor.Element == Void",
+                "ActorSkillType == Special Attack",
+                "OpponentTeam.TotalDamage >= 1"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "50"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "All",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Plushie Cheer in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_WEAK_ELEMENT_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Plushie Cheer in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Plushie Cheer in Actor.UniqueState",
+                "Actor.IsFriend",
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "ActorSkillType == Basic Attack",
+                "EachTarget.IsActor"
+              ],
+              [
+                "Plushie Cheer in Actor.UniqueState",
+                "Actor.IsFriend",
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "ActorSkillType == Battle Skill",
+                "EachTarget.IsActor"
+              ],
+              [
+                "Plushie Cheer in Actor.UniqueState",
+                "Actor.IsFriend",
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "ActorSkillType == Special Attack",
+                "EachTarget.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "All",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "3%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 100",
+                "Self.Magic < 200"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "6%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 200",
+                "Self.Magic < 300"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "9%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 300",
+                "Self.Magic < 400"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "12%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 400",
+                "Self.Magic < 500"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 500"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Edge Enchantment",
+      "japaneseName": "シャープエンチャント",
+      "description": "Equipped to Buffer:\nIncreases all allies' critical rate by 5%.\nOn own special attack, increases all allies' DMG dealt when targeting elemental weakness by 15% (2 turns).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Buffer",
+      "effectTags": [
+        "Crit Rate+",
+        "Elemental Weakness DMG+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "All",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "UP_WEAK_ELEMENT_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "Kawaii Will Give Me Strength",
+      "japaneseName": "KAWAIIは私に力をくれマス！",
+      "description": "At battle start, increases own charge by 50%.\nDecreases DMG taken by 10% for all allies with Plushie Cheer applied.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG Taken-",
+        "Magic Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "500"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Plushie Cheer in Self.UniqueState"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nAdds 1 turn to the duration of buff effects applied.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Buff Turn Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ADD_BUFF_TURN",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nWhen charge at 100%:\nIncreases SPD by 10%.\n\nOn maxed enemy break bonus:\nIncreases MP by 25% and charge by 50%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Magic Added",
+        "MP Gained (%)",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 1000"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakBonusBecameMaxUnitCount >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "25%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakBonusBecameMaxUnitCount >= 1"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "500"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases buff effects applied by 50% (* excluding MP recovery and action order advance effects), and on special attack, grants 1 SP.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "SP Obtained",
+        "Buff Effect+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_SP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BUFF_EFFECT_VALUE",
+            "params": {
+              "Range": "Self",
+              "Amount": "50%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

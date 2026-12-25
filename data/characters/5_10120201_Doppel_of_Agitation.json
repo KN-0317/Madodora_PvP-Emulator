@@ -1,0 +1,1218 @@
+{
+  "key": "5_10120201_Doppel_of_Agitation",
+  "id": "10120201",
+  "characterId": "1012",
+  "rarity": 5,
+  "name": "Doppel of Agitation",
+  "japaneseName": "攪拌のドッペル",
+  "character": "Felicia Mitsuki",
+  "element": "Dark",
+  "role": "Breaker",
+  "releaseDate": "2026-10-30",
+  "howToObtain": "Permanent",
+  "breakGaugePvp": 150,
+  "targetingWeight": 5,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10120201_Doppel_of_Agitation.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Doppel_of_Agitation",
+    "oldid": "132407",
+    "lastModified": "2026年12月24日 (木) 21:49"
+  },
+  "image": {
+    "filename": "5_10120201_Doppel_of_Agitation.png",
+    "localPath": "data/characters/images/5_10120201_Doppel_of_Agitation.png",
+    "webpFilename": "5_10120201_Doppel_of_Agitation.webp",
+    "webpPath": "data/characters/images/5_10120201_Doppel_of_Agitation.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/4/4d/Doppel_of_Agitation_Kioku_Artwork.png/299px-Doppel_of_Agitation_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/4/4d/Doppel_of_Agitation_Kioku_Artwork.png/600px-Doppel_of_Agitation_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Doppel_of_Agitation_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 321,
+      "atk": 92,
+      "def": 107,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 80
+    },
+    "level": {
+      "hp": 6634,
+      "atk": 2026,
+      "def": 2350,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 663,
+      "atk": 202,
+      "def": 235,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 10717,
+      "atk": 3584,
+      "def": 3941,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 80
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "Single-Target Attack",
+      "name": "Doppel of Agitation",
+      "japaneseName": "攪拌のドッペル",
+      "description": "Deals 360% dark DMG to a single enemy, and decreases target's DEF by 15% (2 turns).\nDecreases own DMG taken by 10% (1 turn), and applies 1 Murk of Obsession (Max 10 stacks).\nTriggers a follow-up attack (Does not consume Magic).",
+      "breakGaugeDepletion": {
+        "raw": "150",
+        "mode": "single",
+        "values": [
+          150
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 120,
+      "effectTags": [
+        "DMG (ATK)",
+        "DEF-",
+        "DMG Taken-",
+        "Unique Buff (Stacks)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "Target",
+              "Damage": "360%",
+              "Break Gauge Depletion": "150"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DWN_DEF_RATIO",
+            "params": {
+              "Range": "Target",
+              "Turn": "2",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_BUFF_ACCUM",
+            "params": {
+              "Range": "Self",
+              "Unique Skill ID": "37",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "Single-Target Attack",
+      "name": "Diving Crash",
+      "japaneseName": "ダイビングクラッシュ",
+      "description": "Deals 195% dark DMG to a single enemy.\nDecreases own DMG taken by 10% (1 turn).",
+      "breakGaugeDepletion": {
+        "raw": "63",
+        "mode": "single",
+        "values": [
+          63
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "DMG Taken-"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "Target",
+              "Damage": "195%",
+              "Break Gauge Depletion": "63"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% dark DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "24",
+        "mode": "single",
+        "values": [
+          24
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "Target",
+              "Damage": "100%",
+              "Break Gauge Depletion": "24"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Accele Chase",
+      "japaneseName": "アクセルチェイス",
+      "description": "0/4 own Magic at battle start.\n\nOn DMG dealt to an enemy by allies other than self using battle skill, grants 2 Magic.\nOn DMG dealt to an enemy by allies other than self using basic attack, grants 1 Magic.\nWhen own Magic reaches 4, triggers a follow-up attack, and consumes 4 Magic.\n\nFollow-Up Attack:\nDeals 60% dark DMG to a single enemy.\nApplies 1 Murk of Obsession to self (Max 10 stacks), and grants 5 MP.\n\nMurk of Obsession:\nIncreases break effect by 60%.\nIncreases follow-up attack and special attack break gauge depletion (Effect increases with each additional stack; 4 per stack; max 40), and increases break bonus by 15% (Effect increases with each additional stack / Max 150%).",
+      "breakGaugeDepletion": {
+        "raw": "50, 50",
+        "mode": "sequence",
+        "values": [
+          50,
+          50
+        ]
+      },
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Follow-Up Attack",
+        "Generate Magic",
+        "Magic Consumed",
+        "DMG (ATK)",
+        "Magic Added",
+        "MP Gained",
+        "Unique Buff (Stacks)",
+        "Break Multiplier UP",
+        "Break Effect+",
+        "Break Gauge Depletion+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "CHARGE",
+            "params": {
+              "Range": "Self",
+              "Max Stacks": "4"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.TotalDamage >= 1",
+                "Not Self.IsActor",
+                "Actor.IsFriend",
+                "ActorSkillType == Battle Skill"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "2"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.TotalDamage >= 1",
+                "Not Self.IsActor",
+                "Actor.IsFriend",
+                "ActorSkillType == Basic Attack"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "654010",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "AFTER_PROCESS"
+            ],
+            "condition": [
+              [
+                "Self.Magic == 4"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "654110",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_EFFECT",
+            "params": {
+              "Range": "Self",
+              "Amount": "60%"
+            },
+            "effectConditions": [
+              [
+                "Murk of Obsession in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "4"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 1",
+                "ActorSkillType == Follow-up",
+                "Self.IsActor"
+              ],
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 1",
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "8"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 2",
+                "ActorSkillType == Follow-up",
+                "Self.IsActor"
+              ],
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 2",
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "12"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 3",
+                "ActorSkillType == Follow-up",
+                "Self.IsActor"
+              ],
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 3",
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "16"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 4",
+                "ActorSkillType == Follow-up",
+                "Self.IsActor"
+              ],
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 4",
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "20"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 5",
+                "ActorSkillType == Follow-up",
+                "Self.IsActor"
+              ],
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 5",
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "24"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 6",
+                "ActorSkillType == Follow-up",
+                "Self.IsActor"
+              ],
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 6",
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "28"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 7",
+                "ActorSkillType == Follow-up",
+                "Self.IsActor"
+              ],
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 7",
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "32"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 8",
+                "ActorSkillType == Follow-up",
+                "Self.IsActor"
+              ],
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 8",
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "36"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 9",
+                "ActorSkillType == Follow-up",
+                "Self.IsActor"
+              ],
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 9",
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "40"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 10",
+                "ActorSkillType == Follow-up",
+                "Self.IsActor"
+              ],
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 10",
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 1",
+                "ActorSkillType == Follow-up",
+                "Self.IsActor"
+              ],
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 1",
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 2",
+                "ActorSkillType == Follow-up",
+                "Self.IsActor"
+              ],
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 2",
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "45%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 3",
+                "ActorSkillType == Follow-up",
+                "Self.IsActor"
+              ],
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 3",
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "60%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 4",
+                "ActorSkillType == Follow-up",
+                "Self.IsActor"
+              ],
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 4",
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "75%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 5",
+                "ActorSkillType == Follow-up",
+                "Self.IsActor"
+              ],
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 5",
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "90%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 6",
+                "ActorSkillType == Follow-up",
+                "Self.IsActor"
+              ],
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 6",
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "105%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 7",
+                "ActorSkillType == Follow-up",
+                "Self.IsActor"
+              ],
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 7",
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "120%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 8",
+                "ActorSkillType == Follow-up",
+                "Self.IsActor"
+              ],
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 8",
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "135%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 9",
+                "ActorSkillType == Follow-up",
+                "Self.IsActor"
+              ],
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 9",
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "150%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 10",
+                "ActorSkillType == Follow-up",
+                "Self.IsActor"
+              ],
+              [
+                "Self.UniqueStateStacks(Murk of Obsession) == 10",
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "Target",
+              "Damage": "60%",
+              "Break Gauge Depletion": "50"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_BUFF_ACCUM",
+            "params": {
+              "Range": "Self",
+              "Unique Skill ID": "37",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "CONSUME_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "4"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": [
+          {
+            "skillId": "654010",
+            "label": "Follow-up",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Dark",
+                  "Range": "Target",
+                  "Damage": "60%",
+                  "Break Gauge Depletion": "50"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UNIQUE_BUFF_ACCUM",
+                "params": {
+                  "Range": "Self",
+                  "Unique Skill ID": "37",
+                  "Max Stacks": "10"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "GAIN_EP_FIXED",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "5"
+                },
+                "effectConditions": null
+              }
+            ]
+          },
+          {
+            "skillId": "654110",
+            "label": "Follow-up",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Dark",
+                  "Range": "Target",
+                  "Damage": "60%",
+                  "Break Gauge Depletion": "50"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UNIQUE_BUFF_ACCUM",
+                "params": {
+                  "Range": "Self",
+                  "Unique Skill ID": "37",
+                  "Max Stacks": "10"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "GAIN_EP_FIXED",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "5"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "CONSUME_CHARGE_POINT",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "4"
+                },
+                "effectConditions": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Haste Technique",
+      "japaneseName": "ヘイストテクニカル",
+      "description": "Equipped to Breaker:\nIncreases break gauge depletion (2), and increases break bonus by 20%.\nOn own special attack, increases own SPD by 20% (2 turns).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Breaker",
+      "effectTags": [
+        "Break Multiplier UP",
+        "Break Gauge Depletion+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "2"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "Power is Power! Now I Can Protect Everyone!",
+      "japaneseName": "力は力！ これでみんなを守れるな！",
+      "description": "Increases follow-up attack break gauge depletion (10).\nOn enemy break, increases all enemies' DMG taken by 5% (2 turns).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Break Gauge Depletion+",
+        "DMG Taken+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "10"
+            },
+            "effectConditions": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Follow-up"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases break gauge depletion (5), and on enemy break, increases SPD by 20% (2 turns).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Break Gauge Depletion+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn own follow-up attack, grants 5 MP.\n\nWhile Murk of Obsession is applied:\nAt own turn start, applies 1 Murk of Obsession (Max 10 stacks).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Gained",
+        "Unique Buff (Stacks)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Follow-up"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "TURN_START"
+            ],
+            "condition": [
+              [
+                "Murk of Obsession in Self.UniqueState",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UNIQUE_BUFF_ACCUM",
+            "params": {
+              "Range": "Self",
+              "Unique Skill ID": "37",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn enemy break, advances all allies' action order by 20%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Haste"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "All",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

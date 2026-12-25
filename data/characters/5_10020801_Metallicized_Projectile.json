@@ -1,0 +1,1137 @@
+{
+  "key": "5_10020801_Metallicized_Projectile",
+  "id": "10020801",
+  "characterId": "1002",
+  "rarity": 5,
+  "name": "Metallicized Projectile",
+  "japaneseName": "金属体への変換と投擲",
+  "character": "Homura Akemi",
+  "element": "Flame",
+  "role": "Attacker",
+  "releaseDate": "2026-09-27",
+  "howToObtain": "Exclusive",
+  "breakGaugePvp": 150,
+  "targetingWeight": 5,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10020801_Metallicized_Projectile.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Metallicized_Projectile",
+    "oldid": "132445",
+    "lastModified": "2026年12月25日 (金) 04:17"
+  },
+  "image": {
+    "filename": "5_10020801_Metallicized_Projectile.png",
+    "localPath": "data/characters/images/5_10020801_Metallicized_Projectile.png",
+    "webpFilename": "5_10020801_Metallicized_Projectile.webp",
+    "webpPath": "data/characters/images/5_10020801_Metallicized_Projectile.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/d/d8/Metallicized_Projectile_Kioku_Artwork.png/299px-Metallicized_Projectile_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/d/d8/Metallicized_Projectile_Kioku_Artwork.png/600px-Metallicized_Projectile_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Metallicized_Projectile_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 282,
+      "atk": 137,
+      "def": 85,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 105
+    },
+    "level": {
+      "hp": 5822,
+      "atk": 3016,
+      "def": 1872,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 582,
+      "atk": 301,
+      "def": 187,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 9824,
+      "atk": 4673,
+      "def": 3415,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 105
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "All-Target Attack",
+      "name": "Metallicized Projectile",
+      "japaneseName": "金属体への変換と投擲",
+      "description": "15 BP required:\nDeals 270% flame DMG to all enemies, and deals additional DMG 5 times (Each time a random enemy is targeted, dealing 10% flame DMG).\nApplies Ember Feather to self, and increases Metal Monsoon DMG dealt by 50% (2 turns).\n\nEmber Feather:\nIncreases SPD by 10%.\nWhen attacked by an enemy, grants 1 BP to self.\n\nWhile Ember Feather is applied:\nOn special attack, also increases own critical DMG by 20%.\nGrants extra action to self, and grants 5 BP.\nRemoves Ember Feather.",
+      "breakGaugeDepletion": {
+        "raw": "25, 1 * 5",
+        "mode": "sequence",
+        "values": [
+          25,
+          {
+            "perHit": 1,
+            "hits": 5
+          }
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 0,
+      "effectTags": [
+        "DMG (ATK)",
+        "Random Attack",
+        "BP Obtained",
+        "Unique Buff Stack Removed",
+        "Extra Action",
+        "Unique Buff",
+        "Crit DMG+",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Damage": "270%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_RANDOM",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Damage": "10%",
+              "Hits": "5",
+              "Break Gauge Depletion": "1",
+              "Break Bonus Growth": "0.1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "50%"
+            },
+            "effectConditions": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Ether Blow"
+              ]
+            ]
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Ember Feather not in Self.UniqueState",
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "UNIQUE_BUFF",
+            "params": {
+              "Range": "Self",
+              "Unique Skill ID": "30"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Ember Feather in Self.UniqueState"
+              ]
+            ],
+            "opcode": "RE_ACTION_TURN_UNIT_ACT",
+            "params": {
+              "Range": "Self",
+              "Actions": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Ember Feather in Self.UniqueState"
+              ]
+            ],
+            "opcode": "GAIN_BP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Ember Feather in Self.UniqueState"
+              ]
+            ],
+            "opcode": "RESET_UNIQUE_BUFF",
+            "params": {
+              "Range": "Self",
+              "Unique Skill ID": "30"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "All-Target Attack",
+      "name": "Doll Skewer",
+      "japaneseName": "人形たちによる刺突",
+      "description": "Deals 180% flame DMG to all enemies.\nIncreases own DMG dealt when targeting elemental weakness by 30% (3 turns).\nActivates flame field (Stock Gained: 3).\n\nWhile own flame field active:\nDeals 210% flame DMG to all enemies.\nIncreases own DMG dealt when targeting elemental weakness by 30% (3 turns), and grants 1 BP.\nIncreases targets' flame DMG taken by 10% (3 turns).\nAdds 2 to flame field stock.\n\nFlame Field:\nIncreases all allies' flame DMG dealt by 30% and flame critical rate by 30%.\nMax Stock: 3; on user's basic attack, consumes 1 stock.",
+      "breakGaugeDepletion": {
+        "raw": "12",
+        "mode": "single",
+        "values": [
+          12
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Dark Field",
+        "Crit Rate+",
+        "Elemental Weakness DMG+",
+        "Zone Deployed"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Damage": "180%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_WEAK_ELEMENT_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "3",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "ZONE_EXPAND",
+            "params": {
+              "Range": "Self",
+              "Field ID": "10004"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_ZONE",
+            "params": {
+              "Range": "Self",
+              "Field ID": "10004",
+              "Applies To": "All allies"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% flame DMG to a single enemy.\n\nWhile own flame field active:\nAlso decreases own DMG taken by 10% (1 turn).",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "Zone Stack Consumed",
+        "DMG (ATK)",
+        "DMG Taken-"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "CONSUME_ZONE_STACK",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.FieldIsUp(Flame Field)"
+              ]
+            ],
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Assault Haste",
+      "japaneseName": "アサルトヘイスト",
+      "description": "If own HP 50% or higher, increases SPD by 15%.\nOn flame DMG dealt to an enemy by self or ally, increases own SPD by 2% (Stacks 10 times) and ATK by 3% (Stacks 10 times).\n* Only applies to basic attack / battle skill / special attack.\n\nWhen allies other than self use a basic attack to deal flame DMG to an enemy, grants 1 BP.\nWhen allies other than self use a battle skill to deal flame DMG to an enemy, grants 2 BP.\n\nOn enemy break or on own special attack while own flame field active:\nTriggers Metal Monsoon.\n\nMetal Monsoon:\nDeals 80% flame DMG to all enemies.\nIncreases own Metal Monsoon DMG dealt by 5% (Stacks 5 times).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Follow-Up Attack",
+        "DMG (ATK)",
+        "BP Obtained",
+        "Battle Skill Switch",
+        "ATK+",
+        "DMG Dealt+",
+        "DMG Dealt+",
+        "SPD+",
+        "SPD+",
+        "Zone Stack"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 50%"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.Element == Flame",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Basic Attack"
+              ],
+              [
+                "Actor.Element == Flame",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Battle Skill"
+              ],
+              [
+                "Actor.Element == Flame",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "UP_SPD_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "2%",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.Element == Flame",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Basic Attack"
+              ],
+              [
+                "Actor.Element == Flame",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Battle Skill"
+              ],
+              [
+                "Actor.Element == Flame",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "UP_ATK_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "3%",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.Element == Flame",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Basic Attack",
+                "Not Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_BP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.Element == Flame",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Battle Skill",
+                "Not Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_BP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "2"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "800301",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.FieldIsUp(Flame Field)",
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "800302",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "SWITCH_SKILL",
+            "params": {
+              "Element": "Flame",
+              "Range": "Self",
+              "Switches To": "Reptilian Invocation",
+              "Visual Effect": "1",
+              "Replaces": "Battle Skill"
+            },
+            "effectConditions": [
+              [
+                "Self.FieldIsUp(Flame Field)"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Ember Feather in Self.UniqueState",
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ELEMENT_DMG_RATE_RATIO",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "Self.FieldIsUp(Flame Field)"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "Self.FieldIsUp(Flame Field)"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ZONE_STACK",
+            "params": {
+              "Range": "Self",
+              "Max Stacks": "3"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Ember Feather in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsAttacked",
+                "Ember Feather in Self.UniqueState"
+              ]
+            ],
+            "opcode": "GAIN_BP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": [
+          {
+            "skillId": "7011",
+            "label": "Reptilian Invocation - Switch Skill, replaces Battle Skill",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Flame",
+                  "Range": "All",
+                  "Damage": "210%"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UP_WEAK_ELEMENT_DMG_RATIO",
+                "params": {
+                  "Range": "Self",
+                  "Turn": "3",
+                  "Amount": "30%"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UP_AIM_RCV_DMG_RATIO",
+                "params": {
+                  "Element": "Flame",
+                  "Range": "All",
+                  "Turn": "3",
+                  "Amount": "10%"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "GAIN_ZONE_STACK",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "2"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "GAIN_BP_FIXED",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "1"
+                },
+                "effectConditions": null
+              }
+            ]
+          },
+          {
+            "skillId": "800301",
+            "label": "Metal Monsoon - Ether Blow",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Flame",
+                  "Range": "All",
+                  "Damage": "80%"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UP_GIV_DMG_ACCUM_RATIO",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "5%",
+                  "Max Stacks": "5"
+                },
+                "effectConditions": [
+                  [
+                    "ActorSkillType == Ether Blow",
+                    "Self.IsActor"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "skillId": "800302",
+            "label": "Metal Monsoon - Ether Blow",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Flame",
+                  "Range": "All",
+                  "Damage": "80%"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UP_GIV_DMG_ACCUM_RATIO",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "5%",
+                  "Max Stacks": "5"
+                },
+                "effectConditions": [
+                  [
+                    "ActorSkillType == Ether Blow",
+                    "Self.IsActor"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Assault Haste",
+      "japaneseName": "アサルトヘイスト",
+      "description": "Equipped to Attacker:\nIncreases ATK by 10% and SPD by 10%.\nIf HP 50% or higher, decreases DMG taken by 10% and increases battle skill DMG dealt by 10%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Attacker",
+      "effectTags": [
+        "DMG Taken-",
+        "ATK+",
+        "DMG Dealt+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 50%"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 50%",
+                "ActorSkillType == Battle Skill"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "To See Her Again",
+      "japaneseName": "もう一度、会いたい",
+      "description": "Increases SPD by 10% and ATK by 10%.\n\nWhile Ember Feather is applied:\nOn special attack, increases own DMG dealt when targeting elemental weakness by 20%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "ATK+",
+        "SPD+",
+        "Elemental Weakness DMG+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_WEAK_ELEMENT_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack",
+                "Ember Feather in Self.UniqueState"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn enemy break, grants 1 BP, and increases ATK by 20% (2 turns).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "BP Obtained",
+        "ATK+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "GAIN_BP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases critical rate by 20%.\n\nWhile own flame field active:\nIncreases own special attack DMG dealt by 30% and decreases DMG taken by 20%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "DMG Taken-",
+        "Crit Rate+",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "Self.FieldIsUp(Flame Field)",
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Self.FieldIsUp(Flame Field)"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Metal Monsoon DMG dealt by 50%.\nOn Metal Monsoon use, grants 1 BP.\n\nWhile Ember Feather is applied:\nOn own battle skill use, triggers Metal Monsoon.\nBreak: 5, 5, 5",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Follow-Up Attack",
+        "DMG (ATK)",
+        "BP Obtained",
+        "DMG Dealt+",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "50%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Ether Blow",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Ember Feather in Self.UniqueState",
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "800303",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Ether Blow",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_BP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Damage": "80%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_GIV_DMG_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%",
+              "Max Stacks": "5"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Ether Blow",
+                "Self.IsActor"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

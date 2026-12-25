@@ -1,0 +1,1144 @@
+{
+  "key": "5_10090301_Absolute_Venus",
+  "id": "10090301",
+  "characterId": "1009",
+  "rarity": 5,
+  "name": "Absolute Venus",
+  "japaneseName": "アブソリュート・ヴィーナス",
+  "character": "Yachiyo Nanami",
+  "element": "Aqua",
+  "role": "Breaker",
+  "releaseDate": "2026-07-15",
+  "howToObtain": "Exclusive",
+  "breakGaugePvp": 150,
+  "targetingWeight": 5,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10090301_Absolute_Venus.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Absolute_Venus",
+    "oldid": "132399",
+    "lastModified": "2026年11月19日 (木) 19:39"
+  },
+  "image": {
+    "filename": "5_10090301_Absolute_Venus.png",
+    "localPath": "data/characters/images/5_10090301_Absolute_Venus.png",
+    "webpFilename": "5_10090301_Absolute_Venus.webp",
+    "webpPath": "data/characters/images/5_10090301_Absolute_Venus.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/7/72/Absolute_Venus_Kioku_Artwork.png/299px-Absolute_Venus_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/7/72/Absolute_Venus_Kioku_Artwork.png/600px-Absolute_Venus_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Absolute_Venus_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 336,
+      "atk": 92,
+      "def": 112,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 114
+    },
+    "level": {
+      "hp": 6944,
+      "atk": 2026,
+      "def": 2464,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 694,
+      "atk": 202,
+      "def": 246,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 11058,
+      "atk": 3584,
+      "def": 4066,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 114
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "All-Target Attack",
+      "name": "Absolute Venus",
+      "japaneseName": "アブソリュート・ヴィーナス",
+      "description": "Deals 280% aqua DMG to all enemies, and decreases targets' aqua RES by 2% (2 turns / Stacks 5 times).\n\nWhile Tidal Focus is applied:\nIncreases all allies' critical DMG by 20% (2 turns).\n\nWhen own Magic is 10 or higher while Tidal Focus is applied:\nAlso increases own SPD by 30% (2 turns).",
+      "breakGaugeDepletion": {
+        "raw": "133",
+        "mode": "single",
+        "values": [
+          133
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 75,
+      "effectTags": [
+        "DMG (ATK)",
+        "Element RES-",
+        "Crit DMG+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "All",
+              "Damage": "280%",
+              "Break Gauge Depletion": "133"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DWN_ELEMENT_RESIST_ACCUM_RATIO",
+            "params": {
+              "Element": "Aqua",
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "2%",
+              "Max Stacks": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Tidal Focus in Self.UniqueState"
+              ]
+            ],
+            "opcode": "UP_CTD_FIXED",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Tidal Focus in Self.UniqueState",
+                "Self.Magic >= 10"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "All-Target Attack",
+      "name": "Cerulean Cascade",
+      "japaneseName": "セルリアン・カスケード",
+      "description": "Deals 135% aqua DMG to all enemies.\nApplies Tidal Focus to all allies (2 turns).\n\nTidal Focus:\nIncreases critical rate by 10%.\nWhen applied to an aqua ally, increases critical rate by a further 5%.\n\nWhen own Magic reaches 20:\nThis battle skill costs 0 SP.\nConsumes 10 of own Magic.",
+      "breakGaugeDepletion": {
+        "raw": "62",
+        "mode": "single",
+        "values": [
+          62
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Unique Buff",
+        "Crit Rate+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "All",
+              "Damage": "135%",
+              "Break Gauge Depletion": "62"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_BUFF",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Unique Skill ID": "24"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% aqua DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "32",
+        "mode": "single",
+        "values": [
+          32
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Target",
+              "Damage": "100%",
+              "Break Gauge Depletion": "32"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Haste Technique",
+      "japaneseName": "ヘイストテクニカル",
+      "description": "On aqua DMG dealt to an enemy by self or ally, grants 3 MP.\n* Only applies to basic attack / battle skill / special attack.\n\nOn battle skill use when own Magic reaches 20, or when an enemy is defeated, triggers a follow-up attack.\n* Follow-up attack will trigger for each condition.\n\nFollow-Up Attack:\nDeals 75% aqua DMG to all enemies.\nIf target is in break, increases aqua DMG taken by 10% (2 turns).\n\nAt battle start, sets Magic to 0/20, increases SPD by 50% (2 turns), and increases break gauge depletion.\n\nOn own battle skill use, grants 2 Magic.\nOn own basic attack, grants 1 Magic.\nOn DMG dealt by allies other than self, grants 1 Magic.\n* Only applies to basic attack / battle skill / special attack.\n\nWhen own Magic is 2 or higher:\nIncreases own SPD by 4% (Effect scales with every 2 Magic; max 20%).\nIncreases own break bonus by 20% (Effect scales with every 2 Magic; max 100%).",
+      "breakGaugeDepletion": {
+        "raw": "45, 45, 45",
+        "mode": "sequence",
+        "values": [
+          45,
+          45,
+          45
+        ]
+      },
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Follow-Up Attack",
+        "Generate Magic",
+        "Magic Consumed",
+        "DMG (ATK)",
+        "Magic Added",
+        "MP Gained",
+        "Battle Skill Switch",
+        "DMG Taken+",
+        "Break Multiplier UP",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "CHARGE",
+            "params": {
+              "Range": "Self",
+              "Max Stacks": "20"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "50%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.TotalDamage >= 1",
+                "Not Self.IsActor",
+                "Actor.IsFriend",
+                "ActorSkillType == Basic Attack"
+              ],
+              [
+                "OpponentTeam.TotalDamage >= 1",
+                "Not Self.IsActor",
+                "Actor.IsFriend",
+                "ActorSkillType == Battle Skill"
+              ],
+              [
+                "OpponentTeam.TotalDamage >= 1",
+                "Not Self.IsActor",
+                "Actor.IsFriend",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "4%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 2",
+                "Self.Magic < 4"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "8%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 4",
+                "Self.Magic < 6"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "12%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 6",
+                "Self.Magic < 8"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "16%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 8",
+                "Self.Magic < 10"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 10"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 2",
+                "Self.Magic < 4"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "40%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 4",
+                "Self.Magic < 6"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "60%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 6",
+                "Self.Magic < 8"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "80%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 8",
+                "Self.Magic < 10"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "100%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 10"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.Element == Aqua",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Basic Attack"
+              ],
+              [
+                "Actor.Element == Aqua",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Battle Skill"
+              ],
+              [
+                "Actor.Element == Aqua",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "3"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "All",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Tidal Focus in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Element": "Aqua",
+              "Range": "All",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "Tidal Focus in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "SWITCH_SKILL",
+            "params": {
+              "Range": "Self",
+              "Switches To": "Cerulean Cascade",
+              "Replaces": "Battle Skill"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic == 20"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Battle Skill",
+                "Self.Magic >= 20"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "653310",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "2"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Basic Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Battle Skill",
+                "Self.Magic >= 20"
+              ]
+            ],
+            "opcode": "CONSUME_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "10"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "AFTER_PROCESS"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Battle Skill",
+                "Self.Magic >= 20"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "653410",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "TURN_START",
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.KilledUnitCount >= 1"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "653510",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "All",
+              "Damage": "75%",
+              "Break Gauge Depletion": "45"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_AIM_RCV_DMG_RATIO",
+            "params": {
+              "Element": "Aqua",
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Self.IsBreak"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": [
+          {
+            "skillId": "7009",
+            "label": "Cerulean Cascade - Switch Skill, replaces Battle Skill",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Aqua",
+                  "Range": "All",
+                  "Damage": "135%",
+                  "Break Gauge Depletion": "62"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UNIQUE_BUFF",
+                "params": {
+                  "Range": "All",
+                  "Turn": "2",
+                  "Unique Skill ID": "24"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "GAIN_CHARGE_POINT",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "3"
+                },
+                "effectConditions": null
+              }
+            ]
+          },
+          {
+            "skillId": "653410",
+            "label": "Follow-up",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Aqua",
+                  "Range": "All",
+                  "Damage": "75%",
+                  "Break Gauge Depletion": "45"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UP_AIM_RCV_DMG_RATIO",
+                "params": {
+                  "Element": "Aqua",
+                  "Range": "All",
+                  "Turn": "2",
+                  "Amount": "10%"
+                },
+                "effectConditions": [
+                  [
+                    "Self.IsBreak"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "skillId": "653510",
+            "label": "Follow-up",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Aqua",
+                  "Range": "All",
+                  "Damage": "75%",
+                  "Break Gauge Depletion": "45"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UP_AIM_RCV_DMG_RATIO",
+                "params": {
+                  "Element": "Aqua",
+                  "Range": "All",
+                  "Turn": "2",
+                  "Amount": "10%"
+                },
+                "effectConditions": [
+                  [
+                    "Self.IsBreak"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "skillId": "653310",
+            "label": "Follow-up",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Aqua",
+                  "Range": "All",
+                  "Damage": "75%",
+                  "Break Gauge Depletion": "45"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UP_AIM_RCV_DMG_RATIO",
+                "params": {
+                  "Element": "Aqua",
+                  "Range": "All",
+                  "Turn": "2",
+                  "Amount": "10%"
+                },
+                "effectConditions": [
+                  [
+                    "Self.IsBreak"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Haste Technique",
+      "japaneseName": "ヘイストテクニカル",
+      "description": "Equipped to Breaker:\nIncreases SPD by 20% and critical rate by 10%.\nOn own critical hit, increases break gauge depletion (5) (2 turns).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Breaker",
+      "effectTags": [
+        "Crit Rate+",
+        "Break Gauge Depletion+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "I'll Strive for the Long, Deep Dive!",
+      "japaneseName": "もっと深く、長く泳げるように…！",
+      "description": "While Tidal Focus is applied:\nDecreases DMG taken by 10%.\n\nOn enemy break:\nIncreases SPD by 10% (1 turn).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG Taken-",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Tidal Focus in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases break gauge depletion (5), and on enemy break, increases SPD by 20% (2 turns).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Break Gauge Depletion+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nAdds 1 turn to the duration of Tidal Focus.\n\nOn enemy break:\nIncreases all allies' special attack DMG dealt by 20% (2 turns).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Buff Effect Turn+ (Instant Effect)",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "ADD_BUFF_TURN_IMM",
+            "params": {
+              "Range": "All",
+              "Only Effect ID": "1304",
+              "Amount": "1",
+              "Max Turns": "3"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "ADD_BUFF_TURN_IMM",
+            "params": {
+              "Range": "All",
+              "Only Effect ID": "7009",
+              "Amount": "1",
+              "Max Turns": "3"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn enemy break, advances all allies' action order by 20%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Haste"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "All",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

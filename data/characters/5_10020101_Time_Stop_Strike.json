@@ -1,0 +1,581 @@
+{
+  "key": "5_10020101_Time_Stop_Strike",
+  "id": "10020101",
+  "characterId": "1002",
+  "rarity": 5,
+  "name": "Time Stop Strike",
+  "japaneseName": "時間停止攻撃",
+  "character": "Homura Akemi",
+  "element": "Void",
+  "role": "Buffer",
+  "releaseDate": "2025-04-25",
+  "howToObtain": "Permanent",
+  "breakGaugePvp": 165,
+  "targetingWeight": 10,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10020101_Time_Stop_Strike.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Time_Stop_Strike",
+    "oldid": "125528",
+    "lastModified": "2026年12月25日 (金) 04:20"
+  },
+  "image": {
+    "filename": "5_10020101_Time_Stop_Strike.png",
+    "localPath": "data/characters/images/5_10020101_Time_Stop_Strike.png",
+    "webpFilename": "5_10020101_Time_Stop_Strike.webp",
+    "webpPath": "data/characters/images/5_10020101_Time_Stop_Strike.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/7/7a/Time_Stop_Strike_Kioku_Artwork.png/299px-Time_Stop_Strike_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/7/7a/Time_Stop_Strike_Kioku_Artwork.png/600px-Time_Stop_Strike_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Time_Stop_Strike_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 314,
+      "atk": 100,
+      "def": 101,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 116
+    },
+    "level": {
+      "hp": 6479,
+      "atk": 2209,
+      "def": 2226,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 647,
+      "atk": 220,
+      "def": 222,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 10546,
+      "atk": 3785,
+      "def": 3804,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 116
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "DMG Dealt UP",
+      "name": "Time Stop Strike",
+      "japaneseName": "時間停止攻撃",
+      "description": "Deals 400% void DMG to a single enemy.\nIncreases all allies' special attack DMG dealt by 50% (2 turns).",
+      "breakGaugeDepletion": {
+        "raw": "35",
+        "mode": "single",
+        "values": [
+          35
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 75,
+      "effectTags": [
+        "DMG (ATK)",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Void",
+              "Range": "Target",
+              "Damage": "400%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "50%"
+            },
+            "effectConditions": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "Action Order UP",
+      "name": "DIY Bomb Toss",
+      "japaneseName": "自作爆弾投擲",
+      "description": "Deals 225% void DMG to a single enemy.\nAdvances all allies' action order by 20%.\nGrants 1 Magic to self.",
+      "breakGaugeDepletion": {
+        "raw": "20",
+        "mode": "single",
+        "values": [
+          20
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Magic Added",
+        "Haste"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Void",
+              "Range": "Target",
+              "Damage": "225%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "HASTE",
+            "params": {
+              "Range": "All",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% void DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Void",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Assault Charge",
+      "japaneseName": "アサルトチャージ",
+      "description": "At battle start, grants 1 SP.\nIncreases all allies' SPD by 30% and ATK by 5%.\nOn DMG dealt to an enemy by own or allies' basic attack, battle skill, or special attack, grants 1 Magic.\nMax 7 Magic.\nAt 7 Magic, consumes 7 Magic and grants 1 SP.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Generate Magic",
+        "Magic Consumed",
+        "Magic Added",
+        "SP Obtained",
+        "ATK+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "CHARGE",
+            "params": {
+              "Range": "Self",
+              "Max Stacks": "7"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Basic Attack",
+                "OpponentTeam.TotalDamage >= 1",
+                "Actor.IsFriend"
+              ],
+              [
+                "ActorSkillType == Battle Skill",
+                "OpponentTeam.TotalDamage >= 1",
+                "Actor.IsFriend"
+              ],
+              [
+                "ActorSkillType == Special Attack",
+                "OpponentTeam.TotalDamage >= 1",
+                "Actor.IsFriend"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "AFTER_PROCESS"
+            ],
+            "condition": [
+              [
+                "Self.Magic == 7"
+              ]
+            ],
+            "opcode": "GAIN_SP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "AFTER_PROCESS"
+            ],
+            "condition": [
+              [
+                "Self.Magic == 7"
+              ]
+            ],
+            "opcode": "CONSUME_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "7"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "GAIN_SP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Haste Quickness",
+      "japaneseName": "ヘイストクイック",
+      "description": "Equipped to Buffer:\nIncreases SPD by 20%.\nOn battle skill use, advances all allies' action order by 5%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Buffer",
+      "effectTags": [
+        "Haste",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "All",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "I Want to Be Able to Protect Her!",
+      "japaneseName": "彼女を守る私になりたい！",
+      "description": "Increases special attack DMG dealt by 10%.\nOn battle skill use, grants 5 MP.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "MP Gained",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nAdds 1 turn to the duration of buff effects applied.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Buff Turn Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ADD_BUFF_TURN",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nAt battle start, grants 4 Magic.\nIncreases SPD by 20%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Magic Added",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "4"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases buff effects applied by 50% (* excluding MP recovery and action order advance effects), and on special attack, grants 1 SP.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "SP Obtained",
+        "Buff Effect+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_SP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BUFF_EFFECT_VALUE",
+            "params": {
+              "Range": "Self",
+              "Amount": "50%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

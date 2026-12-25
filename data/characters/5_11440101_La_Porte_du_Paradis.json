@@ -1,0 +1,1283 @@
+{
+  "key": "5_11440101_La_Porte_du_Paradis",
+  "id": "11440101",
+  "characterId": "1144",
+  "rarity": 5,
+  "name": "La Porte du Paradis",
+  "japaneseName": "ラ・ポルトゥ・ドゥ・パラディ",
+  "character": "Darc (Final)",
+  "element": "Light",
+  "role": "Attacker",
+  "releaseDate": "2026-04-30",
+  "howToObtain": "Exclusive",
+  "breakGaugePvp": 150,
+  "targetingWeight": 5,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_11440101_La_Porte_du_Paradis.md",
+    "wikiUrl": "https://exedra.wiki/wiki/La_Porte_du_Paradis",
+    "oldid": "134238",
+    "lastModified": "2026年11月20日 (金) 05:21"
+  },
+  "image": {
+    "filename": "5_11440101_La_Porte_du_Paradis.png",
+    "localPath": "data/characters/images/5_11440101_La_Porte_du_Paradis.png",
+    "webpFilename": "5_11440101_La_Porte_du_Paradis.webp",
+    "webpPath": "data/characters/images/5_11440101_La_Porte_du_Paradis.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/8/8e/La_Porte_du_Paradis_Kioku_Artwork.png/299px-La_Porte_du_Paradis_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/8/8e/La_Porte_du_Paradis_Kioku_Artwork.png/600px-La_Porte_du_Paradis_Kioku_Artwork.png",
+    "rawManualFilename": "600px-La_Porte_du_Paradis_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 289,
+      "atk": 135,
+      "def": 85,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 98
+    },
+    "level": {
+      "hp": 5971,
+      "atk": 2970,
+      "def": 1866,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 597,
+      "atk": 297,
+      "def": 186,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 9988,
+      "atk": 4623,
+      "def": 3408,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 98
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "All-Target Attack",
+      "name": "La Porte du Paradis",
+      "japaneseName": "ラ・ポルトゥ・ドゥ・パラディ",
+      "description": "Deals 320% light DMG to all enemies, and triggers Ombre et Lumière.\nIncreases own Ombre et Lumière DMG dealt by 30% (2 turns / Effect increases each time charge increases; max 60%), and increases charge by 15%.\n\nWhen charge at 100%:\nAlso deals 100% light DMG to all enemies.\nDecreases own charge by 50%.",
+      "breakGaugeDepletion": {
+        "raw": "25, 1",
+        "mode": "sequence",
+        "values": [
+          25,
+          1
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 150,
+      "effectTags": [
+        "Magic Consumed",
+        "DMG (ATK)",
+        "Magic Added",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "All",
+              "Damage": "320%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic < 250"
+              ]
+            ],
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Ether Blow",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic < 500",
+                "Self.Magic >= 250"
+              ]
+            ],
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "40%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Ether Blow",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 500",
+                "Self.Magic < 750"
+              ]
+            ],
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "50%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Ether Blow",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 750"
+              ]
+            ],
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "60%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Ether Blow",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "150"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 1000"
+              ]
+            ],
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "All",
+              "Damage": "100%",
+              "Break Gauge Depletion": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 1000"
+              ]
+            ],
+            "opcode": "CONSUME_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "500"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "All-Target Attack",
+      "name": "Torrent de Lumière",
+      "japaneseName": "トロン・ドゥ・リュミエール",
+      "description": "Deals 180% light DMG to all enemies.\nApplies Perfect Irregular to self (2 turns), increases DMG dealt by 30% (2 turns), and increases charge by 10%.\n\nPerfect Irregular:\nIncreases critical rate by 10% and DEF by 30%.\nIncreases MP recovery rate by 5% (plus an additional 5% for each time charge increases by 20%/max 30%).",
+      "breakGaugeDepletion": {
+        "raw": "12",
+        "mode": "single",
+        "values": [
+          12
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Magic Added",
+        "Unique Buff",
+        "DEF+",
+        "MP Recovery Rate UP",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "All",
+              "Damage": "180%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_BUFF",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Unique Skill ID": "19"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "100"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% light DMG to a single enemy.\nIncreases own charge by 5%.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Magic Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "50"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Haste Accele",
+      "japaneseName": "ヘイストアクセル",
+      "description": "At battle start, sets charge to 0% (Max 100%).\n\nOn DMG dealt to an enemy by allies other than self, increases own charge by 2%, and grants 5 MP.\nOn critical hit by that attack, increases own charge by an additional 3%.\n* Only applies to basic attack / battle skill / special attack.\n\nWhen own charge is 10% or higher:\nIncreases SPD by 6% (Effect increases each time charge increases; max 24%).\nIncreases critical rate by 7% (Effect increases each time charge increases; max 28%).\nIncreases critical DMG by 15% (Effect increases each time charge increases; max 60%).\n\nOn enemy break or on battle skill use when own charge is 50% or higher:\nTriggers Ombre et Lumière.\n\nOmbre et Lumière:\nDeals 80% light DMG to all enemies.\nGrants 5 MP to self.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Follow-Up Attack",
+        "Generate Magic",
+        "DMG (ATK)",
+        "Magic Added",
+        "MP Gained",
+        "Crit DMG+",
+        "Crit Rate+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "CHARGE",
+            "params": {
+              "Range": "Self",
+              "Max Stacks": "1000"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.TotalDamage >= 1",
+                "Not Self.IsActor",
+                "Actor.IsFriend",
+                "ActorSkillType == Basic Attack"
+              ],
+              [
+                "OpponentTeam.TotalDamage >= 1",
+                "Not Self.IsActor",
+                "Actor.IsFriend",
+                "ActorSkillType == Battle Skill"
+              ],
+              [
+                "OpponentTeam.TotalDamage >= 1",
+                "Not Self.IsActor",
+                "Actor.IsFriend",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "20"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.TotalDamage >= 1",
+                "Not Self.IsActor",
+                "Actor.IsFriend",
+                "ActorSkillType == Basic Attack"
+              ],
+              [
+                "OpponentTeam.TotalDamage >= 1",
+                "Not Self.IsActor",
+                "Actor.IsFriend",
+                "ActorSkillType == Battle Skill"
+              ],
+              [
+                "OpponentTeam.TotalDamage >= 1",
+                "Not Self.IsActor",
+                "Actor.IsFriend",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "Actor.IsFriend",
+                "Not Self.IsActor",
+                "ActorSkillType == Basic Attack"
+              ],
+              [
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "Actor.IsFriend",
+                "Not Self.IsActor",
+                "ActorSkillType == Battle Skill"
+              ],
+              [
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "Actor.IsFriend",
+                "Not Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "30"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "6%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 100",
+                "Self.Magic < 200"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "12%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 200",
+                "Self.Magic < 300"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "18%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 300",
+                "Self.Magic < 500"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "24%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 500"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "7%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 100",
+                "Self.Magic < 250"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "14%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic < 500",
+                "Self.Magic >= 250"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "21%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 500",
+                "Self.Magic < 750"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "28%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 750"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTD_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 100",
+                "Self.Magic < 250"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTD_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic < 500",
+                "Self.Magic >= 250"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTD_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "45%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 500",
+                "Self.Magic < 750"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTD_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "60%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 750"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "800201",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "800202",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.Magic >= 500",
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "800203",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Perfect Irregular in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEF_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "Perfect Irregular in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_EP_RECOVER_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "Perfect Irregular in Self.UniqueState",
+                "Self.Magic < 200"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_EP_RECOVER_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Perfect Irregular in Self.UniqueState",
+                "Self.Magic >= 200",
+                "Self.Magic < 400"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_EP_RECOVER_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "Perfect Irregular in Self.UniqueState",
+                "Self.Magic < 600",
+                "Self.Magic >= 400"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_EP_RECOVER_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Perfect Irregular in Self.UniqueState",
+                "Self.Magic < 800",
+                "Self.Magic >= 600"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_EP_RECOVER_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "25%"
+            },
+            "effectConditions": [
+              [
+                "Perfect Irregular in Self.UniqueState",
+                "Self.Magic < 1000",
+                "Self.Magic >= 800"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_EP_RECOVER_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "Perfect Irregular in Self.UniqueState",
+                "Self.Magic >= 1000"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": [
+          {
+            "skillId": "800201",
+            "label": "Ombre et Lumière - Ether Blow",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Light",
+                  "Range": "All",
+                  "Damage": "80%"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "GAIN_EP_FIXED",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "5"
+                },
+                "effectConditions": null
+              }
+            ]
+          },
+          {
+            "skillId": "800202",
+            "label": "Ombre et Lumière - Ether Blow",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Light",
+                  "Range": "All",
+                  "Damage": "80%"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "GAIN_EP_FIXED",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "5"
+                },
+                "effectConditions": null
+              }
+            ]
+          },
+          {
+            "skillId": "800203",
+            "label": "Ombre et Lumière - Ether Blow",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Light",
+                  "Range": "All",
+                  "Damage": "80%"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "GAIN_EP_FIXED",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "5"
+                },
+                "effectConditions": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Assault Blast",
+      "japaneseName": "アサルトブラスト",
+      "description": "Equipped to Attacker:\nIncreases ATK by 15% and special attack DMG dealt by 10%.\nIf HP 80% or higher, increases critical rate by 20%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Attacker",
+      "effectTags": [
+        "ATK+",
+        "Crit Rate+",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 80%"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "I'll Save It All, No Matter What!",
+      "japaneseName": "私は全てを救ってみせる！",
+      "description": "On triggering Ombre et Lumière, increases ATK by 5% (Stacks 4 times).\nIncreases DMG dealt when targeting elemental weakness by 10%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "ATK+",
+        "Elemental Weakness DMG+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Ether Blow",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_ATK_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%",
+              "Max Stacks": "4"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_WEAK_ELEMENT_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn enemy break, increases MP by 10%, and increases ATK by 20% (2 turns).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Gained (%)",
+        "ATK+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nAt battle start, increases charge by 20%.\nIncreases Ombre et Lumière DMG dealt by 30%.\n\nWhen charge under 50%:\nOn DMG dealt to an enemy by allies other than self, increases own charge by 2%.\nOn critical hit by that attack, increases own charge by an additional 2%.\n* Only applies to basic attack / battle skill / special attack.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Magic Added",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "200"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Ether Blow",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.TotalDamage >= 1",
+                "Not Self.IsActor",
+                "Actor.IsFriend",
+                "ActorSkillType == Basic Attack",
+                "Self.Magic < 500"
+              ],
+              [
+                "OpponentTeam.TotalDamage >= 1",
+                "Not Self.IsActor",
+                "Actor.IsFriend",
+                "ActorSkillType == Battle Skill",
+                "Self.Magic < 500"
+              ],
+              [
+                "OpponentTeam.TotalDamage >= 1",
+                "Not Self.IsActor",
+                "Actor.IsFriend",
+                "ActorSkillType == Special Attack",
+                "Self.Magic < 500"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "20"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "Actor.IsFriend",
+                "Not Self.IsActor",
+                "ActorSkillType == Basic Attack",
+                "Self.Magic < 500"
+              ],
+              [
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "Actor.IsFriend",
+                "Not Self.IsActor",
+                "ActorSkillType == Battle Skill",
+                "Self.Magic < 500"
+              ],
+              [
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "Actor.IsFriend",
+                "Not Self.IsActor",
+                "ActorSkillType == Special Attack",
+                "Self.Magic < 500"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "20"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn maxed enemy break bonus, gain an additional turn.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Additional Turn"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakBonusBecameMaxUnitCount >= 1"
+              ]
+            ],
+            "opcode": "ADDITIONAL_TURN_UNIT_ACT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

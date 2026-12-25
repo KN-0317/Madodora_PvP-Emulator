@@ -1,0 +1,639 @@
+{
+  "key": "5_10040201_Melodia_Appassionata",
+  "id": "10040201",
+  "characterId": "1004",
+  "rarity": 5,
+  "name": "Melodia Appassionata",
+  "japaneseName": "メロディア・アパッショナータ",
+  "character": "Sayaka Miki",
+  "element": "Aqua",
+  "role": "Debuffer",
+  "releaseDate": "2025-08-01",
+  "howToObtain": "Exclusive",
+  "breakGaugePvp": 165,
+  "targetingWeight": 10,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10040201_Melodia_Appassionata.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Melodia_Appassionata",
+    "oldid": "125489",
+    "lastModified": "2026年10月2日 (金) 10:23"
+  },
+  "image": {
+    "filename": "5_10040201_Melodia_Appassionata.png",
+    "localPath": "data/characters/images/5_10040201_Melodia_Appassionata.png",
+    "webpFilename": "5_10040201_Melodia_Appassionata.webp",
+    "webpPath": "data/characters/images/5_10040201_Melodia_Appassionata.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/9/98/Melodia_Appassionata_Kioku_Artwork.png/299px-Melodia_Appassionata_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/9/98/Melodia_Appassionata_Kioku_Artwork.png/600px-Melodia_Appassionata_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Melodia_Appassionata_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 312,
+      "atk": 118,
+      "def": 94,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 106
+    },
+    "level": {
+      "hp": 6448,
+      "atk": 2596,
+      "def": 2068,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 644,
+      "atk": 259,
+      "def": 206,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 10512,
+      "atk": 4211,
+      "def": 3630,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 106
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "DEF DOWN",
+      "name": "Melodia Appassionata",
+      "japaneseName": "メロディア・アパッショナータ",
+      "description": "Deals 60% aqua DMG 5 times to all enemies.\nDecreases targets' DEF by 30% (2 turns).\nAlso has a 100% chance to apply vortex (Deals 160% aqua DMG after the target is attacked 5 times).",
+      "breakGaugeDepletion": {
+        "raw": "25, 1, 1, 1, 1",
+        "mode": "sequence",
+        "values": [
+          25,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 90,
+      "effectTags": [
+        "DMG (ATK)",
+        "DEF-",
+        "Vortex"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "All",
+              "Damage": "60%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "All",
+              "Damage": "60%",
+              "Break Gauge Depletion": "1",
+              "Break Bonus Growth": "0.1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DWN_DEF_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "VORTEX_ATK",
+            "params": {
+              "Range": "All",
+              "Damage": "160%",
+              "Stacks": "5"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "Vortex",
+      "name": "Saltare Leggermente",
+      "japaneseName": "サルターレ・レッジェルメンテ",
+      "description": "Deals 50% aqua DMG 3 times to all enemies, with a 100% chance to apply vortex (Deals 100% aqua DMG after the target is attacked 8 times).\nIncreases targets' incoming break gauge depletion by 20% (2 turns).",
+      "breakGaugeDepletion": {
+        "raw": "12, 1, 1",
+        "mode": "sequence",
+        "values": [
+          12,
+          1,
+          1
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Inc. Break Gauge Depletion+",
+        "Vortex"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "All",
+              "Damage": "50%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "All",
+              "Damage": "50%",
+              "Break Gauge Depletion": "1",
+              "Break Bonus Growth": "0.1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "VORTEX_ATK",
+            "params": {
+              "Range": "All",
+              "Damage": "100%",
+              "Stacks": "8"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_RCV_BREAK_POINT_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 50% aqua DMG 2 times to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10, 1",
+        "mode": "sequence",
+        "values": [
+          10,
+          1
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Target",
+              "Damage": "50%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Target",
+              "Damage": "50%",
+              "Break Gauge Depletion": "1",
+              "Break Bonus Growth": "0.1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Assault Blast",
+      "japaneseName": "アサルトブラスト",
+      "description": "When a vortexed enemy is present, increases DMG dealt by 30%.\nIncreases ATK by 2% based on the number of own basic/battle skill/special attacks to enemy (Stacks 15 times; only counts single-target attacks).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "ATK+",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AbilityEffectUnitCount(effect=VORTEX) >= 1"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Basic Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_ATK_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "2%",
+              "Max Stacks": "15"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_ATK_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "2%",
+              "Max Stacks": "15"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_ATK_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "2%",
+              "Max Stacks": "15"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Blast Haste",
+      "japaneseName": "ブラストヘイスト",
+      "description": "Equipped to Debuffer:\nIncreases ongoing DMG dealt by 15%.\nWhen 3 or more debuffs are applied to enemies, increases SPD by 15%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Debuffer",
+      "effectTags": [
+        "Ongoing DMG Dealt+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_SLIP_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.TotalDebuffs >= 3"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "My Summer Break's Just Getting Started!",
+      "japaneseName": "あたしの夏休みはまだまだこれからってね！",
+      "description": "Increases vortex DMG dealt by 25%.\nOn basic attack, advances action order by 10%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Haste",
+        "Vortex DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_VORTEX_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "25%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AbilityEffectUnitCount(effect=VORTEX) >= 1"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Basic Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nAdds 1 turn to the duration of ailment and debuff effects applied (* excluding ailments that block actions).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Debuff Turn Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ADD_DEBUFF_TURN",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases stacks for ATK UP effect based on the number of own basic/battle skill/special attacks to enemy by 1.\nOn enemy break, increases ATK by 10% (2 turns), and increases SPD by 10% (2 turns).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "ATK+",
+        "ATK+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Basic Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_ATK_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "2%",
+              "Max Stacks": "15"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_ATK_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "2%",
+              "Max Stacks": "15"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_ATK_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "2%",
+              "Max Stacks": "15"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases ailment and debuff effects applied by 30% (* excluding action order delay effects).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Debuff Effect+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEBUFF_EFFECT_VALUE",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

@@ -1,0 +1,1065 @@
+{
+  "key": "5_11140201_Luminous_Tenet",
+  "id": "11140201",
+  "characterId": "1114",
+  "rarity": 5,
+  "name": "Luminous Tenet",
+  "japaneseName": "赫奕の福音",
+  "character": "Kush Irina",
+  "element": "Dark",
+  "role": "Attacker",
+  "releaseDate": "2026-07-31",
+  "howToObtain": "Permanent",
+  "breakGaugePvp": 150,
+  "targetingWeight": 5,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_11140201_Luminous_Tenet.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Luminous_Tenet",
+    "oldid": "132443",
+    "lastModified": "2026年12月25日 (金) 04:58"
+  },
+  "image": {
+    "filename": "5_11140201_Luminous_Tenet.png",
+    "localPath": "data/characters/images/5_11140201_Luminous_Tenet.png",
+    "webpFilename": "5_11140201_Luminous_Tenet.webp",
+    "webpPath": "data/characters/images/5_11140201_Luminous_Tenet.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/1/18/Luminous_Tenet_Kioku_Artwork.png/299px-Luminous_Tenet_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/1/18/Luminous_Tenet_Kioku_Artwork.png/600px-Luminous_Tenet_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Luminous_Tenet_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 261,
+      "atk": 133,
+      "def": 87,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 90
+    },
+    "level": {
+      "hp": 5394,
+      "atk": 2915,
+      "def": 1903,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 539,
+      "atk": 291,
+      "def": 190,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 9353,
+      "atk": 4562,
+      "def": 3449,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 90
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "Single-Target Attack",
+      "name": "Luminous Tenet",
+      "japaneseName": "赫奕の福音",
+      "description": "Deals 500% dark DMG to a single enemy.\n\nWhile Divine Might is applied to self:\nAlso increases DMG dealt on special attack when targeting elemental weakness by 10%.\n\nWhen Dissenter's Mark is applied to 1 or more enemies:\nAlso increases own DMG dealt on special attack by 10%.",
+      "breakGaugeDepletion": {
+        "raw": "35",
+        "mode": "single",
+        "values": [
+          35
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 90,
+      "effectTags": [
+        "DMG (ATK)",
+        "Elemental Weakness DMG+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "Target",
+              "Damage": "500%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "Single-Target Attack",
+      "name": "Ascendant Twinblades",
+      "japaneseName": "緋蒼の光刃",
+      "description": "Deals 270% dark DMG to a single enemy.\nApplies Dissenter's Mark to target (2 turns; max 4 stacks per enemy).\nIncreases own ATK by 30% (2 turns), and increases follow-up attack DMG dealt by 30% (2 turns).\nIncreases own charge by 10%.\n\nDissenter's Mark:\nIncreases chance to land dark critical hit by 20%.\nIncreases dark DMG taken by 5% (Max 4 stacks).\n\nWhile Divine Might is applied to self:\nIncreases Dissenter's Mark stacks by 1.",
+      "breakGaugeDepletion": {
+        "raw": "20",
+        "mode": "single",
+        "values": [
+          20
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Magic Added",
+        "Unique Debuff (Stacks)",
+        "DMG Taken+",
+        "ATK+",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "Target",
+              "Damage": "270%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_DEBUFF_ACCUM",
+            "params": {
+              "Range": "Target",
+              "Turn": "2",
+              "Unique Skill ID": "26",
+              "Max Stacks": "4"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Divine Might in Self.UniqueState"
+              ]
+            ],
+            "opcode": "UNIQUE_DEBUFF_ACCUM",
+            "params": {
+              "Range": "Target",
+              "Turn": "2",
+              "Unique Skill ID": "26",
+              "Max Stacks": "4"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "100"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Follow-up"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% dark DMG to a single enemy.\nIncreases own charge by 10%.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Magic Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "100"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Blast Edge",
+      "japaneseName": "ブラストシャープ",
+      "description": "At battle start, sets charge to 0% (Max 100%).\n\nOn own critical hit, increases own charge by 10%.\nOn DMG dealt to an enemy by allies other than self, increases own charge by 15%.\nOn critical hit by that attack, increases own charge by an additional 5%.\n* Only applies to basic attack / battle skill / special attack.\n\nWhen own charge is 100%, triggers a follow-up attack.\n\nFollow-Up Attack:\nDeals 135% dark DMG to a single enemy.\nIncreases own battle skill DMG dealt by 50% (2 turns), and applies Divine Might to self (2 turns; max 4 stacks).\nWhen Dissenter's Mark is applied to 1 or more enemies, increases Divine Might stacks by 1.\nDecreases own charge by 100%.\n\nDivine Might:\nIncreases critical DMG by 3% (Stacks 4 times), and deals additional DMG (5% / Stacks 4 times).\n\nWhile Divine Might is applied to self:\nIncreases critical rate by 20%.",
+      "breakGaugeDepletion": {
+        "raw": "5",
+        "mode": "single",
+        "values": [
+          5
+        ]
+      },
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Additional DMG",
+        "Follow-Up Attack",
+        "Generate Magic",
+        "Magic Consumed",
+        "DMG (ATK)",
+        "Magic Added",
+        "Unique Buff (Stacks)",
+        "Crit DMG+",
+        "Crit Rate+",
+        "DMG Dealt+",
+        "Inc. Crit Rate+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "CHARGE",
+            "params": {
+              "Range": "Self",
+              "Max Stacks": "1000"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "Self.IsActor",
+                "ActorSkillType == Basic Attack"
+              ],
+              [
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "Self.IsActor",
+                "ActorSkillType == Battle Skill"
+              ],
+              [
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "100"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.IsFriend",
+                "Not Self.IsActor",
+                "ActorSkillType == Basic Attack",
+                "OpponentTeam.TotalDamage >= 1"
+              ],
+              [
+                "Actor.IsFriend",
+                "Not Self.IsActor",
+                "ActorSkillType == Battle Skill",
+                "OpponentTeam.TotalDamage >= 1"
+              ],
+              [
+                "Actor.IsFriend",
+                "Not Self.IsActor",
+                "ActorSkillType == Special Attack",
+                "OpponentTeam.TotalDamage >= 1"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "150"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "Actor.IsFriend",
+                "Not Self.IsActor",
+                "ActorSkillType == Basic Attack"
+              ],
+              [
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "Actor.IsFriend",
+                "Not Self.IsActor",
+                "ActorSkillType == Battle Skill"
+              ],
+              [
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "Actor.IsFriend",
+                "Not Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "50"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "AFTER_PROCESS"
+            ],
+            "condition": [
+              [
+                "Self.Magic >= 1000"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "653210",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Divine Might in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTD_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "3%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Divine Might) == 1"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ADDITIONAL_DAMAGE",
+            "params": {
+              "Range": "Self",
+              "Damage": "5%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Divine Might) == 1"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTD_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "6%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Divine Might) == 2"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ADDITIONAL_DAMAGE",
+            "params": {
+              "Range": "Self",
+              "Damage": "10%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Divine Might) == 2"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTD_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "9%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Divine Might) == 3"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ADDITIONAL_DAMAGE",
+            "params": {
+              "Range": "Self",
+              "Damage": "15%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Divine Might) == 3"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTD_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "12%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Divine Might) == 4"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ADDITIONAL_DAMAGE",
+            "params": {
+              "Range": "Self",
+              "Damage": "20%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Divine Might) == 4"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_RCV_CTR_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Dissenter's Mark in Self.UniqueState",
+                "Actor.Element == Dark"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_AIM_RCV_DMG_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Dissenter's Mark) == 1"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_AIM_RCV_DMG_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Dissenter's Mark) == 2"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_AIM_RCV_DMG_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Dissenter's Mark) == 3"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_AIM_RCV_DMG_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Dissenter's Mark) == 4"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_WEAK_ELEMENT_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor",
+                "Divine Might in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor",
+                "OpponentTeam.UnitCountWithUniqueState(Dissenter's Mark) >= 1"
+              ]
+            ]
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "Target",
+              "Damage": "135%",
+              "Break Gauge Depletion": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_BUFF_ACCUM",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Unique Skill ID": "25",
+              "Max Stacks": "4"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "OpponentTeam.UnitCountWithUniqueState(Dissenter's Mark) >= 1"
+              ]
+            ],
+            "opcode": "UNIQUE_BUFF_ACCUM",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Unique Skill ID": "25",
+              "Max Stacks": "4"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "CONSUME_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1000"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "50%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": [
+          {
+            "skillId": "653210",
+            "label": "Follow-up",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Dark",
+                  "Range": "Target",
+                  "Damage": "135%",
+                  "Break Gauge Depletion": "5"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UNIQUE_BUFF_ACCUM",
+                "params": {
+                  "Range": "Self",
+                  "Turn": "2",
+                  "Unique Skill ID": "25",
+                  "Max Stacks": "4"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": [
+                  [
+                    "OpponentTeam.UnitCountWithUniqueState(Dissenter's Mark) >= 1"
+                  ]
+                ],
+                "opcode": "UNIQUE_BUFF_ACCUM",
+                "params": {
+                  "Range": "Self",
+                  "Turn": "2",
+                  "Unique Skill ID": "25",
+                  "Max Stacks": "4"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "CONSUME_CHARGE_POINT",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "1000"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UP_GIV_DMG_RATIO",
+                "params": {
+                  "Range": "Self",
+                  "Turn": "2",
+                  "Amount": "50%"
+                },
+                "effectConditions": [
+                  [
+                    "ActorSkillType == Battle Skill",
+                    "Self.IsActor"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Assault Blast",
+      "japaneseName": "アサルトブラスト",
+      "description": "Equipped to Attacker:\nIncreases ATK by 15% and critical rate by 15%.\nOn own battle skill use, increases follow-up attack and counterattack DMG dealt by 20% (2 turns).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Attacker",
+      "effectTags": [
+        "ATK+",
+        "Crit Rate+",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Follow-up"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "Evil Will Get Its Just Desserts!",
+      "japaneseName": "邪なる者に粛清を",
+      "description": "While Divine Might is applied to self:\nIncreases follow-up attack DMG dealt by 20%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Follow-up",
+                "Divine Might in Self.UniqueState"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn enemy break, increases MP by 10%, and increases ATK by 20% (2 turns).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Gained (%)",
+        "ATK+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nAt battle start, increases charge by 30%.\nOn own follow-up attack, increases ATK by 10% (2 turns).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Magic Added",
+        "ATK+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "300"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Follow-up"
+              ]
+            ],
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn maxed enemy break bonus, gain an additional turn.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Additional Turn"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakBonusBecameMaxUnitCount >= 1"
+              ]
+            ],
+            "opcode": "ADDITIONAL_TURN_UNIT_ACT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

@@ -1,0 +1,1108 @@
+{
+  "key": "5_10030301_Fiore_Finale",
+  "id": "10030301",
+  "characterId": "1003",
+  "rarity": 5,
+  "name": "Fiore Finale",
+  "japaneseName": "フィオレ・フィナーレ",
+  "character": "Mami Tomoe",
+  "element": "Forest",
+  "role": "Attacker",
+  "releaseDate": "2025-07-16",
+  "howToObtain": "Exclusive",
+  "breakGaugePvp": 150,
+  "targetingWeight": 5,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10030301_Fiore_Finale.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Fiore_Finale",
+    "oldid": "132413",
+    "lastModified": "2026年12月25日 (金) 04:20"
+  },
+  "image": {
+    "filename": "5_10030301_Fiore_Finale.png",
+    "localPath": "data/characters/images/5_10030301_Fiore_Finale.png",
+    "webpFilename": "5_10030301_Fiore_Finale.webp",
+    "webpPath": "data/characters/images/5_10030301_Fiore_Finale.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/b/b8/Fiore_Finale_Kioku_Artwork.png/299px-Fiore_Finale_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/b/b8/Fiore_Finale_Kioku_Artwork.png/600px-Fiore_Finale_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Fiore_Finale_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 296,
+      "atk": 130,
+      "def": 87,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 96
+    },
+    "level": {
+      "hp": 6119,
+      "atk": 2860,
+      "def": 1918,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 611,
+      "atk": 286,
+      "def": 191,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 10150,
+      "atk": 4502,
+      "def": 3465,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 96
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "Single-Target Attack",
+      "name": "Fiore Finale",
+      "japaneseName": "フィオレ・フィナーレ",
+      "description": "Deals 125% forest DMG to a single enemy 4 times.\nIf at 1 Magic or higher:\nAlso deals 20% forest DMG to target (Attack count scales with Magic; max 5 times).",
+      "breakGaugeDepletion": {
+        "raw": "35, 1, 1, 1, 1, 1, 1, 1, 1",
+        "mode": "sequence",
+        "values": [
+          35,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 100,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "Target",
+              "Damage": "125%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 1"
+              ]
+            ],
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "Target",
+              "Damage": "20%",
+              "Break Gauge Depletion": "1",
+              "Break Bonus Growth": "0.1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 2"
+              ]
+            ],
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "Target",
+              "Damage": "20%",
+              "Break Gauge Depletion": "1",
+              "Break Bonus Growth": "0.1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 3"
+              ]
+            ],
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "Target",
+              "Damage": "20%",
+              "Break Gauge Depletion": "1",
+              "Break Bonus Growth": "0.1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 4"
+              ]
+            ],
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "Target",
+              "Damage": "20%",
+              "Break Gauge Depletion": "1",
+              "Break Bonus Growth": "0.1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 5"
+              ]
+            ],
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "Target",
+              "Damage": "20%",
+              "Break Gauge Depletion": "1",
+              "Break Bonus Growth": "0.1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "Target",
+              "Damage": "125%",
+              "Break Gauge Depletion": "1",
+              "Break Bonus Growth": "0.1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "Single-Target Attack",
+      "name": "Giocare Con l'Acqua",
+      "japaneseName": "ジョカーレ・コン・ラルクア",
+      "description": "Deals 90% forest DMG to a single enemy 3 times.\nApplies shield to self (20% / 2 times), and grants 1 Magic.\n\nIf at 3 Magic or higher:\nDeals 30% forest DMG to target.\nApplies Midsummer Fireworks to self (2 turns).\n\nMidsummer Fireworks:\nIf HP 80% or higher, increases ATK by 5% (Effect increases the higher the remaining HP; max 30%).\nIf at 1 Magic or higher, on basic attack, battle skill, or special attack, grants 1 MP (Effect scales with Magic; max MP +5).",
+      "breakGaugeDepletion": {
+        "raw": "20, 1, 1, 1",
+        "mode": "sequence",
+        "values": [
+          20,
+          1,
+          1,
+          1
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Magic Added",
+        "MP Gained",
+        "Shield Added",
+        "Midsummer Fireworks",
+        "ATK+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "Target",
+              "Damage": "90%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "Target",
+              "Damage": "90%",
+              "Break Gauge Depletion": "1",
+              "Break Bonus Growth": "0.1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 3"
+              ]
+            ],
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "Target",
+              "Damage": "30%",
+              "Break Gauge Depletion": "1",
+              "Break Bonus Growth": "0.1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "SHIELD",
+            "params": {
+              "Range": "Self",
+              "RemainCount": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 3",
+                "Self.IsActor",
+                "ActorSkillType == Battle Skill"
+              ]
+            ],
+            "opcode": "UNIQUE_10030301",
+            "params": {
+              "Range": "Self",
+              "Turn": "2"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% forest DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Blast Haste",
+      "japaneseName": "ブラストヘイスト",
+      "description": "0 Magic at battle start. Max 5 Magic.\nAt turn start, grants 1 Magic.\nWhen no shield active after taking enemy attack, decreases Magic by 1.\n\nIf at 1 Magic or higher:\nIncreases SPD by 30%.\nIf at 3 Magic or higher:\nAlso increases DMG dealt by 30%.\nIf at 5 Magic or higher:\nAlso increases special attack DMG dealt by 40%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Generate Magic",
+        "Magic Consumed",
+        "Magic Added",
+        "DMG Dealt+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "CHARGE",
+            "params": {
+              "Range": "Self",
+              "Max Stacks": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "TURN_START"
+            ],
+            "condition": [
+              [
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "SHIELD not in Self.AbilityEffect",
+                "Self.IsAttacked",
+                "Actor.IsOpponent"
+              ]
+            ],
+            "opcode": "CONSUME_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 1"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 3"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "40%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic == 5",
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "UNIQUE_10030301 in Self.AbilityEffect",
+                "Self.HP% >= 80%"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 85%",
+                "UNIQUE_10030301 in Self.AbilityEffect"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "UNIQUE_10030301 in Self.AbilityEffect",
+                "Self.HP% >= 90%"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 95%",
+                "UNIQUE_10030301 in Self.AbilityEffect"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "UNIQUE_10030301 in Self.AbilityEffect",
+                "Self.HP% == 100%"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "UNIQUE_10030301 in Self.AbilityEffect",
+                "Self.Magic == 1",
+                "Self.IsActor",
+                "ActorSkillType == Basic Attack"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "UNIQUE_10030301 in Self.AbilityEffect",
+                "Self.Magic == 2",
+                "Self.IsActor",
+                "ActorSkillType == Basic Attack"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "2"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "UNIQUE_10030301 in Self.AbilityEffect",
+                "Self.Magic == 3",
+                "Self.IsActor",
+                "ActorSkillType == Basic Attack"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "3"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "UNIQUE_10030301 in Self.AbilityEffect",
+                "Self.Magic == 4",
+                "Self.IsActor",
+                "ActorSkillType == Basic Attack"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "4"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "UNIQUE_10030301 in Self.AbilityEffect",
+                "Self.Magic == 5",
+                "Self.IsActor",
+                "ActorSkillType == Basic Attack"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "UNIQUE_10030301 in Self.AbilityEffect",
+                "Self.Magic == 1",
+                "Self.IsActor",
+                "ActorSkillType == Battle Skill"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "UNIQUE_10030301 in Self.AbilityEffect",
+                "Self.Magic == 2",
+                "Self.IsActor",
+                "ActorSkillType == Battle Skill"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "2"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "UNIQUE_10030301 in Self.AbilityEffect",
+                "Self.Magic == 3",
+                "Self.IsActor",
+                "ActorSkillType == Battle Skill"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "3"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "UNIQUE_10030301 in Self.AbilityEffect",
+                "Self.Magic == 4",
+                "Self.IsActor",
+                "ActorSkillType == Battle Skill"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "4"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "UNIQUE_10030301 in Self.AbilityEffect",
+                "Self.Magic == 5",
+                "Self.IsActor",
+                "ActorSkillType == Battle Skill"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "UNIQUE_10030301 in Self.AbilityEffect",
+                "Self.Magic == 1",
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "UNIQUE_10030301 in Self.AbilityEffect",
+                "Self.Magic == 2",
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "2"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "UNIQUE_10030301 in Self.AbilityEffect",
+                "Self.Magic == 3",
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "3"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "UNIQUE_10030301 in Self.AbilityEffect",
+                "Self.Magic == 4",
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "4"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "UNIQUE_10030301 in Self.AbilityEffect",
+                "Self.Magic == 5",
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Shield Enchantment",
+      "japaneseName": "シールドエンチャント",
+      "description": "Equipped to Attacker:\nIncreases DMG dealt when targeting elemental weakness by 25%, and on battle skill use, applies shield to self (10% / 1 time).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Attacker",
+      "effectTags": [
+        "Shield Added",
+        "Elemental Weakness DMG+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_WEAK_ELEMENT_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "25%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "SHIELD",
+            "params": {
+              "Range": "Self",
+              "RemainCount": "1",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "It Isn't Summer Without a Few Thrills",
+      "japaneseName": "夏なんだもの、刺激は必要よね",
+      "description": "On basic attack, applies shield (10% / 1 time).\nWhen at 5 Magic, increases forest DMG dealt by 25%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Shield Added",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Basic Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "SHIELD",
+            "params": {
+              "Range": "Self",
+              "RemainCount": "1",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ELEMENT_DMG_RATE_RATIO",
+            "params": {
+              "Element": "Forest",
+              "Range": "Self",
+              "Amount": "25%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic == 5"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn enemy break, increases MP by 10%, and increases ATK by 20% (2 turns).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Gained (%)",
+        "ATK+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nAt battle start, grants 3 Magic, and applies shield (20% / 2 times).\nWhile shield active, increases MP recovery rate by 15%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Magic Added",
+        "Shield Added",
+        "MP Recovery Rate UP"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "3"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "SHIELD",
+            "params": {
+              "Range": "Self",
+              "RemainCount": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_EP_RECOVER_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "SHIELD in Self.AbilityEffect"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn maxed enemy break bonus, gain an additional turn.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Additional Turn"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakBonusBecameMaxUnitCount >= 1"
+              ]
+            ],
+            "opcode": "ADDITIONAL_TURN_UNIT_ACT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

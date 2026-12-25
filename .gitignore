@@ -1,0 +1,44 @@
+# --- Images (all image assets excluded) ---
+*.png
+*.webp
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.ico
+*.tif
+*.tiff
+*.avif
+*.psd
+data/characters/images/
+data/portraits/images/
+data/raw_wiki/kioku/img/
+data/**/*.svg
+
+# --- Browser-saved Wiki HTML dumps (used only for local portrait image import) ---
+data/raw_wiki/portraits/*_files/
+data/raw_wiki/portraits/*.html
+
+# --- Node.js / Frontend build outputs (for upcoming UI & simulator) ---
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# --- Logs & Environment ---
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.env
+.env.local
+.env.*.local
+
+# --- OS / Editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~

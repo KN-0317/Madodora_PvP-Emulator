@@ -1,0 +1,691 @@
+{
+  "key": "5_11160101_LOmbre",
+  "id": "11160101",
+  "characterId": "1116",
+  "rarity": 5,
+  "name": "L'Ombre",
+  "japaneseName": "ロンブル",
+  "character": "Liz Hawkwood",
+  "element": "Dark",
+  "role": "Buffer",
+  "releaseDate": "2026-04-24",
+  "howToObtain": "Permanent",
+  "breakGaugePvp": 165,
+  "targetingWeight": 10,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_11160101_LOmbre.md",
+    "wikiUrl": "https://exedra.wiki/wiki/L%27Ombre",
+    "oldid": "125476",
+    "lastModified": "2026年10月2日 (金) 10:23"
+  },
+  "image": {
+    "filename": "5_11160101_LOmbre.png",
+    "localPath": "data/characters/images/5_11160101_LOmbre.png",
+    "webpFilename": "5_11160101_LOmbre.webp",
+    "webpPath": "data/characters/images/5_11160101_LOmbre.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/d/d0/L%27Ombre_Kioku_Artwork.png/299px-L%27Ombre_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/d/d0/L%27Ombre_Kioku_Artwork.png/600px-L%27Ombre_Kioku_Artwork.png",
+    "rawManualFilename": "600px-L'Ombre_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 287,
+      "atk": 110,
+      "def": 101,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 121
+    },
+    "level": {
+      "hp": 5921,
+      "atk": 2420,
+      "def": 2213,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 592,
+      "atk": 242,
+      "def": 221,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 9933,
+      "atk": 4018,
+      "def": 3790,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 121
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "Single-Target Attack",
+      "name": "L'Ombre",
+      "japaneseName": "ロンブル",
+      "description": "Deals 400% dark DMG to a single enemy.\nIncreases all allies' special attack DMG dealt by 30% (2 turns) and DMG dealt when targeting elemental weakness by 25% (2 turns).\nIncreases Attacker allies' ATK by 30% (1 turn).\nGrants 3 Magic to self.",
+      "breakGaugeDepletion": {
+        "raw": "35",
+        "mode": "single",
+        "values": [
+          35
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 100,
+      "effectTags": [
+        "DMG (ATK)",
+        "Magic Added",
+        "ATK+",
+        "DMG Dealt+",
+        "Elemental Weakness DMG+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "Target",
+              "Damage": "400%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "3"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_WEAK_ELEMENT_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "25%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "1",
+              "role": "Attacker",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "Single-Target Attack",
+      "name": "Spirale Noire",
+      "japaneseName": "スピラル・ノワール",
+      "description": "Deals 225% dark DMG to a single enemy.\nIncreases all allies' DMG dealt by 15% (2 turns) and SPD by 10% (2 turns).\nGrants 2 Magic to self, and advances action order by 20%.",
+      "breakGaugeDepletion": {
+        "raw": "20",
+        "mode": "single",
+        "values": [
+          20
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Magic Added",
+        "Haste",
+        "DMG Dealt+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "Target",
+              "Damage": "225%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "2"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% dark DMG to a single enemy.\nGrants 1 Magic to self, and advances action order by 10%.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Magic Added",
+        "Haste"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Assault Accele",
+      "japaneseName": "アサルトアクセル",
+      "description": "At battle start, sets Magic to 0/5, and increases SPD by 50% (1 turn).\n\nWhen Magic reaches 5:\nIncreases all allies' ATK by 30% (1 time).\nConsumes 5 of own Magic.\n\nOn dark / light DMG dealt by allies other than self:\nGrants 2 MP to self.\n* Only applies to basic attack / battle skill / special attack.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Generate Magic",
+        "Magic Consumed",
+        "MP Gained",
+        "ATK+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "CHARGE",
+            "params": {
+              "Range": "Self",
+              "Max Stacks": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "50%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.Magic == 5"
+              ]
+            ],
+            "opcode": "UP_ATK_CONSUME_RATIO",
+            "params": {
+              "Range": "All",
+              "RemainCount": "1",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.Magic == 5"
+              ]
+            ],
+            "opcode": "CONSUME_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Not Self.IsActor",
+                "Actor.Element == Light",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Basic Attack",
+                "Actor.IsFriend"
+              ],
+              [
+                "Not Self.IsActor",
+                "Actor.Element == Dark",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Basic Attack",
+                "Actor.IsFriend"
+              ],
+              [
+                "Not Self.IsActor",
+                "Actor.Element == Light",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Battle Skill",
+                "Actor.IsFriend"
+              ],
+              [
+                "Not Self.IsActor",
+                "Actor.Element == Dark",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Battle Skill",
+                "Actor.IsFriend"
+              ],
+              [
+                "Not Self.IsActor",
+                "Actor.Element == Light",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Special Attack",
+                "Actor.IsFriend"
+              ],
+              [
+                "Not Self.IsActor",
+                "Actor.Element == Dark",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Special Attack",
+                "Actor.IsFriend"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "2"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Blast Quickness",
+      "japaneseName": "ブラストクイック",
+      "description": "Equipped to Buffer:\nIncreases SPD by 10%.\nOn own special attack, increases all allies' special attack DMG dealt by 15% (1 turn).\nOn taking DMG equal to 20% or higher of own max HP, advances action order by 5%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Buffer",
+      "effectTags": [
+        "Haste",
+        "DMG Dealt+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "1",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.DMGTakenPercentOfMaxHP >= 20%"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "I Won't Let the Light Go Out",
+      "japaneseName": "光は決して消させない!!",
+      "description": "Increases MP recovery rate by 10%.\n\nOn battle skill use:\nIncreases all allies' DMG dealt by 20% (2 turns).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "MP Recovery Rate UP",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_EP_RECOVER_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nAdds 1 turn to the duration of buff effects applied.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Buff Turn Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ADD_BUFF_TURN",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nAt battle start, grants 30 MP.\nOn battle skill use, increases own SPD by 3% (Stacks 5 times).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Gained",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "30"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_SPD_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "3%",
+              "Max Stacks": "5"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases buff effects applied by 50% (* excluding MP recovery and action order advance effects), and on special attack, grants 1 SP.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "SP Obtained",
+        "Buff Effect+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_SP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BUFF_EFFECT_VALUE",
+            "params": {
+              "Range": "Self",
+              "Amount": "50%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

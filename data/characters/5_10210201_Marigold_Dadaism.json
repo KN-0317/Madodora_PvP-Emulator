@@ -1,0 +1,721 @@
+{
+  "key": "5_10210201_Marigold_Dadaism",
+  "id": "10210201",
+  "characterId": "1021",
+  "rarity": 5,
+  "name": "Marigold Dadaism",
+  "japaneseName": "Marigold Dadaism",
+  "character": "Alina Gray",
+  "element": "Flame",
+  "role": "Attacker",
+  "releaseDate": "2025-11-06",
+  "howToObtain": "Exclusive",
+  "breakGaugePvp": 150,
+  "targetingWeight": 5,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10210201_Marigold_Dadaism.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Marigold_Dadaism",
+    "oldid": "125486",
+    "lastModified": "2026年12月25日 (金) 04:20"
+  },
+  "image": {
+    "filename": "5_10210201_Marigold_Dadaism.png",
+    "localPath": "data/characters/images/5_10210201_Marigold_Dadaism.png",
+    "webpFilename": "5_10210201_Marigold_Dadaism.webp",
+    "webpPath": "data/characters/images/5_10210201_Marigold_Dadaism.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/8/85/Marigold_Dadaism_Kioku_Artwork.png/299px-Marigold_Dadaism_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/8/85/Marigold_Dadaism_Kioku_Artwork.png/600px-Marigold_Dadaism_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Marigold_Dadaism_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 304,
+      "atk": 123,
+      "def": 92,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 98
+    },
+    "level": {
+      "hp": 6274,
+      "atk": 2695,
+      "def": 2031,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 627,
+      "atk": 269,
+      "def": 203,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 10321,
+      "atk": 4320,
+      "def": 3590,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 98
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "All-Target Attack",
+      "name": "Marigold Dadaism",
+      "japaneseName": "Marigold Dadaism",
+      "description": "Deals 260% flame DMG to all enemies, with 100% chance to burn (40% / 1 turn) targets.\n\nWhile Phantom Trick is applied to self:\nConsumes all remaining turns of ongoing DMG effects on targets and immediately deals their total DMG.\n100% chance to burn (40% / 2 turns) targets.\nIncreases own SPD by 10% (2 turns).",
+      "breakGaugeDepletion": {
+        "raw": "25",
+        "mode": "single",
+        "values": [
+          25
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 90,
+      "effectTags": [
+        "Burn",
+        "DMG (ATK)",
+        "Instant DOT DMG Burst",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Damage": "260%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "BURN_ATK",
+            "params": {
+              "Range": "All",
+              "Turn": "1",
+              "Damage": "40%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Phantom Trick in Self.UniqueState"
+              ]
+            ],
+            "opcode": "IMM_SLIP_DMG",
+            "params": {
+              "Range": "All"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Phantom Trick in Self.UniqueState"
+              ]
+            ],
+            "opcode": "BURN_ATK",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Damage": "40%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Phantom Trick in Self.UniqueState"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "All-Target Attack",
+      "name": "Danse Macabre",
+      "japaneseName": "Danse Macabre",
+      "description": "Deals 135% flame DMG to all enemies, and increases targets' flame DMG taken by 20% (2 turns).\nApplies Phantom Trick to self (2 turns).\n\nPhantom Trick:\nWhen at least 1 enemy is present, increases DMG dealt by 10%, plus 10% for each additional enemy (max 50%). Increases own ongoing DMG dealt by 20%.",
+      "breakGaugeDepletion": {
+        "raw": "12",
+        "mode": "single",
+        "values": [
+          12
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Unique Buff",
+        "DMG Taken+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Damage": "135%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_AIM_RCV_DMG_RATIO",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_BUFF",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Unique Skill ID": "2"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% flame DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Quickness Burn",
+      "japaneseName": "クイックバーン",
+      "description": "On ongoing DMG dealt to an enemy, increases ATK by 2% (Max 15 stacks; max 1 time on ongoing DMG dealt).\n\nWhile Phantom Trick is applied to self:\nIncreases own ailment hit rate by 25%.\nOn ongoing DMG dealt to an enemy, advances own action order by 5%.\nOn use of own basic attack or battle skill, 100% chance to burn (20% / 1 turn) target.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Burn",
+        "Haste",
+        "Ailment Hit Rate+",
+        "ATK+",
+        "DMG Dealt+",
+        "Ongoing DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "TURN_START",
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.OngoingDamageUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_ATK_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "2%",
+              "Max Stacks": "15"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "TURN_START",
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Phantom Trick in Self.UniqueState",
+                "OpponentTeam.OngoingDamageUnitCount >= 1"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Phantom Trick in Self.UniqueState",
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor",
+                "EachTarget.IsAttacked"
+              ],
+              [
+                "Phantom Trick in Self.UniqueState",
+                "ActorSkillType == Basic Attack",
+                "Self.IsActor",
+                "EachTarget.IsAttacked"
+              ]
+            ],
+            "opcode": "BURN_ATK",
+            "params": {
+              "Range": "All",
+              "Turn": "1",
+              "Damage": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Phantom Trick in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Phantom Trick in Self.UniqueState",
+                "OpponentTeam.AliveUnitCount >= 2"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Phantom Trick in Self.UniqueState",
+                "OpponentTeam.AliveUnitCount >= 3"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Phantom Trick in Self.UniqueState",
+                "OpponentTeam.AliveUnitCount >= 4"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Phantom Trick in Self.UniqueState",
+                "OpponentTeam.AliveUnitCount >= 5"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_SLIP_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Phantom Trick in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ABNORMAL_HIT_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "25%"
+            },
+            "effectConditions": [
+              [
+                "Phantom Trick in Self.UniqueState"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Assault Blast",
+      "japaneseName": "アサルトブラスト",
+      "description": "Equipped to Attacker:\nIncreases ATK by 15% and DMG dealt by 10%.\nOn enemy break, increases DMG dealt when targeting elemental weakness by 10% (2 turns).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Attacker",
+      "effectTags": [
+        "ATK+",
+        "DMG Dealt+",
+        "Elemental Weakness DMG+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_WEAK_ELEMENT_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "This Will Make Some Beautiful Art",
+      "japaneseName": "いいアートになりそうだヨネ",
+      "description": "Increases ongoing DMG dealt by 20%.\nOn ongoing DMG dealt, increases SPD by 2% (2 turns; max 5 stacks; max 1 time on ongoing DMG dealt).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Ongoing DMG Dealt+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_SLIP_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "TURN_START",
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.OngoingDamageUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_SPD_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "2%",
+              "Max Stacks": "5"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn enemy break, increases MP by 10%, and increases ATK by 20% (2 turns).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Gained (%)",
+        "ATK+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nAdds 1 turn to the duration of Phantom Trick.\nWhile Phantom Trick is applied, increases DMG dealt by 20%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Buff Turn Added",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ADD_BUFF_TURN",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Phantom Trick in Self.UniqueState"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn maxed enemy break bonus, gain an additional turn.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Additional Turn"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakBonusBecameMaxUnitCount >= 1"
+              ]
+            ],
+            "opcode": "ADDITIONAL_TURN_UNIT_ACT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

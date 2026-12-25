@@ -1,0 +1,434 @@
+{
+  "key": "4_10690101_Circle_Of_Fire",
+  "id": "10690101",
+  "characterId": "1069",
+  "rarity": 4,
+  "name": "Circle Of Fire",
+  "japaneseName": "サークル・オブ・ファイア",
+  "character": "Reira Ibuki",
+  "element": "Flame",
+  "role": "Healer",
+  "releaseDate": "2025-03-27",
+  "howToObtain": "Permanent",
+  "breakGaugePvp": 150,
+  "targetingWeight": 10,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/4_10690101_Circle_Of_Fire.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Circle_Of_Fire",
+    "oldid": "125443",
+    "lastModified": "2026年10月2日 (金) 10:22"
+  },
+  "image": {
+    "filename": "4_10690101_Circle_Of_Fire.png",
+    "localPath": "data/characters/images/4_10690101_Circle_Of_Fire.png",
+    "webpFilename": "4_10690101_Circle_Of_Fire.webp",
+    "webpPath": "data/characters/images/4_10690101_Circle_Of_Fire.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/0/09/Circle_Of_Fire_Kioku_Artwork.png/299px-Circle_Of_Fire_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/0/09/Circle_Of_Fire_Kioku_Artwork.png/600px-Circle_Of_Fire_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Circle_Of_Fire_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 364,
+      "atk": 61,
+      "def": 93,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 109
+    },
+    "level": {
+      "hp": 7522,
+      "atk": 1335,
+      "def": 2055,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 752,
+      "atk": 133,
+      "def": 205,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 2840,
+      "atk": 1104,
+      "def": 1104,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 11384,
+      "atk": 2692,
+      "def": 3484,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 109
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "Restore HP",
+      "name": "Circle Of Fire",
+      "japaneseName": "サークル・オブ・ファイア",
+      "description": "Deals 270% flame DMG to a single enemy.\nRestores all allies' HP by 15% of user's HP +600.",
+      "breakGaugeDepletion": {
+        "raw": "35",
+        "mode": "single",
+        "values": [
+          35
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 90,
+      "effectTags": [
+        "DMG (ATK)",
+        "HP Restoration"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "Target",
+              "Damage": "270%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "RECOVERY_HP",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Amount": "15%",
+              "Base": "600"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "Restore HP",
+      "name": "Flame Slash",
+      "japaneseName": "フレイムスラッシュ",
+      "description": "Deals 160% flame DMG to a single enemy.\nRestores all allies' HP by 9% of user's HP +578.",
+      "breakGaugeDepletion": {
+        "raw": "20",
+        "mode": "single",
+        "values": [
+          20
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "HP Restoration"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "Target",
+              "Damage": "160%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "RECOVERY_HP",
+            "params": {
+              "Range": "All",
+              "Amount": "9%",
+              "Base": "578"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% flame DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Healing",
+      "japaneseName": "ヒール",
+      "description": "When an enemy is defeated, restores all allies' HP by 10% of user's HP +120.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "HP Restoration"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END",
+              "TURN_START"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.KilledUnitCount >= 1"
+              ]
+            ],
+            "opcode": "RECOVERY_HP",
+            "params": {
+              "Range": "All",
+              "Amount": "10%",
+              "Base": "120"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Rising",
+      "japaneseName": "ライズ",
+      "description": "Equipped to Healer:\nIncreases MP recovery rate by 5%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Healer",
+      "effectTags": [
+        "MP Recovery Rate UP"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_EP_RECOVER_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "Together We'll Be Okay!",
+      "japaneseName": "一緒なら大丈夫！",
+      "description": "Increases max HP by 10%.\nIncreases HP recovery amount by 15% for allies under 50% HP.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Recovery Amount+",
+        "Max HP+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_HP_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_HEAL_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "EachTarget.HP% < 50%"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases HP recovery amount by 12%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Recovery Amount+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_HEAL_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "12%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases HP recovery amount by 20%, and on special attack, removes all allies' ailments.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "All Ailments Removed",
+        "Recovery Amount+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_HEAL_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "REMOVE_ALL_ABNORMAL",
+            "params": {
+              "Range": "All"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases MP recovery rate by 20%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Recovery Rate UP"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_EP_RECOVER_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

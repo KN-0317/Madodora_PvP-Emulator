@@ -1,0 +1,447 @@
+{
+  "key": "4_10760101_Meteor_Punch",
+  "id": "10760101",
+  "characterId": "1076",
+  "rarity": 4,
+  "name": "Meteor Punch",
+  "japaneseName": "メテオ・フィスト",
+  "character": "Himika Mao",
+  "element": "Flame",
+  "role": "Debuffer",
+  "releaseDate": "2025-03-27",
+  "howToObtain": "Permanent",
+  "breakGaugePvp": 137,
+  "targetingWeight": 10,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/4_10760101_Meteor_Punch.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Meteor_Punch",
+    "oldid": "125491",
+    "lastModified": "2026年10月2日 (金) 10:23"
+  },
+  "image": {
+    "filename": "4_10760101_Meteor_Punch.png",
+    "localPath": "data/characters/images/4_10760101_Meteor_Punch.png",
+    "webpFilename": "4_10760101_Meteor_Punch.webp",
+    "webpPath": "data/characters/images/4_10760101_Meteor_Punch.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/c/ca/Meteor_Punch_Kioku_Artwork.png/299px-Meteor_Punch_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/c/ca/Meteor_Punch_Kioku_Artwork.png/600px-Meteor_Punch_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Meteor_Punch_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 279,
+      "atk": 88,
+      "def": 94,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 120
+    },
+    "level": {
+      "hp": 5759,
+      "atk": 1944,
+      "def": 2071,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 575,
+      "atk": 194,
+      "def": 207,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 2840,
+      "atk": 1104,
+      "def": 1104,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 9444,
+      "atk": 3362,
+      "def": 3502,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 120
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "DMG Taken UP",
+      "name": "Meteor Punch",
+      "japaneseName": "メテオ・フィスト",
+      "description": "Deals 330% flame DMG to all enemies, and deals 60% flame DMG to burning enemies.\nIncreases targets' DMG taken by 15% (2 turns).",
+      "breakGaugeDepletion": {
+        "raw": "25, 25",
+        "mode": "sequence",
+        "values": [
+          25,
+          25
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 75,
+      "effectTags": [
+        "DMG (ATK)",
+        "DMG Taken+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Damage": "330%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "BURN in EachTarget.AbilityEffect"
+              ]
+            ],
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Damage": "60%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "Burn",
+      "name": "Knuckle Surprise",
+      "japaneseName": "サプライズハンド",
+      "description": "Delays a single enemy's action order by 20% and 100% chance to burn (30% / 2 turns) target.",
+      "breakGaugeDepletion": null,
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "Burn",
+        "Slow"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "SLOW",
+            "params": {
+              "Range": "Target",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "BURN_ATK",
+            "params": {
+              "Range": "Target",
+              "Turn": "2",
+              "Damage": "30%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% flame DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Defense Blast",
+      "japaneseName": "ディフェンドブラスト",
+      "description": "Increases DMG dealt by attacks to burning enemies by 20% and decreases DMG taken from burning enemies by 20%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG Taken-",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "BURN in Actor.AbilityEffect"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "BURN in EachTarget.AbilityEffect"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Injection",
+      "japaneseName": "インジェクト",
+      "description": "Equipped to Flame:\nIncreases ailment hit rate by 10%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Flame",
+      "effectTags": [
+        "Ailment Hit Rate+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ABNORMAL_HIT_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "I've Got Enough Points on My Card!",
+      "japaneseName": "ポイントカードが貯まったって感じ！",
+      "description": "Decreases DMG taken by 20%.\nOn battle skill use, increases SPD by 20% (1 turn).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG Taken-",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nAt battle start, advances action order by 30%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Haste"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases ailment and debuff effects applied by 20% (* excluding action order delay effects).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Debuff Effect+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEBUFF_EFFECT_VALUE",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn special attack, delays all enemies' action order by 10%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Slow"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "SLOW",
+            "params": {
+              "Range": "All",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

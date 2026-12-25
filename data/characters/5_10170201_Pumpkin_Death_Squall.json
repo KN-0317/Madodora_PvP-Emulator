@@ -1,0 +1,1205 @@
+{
+  "key": "5_10170201_Pumpkin_Death_Squall",
+  "id": "10170201",
+  "characterId": "1017",
+  "rarity": 5,
+  "name": "Pumpkin Death Squall",
+  "japaneseName": "パンプキンデススコール",
+  "character": "Karin Misono",
+  "element": "Flame",
+  "role": "Debuffer",
+  "releaseDate": "2026-10-30",
+  "howToObtain": "Exclusive",
+  "breakGaugePvp": 165,
+  "targetingWeight": 10,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10170201_Pumpkin_Death_Squall.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Pumpkin_Death_Squall",
+    "oldid": "132450",
+    "lastModified": "2026年11月19日 (木) 19:46"
+  },
+  "image": {
+    "filename": "5_10170201_Pumpkin_Death_Squall.png",
+    "localPath": "data/characters/images/5_10170201_Pumpkin_Death_Squall.png",
+    "webpFilename": "5_10170201_Pumpkin_Death_Squall.webp",
+    "webpPath": "data/characters/images/5_10170201_Pumpkin_Death_Squall.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/d/d3/Pumpkin_Death_Squall_Kioku_Artwork.png/299px-Pumpkin_Death_Squall_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/d/d3/Pumpkin_Death_Squall_Kioku_Artwork.png/600px-Pumpkin_Death_Squall_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Pumpkin_Death_Squall_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 309,
+      "atk": 121,
+      "def": 92,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 121
+    },
+    "level": {
+      "hp": 6386,
+      "atk": 2662,
+      "def": 2024,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 638,
+      "atk": 266,
+      "def": 202,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 10444,
+      "atk": 4284,
+      "def": 3582,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 121
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "All-Target Attack",
+      "name": "Pumpkin Death Squall",
+      "japaneseName": "パンプキンデススコール",
+      "description": "Deals 75% flame DMG 4 times to all enemies, increases targets' flame DMG taken by 15% (2 turns), and applies Pumpkin Panic (2 turns).\n\nPumpkin Panic:\nDecreases DEF by 15%, and increases critical DMG taken by 5%.\n\nWhen enemy with Pumpkin Panic applied is present:\nFurther increases targets' critical DMG taken by 15% (2 turns), and decreases SPD by 5% (2 turns).",
+      "breakGaugeDepletion": {
+        "raw": "25, 1, 1, 1",
+        "mode": "sequence",
+        "values": [
+          25,
+          1,
+          1,
+          1
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 80,
+      "effectTags": [
+        "DMG (ATK)",
+        "DEF-",
+        "SPD-",
+        "Unique Debuff",
+        "DMG Taken+",
+        "Inc. Crit DMG+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Damage": "75%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Damage": "75%",
+              "Break Gauge Depletion": "1",
+              "Break Bonus Growth": "0.1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_AIM_RCV_DMG_RATIO",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_DEBUFF",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Unique Skill ID": "33"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "OpponentTeam.UnitCountWithUniqueState(Pumpkin Panic) >= 1"
+              ]
+            ],
+            "opcode": "UP_RCV_CTD_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "OpponentTeam.UnitCountWithUniqueState(Pumpkin Panic) >= 1"
+              ]
+            ],
+            "opcode": "DWN_SPD_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "All-Target Attack",
+      "name": "Cross Death Scythe",
+      "japaneseName": "クロスデスサイズ",
+      "description": "Deals 50% flame DMG 3 times to all enemies, increases chance to land critical hit on targets by 20% (2 turns), and applies Flame Chain (2 turns).\n\nWhen own Magic is 15:\nThis battle skill consumes 0 SP.\nConsumes 15 of own Magic.\n\nFlame Chain Lvl. 1 (Max Lvl. 5):\nOn flame attack to target, deals 10% chain DMG (Max 25%).\nDecreases flame RES by 2% (Max 10%).",
+      "breakGaugeDepletion": {
+        "raw": "12, 1, 1",
+        "mode": "sequence",
+        "values": [
+          12,
+          1,
+          1
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Element RES-",
+        "Chain",
+        "Inc. Crit Rate+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Damage": "50%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Damage": "50%",
+              "Break Gauge Depletion": "1",
+              "Break Bonus Growth": "0.1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_RCV_CTR_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_ELEMENT_STACK",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Turn": "2",
+              "Unique Skill ID": "20002"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% flame DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Defense Haste",
+      "japaneseName": "ディフェンドヘイスト",
+      "description": "0/15 Magic at battle start.\n\nOn DMG dealt to an enemy by self or ally, grants 2 Magic.\nOn flame DMG dealt by that attack, grants 1 further Magic to self.\n* Only applies to basic attack / battle skill / special attack.\n\nOn battle skill use when own Magic is 15, or when an enemy is defeated, triggers a follow-up attack.\n* Follow-up attack will trigger for each condition.\n\nFollow-Up Attack:\nDeals 15% flame DMG 4 times to all enemies, and applies Pumpkin Panic (2 turns) and Flame Chain (2 turns) to targets.\nGrants 5 MP to self.\n\nWhen at least 1 enemy with own Flame Chain applied is present:\nIncreases own SPD by 15%, and decreases DMG taken by 10%.",
+      "breakGaugeDepletion": {
+        "raw": "5, 1, 1, 1, 5, 1, 1, 1",
+        "mode": "sequence",
+        "values": [
+          5,
+          1,
+          1,
+          1,
+          5,
+          1,
+          1,
+          1
+        ]
+      },
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Follow-Up Attack",
+        "Generate Magic",
+        "Magic Consumed",
+        "DMG (ATK)",
+        "DMG Taken-",
+        "Magic Added",
+        "MP Gained",
+        "Chain Damage",
+        "Battle Skill Switch",
+        "Unique Debuff",
+        "Chain",
+        "Inc. Crit DMG+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "CHARGE",
+            "params": {
+              "Range": "Self",
+              "Max Stacks": "15"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "SWITCH_SKILL",
+            "params": {
+              "Range": "Self",
+              "Switches To": "Cross Death Scythe",
+              "Replaces": "Battle Skill"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic == 15"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.Magic == 15",
+                "Self.IsActor",
+                "ActorSkillType == Battle Skill"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "653710",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Basic Attack",
+                "OpponentTeam.TotalDamage >= 1",
+                "Actor.IsFriend"
+              ],
+              [
+                "ActorSkillType == Battle Skill",
+                "OpponentTeam.TotalDamage >= 1",
+                "Actor.IsFriend"
+              ],
+              [
+                "ActorSkillType == Special Attack",
+                "OpponentTeam.TotalDamage >= 1",
+                "Actor.IsFriend"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "2"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.Element == Flame",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Basic Attack"
+              ],
+              [
+                "Actor.Element == Flame",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Battle Skill"
+              ],
+              [
+                "Actor.Element == Flame",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.Magic == 15",
+                "Self.IsActor",
+                "ActorSkillType == Battle Skill"
+              ]
+            ],
+            "opcode": "CONSUME_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "15"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "AFTER_PROCESS"
+            ],
+            "condition": [
+              [
+                "Self.Magic == 15",
+                "Self.IsActor",
+                "ActorSkillType == Battle Skill"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "653710",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "TURN_START",
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.KilledUnitCount >= 1"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "653810",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "RCV_FINAL_DAMAGE",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Damage": "10%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Flame Chain) == 1"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "RCV_FINAL_DAMAGE",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Damage": "13%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Flame Chain) == 2"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "RCV_FINAL_DAMAGE",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Damage": "16%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Flame Chain) == 3"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "RCV_FINAL_DAMAGE",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Damage": "19%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Flame Chain) == 4"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "RCV_FINAL_DAMAGE",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Damage": "25%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Flame Chain) >= 5"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_ELEMENT_RESIST_ACCUM_RATIO",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Amount": "2%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Flame Chain) == 1"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_ELEMENT_RESIST_ACCUM_RATIO",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Amount": "4%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Flame Chain) == 2"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_ELEMENT_RESIST_ACCUM_RATIO",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Amount": "6%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Flame Chain) == 3"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_ELEMENT_RESIST_ACCUM_RATIO",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Amount": "8%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Flame Chain) == 4"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_ELEMENT_RESIST_ACCUM_RATIO",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Flame Chain) >= 5"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_DEF_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "Pumpkin Panic in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_RCV_CTD_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "Pumpkin Panic in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.UnitCountWithUniqueState(Flame Chain) >= 1"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.UnitCountWithUniqueState(Flame Chain) >= 1"
+              ]
+            ]
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Damage": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Damage": "15%",
+              "Break Gauge Depletion": "1",
+              "Break Bonus Growth": "0.1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_DEBUFF",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Unique Skill ID": "33"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_ELEMENT_STACK",
+            "params": {
+              "Element": "Flame",
+              "Range": "All",
+              "Turn": "2",
+              "Unique Skill ID": "20002"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": [
+          {
+            "skillId": "653810",
+            "label": "Follow-up",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Flame",
+                  "Range": "All",
+                  "Damage": "15%"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Flame",
+                  "Range": "All",
+                  "Damage": "15%",
+                  "Break Gauge Depletion": "1",
+                  "Break Bonus Growth": "0.1"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UNIQUE_DEBUFF",
+                "params": {
+                  "Range": "All",
+                  "Turn": "2",
+                  "Unique Skill ID": "33"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UNIQUE_ELEMENT_STACK",
+                "params": {
+                  "Element": "Flame",
+                  "Range": "All",
+                  "Turn": "2",
+                  "Unique Skill ID": "20002"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "GAIN_EP_FIXED",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "5"
+                },
+                "effectConditions": null
+              }
+            ]
+          },
+          {
+            "skillId": "7012",
+            "label": "Cross Death Scythe - Switch Skill, replaces Battle Skill",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Flame",
+                  "Range": "All",
+                  "Damage": "50%"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Flame",
+                  "Range": "All",
+                  "Damage": "50%",
+                  "Break Gauge Depletion": "1",
+                  "Break Bonus Growth": "0.1"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UP_RCV_CTR_RATIO",
+                "params": {
+                  "Range": "All",
+                  "Turn": "2",
+                  "Amount": "20%"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UNIQUE_ELEMENT_STACK",
+                "params": {
+                  "Element": "Flame",
+                  "Range": "All",
+                  "Turn": "2",
+                  "Unique Skill ID": "20002"
+                },
+                "effectConditions": null
+              }
+            ]
+          },
+          {
+            "skillId": "653710",
+            "label": "Follow-up",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Flame",
+                  "Range": "All",
+                  "Damage": "15%"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Flame",
+                  "Range": "All",
+                  "Damage": "15%",
+                  "Break Gauge Depletion": "1",
+                  "Break Bonus Growth": "0.1"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UNIQUE_DEBUFF",
+                "params": {
+                  "Range": "All",
+                  "Turn": "2",
+                  "Unique Skill ID": "33"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UNIQUE_ELEMENT_STACK",
+                "params": {
+                  "Element": "Flame",
+                  "Range": "All",
+                  "Turn": "2",
+                  "Unique Skill ID": "20002"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "GAIN_EP_FIXED",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "5"
+                },
+                "effectConditions": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Blast Haste",
+      "japaneseName": "ブラストヘイスト",
+      "description": "Equipped to Debuffer:\nIncreases SPD by 5% and critical rate by 10%.\nOn own critical hit, increases own DMG dealt by 3% (Max 5 stacks).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Debuffer",
+      "effectTags": [
+        "Crit Rate+",
+        "DMG Dealt+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "Self.IsActor",
+                "MainTarget.IsAttacked"
+              ]
+            ],
+            "opcode": "UP_GIV_DMG_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "3%",
+              "Max Stacks": "5"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "I'm Taking Halloween Back!",
+      "japaneseName": "絶対にハロウィンを取り戻してみせるの！",
+      "description": "At battle start, grants 10 Magic to self.\n\nOn own follow-up attack:\nDecreases all enemies' ATK by 5% (2 turns).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "ATK-",
+        "Magic Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "10"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Follow-up"
+              ]
+            ],
+            "opcode": "DWN_ATK_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nAdds 1 turn to the duration of ailment and debuff effects applied (* excluding ailments that block actions).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Debuff Turn Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ADD_DEBUFF_TURN",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn own follow-up attack, adds 1 turn to the duration of debuff effects applied to target (Extension: Up to 3 turns max).\n\nWhen enemy with Pumpkin Panic applied is present:\nDecreases all enemies' all elemental RES by 10%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Debuff Effect Turn+ (Instant Effect)",
+        "Element RES-"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Follow-up"
+              ]
+            ],
+            "opcode": "ADD_DEBUFF_TURN_IMM",
+            "params": {
+              "Range": "All",
+              "Amount": "1",
+              "Max Turns": "3"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_ELEMENT_RESIST_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "FriendTeam.UnitCountWithUniqueState(Pumpkin Panic) >= 1"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases ailment and debuff effects applied by 30% (* excluding action order delay effects).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Debuff Effect+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEBUFF_EFFECT_VALUE",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

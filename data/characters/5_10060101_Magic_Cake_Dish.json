@@ -1,0 +1,754 @@
+{
+  "key": "5_10060101_Magic_Cake_Dish",
+  "id": "10060101",
+  "characterId": "1006",
+  "rarity": 5,
+  "name": "Magic Cake Dish",
+  "japaneseName": "魔法のケーキドーム",
+  "character": "Nagisa Momoe",
+  "element": "Light",
+  "role": "Healer",
+  "releaseDate": "2026-02-06",
+  "howToObtain": "Permanent",
+  "breakGaugePvp": 180,
+  "targetingWeight": 10,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10060101_Magic_Cake_Dish.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Magic_Cake_Dish",
+    "oldid": "132444",
+    "lastModified": "2026年12月25日 (金) 04:47"
+  },
+  "image": {
+    "filename": "5_10060101_Magic_Cake_Dish.png",
+    "localPath": "data/characters/images/5_10060101_Magic_Cake_Dish.png",
+    "webpFilename": "5_10060101_Magic_Cake_Dish.webp",
+    "webpPath": "data/characters/images/5_10060101_Magic_Cake_Dish.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/3/30/Magic_Cake_Dish_Kioku_Artwork.png/299px-Magic_Cake_Dish_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/3/30/Magic_Cake_Dish_Kioku_Artwork.png/600px-Magic_Cake_Dish_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Magic_Cake_Dish_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 407,
+      "atk": 74,
+      "def": 97,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 109
+    },
+    "level": {
+      "hp": 8407,
+      "atk": 1617,
+      "def": 2134,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 840,
+      "atk": 161,
+      "def": 213,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 12667,
+      "atk": 3134,
+      "def": 3703,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 109
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "Restore HP",
+      "name": "Magic Cake Dish",
+      "japaneseName": "魔法のケーキドーム",
+      "description": "Deals 280% light DMG to all enemies.\nRestores all allies' HP by 30% of user's HP +1200, and increases follow-up attack and counterattack DMG dealt by 40% (2 turns).\nAlso triggers a follow-up attack (Does not consume Magic).",
+      "breakGaugeDepletion": {
+        "raw": "25",
+        "mode": "single",
+        "values": [
+          25
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 90,
+      "effectTags": [
+        "DMG (ATK)",
+        "HP Restoration",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "All",
+              "Damage": "280%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "RECOVERY_HP",
+            "params": {
+              "Range": "All",
+              "Amount": "30%",
+              "Base": "1200"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "40%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Follow-up"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "All-Target Attack",
+      "name": "Magic Bubble Barrage",
+      "japaneseName": "シャボン魔法弾",
+      "description": "Deals 135% light DMG to all enemies.\nRestores all allies' HP by 8% of user's HP +226.\nAlso applies regeneration (3% of max HP / 2 turns) and Curious Cheese (2 turns).\n\nCurious Cheese:\nIf HP 80% or higher, increases DMG dealt when targeting elemental weakness by 15%, and increases ATK by 10%.",
+      "breakGaugeDepletion": {
+        "raw": "12",
+        "mode": "single",
+        "values": [
+          12
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "Regeneration",
+        "DMG (ATK)",
+        "HP Restoration",
+        "Unique Buff",
+        "ATK+",
+        "Elemental Weakness DMG+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "All",
+              "Damage": "135%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_BUFF",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Unique Skill ID": "10"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "CONTINUOUS_RECOVERY",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "3%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "RECOVERY_HP",
+            "params": {
+              "Range": "All",
+              "Amount": "8%",
+              "Base": "226"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% light DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Haste Chase",
+      "japaneseName": "ヘイストチェイス",
+      "description": "On own attack to an enemy, restores all allies' HP by 3% of user's HP.\n\n0 Magic at battle start. Max 6 Magic.\n\nOn receiving HP recovery effect to self:\nGrants 1 Magic. When Magic reaches 6, triggers a follow-up attack.\n* Only applies to recovery effects activated by basic attack / battle skill / special attack / follow-up attack / counterattack / assist.\n\nFollow-Up Attack:\nDeals 60% light DMG to all enemies.\nIncreases all allies' SPD by 2% (2 turns / Stacks 5 times).\nConsumes 6 Magic.",
+      "breakGaugeDepletion": {
+        "raw": "5, 5",
+        "mode": "sequence",
+        "values": [
+          5,
+          5
+        ]
+      },
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Follow-Up Attack",
+        "Generate Magic",
+        "Magic Consumed",
+        "DMG (ATK)",
+        "Magic Added",
+        "HP Restoration",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "CHARGE",
+            "params": {
+              "Range": "Self",
+              "Max Stacks": "6"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END",
+              "TURN_START"
+            ],
+            "condition": [
+              [
+                "Self.IsRecovery"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "AFTER_PROCESS"
+            ],
+            "condition": [
+              [
+                "Self.Magic == 6",
+                "Actor.IsFriend"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "651910",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "652010",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Basic Attack",
+                "Self.IsActor"
+              ],
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ],
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ],
+              [
+                "Self.IsActor",
+                "ActorSkillType == Follow-up"
+              ]
+            ],
+            "opcode": "RECOVERY_HP",
+            "params": {
+              "Range": "All",
+              "Amount": "3%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_WEAK_ELEMENT_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "Curious Cheese in Self.UniqueState",
+                "Self.HP% >= 80%"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Curious Cheese in Self.UniqueState",
+                "Self.HP% >= 80%"
+              ]
+            ]
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "All",
+              "Damage": "60%",
+              "Break Gauge Depletion": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_SPD_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "2%",
+              "Max Stacks": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "CONSUME_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "6"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": [
+          {
+            "skillId": "652010",
+            "label": "Follow-up",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Light",
+                  "Range": "All",
+                  "Damage": "60%",
+                  "Break Gauge Depletion": "5"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UP_SPD_ACCUM_RATIO",
+                "params": {
+                  "Range": "All",
+                  "Turn": "2",
+                  "Amount": "2%",
+                  "Max Stacks": "5"
+                },
+                "effectConditions": null
+              }
+            ]
+          },
+          {
+            "skillId": "651910",
+            "label": "Follow-up",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Light",
+                  "Range": "All",
+                  "Damage": "60%",
+                  "Break Gauge Depletion": "5"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UP_SPD_ACCUM_RATIO",
+                "params": {
+                  "Range": "All",
+                  "Turn": "2",
+                  "Amount": "2%",
+                  "Max Stacks": "5"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "CONSUME_CHARGE_POINT",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "6"
+                },
+                "effectConditions": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Haste Toughness",
+      "japaneseName": "ヘイストタフネス",
+      "description": "Equipped to Healer:\nIncreases max HP by 10% and SPD by 12%.\nOn battle skill use, decreases DMG taken by 10% (2 turns).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Healer",
+      "effectTags": [
+        "DMG Taken-",
+        "Max HP+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_HP_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "12%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "I Just Wanted to Eat Cheese One More Time",
+      "japaneseName": "もう一度チーズが食べたかっただけなのです",
+      "description": "At battle start, grants 5 Magic.\nWhile Curious Cheese is applied, decreases DMG taken by 10%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG Taken-",
+        "Magic Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Curious Cheese in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases MP recovery rate by 30%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Recovery Rate UP"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_EP_RECOVER_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases all allies' HP recovery amount by 20%.\nAdds 1 turn to the duration of regeneration and Curious Cheese effects.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Buff Turn Added",
+        "Recovery Amount+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ADD_BUFF_TURN",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_HEAL_RATE_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases max HP by 10%, and on special attack, grants 1 SP.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "SP Obtained",
+        "Max HP+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_HP_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_SP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

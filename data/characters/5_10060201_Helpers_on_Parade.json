@@ -1,0 +1,803 @@
+{
+  "key": "5_10060201_Helpers_on_Parade",
+  "id": "10060201",
+  "characterId": "1006",
+  "rarity": 5,
+  "name": "Helpers on Parade",
+  "japaneseName": "魔法のこびとパレード",
+  "character": "Nagisa Momoe",
+  "element": "Forest",
+  "role": "Buffer",
+  "releaseDate": "2026-11-30",
+  "howToObtain": "Exclusive",
+  "breakGaugePvp": 165,
+  "targetingWeight": 10,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10060201_Helpers_on_Parade.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Helpers_on_Parade",
+    "oldid": "135677",
+    "lastModified": "2026年12月25日 (金) 04:35"
+  },
+  "image": {
+    "filename": "5_10060201_Helpers_on_Parade.png",
+    "localPath": "data/characters/images/5_10060201_Helpers_on_Parade.png",
+    "webpFilename": "5_10060201_Helpers_on_Parade.webp",
+    "webpPath": "data/characters/images/5_10060201_Helpers_on_Parade.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/4/41/Helpers_on_Parade_Kioku_Artwork.png/299px-Helpers_on_Parade_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/4/41/Helpers_on_Parade_Kioku_Artwork.png/600px-Helpers_on_Parade_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Helpers_on_Parade_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 309,
+      "atk": 104,
+      "def": 109,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 123
+    },
+    "level": {
+      "hp": 6386,
+      "atk": 2290,
+      "def": 2394,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 638,
+      "atk": 229,
+      "def": 239,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 10444,
+      "atk": 3875,
+      "def": 3989,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 123
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "All-Target Attack",
+      "name": "Helpers on Parade",
+      "japaneseName": "魔法のこびとパレード",
+      "description": "Deals 300% forest DMG to all enemies.\nIncreases all allies' ATK by 30% (2 turns) and forest DMG dealt by 30% (2 turns).",
+      "breakGaugeDepletion": {
+        "raw": "25",
+        "mode": "single",
+        "values": [
+          25
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 75,
+      "effectTags": [
+        "DMG (ATK)",
+        "ATK+",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "All",
+              "Damage": "300%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_ELEMENT_DMG_RATE_RATIO",
+            "params": {
+              "Element": "Forest",
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "All-Target Attack",
+      "name": "Frost Bubble Barrage",
+      "japaneseName": "フロストシャボン魔法弾",
+      "description": "Deals 150% forest DMG to all enemies.\nAll allies deal additional DMG (40% / 2 turns), and increases DMG dealt when targeting elemental weakness by 20% (2 turns).\nAlso applies Nagisa's Helper to Attacker allies (2 turns).\nGrants 2 Magic to self.\n\nNagisa's Helper:\nDecreases DMG taken by 10%.\nIf target's HP 80% or higher, deals additional DMG (50%).",
+      "breakGaugeDepletion": {
+        "raw": "12",
+        "mode": "single",
+        "values": [
+          12
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "Additional DMG",
+        "DMG (ATK)",
+        "DMG Taken-",
+        "Magic Added",
+        "Unique Buff",
+        "Elemental Weakness DMG+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "All",
+              "Damage": "150%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "ADDITIONAL_DAMAGE",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Damage": "40%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_WEAK_ELEMENT_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "EachTarget.Role == Attacker"
+              ]
+            ],
+            "opcode": "UNIQUE_BUFF",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Unique Skill ID": "38"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "2"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% forest DMG to a single enemy.\nGrants 1 Magic to self.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Magic Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Haste Edge",
+      "japaneseName": "ヘイストシャープ",
+      "description": "At battle start, sets Magic to 0/5, increases all allies' SPD by 10%, and increases critical rate by 15%.\nIf own HP 80% or higher, increases own SPD by 20%.\n\nOn critical hit by allies other than self, grants 5 MP to self.\n* Only applies to battle skill.\n\nOn own or ally's critical hit, increases all allies' critical DMG by 2% (Max 20 stacks).\nOn forest DMG dealt by that critical hit, grants 1 further stack.\n* Only applies to basic attack / battle skill / special attack.\n\nOn special attack by ally with Nagisa's Helper applied when own Magic at max:\nIncreases attacking ally's SPD by 50% (2 turns), and increases battle skill DMG dealt by 50% (2 turns).\nGrants 1 SP, and consumes 5 of own Magic.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Generate Magic",
+        "Magic Consumed",
+        "MP Gained",
+        "SP Obtained",
+        "Crit DMG+",
+        "Crit Rate+",
+        "DMG Dealt+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "CHARGE",
+            "params": {
+              "Range": "Self",
+              "Max Stacks": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "All",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 80%"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Actor.IsFriend",
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "Not Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Basic Attack",
+                "Actor.IsFriend",
+                "OpponentTeam.CritHitUnitCount >= 1"
+              ],
+              [
+                "ActorSkillType == Battle Skill",
+                "Actor.IsFriend",
+                "OpponentTeam.CritHitUnitCount >= 1"
+              ],
+              [
+                "ActorSkillType == Special Attack",
+                "Actor.IsFriend",
+                "OpponentTeam.CritHitUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_CTD_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "2%",
+              "Max Stacks": "20"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.Element == Forest",
+                "Actor.IsFriend",
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "ActorSkillType == Basic Attack"
+              ],
+              [
+                "Actor.Element == Forest",
+                "Actor.IsFriend",
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "ActorSkillType == Battle Skill"
+              ],
+              [
+                "Actor.Element == Forest",
+                "Actor.IsFriend",
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "UP_CTD_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "2%",
+              "Max Stacks": "20"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Nagisa's Helper in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ADDITIONAL_DAMAGE",
+            "params": {
+              "Range": "All",
+              "Damage": "50%"
+            },
+            "effectConditions": [
+              [
+                "Nagisa's Helper in Self.UniqueState",
+                "Self.HP% >= 80%"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.IsFriend",
+                "Actor.Role == Attacker",
+                "ActorSkillType == Special Attack",
+                "Nagisa's Helper in Actor.UniqueState",
+                "EachTarget.IsActor",
+                "Self.Magic == 5"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "50%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.IsFriend",
+                "Actor.Role == Attacker",
+                "ActorSkillType == Special Attack",
+                "Nagisa's Helper in Actor.UniqueState",
+                "EachTarget.IsActor",
+                "Self.Magic == 5"
+              ]
+            ],
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "50%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.IsFriend",
+                "Actor.Role == Attacker",
+                "ActorSkillType == Special Attack",
+                "Nagisa's Helper in Actor.UniqueState",
+                "Self.Magic == 5"
+              ]
+            ],
+            "opcode": "GAIN_SP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.IsFriend",
+                "Actor.Role == Attacker",
+                "ActorSkillType == Special Attack",
+                "Nagisa's Helper in Actor.UniqueState",
+                "Self.Magic == 5"
+              ]
+            ],
+            "opcode": "CONSUME_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Guard Haste",
+      "japaneseName": "ガードヘイスト",
+      "description": "Equipped to Buffer:\nIncreases SPD by 15% and DEF by 10%.\nOn own critical hit, increases all allies' DMG dealt by 2% (Max 10 stacks / 2 turns).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Buffer",
+      "effectTags": [
+        "DEF+",
+        "DMG Dealt+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEF_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_GIV_DMG_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "2%",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "I'm Always a Hard Worker",
+      "japaneseName": "まったく、なぎさは働き者なのです",
+      "description": "At battle start, grants 3 Magic.\nIncreases SPD by 10% and DEF by 10%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Magic Added",
+        "DEF+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "3"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEF_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nAdds 1 turn to the duration of buff effects applied.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Buff Turn Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ADD_BUFF_TURN",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases all allies' critical rate by 15%.\n\nOn special attack by ally with Nagisa's Helper applied:\nIncreases own SPD by 30% (1 turn).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Crit Rate+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "All",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.IsFriend",
+                "ActorSkillType == Special Attack",
+                "Nagisa's Helper in Actor.UniqueState"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases buff effects applied by 50% (* excluding MP recovery and action order advance effects), and on special attack, grants 1 SP.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "SP Obtained",
+        "Buff Effect+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_SP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BUFF_EFFECT_VALUE",
+            "params": {
+              "Range": "Self",
+              "Amount": "50%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

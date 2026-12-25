@@ -1,0 +1,976 @@
+{
+  "key": "5_10040101_Baldamente_Fortissimo",
+  "id": "10040101",
+  "characterId": "1004",
+  "rarity": 5,
+  "name": "Baldamente Fortissimo",
+  "japaneseName": "バルダメンテ・フォルティッシモ",
+  "character": "Sayaka Miki",
+  "element": "Aqua",
+  "role": "Defender",
+  "releaseDate": "2025-04-18",
+  "howToObtain": "Permanent",
+  "breakGaugePvp": 195,
+  "targetingWeight": 15,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10040101_Baldamente_Fortissimo.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Baldamente_Fortissimo",
+    "oldid": "126857",
+    "lastModified": "2026年10月25日 (日) 12:06"
+  },
+  "image": {
+    "filename": "5_10040101_Baldamente_Fortissimo.png",
+    "localPath": "data/characters/images/5_10040101_Baldamente_Fortissimo.png",
+    "webpFilename": "5_10040101_Baldamente_Fortissimo.webp",
+    "webpPath": "data/characters/images/5_10040101_Baldamente_Fortissimo.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/e/e0/Baldamente_Fortissimo_Kioku_Artwork.png/299px-Baldamente_Fortissimo_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/e/e0/Baldamente_Fortissimo_Kioku_Artwork.png/600px-Baldamente_Fortissimo_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Baldamente_Fortissimo_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 319,
+      "atk": 68,
+      "def": 132,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 84
+    },
+    "level": {
+      "hp": 6584,
+      "atk": 1485,
+      "def": 2908,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 658,
+      "atk": 148,
+      "def": 290,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 10662,
+      "atk": 2989,
+      "def": 4554,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 84
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "Single-Target Attack",
+      "name": "Baldamente Fortissimo",
+      "japaneseName": "バルダメンテ・フォルティッシモ",
+      "description": "Deals 300% of DEF as aqua DMG to a single enemy.\nIf at 5 Magic or higher, increases all allies' special attack DMG dealt by 20% (2 Turns).\nFor each Magic gained above 5, increases special attack DMG dealt by 2% (Max 10%).",
+      "breakGaugeDepletion": {
+        "raw": "35",
+        "mode": "single",
+        "values": [
+          35
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 75,
+      "effectTags": [
+        "DMG (DEF)",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_DEF",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Target",
+              "Damage": "300%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic == 5"
+              ]
+            ],
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic == 6"
+              ]
+            ],
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "22%"
+            },
+            "effectConditions": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic == 7"
+              ]
+            ],
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "24%"
+            },
+            "effectConditions": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic == 8"
+              ]
+            ],
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "26%"
+            },
+            "effectConditions": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic == 9"
+              ]
+            ],
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "28%"
+            },
+            "effectConditions": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic == 10"
+              ]
+            ],
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "Barrier",
+      "name": "Allegro Feroce",
+      "japaneseName": "アレグロ・フェローチェ",
+      "description": "Deals 175% of DEF as aqua DMG to a single enemy.\nApplies barrier (70% of user's DEF +527) to all allies (2 turns).",
+      "breakGaugeDepletion": {
+        "raw": "20",
+        "mode": "single",
+        "values": [
+          20
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "Barrier",
+        "DMG (DEF)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_DEF",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Target",
+              "Damage": "175%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "BARRIER",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "70%",
+              "Base": "527"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 75% of DEF as aqua DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (DEF)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_DEF",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Target",
+              "Damage": "75%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Guard Heal",
+      "japaneseName": "ガードヒール",
+      "description": "At battle start, increases SPD by 50 (1 turn).\nDecreases all allies' DMG taken by 20% (2 turns).\n0 Magic at battle start.\nOn DMG dealt, grants 1 Magic.\nFor each Magic, increases all allies' DEF by 2% (Max 20%).\nMax 10 Magic.\nPerforms counterattack against enemies that attack self.\n\nCounterattack:\nDeals 50% of DEF as aqua DMG, and decreases all elemental RES by 5% (2 turns / Stacks 3 times). Also restores HP by 5% of user's HP +200.",
+      "breakGaugeDepletion": {
+        "raw": "5",
+        "mode": "single",
+        "values": [
+          5
+        ]
+      },
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Follow-Up Attack",
+        "Generate Magic",
+        "DMG (DEF)",
+        "Element RES-",
+        "DMG Taken-",
+        "Magic Added",
+        "HP Restoration",
+        "DEF+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "CHARGE",
+            "params": {
+              "Range": "Self",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "MainTarget.DMGTaken >= 1",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.Magic == 0",
+                "MainTarget.DMGTaken >= 1",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_DEF_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "2%",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.Magic == 1",
+                "MainTarget.DMGTaken >= 1",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_DEF_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "2%",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.Magic == 2",
+                "MainTarget.DMGTaken >= 1",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_DEF_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "2%",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.Magic == 3",
+                "MainTarget.DMGTaken >= 1",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_DEF_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "2%",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.Magic == 4",
+                "MainTarget.DMGTaken >= 1",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_DEF_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "2%",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.DMGTaken >= 1",
+                "Actor.IsOpponent"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "650310",
+              "Target": "Current actor (counter)"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsBarrierAttacked",
+                "Actor.IsOpponent"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "650310",
+              "Target": "Current actor (counter)"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.Magic == 5",
+                "MainTarget.DMGTaken >= 1",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_DEF_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "2%",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.Magic == 6",
+                "MainTarget.DMGTaken >= 1",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_DEF_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "2%",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.Magic == 7",
+                "MainTarget.DMGTaken >= 1",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_DEF_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "2%",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.Magic == 8",
+                "MainTarget.DMGTaken >= 1",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_DEF_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "2%",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.Magic == 9",
+                "MainTarget.DMGTaken >= 1",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_DEF_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "2%",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_FIXED",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "50"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_DEF",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Target",
+              "Damage": "50%",
+              "Break Gauge Depletion": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "RECOVERY_HP",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%",
+              "Base": "200"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DWN_ELEMENT_RESIST_ACCUM_RATIO",
+            "params": {
+              "Range": "Target",
+              "Turn": "2",
+              "Amount": "5%",
+              "Max Stacks": "3"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": [
+          {
+            "skillId": "650310",
+            "label": "Follow-up",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_DEF",
+                "params": {
+                  "Element": "Aqua",
+                  "Range": "Target",
+                  "Damage": "50%",
+                  "Break Gauge Depletion": "5"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "RECOVERY_HP",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "5%",
+                  "Base": "200"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DWN_ELEMENT_RESIST_ACCUM_RATIO",
+                "params": {
+                  "Range": "Target",
+                  "Turn": "2",
+                  "Amount": "5%",
+                  "Max Stacks": "3"
+                },
+                "effectConditions": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Guard Defense",
+      "japaneseName": "ガードディフェンド",
+      "description": "Equipped to Aqua:\nDecreases DMG taken by 7.5%.\nOn DMG dealt to an enemy, increases DEF by 3.5% (Max 5 stacks).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Aqua",
+      "effectTags": [
+        "DMG Taken-",
+        "DEF+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "7.5%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.TotalDamage >= 1",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_DEF_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "3.5%",
+              "Max Stacks": "5"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "There's No Way I'll Ever Regret It",
+      "japaneseName": "後悔なんてあるわけない",
+      "description": "Increases counterattack break gauge depletion (5).\nAdds 1 turn to barrier.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Buff Turn Added",
+        "Break Gauge Depletion+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Follow-up"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ADD_BUFF_TURN",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn taking at least 1 DMG from an enemy attack, grants 5 MP. At battle start, applies shield to self (20% / 2 times).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Gained",
+        "Shield Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.DMGTaken >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "SHIELD",
+            "params": {
+              "Range": "Self",
+              "RemainCount": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nDecreases all allies' DMG taken by 20%.\nOn counterattack activation, grants 1 Magic.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "DMG Taken-",
+        "Magic Added",
+        "DEF+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Follow-up"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Follow-up"
+              ]
+            ],
+            "opcode": "UP_DEF_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "2%",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn taking at least 1 DMG from an enemy attack, grants 5 MP.\nIncreases all allies' DEF by 20%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Gained",
+        "DEF+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.DMGTaken >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEF_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

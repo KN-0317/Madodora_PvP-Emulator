@@ -1,0 +1,640 @@
+{
+  "key": "5_10800101_Soul_Salvation",
+  "id": "10800101",
+  "characterId": "1080",
+  "rarity": 5,
+  "name": "Soul Salvation",
+  "japaneseName": "ソウル・サルベーション",
+  "character": "Ren Isuzu",
+  "element": "Void",
+  "role": "Debuffer",
+  "releaseDate": "2025-03-27",
+  "howToObtain": "Permanent",
+  "breakGaugePvp": 165,
+  "targetingWeight": 10,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10800101_Soul_Salvation.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Soul_Salvation",
+    "oldid": "131156",
+    "lastModified": "2026年11月15日 (日) 12:27"
+  },
+  "image": {
+    "filename": "5_10800101_Soul_Salvation.png",
+    "localPath": "data/characters/images/5_10800101_Soul_Salvation.png",
+    "webpFilename": "5_10800101_Soul_Salvation.webp",
+    "webpPath": "data/characters/images/5_10800101_Soul_Salvation.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/4/43/Soul_Salvation_Kioku_Artwork.png/299px-Soul_Salvation_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/4/43/Soul_Salvation_Kioku_Artwork.png/600px-Soul_Salvation_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Soul_Salvation_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 304,
+      "atk": 103,
+      "def": 102,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 117
+    },
+    "level": {
+      "hp": 6274,
+      "atk": 2262,
+      "def": 2246,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 627,
+      "atk": 226,
+      "def": 224,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 10321,
+      "atk": 3844,
+      "def": 3826,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 117
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "DMG Taken UP",
+      "name": "Soul Salvation",
+      "japaneseName": "ソウル・サルベーション",
+      "description": "Deals 360% void DMG to a single enemy and 270% void DMG to enemies in proximity.\nIncreases targets' DMG taken by 40% (2 turns).\nGrants 2 Magic to self.",
+      "breakGaugeDepletion": {
+        "raw": "30/20",
+        "mode": "proximity",
+        "values": [
+          30,
+          20
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 75,
+      "effectTags": [
+        "DMG (ATK)",
+        "DMG Taken+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Void",
+              "Range": "Proximity",
+              "Damage": "360%",
+              "Proximity Damage": "270%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Proximity",
+              "Turn": "2",
+              "Amount": "40%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "Wound",
+      "name": "Merciful Relief",
+      "japaneseName": "マーシー・レリーフ",
+      "description": "Deals 180% void DMG to a single enemy and 135% void DMG to enemies in proximity.\n100% chance to wound (60% / 2 turns) targets and decrease their DEF by 10% (2 turns).\nGrants 1 Magic to self.",
+      "breakGaugeDepletion": {
+        "raw": "15/10",
+        "mode": "proximity",
+        "values": [
+          15,
+          10
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "Wound",
+        "DMG (ATK)",
+        "DEF-"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Void",
+              "Range": "Proximity",
+              "Damage": "180%",
+              "Proximity Damage": "135%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DWN_DEF_RATIO",
+            "params": {
+              "Range": "Proximity",
+              "Turn": "2",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "BLEED_ATK",
+            "params": {
+              "Range": "Proximity",
+              "Turn": "2",
+              "Damage": "60%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% void DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Void",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Crash Chase",
+      "japaneseName": "クラッシュチェイス",
+      "description": "0 Magic at battle start.\nOn own or ally's attack to wounded enemy, grants 1 Magic.\nAt 5 Magic, triggers a follow-up attack.\nMax 5 Magic.\n\nFollow-Up Attack:\nDeals 90% void DMG to a single enemy and 70% void DMG to enemies in proximity.\nDecreases targets' DEF by 5% (2 turns / Stacks 4 times).\nConsumes 5 Magic.",
+      "breakGaugeDepletion": {
+        "raw": "5/2",
+        "mode": "proximity",
+        "values": [
+          5,
+          2
+        ]
+      },
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Follow-Up Attack",
+        "Generate Magic",
+        "Magic Consumed",
+        "DMG (ATK)",
+        "DEF-",
+        "Magic Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "CHARGE",
+            "params": {
+              "Range": "Self",
+              "Max Stacks": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.AttacksTargetWith(with nr of BLEED >= 1)"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "2"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "AFTER_PROCESS"
+            ],
+            "condition": [
+              [
+                "Self.Magic == 5",
+                "Not Self.CanNotAction"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "650210",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Void",
+              "Range": "Proximity",
+              "Damage": "90%",
+              "Proximity Damage": "70%",
+              "Break Gauge Depletion": "5",
+              "Proximity Break Gauge Depletion": "2"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DWN_DEF_ACCUM_RATIO",
+            "params": {
+              "Range": "Proximity",
+              "Turn": "2",
+              "Amount": "5%",
+              "Max Stacks": "4"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "CONSUME_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": [
+          {
+            "skillId": "650210",
+            "label": "Follow-up",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Void",
+                  "Range": "Proximity",
+                  "Damage": "90%",
+                  "Proximity Damage": "70%",
+                  "Break Gauge Depletion": "5",
+                  "Proximity Break Gauge Depletion": "2"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DWN_DEF_ACCUM_RATIO",
+                "params": {
+                  "Range": "Proximity",
+                  "Turn": "2",
+                  "Amount": "5%",
+                  "Max Stacks": "4"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "CONSUME_CHARGE_POINT",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "5"
+                },
+                "effectConditions": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Blast Injection",
+      "japaneseName": "ブラストインジェクト",
+      "description": "Equipped to Debuffer:\nIncreases SPD by 10% and ailment hit rate by 30%, and increases DMG dealt to enemies with at least 1 ailment by 2%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Debuffer",
+      "effectTags": [
+        "Ailment Hit Rate+",
+        "DMG Dealt+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ABNORMAL_HIT_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "2%"
+            },
+            "effectConditions": [
+              [
+                "MainTarget.AbnormalStateCount >= 1",
+                "Self.IsActor"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "I've Chosen to Keep on Living in This World",
+      "japaneseName": "この世界で生きていくって、決めたんです",
+      "description": "Increases DMG dealt to wounded enemies by 24%.\nOn follow-up attack, increases ATK by 2% (Stacks 10 times / 2 turns).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "ATK+",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "24%"
+            },
+            "effectConditions": [
+              [
+                "BLEED in EachTarget.AbilityEffect"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Follow-up"
+              ]
+            ],
+            "opcode": "UP_ATK_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "2%",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nAdds 1 turn to the duration of ailment and debuff effects applied (* excluding ailments that block actions).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Debuff Turn Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ADD_DEBUFF_TURN",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases ailment hit rate by 80%, and on own or ally's attack to wounded enemy, grants 1 Magic.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Magic Added",
+        "Ailment Hit Rate+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ABNORMAL_HIT_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "80%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.AttacksTargetWith(with nr of BLEED >= 1)"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases ailment and debuff effects applied by 30% (* excluding action order delay effects).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Debuff Effect+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEBUFF_EFFECT_VALUE",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

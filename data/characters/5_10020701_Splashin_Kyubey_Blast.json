@@ -1,0 +1,996 @@
+{
+  "key": "5_10020701_Splashin_Kyubey_Blast",
+  "id": "10020701",
+  "characterId": "1002",
+  "rarity": 5,
+  "name": "Splashin' Kyubey Blast",
+  "japaneseName": "キュゥべえボムによる爆破攻撃",
+  "character": "Homura Akemi",
+  "element": "Dark",
+  "role": "Debuffer",
+  "releaseDate": "2026-05-29",
+  "howToObtain": "Exclusive",
+  "breakGaugePvp": 165,
+  "targetingWeight": 10,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10020701_Splashin_Kyubey_Blast.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Splashin%27_Kyubey_Blast",
+    "oldid": "126885",
+    "lastModified": "2026年12月25日 (金) 04:18"
+  },
+  "image": {
+    "filename": "5_10020701_Splashin_Kyubey_Blast.png",
+    "localPath": "data/characters/images/5_10020701_Splashin_Kyubey_Blast.png",
+    "webpFilename": "5_10020701_Splashin_Kyubey_Blast.webp",
+    "webpPath": "data/characters/images/5_10020701_Splashin_Kyubey_Blast.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/1/18/Splashin%27_Kyubey_Blast_Kioku_Artwork.png/299px-Splashin%27_Kyubey_Blast_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/1/18/Splashin%27_Kyubey_Blast_Kioku_Artwork.png/600px-Splashin%27_Kyubey_Blast_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Splashin'_Kyubey_Blast_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 303,
+      "atk": 124,
+      "def": 91,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 123
+    },
+    "level": {
+      "hp": 6262,
+      "atk": 2728,
+      "def": 2002,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 626,
+      "atk": 272,
+      "def": 200,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 10308,
+      "atk": 4356,
+      "def": 3558,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 123
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "All-Target Attack",
+      "name": "Splashin' Kyubey Blast",
+      "japaneseName": "キュゥべえボムによる爆破攻撃",
+      "description": "Deals 300% dark DMG to all enemies, increases chance to land critical hit on targets by 15% (2 turns), and applies Kyubey Blast (2 turns).\n\nWhen a Kyubey Blast enemy is present:\nRemoves 1 buff effect from targets, and increases dark DMG taken by 15% (2 turns).\nIncreases own charge by 20%.",
+      "breakGaugeDepletion": {
+        "raw": "25",
+        "mode": "single",
+        "values": [
+          25
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 75,
+      "effectTags": [
+        "DMG (ATK)",
+        "Magic Added",
+        "Buff Removed",
+        "Unique Debuff",
+        "DMG Taken+",
+        "Inc. Crit Rate+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Damage": "300%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_RCV_CTR_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_DEBUFF",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Unique Skill ID": "21"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "OpponentTeam.UnitCountWithUniqueState(Kyubey Blast) >= 1"
+              ]
+            ],
+            "opcode": "REMOVE_ALL_BUFF",
+            "params": {
+              "Range": "All",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "OpponentTeam.UnitCountWithUniqueState(Kyubey Blast) >= 1"
+              ]
+            ],
+            "opcode": "UP_AIM_RCV_DMG_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "OpponentTeam.UnitCountWithUniqueState(Kyubey Blast) >= 1"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "200"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "All-Target Attack",
+      "name": "Water Bomb Toss",
+      "japaneseName": "風船爆弾投擲",
+      "description": "Deals 150% dark DMG to all enemies, and increases targets' DMG taken by 20% (2 turns).\nIncreases own charge by 10%.",
+      "breakGaugeDepletion": {
+        "raw": "12",
+        "mode": "single",
+        "values": [
+          12
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Magic Added",
+        "DMG Taken+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Damage": "150%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "100"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% dark DMG to a single enemy.\nIncreases own charge by 5%.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Magic Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "50"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Chase Charge",
+      "japaneseName": "チェイスチャージ",
+      "description": "At battle start, sets charge to 0% (Max 100%), and triggers a follow-up attack.\n\nOn DMG dealt to an enemy by allies other than self, increases charge by 5%.\nOn dark DMG dealt by that attack, increases charge by an additional 5%.\n* Only applies to basic attack / battle skill / special attack.\n\nWhen own charge is 100%, or when an enemy is defeated, triggers a follow-up attack.\n* Follow-up attack will trigger for each condition.\n\nFollow-Up Attack:\nDeals 60% dark DMG to all enemies, decreases targets' DEF by 20% (2 turns), and applies Kyubey Blast (2 turns).\nIncreases own SPD by 8% (2 turns / Stacks 5 times).\nWhen a Kyubey Blast enemy is present, grants 1 SP.\nWhen own charge is 100%, decreases charge by 100%.\n\nKyubey Blast:\nDecreases SPD by 5%, and increases dark DMG taken by 5%.",
+      "breakGaugeDepletion": {
+        "raw": "5, 5, 5",
+        "mode": "sequence",
+        "values": [
+          5,
+          5,
+          5
+        ]
+      },
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Follow-Up Attack",
+        "Generate Magic",
+        "Magic Consumed",
+        "DMG (ATK)",
+        "DEF-",
+        "SPD-",
+        "Magic Added",
+        "SP Obtained",
+        "Unique Debuff",
+        "DMG Taken+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "CHARGE",
+            "params": {
+              "Range": "Self",
+              "Max Stacks": "1000"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "652710",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.TotalDamage >= 1",
+                "Not Self.IsActor",
+                "Actor.IsFriend",
+                "ActorSkillType == Basic Attack"
+              ],
+              [
+                "OpponentTeam.TotalDamage >= 1",
+                "Not Self.IsActor",
+                "Actor.IsFriend",
+                "ActorSkillType == Battle Skill"
+              ],
+              [
+                "OpponentTeam.TotalDamage >= 1",
+                "Not Self.IsActor",
+                "Actor.IsFriend",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "50"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.Element == Dark",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Basic Attack",
+                "Not Self.IsActor"
+              ],
+              [
+                "Actor.Element == Dark",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Battle Skill",
+                "Not Self.IsActor"
+              ],
+              [
+                "Actor.Element == Dark",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Special Attack",
+                "Not Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "50"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "AFTER_PROCESS"
+            ],
+            "condition": [
+              [
+                "Self.Magic >= 1000"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "652810",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "TURN_START",
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.KilledUnitCount >= 1"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "652910",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_SPD_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "Kyubey Blast in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_AIM_RCV_DMG_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "Kyubey Blast in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Damage": "60%",
+              "Break Gauge Depletion": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DWN_DEF_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_DEBUFF",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Unique Skill ID": "21"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_SPD_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "8%",
+              "Max Stacks": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "OpponentTeam.UnitCountWithUniqueState(Kyubey Blast) >= 1"
+              ]
+            ],
+            "opcode": "GAIN_SP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "CONSUME_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1000"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": [
+          {
+            "skillId": "652910",
+            "label": "Follow-up",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Dark",
+                  "Range": "All",
+                  "Damage": "60%",
+                  "Break Gauge Depletion": "5"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DWN_DEF_RATIO",
+                "params": {
+                  "Range": "All",
+                  "Turn": "2",
+                  "Amount": "20%"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UNIQUE_DEBUFF",
+                "params": {
+                  "Range": "All",
+                  "Turn": "2",
+                  "Unique Skill ID": "21"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UP_SPD_ACCUM_RATIO",
+                "params": {
+                  "Range": "Self",
+                  "Turn": "2",
+                  "Amount": "8%",
+                  "Max Stacks": "5"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": [
+                  [
+                    "OpponentTeam.UnitCountWithUniqueState(Kyubey Blast) >= 1"
+                  ]
+                ],
+                "opcode": "GAIN_SP_FIXED",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "1"
+                },
+                "effectConditions": null
+              }
+            ]
+          },
+          {
+            "skillId": "652810",
+            "label": "Follow-up",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Dark",
+                  "Range": "All",
+                  "Damage": "60%",
+                  "Break Gauge Depletion": "5"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DWN_DEF_RATIO",
+                "params": {
+                  "Range": "All",
+                  "Turn": "2",
+                  "Amount": "20%"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UNIQUE_DEBUFF",
+                "params": {
+                  "Range": "All",
+                  "Turn": "2",
+                  "Unique Skill ID": "21"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UP_SPD_ACCUM_RATIO",
+                "params": {
+                  "Range": "Self",
+                  "Turn": "2",
+                  "Amount": "8%",
+                  "Max Stacks": "5"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "CONSUME_CHARGE_POINT",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "1000"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": [
+                  [
+                    "OpponentTeam.UnitCountWithUniqueState(Kyubey Blast) >= 1"
+                  ]
+                ],
+                "opcode": "GAIN_SP_FIXED",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "1"
+                },
+                "effectConditions": null
+              }
+            ]
+          },
+          {
+            "skillId": "652710",
+            "label": "Follow-up",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Dark",
+                  "Range": "All",
+                  "Damage": "60%",
+                  "Break Gauge Depletion": "5"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DWN_DEF_RATIO",
+                "params": {
+                  "Range": "All",
+                  "Turn": "2",
+                  "Amount": "20%"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UNIQUE_DEBUFF",
+                "params": {
+                  "Range": "All",
+                  "Turn": "2",
+                  "Unique Skill ID": "21"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UP_SPD_ACCUM_RATIO",
+                "params": {
+                  "Range": "Self",
+                  "Turn": "2",
+                  "Amount": "8%",
+                  "Max Stacks": "5"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": [
+                  [
+                    "OpponentTeam.UnitCountWithUniqueState(Kyubey Blast) >= 1"
+                  ]
+                ],
+                "opcode": "GAIN_SP_FIXED",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "1"
+                },
+                "effectConditions": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Haste Erasure",
+      "japaneseName": "ヘイストイレース",
+      "description": "Equipped to Debuffer:\nAt battle start, advances action order by 10%.\nIncreases SPD by 12%.\nOn own special attack, decreases target's all elemental RES by 5% (2 turns).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Debuffer",
+      "effectTags": [
+        "Element RES-",
+        "Haste",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "12%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Special Attack",
+                "EachTarget.IsAttacked",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "DWN_ELEMENT_RESIST_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "5%",
+              "Max Stacks": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "Could You Take Your Squabble Off the Island?",
+      "japaneseName": "揉め事は島の外でやってもらえないかしら？",
+      "description": "When a Kyubey Blast enemy is present, increases SPD by 10%.\nOn own follow-up attack, grants 5 MP.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "MP Gained",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.UnitCountWithUniqueState(Kyubey Blast) >= 1"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Follow-up"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nAdds 1 turn to the duration of ailment and debuff effects applied (* excluding ailments that block actions).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Debuff Turn Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ADD_DEBUFF_TURN",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn own follow-up attack, adds 1 turn to the duration of debuff effects applied to target (Extension: Up to 3 turns max).\nDecreases Kyubey Blast enemies' all elemental RES by 20%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Debuff Effect Turn+ (Instant Effect)",
+        "Element RES-"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Follow-up"
+              ]
+            ],
+            "opcode": "ADD_DEBUFF_TURN_IMM",
+            "params": {
+              "Range": "All",
+              "Amount": "1",
+              "Max Turns": "3"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_ELEMENT_RESIST_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Kyubey Blast in Self.UniqueState"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases ailment and debuff effects applied by 30% (* excluding action order delay effects).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Debuff Effect+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEBUFF_EFFECT_VALUE",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

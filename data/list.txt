@@ -1,0 +1,705 @@
+Image	Name	Character	Rarity	Element	Role	Release Date	Date Added to Permanent Fate Weave
+	Lux☆Magica	Madoka Kaname	
+
+
+
+
+
+ Light	 Breaker	2025-03-27	Never
+	Pluvia☆Neujahr	Madoka Kaname	
+
+
+
+
+
+ Light	 Buffer	2026-01-01	Never
+	Pluvia☆Clara	Madoka Kaname	
+
+
+
+
+
+ Aqua	 Healer	2025-08-01	Never
+	Pluvia☆Magica	Madoka Kaname	
+
+
+
+
+
+ Light	 Breaker	2025-03-27	Launch
+	Vinctio☆Magica	Madoka Kaname	
+
+
+
+
+
+ Light	 Debuffer	2026-08-28	Never
+	Time Stop Strike	Homura Akemi	
+
+
+
+
+
+ Void	 Buffer	2025-04-25	2025-06-30
+	Concentrated Missile Fire	Homura Akemi	
+
+
+
+
+
+ Dark	 Attacker	2025-03-27	Launch
+	Dark Art Dominion	Homura Akemi	
+
+
+
+
+
+ Void	 Attacker	2025-09-28	Never
+	Splashin' Kyubey Blast	Homura Akemi	
+
+
+
+
+
+ Dark	 Debuffer	2026-05-29	Never
+	Metallicized Projectile	Homura Akemi	
+
+
+
+
+
+ Flame	 Attacker	2026-09-27	Never
+	Tiro Finale	Mami Tomoe	
+
+
+
+
+
+ Forest	 Buffer	2025-03-30	2025-05-31
+	Bebe-O'-Lantern	Mami Tomoe	
+
+
+
+
+
+ Dark	 Debuffer	2025-10-30	Never
+	Fiore Finale	Mami Tomoe	
+
+
+
+
+
+ Forest	 Attacker	2025-07-16	Never
+	Panna Vorticosa	Mami Tomoe	
+
+
+
+
+
+ Forest	 Healer	2026-02-27	Never
+	Doppel of Invitations	Mami Tomoe	
+
+
+
+
+
+ Light	 Breaker	2026-05-20	2026-07-31
+	Spietata Scarica	Mami Tomoe	
+
+
+
+
+
+ Forest	 Defender	2026-07-31	Never
+	Baldamente Fortissimo	Sayaka Miki	
+
+
+
+
+
+ Aqua	 Defender	2025-04-18	2025-06-30
+	Melodia Appassionata	Sayaka Miki	
+
+
+
+
+
+ Aqua	 Debuffer	2025-08-01	Never
+	Buon Natale Grazioso	Sayaka Miki	
+
+
+
+
+
+ Aqua	 Buffer	2025-11-29	Never
+	Venusta Dissonanza	Sayaka Miki	
+
+
+
+
+
+ Void	 Attacker	2026-10-16	Never
+	Grandioso Sinfonia	Sayaka Miki	
+
+
+
+
+
+ Aqua	 Healer	2026-07-31	Never
+	Kugatachi	Kyoko Sakura	
+
+
+
+
+
+ Flame	 Attacker	2025-04-04	2025-05-31
+	Scorchin' Summer Spike	Kyoko Sakura	
+
+
+
+
+
+ Flame	 Buffer	2026-06-16	Never
+	Yuletide Gift	Kyoko Sakura	
+
+
+
+
+
+ Flame	 Debuffer	2025-12-11	Never
+	Crimson Confectioner	Kyoko Sakura	
+
+
+
+
+
+ Flame	 Breaker	2026-02-17	Never
+	All Souls' Repose	Kyoko Sakura	
+
+
+
+
+
+ Dark	 Healer	2026-11-06	Never
+	Magic Cake Dish	Nagisa Momoe	
+
+
+
+
+
+ Light	 Healer	2026-02-06	2026-03-31
+	Helpers on Parade	Nagisa Momoe	
+
+
+
+
+
+ Forest	 Buffer	2026-11-30	Never
+	Hollow Woman	Mabayu Aki	
+
+
+
+
+
+ Light	 Buffer	2025-05-30	2025-07-31
+	Groundhog Daze	Mabayu Aki	
+
+
+
+
+
+ Void	 Breaker	2025-11-18	2026-01-31
+	Strada Futuro	Iroha Tamaki	
+
+
+
+
+
+ Light	 Breaker	2025-03-27	Launch
+	Doppel of Silence	Iroha Tamaki	
+
+
+
+
+
+ Dark	 Healer	2025-05-16	2025-06-30
+	Evoluzione Presente	Iroha Tamaki	
+
+
+
+
+
+ Aqua	 Attacker	2026-06-29	Never
+	Absolute Rain	Yachiyo Nanami	
+
+
+
+
+
+ Aqua	 Attacker	2025-03-27	Launch
+	Absolute Venus	Yachiyo Nanami	
+
+
+
+
+
+ Aqua	 Breaker	2026-07-15	Never
+	Flame Waltz	Tsuruno Yui	
+
+
+
+
+
+ Flame	 Buffer	2025-03-27	Launch
+	Thunderous Waltz	Uwasa Tsuruno	
+
+
+
+
+
+ Flame	 Defender	2026-08-28	2026-08-28
+	Folter Gefängnis	Sana Futaba	
+
+
+
+
+
+ Forest	 Defender	2025-03-27	Launch
+	Ultra Great Big Hammer	Felicia Mitsuki	
+
+
+
+
+
+ Dark	 Debuffer	2025-03-27	Launch
+	Doppel of Agitation	Felicia Mitsuki	
+
+
+
+
+
+ Dark	 Breaker	2026-10-30	2026-10-30
+	Assault Paranoia	Mifuyu Azusa	
+
+
+
+
+
+ Dark	 Breaker	2025-10-20	2025-12-31
+	The Universe's Edge	Momoko Togame	
+
+
+
+
+
+ Flame	 Attacker	2025-04-11	2025-05-31
+	Infinite Poseidon	Rena Minami	
+
+
+
+
+
+ Aqua	 Breaker	2025-04-11	2025-05-31
+	Infinite Cheers	Rena Minami	
+
+
+
+
+
+ Aqua	 Debuffer	2026-11-30	Never
+	Judgement Earth	Kaede Akino	
+
+
+
+
+
+ Forest	 Healer	2025-04-11	2025-05-31
+	Evergreen Bloom	Kaede Akino	
+
+
+
+
+
+ Forest	 Breaker	2026-11-30	Never
+	Pumpkin Death Squall	Karin Misono	
+
+
+
+
+
+ Flame	 Debuffer	2026-10-30	Never
+	Neo Genesis	Touka Satomi	
+
+
+
+
+
+ Flame	 Breaker	2025-06-26	2025-08-31
+	My Creations	Nemu Hiiragi	
+
+
+
+
+
+ Forest	 Debuffer	2025-06-26	2025-08-31
+	Nine Phases	Alina Gray	
+
+
+
+
+
+ Void	 Breaker	2025-07-04	2025-08-31
+	Marigold Dadaism	Alina Gray	
+
+
+
+
+
+ Flame	 Attacker	2025-11-06	Never
+	Luce della Speranza	Ui Tamaki	
+
+
+
+
+
+ Dark	 Buffer	2025-08-28	2025-10-31
+	Light of Reckoning	Kanagi Izumi	
+
+
+
+
+
+ Void	 Attacker	2026-05-11	2026-06-30
+	Structure Destruction	Mitama Yakumo	
+
+
+
+
+
+ Void	 Healer	2025-10-09	2025-11-30
+	Cherry Blizzard	Tsukuyo Amane	
+
+
+
+
+
+ Dark	 Breaker	2025-06-12	2025-07-31
+	Cherry Ballad	Tsukasa Amane	
+
+
+
+
+
+ Light	 Debuffer	2025-06-12	2025-07-31
+	Atomo Arrabbiato	Hinano Miyako	
+
+
+
+
+
+ Forest	 Debuffer	2026-06-29	2026-06-29
+	My Gigantic Heart	Emiri Kisaki	
+
+
+
+
+
+ Flame	 Healer	2026-06-29	2026-06-29
+	Soul Salvation	Ren Isuzu	
+
+
+
+
+
+ Void	 Debuffer	2025-03-27	Launch
+	Sacred Gift	Ren Isuzu	
+
+
+
+
+
+ Aqua	 Breaker	2025-12-22	Never
+	Glitterjoy Snow Globe	Rika Ayano	
+
+
+
+
+
+ Flame	 Healer	2025-12-22	Never
+	Tenebrous Arcana	Mel Anna	
+
+
+
+
+
+ Forest	 Breaker	2025-09-18	2025-11-30
+	A Tale of Cherry Blossoms	Eternal Sakura	
+
+
+
+
+
+ Aqua	 Attacker	2025-09-08	2025-10-31
+	Thoughtless	Kanae Yukino	
+
+
+
+
+
+ Dark	 Debuffer	2026-01-09	2026-02-28
+	Carnival Cuddleboom	Ashley Taylor	
+
+
+
+
+
+ Void	 Buffer	2026-09-10	Never
+	Luminous Tenet	Kush Irina	
+
+
+
+
+
+ Dark	 Attacker	2026-07-31	2026-07-31
+	La Lumière	Darc	
+
+
+
+
+
+ Light	 Defender	2026-03-10	2026-04-30
+	L'Ombre	Liz Hawkwood	
+
+
+
+
+
+ Dark	 Buffer	2026-04-24	2026-06-30
+	Désintégration	Melissa de Vignolles	
+
+
+
+
+
+ Aqua	 Debuffer	2026-04-24	2026-06-30
+	La Danse Macabre	Corbeau	
+
+
+
+
+
+ Void	 Debuffer	2026-03-18	2026-05-31
+	Oracle Ray	Oriko Mikuni	
+
+
+
+
+
+ Light	 Attacker	2025-03-27	Launch
+	Vampire Fang	Kirika Kure	
+
+
+
+
+
+ Dark	 Defender	2025-03-27	Launch
+	Soaring Storyteller	Koito Asako	
+
+
+
+
+
+ Void	 Defender	2026-01-19	2026-03-31
+	Nothing to Despair, Ever	Ultimate Madoka	
+
+
+
+
+
+ Light	 Attacker	2025-05-02	Never
+	Falsified Phenomena	Devil Homura	
+
+
+
+
+
+ Dark	 Attacker	2026-01-30	Never
+	Tiro Finale Liberation	Holy Mami	
+
+
+
+
+
+ Dark	 Attacker	2025-08-15	2025-09-30
+	La Porte du Paradis	Darc (Final)	
+
+
+
+
+
+ Light	 Attacker	2026-04-30	Never
+	Floral Ironspike	Sumire Yoake	
+
+
+
+
+
+ Forest	 Attacker	2026-03-27	Never
+	Final Fatebloom	Fuka Higure	
+
+
+
+
+
+ Dark	 Breaker	2026-03-27	Never
+	Limiti Esterni	Kazumi	
+
+
+
+
+
+ Flame	 Breaker	2026-11-30	2026-11-30
+	Unlimited Rulebook	Yotsugi Ononoki	
+
+
+
+
+
+ Forest	 Breaker	2026-04-14	Never
+	Screw Zone	Mayoi Hachikuji	
+
+
+
+
+
+ Aqua	 Defender	2026-04-06	Never
+	Kiss-shot	Shinobu Oshino	
+
+
+
+
+
+ Flame	 Attacker	2026-04-06	Never
+	Aqua Tempest	Sorana Nagiboshi	
+
+
+
+
+
+ Aqua	 Buffer	2026-10-04	Never
+	Overdrive Impulse	Lilly Candy	
+
+
+
+
+
+ Void	 Breaker	2026-11-16	Never
+	Quantum Collapse	Akina Abiora Azunika	
+
+
+
+
+
+ Flame	 Defender	2026-12-18	Never
+	Purple Will-o'-Wisp	Karin Misono	
+
+
+
+
+ Flame	 Breaker	2025-03-27	Launch
+	Ryushin Spiral Fury	Asuka Tatsuki	
+
+
+
+
+ Aqua	 Attacker	2025-03-27	Launch
+	White Camellia	Nanaka Tokiwa	
+
+
+
+
+ Forest	 Attacker	2025-03-27	Launch
+	Circle Of Fire	Reira Ibuki	
+
+
+
+
+ Flame	 Healer	2025-03-27	Launch
+	Diamond Splash	Seika Kumi	
+
+
+
+
+ Aqua	 Breaker	2025-03-27	Launch
+	Verdant Shower	Mito Aino	
+
+
+
+
+ Forest	 Breaker	2025-03-27	Launch
+	Surging Laser	Kokoro Awane	
+
+
+
+
+ Light	 Defender	2025-03-27	Launch
+	Nightmare Stinger	Hanna Sarasa	
+
+
+
+
+ Dark	 Debuffer	2025-03-27	Launch
+	Meteor Punch	Himika Mao	
+
+
+
+
+ Flame	 Debuffer	2025-03-27	Launch
+	Thunder Torrent	Hazuki Yusa	
+
+
+
+
+ Light	 Buffer	2025-03-27	Launch
+	Unknown Flying Fire	Ayame Mikuri	
+
+
+
+
+ Flame	 Debuffer	2025-03-27	Launch
+	Invisible Assassin	Masara Kagami	
+
+
+
+
+ Void	 Attacker	2025-03-27	Launch
+	Brilliant Beam	Rika Ayano	
+
+
+
+
+ Flame	 Buffer	2025-03-27	Launch
+	Yummy Hunter	Riko Chiaki	
+
+
+
+
+ Light	 Buffer	2025-03-27	Launch
+	Glittering Hurricane	Ashley Taylor	
+
+
+
+
+ Void	 Breaker	2025-03-27	Launch
+	Seraphic Trial	Kush Irina	
+
+
+
+
+ Dark	 Attacker	2025-03-27	Launch
+	Lynx Impact	Yuma Chitose	
+
+
+
+
+ Forest	 Healer	2025-03-27	Launch

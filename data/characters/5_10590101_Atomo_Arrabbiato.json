@@ -1,0 +1,705 @@
+{
+  "key": "5_10590101_Atomo_Arrabbiato",
+  "id": "10590101",
+  "characterId": "1059",
+  "rarity": 5,
+  "name": "Atomo Arrabbiato",
+  "japaneseName": "アトモ・アラビアート",
+  "character": "Hinano Miyako",
+  "element": "Forest",
+  "role": "Debuffer",
+  "releaseDate": "2026-06-29",
+  "howToObtain": "Permanent",
+  "breakGaugePvp": 165,
+  "targetingWeight": 10,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10590101_Atomo_Arrabbiato.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Atomo_Arrabbiato",
+    "oldid": "125434",
+    "lastModified": "2026年10月2日 (金) 10:22"
+  },
+  "image": {
+    "filename": "5_10590101_Atomo_Arrabbiato.png",
+    "localPath": "data/characters/images/5_10590101_Atomo_Arrabbiato.png",
+    "webpFilename": "5_10590101_Atomo_Arrabbiato.webp",
+    "webpPath": "data/characters/images/5_10590101_Atomo_Arrabbiato.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/e/ea/Atomo_Arrabbiato_Kioku_Artwork.png/299px-Atomo_Arrabbiato_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/e/ea/Atomo_Arrabbiato_Kioku_Artwork.png/600px-Atomo_Arrabbiato_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Atomo_Arrabbiato_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 322,
+      "atk": 99,
+      "def": 100,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 120
+    },
+    "level": {
+      "hp": 6653,
+      "atk": 2174,
+      "def": 2200,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 665,
+      "atk": 217,
+      "def": 220,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 10738,
+      "atk": 3747,
+      "def": 3776,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 120
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "All-Target Attack",
+      "name": "Atomo Arrabbiato",
+      "japaneseName": "アトモ・アラビアート",
+      "description": "Deals 300% forest DMG to all enemies.\nIncreases chance to land critical hit on target by 20% (2 turns) and special attack DMG taken by 10% (2 turns).\nWhen a poisoned enemy is present:\nIncreases targets' DMG taken by 10% (2 turns), and removes 1 buff.",
+      "breakGaugeDepletion": {
+        "raw": "25",
+        "mode": "single",
+        "values": [
+          25
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 75,
+      "effectTags": [
+        "DMG (ATK)",
+        "Buff Removed",
+        "Inc. Crit Rate+",
+        "DMG Taken+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "All",
+              "Damage": "300%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_RCV_CTR_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "OpponentTeam.AbilityEffectUnitCount(effect=POISON) >= 1"
+              ]
+            ],
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "OpponentTeam.AbilityEffectUnitCount(effect=POISON) >= 1"
+              ]
+            ],
+            "opcode": "REMOVE_ALL_BUFF",
+            "params": {
+              "Range": "All",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "All-Target Attack",
+      "name": "Element Veleno",
+      "japaneseName": "エレメント・ヴェレーノ",
+      "description": "Deals 150% forest DMG to all enemies.\nIncreases targets' incoming break gauge depletion by 20% (2 turns), decreases DEF by 10% (2 turns), and 100% chance to poison (60% / 2 turns) targets.",
+      "breakGaugeDepletion": {
+        "raw": "12",
+        "mode": "single",
+        "values": [
+          12
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "DEF-",
+        "Poison",
+        "Inc. Break Gauge Depletion+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "All",
+              "Damage": "150%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_RCV_BREAK_POINT_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DWN_DEF_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "POISON_ATK",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Damage": "60%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% forest DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Blast Erasure",
+      "japaneseName": "ブラストイレース",
+      "description": "If own HP 50% or higher, increases ailment hit rate by 25%.\n\nWhen a poisoned enemy is present:\nIncreases all allies' ongoing DMG dealt by 25%.\nIncreases own special attack DMG dealt by 25%.\n\nWhen 1 or more debuffs are applied to enemies:\nDecreases all enemies' all elemental RES by 5% (Effect scales with the number of debuffs; max 10%).\n\nWhen 3 or more debuffs are applied to enemies:\nAlso decreases all enemies' forest RES by 5% (Effect scales with the number of debuffs; max 15%).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Element RES-",
+        "Ailment Hit Rate+",
+        "DMG Dealt+",
+        "Ongoing DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ABNORMAL_HIT_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "25%"
+            },
+            "effectConditions": [
+              [
+                "Self.HP% >= 50%"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_SLIP_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "25%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.AbilityEffectUnitCount(effect=POISON) >= 1"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "25%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Special Attack",
+                "OpponentTeam.AbilityEffectUnitCount(effect=POISON) >= 1"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_ELEMENT_RESIST_ACCUM_RATIO",
+            "params": {
+              "Element": "Forest",
+              "Range": "All",
+              "Amount": "15%",
+              "Max Stacks": "1"
+            },
+            "effectConditions": [
+              [
+                "FriendTeam.TotalDebuffs >= 5"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_ELEMENT_RESIST_ACCUM_RATIO",
+            "params": {
+              "Element": "Forest",
+              "Range": "All",
+              "Amount": "10%",
+              "Max Stacks": "1"
+            },
+            "effectConditions": [
+              [
+                "FriendTeam.TotalDebuffs == 4"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_ELEMENT_RESIST_ACCUM_RATIO",
+            "params": {
+              "Element": "Forest",
+              "Range": "All",
+              "Amount": "5%",
+              "Max Stacks": "1"
+            },
+            "effectConditions": [
+              [
+                "FriendTeam.TotalDebuffs == 3"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_ELEMENT_RESIST_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "10%",
+              "Max Stacks": "1"
+            },
+            "effectConditions": [
+              [
+                "FriendTeam.TotalDebuffs >= 2"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_ELEMENT_RESIST_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "5%",
+              "Max Stacks": "1"
+            },
+            "effectConditions": [
+              [
+                "FriendTeam.TotalDebuffs == 1"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Blast Haste",
+      "japaneseName": "ブラストヘイスト",
+      "description": "Equipped to Debuffer:\nOn DMG dealt to an enemy by self, increases SPD by 10% (2 turns).\nWhen 3 or more debuffs are applied to enemies, increases DMG dealt by 20%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Debuffer",
+      "effectTags": [
+        "DMG Dealt+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "OpponentTeam.TotalDamage >= 1"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.TotalDebuffs >= 3"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "Experiment Successful",
+      "japaneseName": "うん、実験は成功だ",
+      "description": "Increases ongoing DMG dealt by 25%.\n\nWhen 1 or more debuffs are applied to enemies:\nIncreases DMG dealt by 5% (Effect scales with the number of debuffs; max 20%).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG Dealt+",
+        "Ongoing DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_SLIP_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "25%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.TotalDebuffs >= 4"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.TotalDebuffs == 3"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.TotalDebuffs == 2"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.TotalDebuffs == 1"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nAdds 1 turn to the duration of ailment and debuff effects applied (* excluding ailments that block actions).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Debuff Turn Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ADD_DEBUFF_TURN",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn ongoing DMG dealt to an enemy, increases own SPD by 20% (2 turns).\n\nWhen a poisoned enemy is present:\nRemoves 1 extra buff effect from targets on special attack.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Buff Removed",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "TURN_START",
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.OngoingDamageUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Special Attack",
+                "EachTarget.IsAttacked",
+                "Self.IsActor",
+                "OpponentTeam.AbilityEffectUnitCount(effect=POISON) >= 1"
+              ]
+            ],
+            "opcode": "REMOVE_ALL_BUFF",
+            "params": {
+              "Range": "All",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases ailment and debuff effects applied by 30% (* excluding action order delay effects).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Debuff Effect+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEBUFF_EFFECT_VALUE",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

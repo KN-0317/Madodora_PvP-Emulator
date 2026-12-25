@@ -1,0 +1,1481 @@
+{
+  "key": "5_11380101_Falsified_Phenomena",
+  "id": "11380101",
+  "characterId": "1138",
+  "rarity": 5,
+  "name": "Falsified Phenomena",
+  "japaneseName": "事象の改竄",
+  "character": "Devil Homura",
+  "element": "Dark",
+  "role": "Attacker",
+  "releaseDate": "2026-01-30",
+  "howToObtain": "Exclusive",
+  "breakGaugePvp": 150,
+  "targetingWeight": 5,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_11380101_Falsified_Phenomena.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Falsified_Phenomena",
+    "oldid": "133943",
+    "lastModified": "2026年12月25日 (金) 04:19"
+  },
+  "image": {
+    "filename": "5_11380101_Falsified_Phenomena.png",
+    "localPath": "data/characters/images/5_11380101_Falsified_Phenomena.png",
+    "webpFilename": "5_11380101_Falsified_Phenomena.webp",
+    "webpPath": "data/characters/images/5_11380101_Falsified_Phenomena.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/9/97/Falsified_Phenomena_Kioku_Artwork.png/299px-Falsified_Phenomena_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/9/97/Falsified_Phenomena_Kioku_Artwork.png/600px-Falsified_Phenomena_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Falsified_Phenomena_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 284,
+      "atk": 136,
+      "def": 86,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 100
+    },
+    "level": {
+      "hp": 5871,
+      "atk": 2981,
+      "def": 1885,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 587,
+      "atk": 298,
+      "def": 188,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 9878,
+      "atk": 4635,
+      "def": 3429,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 100
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "All-Target Attack",
+      "name": "Falsified Phenomena",
+      "japaneseName": "事象の改竄",
+      "description": "Deals 260% dark DMG to all enemies, and deals additional DMG 5 times (Each time a random enemy is targeted, dealing 10% dark DMG; for every 2 stacks of Devil Sigil, number of times increases by 1; max: +5 times).\nIncreases Spatial Sundering DMG dealt by 50% (2 turns).",
+      "breakGaugeDepletion": {
+        "raw": "25, 1 * 5, 1 * 6, 1 * 7, 1 * 8, 1 * 9, 1 * 10",
+        "mode": "sequence",
+        "values": [
+          25,
+          {
+            "perHit": 1,
+            "hits": 5
+          },
+          {
+            "perHit": 1,
+            "hits": 6
+          },
+          {
+            "perHit": 1,
+            "hits": 7
+          },
+          {
+            "perHit": 1,
+            "hits": 8
+          },
+          {
+            "perHit": 1,
+            "hits": 9
+          },
+          {
+            "perHit": 1,
+            "hits": 10
+          }
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 150,
+      "effectTags": [
+        "DMG (ATK)",
+        "Random Attack",
+        "Unique Buff (Stacks)",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Damage": "260%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) < 2"
+              ]
+            ],
+            "opcode": "DMG_RANDOM",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Damage": "10%",
+              "Hits": "5",
+              "Break Gauge Depletion": "1",
+              "Break Bonus Growth": "0.1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "50%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Ether Blow",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) >= 2",
+                "Self.UniqueStateStacks(Devil Sigil) < 4"
+              ]
+            ],
+            "opcode": "DMG_RANDOM",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Damage": "10%",
+              "Hits": "6",
+              "Break Gauge Depletion": "1",
+              "Break Bonus Growth": "0.1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) >= 4",
+                "Self.UniqueStateStacks(Devil Sigil) < 6"
+              ]
+            ],
+            "opcode": "DMG_RANDOM",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Damage": "10%",
+              "Hits": "7",
+              "Break Gauge Depletion": "1",
+              "Break Bonus Growth": "0.1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) >= 6",
+                "Self.UniqueStateStacks(Devil Sigil) < 8"
+              ]
+            ],
+            "opcode": "DMG_RANDOM",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Damage": "10%",
+              "Hits": "8",
+              "Break Gauge Depletion": "1",
+              "Break Bonus Growth": "0.1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) >= 8",
+                "Self.UniqueStateStacks(Devil Sigil) < 10"
+              ]
+            ],
+            "opcode": "DMG_RANDOM",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Damage": "10%",
+              "Hits": "9",
+              "Break Gauge Depletion": "1",
+              "Break Bonus Growth": "0.1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) == 10"
+              ]
+            ],
+            "opcode": "DMG_RANDOM",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Damage": "10%",
+              "Hits": "10",
+              "Break Gauge Depletion": "1",
+              "Break Bonus Growth": "0.1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.FieldIsUp(Dark Field)"
+              ]
+            ],
+            "opcode": "UNIQUE_BUFF_ACCUM",
+            "params": {
+              "Range": "Self",
+              "Unique Skill ID": "9",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "All-Target Attack",
+      "name": "Doll Toss",
+      "japaneseName": "人形たちの投擲",
+      "description": "Deals 180% dark DMG to all enemies.\nIncreases own ATK by 15% (3 turns), and activates dark field (adds 3 to stock).\n\nWhile own dark field active:\nDeals 200% dark DMG to all enemies, and increases dark DMG taken by targets by 10% (3 turns).\nIncreases own ATK by 15% (3 turns) and own MP by 20%.\nAdds 2 to dark field stock.\n\nDark Field:\nIncreases all allies' dark DMG dealt by 30% and dark critical rate by 30%.\nMax Stock: 3; on user's basic attack, consumes 1 stock.",
+      "breakGaugeDepletion": {
+        "raw": "12",
+        "mode": "single",
+        "values": [
+          12
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Dark Field",
+        "ATK+",
+        "Crit Rate+",
+        "Zone Deployed"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Damage": "180%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "3",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "ZONE_EXPAND",
+            "params": {
+              "Range": "Self",
+              "Field ID": "10001"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_ZONE",
+            "params": {
+              "Range": "Self",
+              "Field ID": "10001",
+              "Applies To": "All allies"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% dark DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "Zone Stack Consumed",
+        "DMG (ATK)",
+        "Unique Buff (Stacks)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.FieldIsUp(Dark Field)"
+              ]
+            ],
+            "opcode": "UNIQUE_BUFF_ACCUM",
+            "params": {
+              "Range": "Self",
+              "Unique Skill ID": "9",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "CONSUME_ZONE_STACK",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Quickness Strike",
+      "japaneseName": "クイックストライク",
+      "description": "On dark DMG dealt to an enemy by self or ally, increases own action order by 5%, and grants 6 MP.\n* Only applies to basic attack / battle skill / special attack.\n\nOn own attack to an enemy while own dark field active:\nGrants 1 Devil Sigil (Max 10 stacks).\n* Does not apply to Spatial Sundering.\n\nDevil Sigil:\nIncreases special attack DMG dealt by 10% (increases by a further 1% for each additional stack / max: +10%).\nIncreases Spatial Sundering DMG dealt by 10% (increases by a further 1% for each additional stack / max: +10%).\nAt max stacks, increases critical DMG by 40%.\n\nOn enemy break, or on own special attack while own dark field active:\nTriggers Spatial Sundering.\n\nSpatial Sundering:\nDeals 80% dark DMG to all enemies.\nGrants 3 Devil Sigil to self (Max 10 stacks).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Follow-Up Attack",
+        "DMG (ATK)",
+        "MP Gained",
+        "Haste",
+        "Battle Skill Switch",
+        "Unique Buff (Stacks)",
+        "Crit DMG+",
+        "DMG Dealt+",
+        "DMG Dealt+",
+        "Zone Stack"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.Element == Dark",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Basic Attack"
+              ],
+              [
+                "Actor.Element == Dark",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Battle Skill"
+              ],
+              [
+                "Actor.Element == Dark",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.Element == Dark",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Basic Attack"
+              ],
+              [
+                "Actor.Element == Dark",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Battle Skill"
+              ],
+              [
+                "Actor.Element == Dark",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "6"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "SWITCH_SKILL",
+            "params": {
+              "Range": "Self",
+              "Switches To": "Doll Assault",
+              "Visual Effect": "1",
+              "Replaces": "Battle Skill"
+            },
+            "effectConditions": [
+              [
+                "Self.FieldIsUp(Dark Field)"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.FieldIsUp(Dark Field)",
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "800101",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ELEMENT_DMG_RATE_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "Self.FieldIsUp(Dark Field)"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "Self.FieldIsUp(Dark Field)"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) >= 1",
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) >= 1",
+                "ActorSkillType == Ether Blow"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "Self",
+              "Amount": "1%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) == 1",
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "Self",
+              "Amount": "1%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) == 1",
+                "ActorSkillType == Ether Blow"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "Self",
+              "Amount": "2%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) == 2",
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "Self",
+              "Amount": "2%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) == 2",
+                "ActorSkillType == Ether Blow"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "Self",
+              "Amount": "3%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) == 3",
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "Self",
+              "Amount": "3%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) == 3",
+                "ActorSkillType == Ether Blow"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "Self",
+              "Amount": "4%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) == 4",
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "Self",
+              "Amount": "4%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) == 4",
+                "ActorSkillType == Ether Blow"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) == 5",
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) == 5",
+                "ActorSkillType == Ether Blow"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "Self",
+              "Amount": "6%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) == 6",
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "Self",
+              "Amount": "6%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) == 6",
+                "ActorSkillType == Ether Blow"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "Self",
+              "Amount": "7%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) == 7",
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "Self",
+              "Amount": "7%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) == 7",
+                "ActorSkillType == Ether Blow"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "Self",
+              "Amount": "8%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) == 8",
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "Self",
+              "Amount": "8%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) == 8",
+                "ActorSkillType == Ether Blow"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "Self",
+              "Amount": "9%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) == 9",
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "Self",
+              "Amount": "9%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) == 9",
+                "ActorSkillType == Ether Blow"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) == 10",
+                "ActorSkillType == Special Attack"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Element": "Dark",
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) == 10",
+                "ActorSkillType == Ether Blow"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTD_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "40%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) >= 10"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "800102",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ZONE_STACK",
+            "params": {
+              "Range": "Self",
+              "Max Stacks": "3"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": [
+          {
+            "skillId": "7005",
+            "label": "Doll Assault - Switch Skill, replaces Battle Skill",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Dark",
+                  "Range": "All",
+                  "Damage": "200%"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UP_AIM_RCV_DMG_RATIO",
+                "params": {
+                  "Element": "Dark",
+                  "Range": "All",
+                  "Turn": "3",
+                  "Amount": "10%"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UP_ATK_RATIO",
+                "params": {
+                  "Range": "Self",
+                  "Turn": "3",
+                  "Amount": "15%"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "GAIN_EP_RATIO",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "20%"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "GAIN_ZONE_STACK",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "2"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UNIQUE_BUFF_ACCUM",
+                "params": {
+                  "Range": "Self",
+                  "Unique Skill ID": "9",
+                  "Max Stacks": "10"
+                },
+                "effectConditions": null
+              }
+            ]
+          },
+          {
+            "skillId": "800102",
+            "label": "Spatial Sundering - Ether Blow",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Dark",
+                  "Range": "All",
+                  "Damage": "80%"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UNIQUE_BUFF_ACCUM",
+                "params": {
+                  "Range": "Self",
+                  "Unique Skill ID": "9",
+                  "Max Stacks": "10"
+                },
+                "effectConditions": null
+              }
+            ]
+          },
+          {
+            "skillId": "800101",
+            "label": "Spatial Sundering - Ether Blow",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Dark",
+                  "Range": "All",
+                  "Damage": "80%"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UNIQUE_BUFF_ACCUM",
+                "params": {
+                  "Range": "Self",
+                  "Unique Skill ID": "9",
+                  "Max Stacks": "10"
+                },
+                "effectConditions": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Assault Defense",
+      "japaneseName": "アサルトディフェンド",
+      "description": "Equipped to Attacker:\nIncreases ATK by 15%, and decreases DMG taken by 10%.\nIncreases special attack DMG dealt by 10%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Attacker",
+      "effectTags": [
+        "DMG Taken-",
+        "ATK+",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "I Am Now an Existence Known as Evil",
+      "japaneseName": "今の私は魔なるもの",
+      "description": "Increases special attack DMG dealt by 20%, and on Spatial Sundering activation, grants 10 MP.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "MP Gained",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Ether Blow",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "10"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn enemy break, increases MP by 10%, and increases ATK by 20% (2 turns).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "MP Gained (%)",
+        "ATK+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases special attack DMG dealt by 20%.\n\nWhile own dark field active:\nAlso increases SPD by 20%, and decreases DMG taken by 20%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "DMG Taken-",
+        "DMG Dealt+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Self.FieldIsUp(Dark Field)"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Self.FieldIsUp(Dark Field)"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Spatial Sundering DMG dealt by 30%.\nOn maxed enemy break bonus, triggers Spatial Sundering.\n\nOn special attack when Devil Sigil count is at max stacks:\nAlso grants extra action.\nBreak: 5, 5, 5",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Follow-Up Attack",
+        "DMG (ATK)",
+        "Extra Action",
+        "Unique Buff (Stacks)",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakBonusBecameMaxUnitCount >= 1"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "800103",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Ether Blow",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.UniqueStateStacks(Devil Sigil) == 10",
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "RE_ACTION_TURN_UNIT_ACT",
+            "params": {
+              "Range": "Self"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Damage": "80%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_BUFF_ACCUM",
+            "params": {
+              "Range": "Self",
+              "Unique Skill ID": "9",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

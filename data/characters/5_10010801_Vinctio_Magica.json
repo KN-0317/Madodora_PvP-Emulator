@@ -1,0 +1,1069 @@
+{
+  "key": "5_10010801_Vinctio_Magica",
+  "id": "10010801",
+  "characterId": "1001",
+  "rarity": 5,
+  "name": "Vinctio☆Magica",
+  "japaneseName": "ウィンクティオ☆マギカ",
+  "character": "Madoka Kaname",
+  "element": "Light",
+  "role": "Debuffer",
+  "releaseDate": "2026-08-28",
+  "howToObtain": "Exclusive",
+  "breakGaugePvp": 165,
+  "targetingWeight": 10,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10010801_Vinctio_Magica.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Vinctio%E2%98%86Magica",
+    "oldid": "134642",
+    "lastModified": "2026年12月25日 (金) 04:45"
+  },
+  "image": {
+    "filename": "5_10010801_Vinctio_Magica.png",
+    "localPath": "data/characters/images/5_10010801_Vinctio_Magica.png",
+    "webpFilename": "5_10010801_Vinctio_Magica.webp",
+    "webpPath": "data/characters/images/5_10010801_Vinctio_Magica.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/f/fa/Vinctio%E2%98%86Magica_Kioku_Artwork.png/299px-Vinctio%E2%98%86Magica_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/f/fa/Vinctio%E2%98%86Magica_Kioku_Artwork.png/600px-Vinctio%E2%98%86Magica_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Vinctio☆Magica_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 309,
+      "atk": 109,
+      "def": 104,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 122
+    },
+    "level": {
+      "hp": 6386,
+      "atk": 2398,
+      "def": 2288,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 638,
+      "atk": 239,
+      "def": 228,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 10444,
+      "atk": 3993,
+      "def": 3872,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 122
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "Single-Target Attack",
+      "name": "Vinctio☆Magica",
+      "japaneseName": "ウィンクティオ☆マギカ",
+      "description": "12 BP required:\nDeals 100% light DMG 4 times to a single enemy.\nRemoves all target's buffs, increases DMG taken by 30% (2 turns), and applies Iridescent Chains (2 turns).\nGrants 2 BP to self and increases charge by 20%.\nGrants 1 SP.\n\nIridescent Chains:\nDecreases SPD by 5% and ATK by 5%.\nDecreases DEF by 10% (increases by 10% on repeating own special attack to target; max 30%).",
+      "breakGaugeDepletion": {
+        "raw": "35, 1, 1, 1",
+        "mode": "sequence",
+        "values": [
+          35,
+          1,
+          1,
+          1
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 0,
+      "effectTags": [
+        "DMG (ATK)",
+        "ATK-",
+        "DEF-",
+        "BP Obtained",
+        "Magic Added",
+        "SP Obtained",
+        "Buff Removed",
+        "Unique Debuff",
+        "DMG Taken+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "Target",
+              "Damage": "100%",
+              "Break Gauge Depletion": "1",
+              "Break Bonus Growth": "0.1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "REMOVE_ALL_BUFF",
+            "params": {
+              "Range": "Target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Target",
+              "Turn": "2",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_DEBUFF",
+            "params": {
+              "Range": "Target",
+              "Turn": "2",
+              "Unique Skill ID": "29"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "200"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_BP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "2"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_SP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "Single-Target Attack",
+      "name": "Arcus Luminans",
+      "japaneseName": "アルクスルミナンス",
+      "description": "Deals 58% light DMG 4 times to a single enemy.\nIncreases chance to land critical hit on target by 20% (2 turns) and applies Light Chain (2 turns).\nIncreases own charge by 20%.\n\nActivatable at 100% charge:\nDeals 58% light DMG 5 times to a single enemy.\nIncreases chance to land critical hit on target by 20% (2 turns) and applies Light Chain (2 turns).\nRestores all allies' HP by 5% of user's HP.\nDecreases own charge by 100%.\nThis battle skill consumes 0 SP.\n\nLight Chain Lvl. 1 (Max Lvl. 5):\nOn light attack to target, deals 20% chain DMG (Max 50%).\nDecreases light RES by 2% (Max 10%).",
+      "breakGaugeDepletion": {
+        "raw": "20, 1, 1, 1",
+        "mode": "sequence",
+        "values": [
+          20,
+          1,
+          1,
+          1
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Element RES-",
+        "Magic Added",
+        "Chain",
+        "Inc. Crit Rate+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "Target",
+              "Damage": "58%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "Target",
+              "Damage": "58%",
+              "Break Gauge Depletion": "1",
+              "Break Bonus Growth": "0.1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_RCV_CTR_RATIO",
+            "params": {
+              "Range": "Target",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "200"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_ELEMENT_STACK",
+            "params": {
+              "Element": "Light",
+              "Range": "Target",
+              "Turn": "2",
+              "Unique Skill ID": "20001"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 50% light DMG 2 times to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10, 1",
+        "mode": "sequence",
+        "values": [
+          10,
+          1
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "Target",
+              "Damage": "50%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "Target",
+              "Damage": "50%",
+              "Break Gauge Depletion": "1",
+              "Break Bonus Growth": "0.1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Haste",
+      "japaneseName": "ヘイスト",
+      "description": "At battle start, sets charge to 50% (Max 100%).\nOn DMG dealt to an enemy by allies other than self, increases charge by 5%.\n* Only applies to basic attack / battle skill / special attack.\n\nWhen attacked by an enemy, grants 1 BP to self.\nOn receiving HP recovery effect, grants 2 BP to self.\n* Only applies to battle skill.\n\nWhen 1 or more debuffs are applied to enemies:\nIncreases SPD by 5% (Effect scales based on number of debuffs; max 20%).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Generate Magic",
+        "SPD-",
+        "BP Obtained",
+        "Magic Added",
+        "Chain Damage",
+        "Battle Skill Switch",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "SWITCH_SKILL",
+            "params": {
+              "Element": "Light",
+              "Range": "Self",
+              "Switches To": "Sagitta Volans",
+              "Visual Effect": "1",
+              "Replaces": "Battle Skill"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic == 1000"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "CHARGE",
+            "params": {
+              "Range": "Self",
+              "Amount": "500",
+              "Max Stacks": "1000"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_SPD_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "Iridescent Chains in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_ATK_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "Iridescent Chains in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Iridescent Chains in MainTarget.UniqueState",
+                "Self.IsActor",
+                "ActorSkillType == Special Attack",
+                "EachTarget.IsAttacked"
+              ]
+            ],
+            "opcode": "DWN_DEF_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "10%",
+              "Max Stacks": "3"
+            },
+            "effectConditions": [
+              [
+                "Iridescent Chains in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Basic Attack",
+                "Not Self.IsActor"
+              ],
+              [
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Battle Skill",
+                "Not Self.IsActor"
+              ],
+              [
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Special Attack",
+                "Not Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "50"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsRecovery"
+              ]
+            ],
+            "opcode": "GAIN_BP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "2"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsAttacked"
+              ]
+            ],
+            "opcode": "GAIN_BP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.TotalDebuffs == 1"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.TotalDebuffs == 2"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.TotalDebuffs == 3"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.TotalDebuffs >= 4"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "RCV_FINAL_DAMAGE",
+            "params": {
+              "Element": "Light",
+              "Range": "All",
+              "Damage": "20%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Bound by Grace) == 1"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "RCV_FINAL_DAMAGE",
+            "params": {
+              "Element": "Light",
+              "Range": "All",
+              "Damage": "25%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Bound by Grace) == 2"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "RCV_FINAL_DAMAGE",
+            "params": {
+              "Element": "Light",
+              "Range": "All",
+              "Damage": "30%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Bound by Grace) == 3"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "RCV_FINAL_DAMAGE",
+            "params": {
+              "Element": "Light",
+              "Range": "All",
+              "Damage": "35%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Bound by Grace) == 4"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "RCV_FINAL_DAMAGE",
+            "params": {
+              "Element": "Light",
+              "Range": "All",
+              "Damage": "50%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Bound by Grace) >= 5"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_ELEMENT_RESIST_ACCUM_RATIO",
+            "params": {
+              "Element": "Light",
+              "Range": "All",
+              "Amount": "2%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Bound by Grace) == 1"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_ELEMENT_RESIST_ACCUM_RATIO",
+            "params": {
+              "Element": "Light",
+              "Range": "All",
+              "Amount": "4%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Bound by Grace) == 2"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_ELEMENT_RESIST_ACCUM_RATIO",
+            "params": {
+              "Element": "Light",
+              "Range": "All",
+              "Amount": "6%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Bound by Grace) == 3"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_ELEMENT_RESIST_ACCUM_RATIO",
+            "params": {
+              "Element": "Light",
+              "Range": "All",
+              "Amount": "8%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Bound by Grace) == 4"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_ELEMENT_RESIST_ACCUM_RATIO",
+            "params": {
+              "Element": "Light",
+              "Range": "All",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Bound by Grace) >= 5"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": [
+          {
+            "skillId": "7010",
+            "label": "Sagitta Volans - Switch Skill, replaces Battle Skill",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Light",
+                  "Range": "Target",
+                  "Damage": "58%"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Light",
+                  "Range": "Target",
+                  "Damage": "58%",
+                  "Break Gauge Depletion": "1",
+                  "Break Bonus Growth": "0.1"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UP_RCV_CTR_RATIO",
+                "params": {
+                  "Range": "Target",
+                  "Turn": "2",
+                  "Amount": "20%"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "CONSUME_CHARGE_POINT",
+                "params": {
+                  "Range": "Self",
+                  "Amount": "1000"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UNIQUE_ELEMENT_STACK",
+                "params": {
+                  "Element": "Light",
+                  "Range": "Target",
+                  "Turn": "2",
+                  "Unique Skill ID": "20001"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "RECOVERY_HP",
+                "params": {
+                  "Range": "All",
+                  "Amount": "5%"
+                },
+                "effectConditions": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Haste Severity",
+      "japaneseName": "ヘイストストリクト",
+      "description": "Equipped to Debuffer:\nIncreases SPD by 15%.\nIncreases self-applied debuff effects by 10% (* excluding action order delay effects).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Debuffer",
+      "effectTags": [
+        "Debuff Effect+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEBUFF_EFFECT_VALUE",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "I Go with Hope and Hope Comes with You",
+      "japaneseName": "わたしは希望と共に 希望はあなたと共に",
+      "description": "Increases DEF by 5% and SPD by 5%.\nOn basic attack, increases own charge by 10%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Magic Added",
+        "DEF+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEF_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Basic Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "100"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nAdds 1 turn to the duration of ailment and debuff effects applied (* excluding ailments that block actions).\nOn special attack, delays target's action order by 10%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Debuff Turn Added",
+        "Slow"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ADD_DEBUFF_TURN",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack",
+                "EachTarget.IsAttacked"
+              ]
+            ],
+            "opcode": "SLOW",
+            "params": {
+              "Range": "All",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases ailment and debuff effects applied by 20% (* excluding action order delay effects).\n+6 BP at battle start.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "BP Obtained",
+        "Debuff Effect+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEBUFF_EFFECT_VALUE",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "GAIN_BP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "6"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases ailment and debuff effects applied by 30% (* excluding action order delay effects).\nOn special attack, increases own charge by 10%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Magic Added",
+        "Debuff Effect+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEBUFF_EFFECT_VALUE",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "100"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

@@ -1,0 +1,1314 @@
+{
+  "key": "5_10150201_Infinite_Cheers",
+  "id": "10150201",
+  "characterId": "1015",
+  "rarity": 5,
+  "name": "Infinite Cheers",
+  "japaneseName": "インフィニットチアーズ",
+  "character": "Rena Minami",
+  "element": "Aqua",
+  "role": "Debuffer",
+  "releaseDate": "2026-11-30",
+  "howToObtain": "Exclusive",
+  "breakGaugePvp": 165,
+  "targetingWeight": 10,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/5_10150201_Infinite_Cheers.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Infinite_Cheers",
+    "oldid": "136699",
+    "lastModified": "2026年12月24日 (木) 21:49"
+  },
+  "image": {
+    "filename": "5_10150201_Infinite_Cheers.png",
+    "localPath": "data/characters/images/5_10150201_Infinite_Cheers.png",
+    "webpFilename": "5_10150201_Infinite_Cheers.webp",
+    "webpPath": "data/characters/images/5_10150201_Infinite_Cheers.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/d/d7/Infinite_Cheers_Kioku_Artwork.png/299px-Infinite_Cheers_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/d/d7/Infinite_Cheers_Kioku_Artwork.png/600px-Infinite_Cheers_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Infinite_Cheers_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 314,
+      "atk": 119,
+      "def": 92,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 117
+    },
+    "level": {
+      "hp": 6498,
+      "atk": 2622,
+      "def": 2026,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 649,
+      "atk": 262,
+      "def": 202,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 10567,
+      "atk": 4240,
+      "def": 3584,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 117
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": "Single-Target Attack",
+      "name": "Infinite Cheers",
+      "japaneseName": "インフィニットチアーズ",
+      "description": "Deals 100% aqua DMG 4 times to a single enemy.\nApplies Aqua Chain (2 turns) and Star Anise (2 turns) to target, and increases DMG taken by 10% (2 turns).\nIncreases own ongoing DMG dealt by 40% (2 turns).\n\nWhen Star Anise is applied to 1 or more enemies:\nRemoves 3 buffs from target.\nIncreases own aqua DMG dealt by 30% (2 turns).",
+      "breakGaugeDepletion": {
+        "raw": "35, 1, 1, 1",
+        "mode": "sequence",
+        "values": [
+          35,
+          1,
+          1,
+          1
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 75,
+      "effectTags": [
+        "DMG (ATK)",
+        "Buff Removed",
+        "Unique Debuff",
+        "Chain",
+        "DMG Dealt+",
+        "Ongoing DMG Dealt+",
+        "DMG Taken+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Target",
+              "Damage": "100%",
+              "Break Gauge Depletion": "1",
+              "Break Bonus Growth": "0.1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_ELEMENT_STACK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Target",
+              "Turn": "2",
+              "Unique Skill ID": "20003"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_DEBUFF",
+            "params": {
+              "Range": "Target",
+              "Turn": "2",
+              "Unique Skill ID": "41"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_GIV_SLIP_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "40%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "OpponentTeam.UnitCountWithUniqueState(Star Anise) >= 1"
+              ]
+            ],
+            "opcode": "REMOVE_ALL_BUFF",
+            "params": {
+              "Range": "Target",
+              "Amount": "3"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "OpponentTeam.UnitCountWithUniqueState(Star Anise) >= 1"
+              ]
+            ],
+            "opcode": "UP_ELEMENT_DMG_RATE_RATIO",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Target",
+              "Turn": "2",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "Single-Target Attack",
+      "name": "Frozen Trident",
+      "japaneseName": "フローズントライデント",
+      "description": "Deals 75% aqua DMG 3 times to a single enemy, applies Aqua Chain to target (2 turns), and has a 100% chance to apply vortex to target (Deals 130% aqua DMG after the target is attacked 8 times).\n\nAqua Chain Lvl. 1 (Max Lvl. 5):\nOn aqua attack to target, deals 20% chain DMG (Max 50%).\nDecreases aqua RES by 2% (Max 10%).\n\nWhen own Magic is at 7:\nAlso decreases target's DEF by 10% (2 turns).\nThis battle skill consumes 0 SP.\nConsumes 7 of own Magic.",
+      "breakGaugeDepletion": {
+        "raw": "20, 1, 1",
+        "mode": "sequence",
+        "values": [
+          20,
+          1,
+          1
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Element RES-",
+        "Chain",
+        "Vortex"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Target",
+              "Damage": "75%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Target",
+              "Damage": "75%",
+              "Break Gauge Depletion": "1",
+              "Break Bonus Growth": "0.1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_ELEMENT_STACK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Target",
+              "Turn": "2",
+              "Unique Skill ID": "20003"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "VORTEX_ATK",
+            "params": {
+              "Range": "Target",
+              "Damage": "130%",
+              "Stacks": "8"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 50% aqua DMG 2 times to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10, 1",
+        "mode": "sequence",
+        "values": [
+          10,
+          1
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Target",
+              "Damage": "50%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Target",
+              "Damage": "50%",
+              "Break Gauge Depletion": "1",
+              "Break Bonus Growth": "0.1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Crash Haste",
+      "japaneseName": "クラッシュヘイスト",
+      "description": "At battle start, sets Magic to 0/7.\n\nOn own battle skill use, grants 1 Magic to self.\n\nOn battle skill use when own Magic is at 7, triggers own follow-up attack.\nOn ongoing DMG from own or ally's attack, triggers own follow-up attack.\n* Follow-up attack will trigger for each condition.\n\nFollow-Up Attack:\nDeals 135% aqua DMG to a single enemy.\nApplies Star Anise to target (2 turns), and has a 100% chance to apply vortex (Deals 130% aqua DMG after the target is attacked 8 times).\nGrants 1 Magic to self.\n\nStar Anise:\nDecreases DEF by 20%, and increases DMG taken by 20%.\nWhen afflicted with ailment, decreases SPD by 5%.\n\nWhen 1 or more debuffs are applied to enemies:\nIncreases own DEF by 5% (Effect scales with the number of debuffs; max 20%), and increases SPD by 5% (Effect scales with the number of debuffs; max 20%).",
+      "breakGaugeDepletion": {
+        "raw": "5, 5, 5",
+        "mode": "sequence",
+        "values": [
+          5,
+          5,
+          5
+        ]
+      },
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Follow-Up Attack",
+        "Generate Magic",
+        "Magic Consumed",
+        "DMG (ATK)",
+        "DEF-",
+        "SPD-",
+        "Magic Added",
+        "Chain Damage",
+        "Battle Skill Switch",
+        "Unique Debuff",
+        "DEF+",
+        "DMG Taken+",
+        "SPD+",
+        "Vortex"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "CHARGE",
+            "params": {
+              "Range": "Self",
+              "Max Stacks": "7"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "SWITCH_SKILL",
+            "params": {
+              "Range": "Self",
+              "Switches To": "Frozen Trident",
+              "Replaces": "Battle Skill"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic == 7"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Battle Skill",
+                "Self.Magic == 7"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "654510",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Follow-up"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Battle Skill",
+                "Self.Magic == 7"
+              ]
+            ],
+            "opcode": "CONSUME_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "7"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "AFTER_PROCESS"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Battle Skill",
+                "Self.Magic == 7"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "654610",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.IsFriend",
+                "OpponentTeam.OngoingDamageUnitCount >= 1"
+              ]
+            ],
+            "opcode": "ADDITIONAL_SKILL_ACT",
+            "params": {
+              "Range": "Self",
+              "Skill ID": "655210",
+              "Target": "Selected target"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "RCV_FINAL_DAMAGE",
+            "params": {
+              "Element": "Aqua",
+              "Range": "All",
+              "Damage": "20%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Aqua Chain) == 1"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "RCV_FINAL_DAMAGE",
+            "params": {
+              "Element": "Aqua",
+              "Range": "All",
+              "Damage": "25%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Aqua Chain) == 2"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "RCV_FINAL_DAMAGE",
+            "params": {
+              "Element": "Aqua",
+              "Range": "All",
+              "Damage": "30%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Aqua Chain) == 3"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "RCV_FINAL_DAMAGE",
+            "params": {
+              "Element": "Aqua",
+              "Range": "All",
+              "Damage": "35%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Aqua Chain) == 4"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "RCV_FINAL_DAMAGE",
+            "params": {
+              "Element": "Aqua",
+              "Range": "All",
+              "Damage": "50%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Aqua Chain) >= 5"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_ELEMENT_RESIST_ACCUM_RATIO",
+            "params": {
+              "Element": "Aqua",
+              "Range": "All",
+              "Amount": "2%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Aqua Chain) == 1"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_ELEMENT_RESIST_ACCUM_RATIO",
+            "params": {
+              "Element": "Aqua",
+              "Range": "All",
+              "Amount": "4%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Aqua Chain) == 2"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_ELEMENT_RESIST_ACCUM_RATIO",
+            "params": {
+              "Element": "Aqua",
+              "Range": "All",
+              "Amount": "6%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Aqua Chain) == 3"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_ELEMENT_RESIST_ACCUM_RATIO",
+            "params": {
+              "Element": "Aqua",
+              "Range": "All",
+              "Amount": "8%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Aqua Chain) == 4"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_ELEMENT_RESIST_ACCUM_RATIO",
+            "params": {
+              "Element": "Aqua",
+              "Range": "All",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateLv(Aqua Chain) >= 5"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_DEF_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Star Anise in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Star Anise in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_SPD_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "Star Anise in Self.UniqueState",
+                "Self.AbnormalStateCount >= 1"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEF_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.TotalDebuffs == 1"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.TotalDebuffs == 1"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEF_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.TotalDebuffs == 2"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.TotalDebuffs == 2"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEF_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.TotalDebuffs == 3"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.TotalDebuffs == 3"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEF_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.TotalDebuffs >= 4"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "OpponentTeam.TotalDebuffs >= 4"
+              ]
+            ]
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Target",
+              "Damage": "135%",
+              "Break Gauge Depletion": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "VORTEX_ATK",
+            "params": {
+              "Range": "Target",
+              "Damage": "130%",
+              "Stacks": "8"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_DEBUFF",
+            "params": {
+              "Range": "Target",
+              "Turn": "2",
+              "Unique Skill ID": "41"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": [
+          {
+            "skillId": "654610",
+            "label": "Follow-up",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Aqua",
+                  "Range": "Target",
+                  "Damage": "135%",
+                  "Break Gauge Depletion": "5"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "VORTEX_ATK",
+                "params": {
+                  "Range": "Target",
+                  "Damage": "130%",
+                  "Stacks": "8"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UNIQUE_DEBUFF",
+                "params": {
+                  "Range": "Target",
+                  "Turn": "2",
+                  "Unique Skill ID": "41"
+                },
+                "effectConditions": null
+              }
+            ]
+          },
+          {
+            "skillId": "655210",
+            "label": "Follow-up",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Aqua",
+                  "Range": "Target",
+                  "Damage": "135%",
+                  "Break Gauge Depletion": "5"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "VORTEX_ATK",
+                "params": {
+                  "Range": "Target",
+                  "Damage": "130%",
+                  "Stacks": "8"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UNIQUE_DEBUFF",
+                "params": {
+                  "Range": "Target",
+                  "Turn": "2",
+                  "Unique Skill ID": "41"
+                },
+                "effectConditions": null
+              }
+            ]
+          },
+          {
+            "skillId": "7013",
+            "label": "Frozen Trident - Switch Skill, replaces Battle Skill",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Aqua",
+                  "Range": "Target",
+                  "Damage": "75%"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Aqua",
+                  "Range": "Target",
+                  "Damage": "75%",
+                  "Break Gauge Depletion": "1",
+                  "Break Bonus Growth": "0.1"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UNIQUE_ELEMENT_STACK",
+                "params": {
+                  "Element": "Aqua",
+                  "Range": "Target",
+                  "Turn": "2",
+                  "Unique Skill ID": "20003"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "VORTEX_ATK",
+                "params": {
+                  "Range": "Target",
+                  "Damage": "130%",
+                  "Stacks": "8"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DWN_DEF_RATIO",
+                "params": {
+                  "Range": "Target",
+                  "Turn": "2",
+                  "Amount": "10%"
+                },
+                "effectConditions": null
+              }
+            ]
+          },
+          {
+            "skillId": "654510",
+            "label": "Follow-up",
+            "effects": [
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "DMG_ATK",
+                "params": {
+                  "Element": "Aqua",
+                  "Range": "Target",
+                  "Damage": "135%",
+                  "Break Gauge Depletion": "5"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "VORTEX_ATK",
+                "params": {
+                  "Range": "Target",
+                  "Damage": "130%",
+                  "Stacks": "8"
+                },
+                "effectConditions": null
+              },
+              {
+                "triggers": null,
+                "condition": null,
+                "opcode": "UNIQUE_DEBUFF",
+                "params": {
+                  "Range": "Target",
+                  "Turn": "2",
+                  "Unique Skill ID": "41"
+                },
+                "effectConditions": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Crash Haste",
+      "japaneseName": "クラッシュヘイスト",
+      "description": "Equipped to Debuffer:\nIncreases SPD by 15%.\nWhen 3 or more debuffs are applied to enemies, decreases all enemies' DEF by 9%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Debuffer",
+      "effectTags": [
+        "DEF-",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_DEF_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "9%"
+            },
+            "effectConditions": [
+              [
+                "FriendTeam.TotalDebuffs >= 3"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "Candlelight Has Some Charm",
+      "japaneseName": "まぁ、蝋燭の明かりは嫌いじゃないわ",
+      "description": "Increases ongoing DMG dealt by 40%.\nOn ongoing DMG from own or ally's attack, increases own SPD by 10% (1 turn).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Ongoing DMG Dealt+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_SLIP_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "40%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.IsFriend",
+                "OpponentTeam.OngoingDamageUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nAdds 1 turn to the duration of ailment and debuff effects applied (* excluding ailments that block actions).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Debuff Turn Added"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ADD_DEBUFF_TURN",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn own basic attack, adds 1 turn to the duration of debuff effects applied to target (Extension: Up to 3 turns max).\n\nOn own follow-up attack:\nIncreases own aqua DMG dealt by 20% (2 turns), and grants 3 MP.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Debuff Effect Turn+ (Instant Effect)",
+        "MP Gained",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Basic Attack",
+                "EachTarget.IsMainTarget"
+              ]
+            ],
+            "opcode": "ADD_DEBUFF_TURN_IMM",
+            "params": {
+              "Range": "All",
+              "Amount": "1",
+              "Max Turns": "3"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Follow-up"
+              ]
+            ],
+            "opcode": "UP_ELEMENT_DMG_RATE_RATIO",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Follow-up"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "3"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases ailment and debuff effects applied by 30% (* excluding action order delay effects).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Debuff Effect+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEBUFF_EFFECT_VALUE",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lvl. Cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

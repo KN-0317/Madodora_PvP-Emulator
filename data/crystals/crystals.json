@@ -1,0 +1,3451 @@
+{
+  "generatedAt": "2026-12-25T07:17:50.303Z",
+  "source": {
+    "rawFile": "data/raw_wiki/crystals/Crystals-Abilities.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Kiokus/Crystalis_Abilities",
+    "oldid": "133753",
+    "lastModified": "2026年11月20日 (金) 05:14"
+  },
+  "rules": {
+    "maxEquipSlots": 3,
+    "mainKiokuOnly": true,
+    "affectedByBuffAmplifiers": false,
+    "affectedByDebuffAmplifiers": false,
+    "affectedByBuffTurnExtension": false,
+    "affectedByDebuffTurnExtension": false,
+    "rarities": {
+      "B": {
+        "boostSlots": 1
+      },
+      "A": {
+        "boostSlots": 2
+      },
+      "S": {
+        "boostSlots": 3
+      },
+      "EX": {
+        "boostSlots": 3
+      }
+    }
+  },
+  "counts": {
+    "sharedFamilies": 29,
+    "sharedAbilities": 87,
+    "boostFamilies": 10,
+    "boosts": 94,
+    "uniqueAbilitiesWikiRows": 125
+  },
+  "sharedAbilities": [
+    {
+      "id": "chaos_s",
+      "familyId": "chaos",
+      "familyName": "Chaos",
+      "name": "Chaos++",
+      "japaneseName": "混沌++",
+      "rarity": "S",
+      "description": "On dark attack, increases DMG dealt by 20%.",
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "effects": [
+        {
+          "stat": "element_dmg_dealt",
+          "element": "Dark",
+          "value": 20,
+          "unit": "percent",
+          "trigger": "on_element_attack"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/9/99/Battle_icon_selection_ability_up_dark_dmg_S.png/70px-Battle_icon_selection_ability_up_dark_dmg_S.png"
+    },
+    {
+      "id": "chaos_a",
+      "familyId": "chaos",
+      "familyName": "Chaos",
+      "name": "Chaos+",
+      "japaneseName": "混沌+",
+      "rarity": "A",
+      "description": "On dark attack, increases DMG dealt by 15%.",
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "effects": [
+        {
+          "stat": "element_dmg_dealt",
+          "element": "Dark",
+          "value": 15,
+          "unit": "percent",
+          "trigger": "on_element_attack"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/f/f2/Battle_icon_selection_ability_up_dark_dmg_A.png/70px-Battle_icon_selection_ability_up_dark_dmg_A.png"
+    },
+    {
+      "id": "chaos_b",
+      "familyId": "chaos",
+      "familyName": "Chaos",
+      "name": "Chaos",
+      "japaneseName": "混沌",
+      "rarity": "B",
+      "description": "On dark attack, increases DMG dealt by 8%.",
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "effects": [
+        {
+          "stat": "element_dmg_dealt",
+          "element": "Dark",
+          "value": 8,
+          "unit": "percent",
+          "trigger": "on_element_attack"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/c/c6/Battle_icon_selection_ability_up_dark_dmg_B.png/70px-Battle_icon_selection_ability_up_dark_dmg_B.png"
+    },
+    {
+      "id": "crushing_blow_s",
+      "familyId": "crushing_blow",
+      "familyName": "Crushing Blow",
+      "name": "Crushing Blow++",
+      "japaneseName": "撃破++",
+      "rarity": "S",
+      "description": "Increases break effect by 60%.",
+      "effectTags": [
+        "Break Effect+"
+      ],
+      "effects": [
+        {
+          "stat": "break_effect",
+          "value": 60,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/7/73/Battle_icon_selection_ability_up_break_effect_S.png/70px-Battle_icon_selection_ability_up_break_effect_S.png"
+    },
+    {
+      "id": "crushing_blow_a",
+      "familyId": "crushing_blow",
+      "familyName": "Crushing Blow",
+      "name": "Crushing Blow+",
+      "japaneseName": "撃破+",
+      "rarity": "A",
+      "description": "Increases break effect by 48%.",
+      "effectTags": [
+        "Break Effect+"
+      ],
+      "effects": [
+        {
+          "stat": "break_effect",
+          "value": 48,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/9/97/Battle_icon_selection_ability_up_break_effect_A.png/70px-Battle_icon_selection_ability_up_break_effect_A.png"
+    },
+    {
+      "id": "crushing_blow_b",
+      "familyId": "crushing_blow",
+      "familyName": "Crushing Blow",
+      "name": "Crushing Blow",
+      "japaneseName": "撃破",
+      "rarity": "B",
+      "description": "Increases break effect by 38.4%.",
+      "effectTags": [
+        "Break Effect+"
+      ],
+      "effects": [
+        {
+          "stat": "break_effect",
+          "value": 38.4,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/6/6a/Battle_icon_selection_ability_up_break_effect_B.png/70px-Battle_icon_selection_ability_up_break_effect_B.png"
+    },
+    {
+      "id": "direct_hit_s",
+      "familyId": "direct_hit",
+      "familyName": "Direct Hit",
+      "name": "Direct Hit++",
+      "japaneseName": "極意・疾++",
+      "rarity": "S",
+      "description": "Increases critical rate by 12%.",
+      "effectTags": [
+        "Crit Rate+"
+      ],
+      "effects": [
+        {
+          "stat": "crit_rate",
+          "value": 12,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/7/76/Battle_icon_selection_ability_up_ctr_S.png/70px-Battle_icon_selection_ability_up_ctr_S.png"
+    },
+    {
+      "id": "direct_hit_a",
+      "familyId": "direct_hit",
+      "familyName": "Direct Hit",
+      "name": "Direct Hit+",
+      "japaneseName": "極意・疾+",
+      "rarity": "A",
+      "description": "Increases critical rate by 8%.",
+      "effectTags": [
+        "Crit Rate+"
+      ],
+      "effects": [
+        {
+          "stat": "crit_rate",
+          "value": 8,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/3/33/Battle_icon_selection_ability_up_ctr_A.png/70px-Battle_icon_selection_ability_up_ctr_A.png"
+    },
+    {
+      "id": "direct_hit_b",
+      "familyId": "direct_hit",
+      "familyName": "Direct Hit",
+      "name": "Direct Hit",
+      "japaneseName": "極意・疾",
+      "rarity": "B",
+      "description": "Increases critical rate by 4%.",
+      "effectTags": [
+        "Crit Rate+"
+      ],
+      "effects": [
+        {
+          "stat": "crit_rate",
+          "value": 4,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/6/68/Battle_icon_selection_ability_up_ctr_B.png/70px-Battle_icon_selection_ability_up_ctr_B.png"
+    },
+    {
+      "id": "dominant_blow_s",
+      "familyId": "dominant_blow",
+      "familyName": "Dominant Blow",
+      "name": "Dominant Blow++",
+      "japaneseName": "絶技++",
+      "rarity": "S",
+      "description": "Increases DMG dealt when targeting elemental weakness by 24%.",
+      "effectTags": [
+        "Elemental Weakness DMG+"
+      ],
+      "effects": [
+        {
+          "stat": "weakness_dmg_dealt",
+          "value": 24,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/c/c4/Battle_icon_selection_ability_up_atk_S.png/70px-Battle_icon_selection_ability_up_atk_S.png"
+    },
+    {
+      "id": "dominant_blow_a",
+      "familyId": "dominant_blow",
+      "familyName": "Dominant Blow",
+      "name": "Dominant Blow+",
+      "japaneseName": "絶技+",
+      "rarity": "A",
+      "description": "Increases DMG dealt when targeting elemental weakness by 18%.",
+      "effectTags": [
+        "Elemental Weakness DMG+"
+      ],
+      "effects": [
+        {
+          "stat": "weakness_dmg_dealt",
+          "value": 18,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/e/ef/Battle_icon_selection_ability_up_atk_A.png/70px-Battle_icon_selection_ability_up_atk_A.png"
+    },
+    {
+      "id": "dominant_blow_b",
+      "familyId": "dominant_blow",
+      "familyName": "Dominant Blow",
+      "name": "Dominant Blow",
+      "japaneseName": "絶技",
+      "rarity": "B",
+      "description": "Increases DMG dealt when targeting elemental weakness by 10%.",
+      "effectTags": [
+        "Elemental Weakness DMG+"
+      ],
+      "effects": [
+        {
+          "stat": "weakness_dmg_dealt",
+          "value": 10,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/1/15/Battle_icon_selection_ability_up_atk_B.png/70px-Battle_icon_selection_ability_up_atk_B.png"
+    },
+    {
+      "id": "focused_endurance_s",
+      "familyId": "focused_endurance",
+      "familyName": "Focused Endurance",
+      "name": "Focused Endurance++",
+      "japaneseName": "攻勢・耐++",
+      "rarity": "S",
+      "description": "Increases ailment RES by 6% (Effect scales based on how few enemies there are; max 30%).",
+      "effectTags": [
+        "Ailment RES+"
+      ],
+      "effects": [
+        {
+          "stat": "ailment_res",
+          "value": 6,
+          "unit": "percent",
+          "scaling": {
+            "mode": "few_enemies",
+            "step": 6,
+            "max": 30
+          }
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/f/fa/Battle_icon_selection_ability_up_effect_parry_S.png/70px-Battle_icon_selection_ability_up_effect_parry_S.png"
+    },
+    {
+      "id": "focused_endurance_a",
+      "familyId": "focused_endurance",
+      "familyName": "Focused Endurance",
+      "name": "Focused Endurance+",
+      "japaneseName": "攻勢・耐+",
+      "rarity": "A",
+      "description": "Increases ailment RES by 4% (Effect scales based on how few enemies there are; max 20%).",
+      "effectTags": [
+        "Ailment RES+"
+      ],
+      "effects": [
+        {
+          "stat": "ailment_res",
+          "value": 4,
+          "unit": "percent",
+          "scaling": {
+            "mode": "few_enemies",
+            "step": 4,
+            "max": 20
+          }
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/1/1c/Battle_icon_selection_ability_up_effect_parry_A.png/70px-Battle_icon_selection_ability_up_effect_parry_A.png"
+    },
+    {
+      "id": "focused_endurance_b",
+      "familyId": "focused_endurance",
+      "familyName": "Focused Endurance",
+      "name": "Focused Endurance",
+      "japaneseName": "攻勢・耐",
+      "rarity": "B",
+      "description": "Increases ailment RES by 2% (Effect scales based on how few enemies there are; max 10%).",
+      "effectTags": [
+        "Ailment RES+"
+      ],
+      "effects": [
+        {
+          "stat": "ailment_res",
+          "value": 2,
+          "unit": "percent",
+          "scaling": {
+            "mode": "few_enemies",
+            "step": 2,
+            "max": 10
+          }
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/8/81/Battle_icon_selection_ability_up_effect_parry_B.png/70px-Battle_icon_selection_ability_up_effect_parry_B.png"
+    },
+    {
+      "id": "focused_guard_s",
+      "familyId": "focused_guard",
+      "familyName": "Focused Guard",
+      "name": "Focused Guard++",
+      "japaneseName": "攻勢・堅++",
+      "rarity": "S",
+      "description": "Decreases all allies' DMG taken by 1.6% (Effect scales based on how few enemies there are; max -8%).",
+      "effectTags": [
+        "DMG Taken-"
+      ],
+      "effects": [
+        {
+          "stat": "dmg_taken",
+          "value": -1.6,
+          "unit": "percent",
+          "target": "all_allies",
+          "scaling": {
+            "mode": "few_enemies",
+            "step": -1.6,
+            "max": -8
+          }
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/5/54/Battle_icon_selection_ability_up_def_S.png/70px-Battle_icon_selection_ability_up_def_S.png"
+    },
+    {
+      "id": "focused_guard_a",
+      "familyId": "focused_guard",
+      "familyName": "Focused Guard",
+      "name": "Focused Guard+",
+      "japaneseName": "攻勢・堅+",
+      "rarity": "A",
+      "description": "Decreases all allies' DMG taken by 1.2% (Effect scales based on how few enemies there are; max -6%).",
+      "effectTags": [
+        "DMG Taken-"
+      ],
+      "effects": [
+        {
+          "stat": "dmg_taken",
+          "value": -1.2,
+          "unit": "percent",
+          "target": "all_allies",
+          "scaling": {
+            "mode": "few_enemies",
+            "step": -1.2,
+            "max": -6
+          }
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/c/c3/Battle_icon_selection_ability_up_def_A.png/70px-Battle_icon_selection_ability_up_def_A.png"
+    },
+    {
+      "id": "focused_guard_b",
+      "familyId": "focused_guard",
+      "familyName": "Focused Guard",
+      "name": "Focused Guard",
+      "japaneseName": "攻勢・堅",
+      "rarity": "B",
+      "description": "Decreases all allies' DMG taken by 0.6% (Effect scales based on how few enemies there are; max -3%).",
+      "effectTags": [
+        "DMG Taken-"
+      ],
+      "effects": [
+        {
+          "stat": "dmg_taken",
+          "value": -0.6,
+          "unit": "percent",
+          "target": "all_allies",
+          "scaling": {
+            "mode": "few_enemies",
+            "step": -0.6,
+            "max": -3
+          }
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/0/0a/Battle_icon_selection_ability_up_def_B.png/70px-Battle_icon_selection_ability_up_def_B.png"
+    },
+    {
+      "id": "healing_s",
+      "familyId": "healing",
+      "familyName": "Healing",
+      "name": "Healing++",
+      "japaneseName": "治癒++",
+      "rarity": "S",
+      "description": "Increases HP recovery amount by 20%.",
+      "effectTags": [
+        "Recovery Amount+"
+      ],
+      "effects": [
+        {
+          "stat": "hp_recovery_amount",
+          "value": 20,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/5/5d/Battle_icon_selection_ability_up_giv_heal_S.png/70px-Battle_icon_selection_ability_up_giv_heal_S.png"
+    },
+    {
+      "id": "healing_a",
+      "familyId": "healing",
+      "familyName": "Healing",
+      "name": "Healing+",
+      "japaneseName": "治癒+",
+      "rarity": "A",
+      "description": "Increases HP recovery amount by 16%.",
+      "effectTags": [
+        "Recovery Amount+"
+      ],
+      "effects": [
+        {
+          "stat": "hp_recovery_amount",
+          "value": 16,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/7/79/Battle_icon_selection_ability_up_giv_heal_A.png/70px-Battle_icon_selection_ability_up_giv_heal_A.png"
+    },
+    {
+      "id": "healing_b",
+      "familyId": "healing",
+      "familyName": "Healing",
+      "name": "Healing",
+      "japaneseName": "治癒",
+      "rarity": "B",
+      "description": "Increases HP recovery amount by 12.8%.",
+      "effectTags": [
+        "Recovery Amount+"
+      ],
+      "effects": [
+        {
+          "stat": "hp_recovery_amount",
+          "value": 12.8,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/f/fd/Battle_icon_selection_ability_up_giv_heal_B.png/70px-Battle_icon_selection_ability_up_giv_heal_B.png"
+    },
+    {
+      "id": "heroic_grace_s",
+      "familyId": "heroic_grace",
+      "familyName": "Heroic Grace",
+      "name": "Heroic Grace++",
+      "japaneseName": "天恵・勇++",
+      "rarity": "S",
+      "description": "On enemy break, advances action order by 20%, and increases ATK by 20% (1 turn).",
+      "effectTags": [
+        "Haste",
+        "ATK+"
+      ],
+      "effects": [
+        {
+          "stat": "haste",
+          "value": 20,
+          "unit": "percent",
+          "trigger": "on_enemy_break"
+        },
+        {
+          "stat": "atk",
+          "value": 20,
+          "unit": "percent",
+          "trigger": "on_enemy_break",
+          "turns": 1
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/c/c4/Battle_icon_selection_ability_up_atk_S.png/70px-Battle_icon_selection_ability_up_atk_S.png"
+    },
+    {
+      "id": "heroic_grace_a",
+      "familyId": "heroic_grace",
+      "familyName": "Heroic Grace",
+      "name": "Heroic Grace+",
+      "japaneseName": "天恵・勇+",
+      "rarity": "A",
+      "description": "On enemy break, advances action order by 15%, and increases ATK by 15% (1 turn).",
+      "effectTags": [
+        "Haste",
+        "ATK+"
+      ],
+      "effects": [
+        {
+          "stat": "haste",
+          "value": 15,
+          "unit": "percent",
+          "trigger": "on_enemy_break"
+        },
+        {
+          "stat": "atk",
+          "value": 15,
+          "unit": "percent",
+          "trigger": "on_enemy_break",
+          "turns": 1
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/e/ef/Battle_icon_selection_ability_up_atk_A.png/70px-Battle_icon_selection_ability_up_atk_A.png"
+    },
+    {
+      "id": "heroic_grace_b",
+      "familyId": "heroic_grace",
+      "familyName": "Heroic Grace",
+      "name": "Heroic Grace",
+      "japaneseName": "天恵・勇",
+      "rarity": "B",
+      "description": "On enemy break, advances action order by 10%, and increases ATK by 10% (1 turn).",
+      "effectTags": [
+        "Haste",
+        "ATK+"
+      ],
+      "effects": [
+        {
+          "stat": "haste",
+          "value": 10,
+          "unit": "percent",
+          "trigger": "on_enemy_break"
+        },
+        {
+          "stat": "atk",
+          "value": 10,
+          "unit": "percent",
+          "trigger": "on_enemy_break",
+          "turns": 1
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/1/15/Battle_icon_selection_ability_up_atk_B.png/70px-Battle_icon_selection_ability_up_atk_B.png"
+    },
+    {
+      "id": "indomitable_endurance_s",
+      "familyId": "indomitable_endurance",
+      "familyName": "Indomitable Endurance",
+      "name": "Indomitable Endurance++",
+      "japaneseName": "不屈・耐++",
+      "rarity": "S",
+      "description": "Increases ailment RES by 6% (Effect scales based on how many enemies there are; max 30%).",
+      "effectTags": [
+        "Ailment RES+"
+      ],
+      "effects": [
+        {
+          "stat": "ailment_res",
+          "value": 6,
+          "unit": "percent",
+          "scaling": {
+            "mode": "many_enemies",
+            "step": 6,
+            "max": 30
+          }
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/f/fa/Battle_icon_selection_ability_up_effect_parry_S.png/70px-Battle_icon_selection_ability_up_effect_parry_S.png"
+    },
+    {
+      "id": "indomitable_endurance_a",
+      "familyId": "indomitable_endurance",
+      "familyName": "Indomitable Endurance",
+      "name": "Indomitable Endurance+",
+      "japaneseName": "不屈・耐+",
+      "rarity": "A",
+      "description": "Increases ailment RES by 4% (Effect scales based on how many enemies there are; max 20%).",
+      "effectTags": [
+        "Ailment RES+"
+      ],
+      "effects": [
+        {
+          "stat": "ailment_res",
+          "value": 4,
+          "unit": "percent",
+          "scaling": {
+            "mode": "many_enemies",
+            "step": 4,
+            "max": 20
+          }
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/1/1c/Battle_icon_selection_ability_up_effect_parry_A.png/70px-Battle_icon_selection_ability_up_effect_parry_A.png"
+    },
+    {
+      "id": "indomitable_endurance_b",
+      "familyId": "indomitable_endurance",
+      "familyName": "Indomitable Endurance",
+      "name": "Indomitable Endurance",
+      "japaneseName": "不屈・耐",
+      "rarity": "B",
+      "description": "Increases ailment RES by 2% (Effect scales based on how many enemies there are; max 10%).",
+      "effectTags": [
+        "Ailment RES+"
+      ],
+      "effects": [
+        {
+          "stat": "ailment_res",
+          "value": 2,
+          "unit": "percent",
+          "scaling": {
+            "mode": "many_enemies",
+            "step": 2,
+            "max": 10
+          }
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/8/81/Battle_icon_selection_ability_up_effect_parry_B.png/70px-Battle_icon_selection_ability_up_effect_parry_B.png"
+    },
+    {
+      "id": "indomitable_guard_s",
+      "familyId": "indomitable_guard",
+      "familyName": "Indomitable Guard",
+      "name": "Indomitable Guard++",
+      "japaneseName": "不屈・堅++",
+      "rarity": "S",
+      "description": "Decreases all allies' DMG taken by 1.6% (Effect scales based on how many enemies there are; max -8%).",
+      "effectTags": [
+        "DMG Taken-"
+      ],
+      "effects": [
+        {
+          "stat": "dmg_taken",
+          "value": -1.6,
+          "unit": "percent",
+          "target": "all_allies",
+          "scaling": {
+            "mode": "many_enemies",
+            "step": -1.6,
+            "max": -8
+          }
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/5/54/Battle_icon_selection_ability_up_def_S.png/70px-Battle_icon_selection_ability_up_def_S.png"
+    },
+    {
+      "id": "indomitable_guard_a",
+      "familyId": "indomitable_guard",
+      "familyName": "Indomitable Guard",
+      "name": "Indomitable Guard+",
+      "japaneseName": "不屈・堅+",
+      "rarity": "A",
+      "description": "Decreases all allies' DMG taken by 1.2% (Effect scales based on how many enemies there are; max -6%).",
+      "effectTags": [
+        "DMG Taken-"
+      ],
+      "effects": [
+        {
+          "stat": "dmg_taken",
+          "value": -1.2,
+          "unit": "percent",
+          "target": "all_allies",
+          "scaling": {
+            "mode": "many_enemies",
+            "step": -1.2,
+            "max": -6
+          }
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/c/c3/Battle_icon_selection_ability_up_def_A.png/70px-Battle_icon_selection_ability_up_def_A.png"
+    },
+    {
+      "id": "indomitable_guard_b",
+      "familyId": "indomitable_guard",
+      "familyName": "Indomitable Guard",
+      "name": "Indomitable Guard",
+      "japaneseName": "不屈・堅",
+      "rarity": "B",
+      "description": "Decreases all allies' DMG taken by 0.6% (Effect scales based on how many enemies there are; max -3%).",
+      "effectTags": [
+        "DMG Taken-"
+      ],
+      "effects": [
+        {
+          "stat": "dmg_taken",
+          "value": -0.6,
+          "unit": "percent",
+          "target": "all_allies",
+          "scaling": {
+            "mode": "many_enemies",
+            "step": -0.6,
+            "max": -3
+          }
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/0/0a/Battle_icon_selection_ability_up_def_B.png/70px-Battle_icon_selection_ability_up_def_B.png"
+    },
+    {
+      "id": "inferno_s",
+      "familyId": "inferno",
+      "familyName": "Inferno",
+      "name": "Inferno++",
+      "japaneseName": "業火++",
+      "rarity": "S",
+      "description": "On flame attack, increases DMG dealt by 20%.",
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "effects": [
+        {
+          "stat": "element_dmg_dealt",
+          "element": "Flame",
+          "value": 20,
+          "unit": "percent",
+          "trigger": "on_element_attack"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/d/db/Battle_icon_selection_ability_up_fire_dmg_S.png/70px-Battle_icon_selection_ability_up_fire_dmg_S.png"
+    },
+    {
+      "id": "inferno_a",
+      "familyId": "inferno",
+      "familyName": "Inferno",
+      "name": "Inferno+",
+      "japaneseName": "業火+",
+      "rarity": "A",
+      "description": "On flame attack, increases DMG dealt by 15%.",
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "effects": [
+        {
+          "stat": "element_dmg_dealt",
+          "element": "Flame",
+          "value": 15,
+          "unit": "percent",
+          "trigger": "on_element_attack"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/1/1a/Battle_icon_selection_ability_up_fire_dmg_A.png/70px-Battle_icon_selection_ability_up_fire_dmg_A.png"
+    },
+    {
+      "id": "inferno_b",
+      "familyId": "inferno",
+      "familyName": "Inferno",
+      "name": "Inferno",
+      "japaneseName": "業火",
+      "rarity": "B",
+      "description": "On flame attack, increases DMG dealt by 8%.",
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "effects": [
+        {
+          "stat": "element_dmg_dealt",
+          "element": "Flame",
+          "value": 8,
+          "unit": "percent",
+          "trigger": "on_element_attack"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/8/83/Battle_icon_selection_ability_up_fire_dmg_B.png/70px-Battle_icon_selection_ability_up_fire_dmg_B.png"
+    },
+    {
+      "id": "intensification_s",
+      "familyId": "intensification",
+      "familyName": "Intensification",
+      "name": "Intensification++",
+      "japaneseName": "蓄積++",
+      "rarity": "S",
+      "description": "Increases ongoing DMG dealt by 20%.",
+      "effectTags": [
+        "Ongoing DMG Dealt+"
+      ],
+      "effects": [
+        {
+          "stat": "ongoing_dmg_dealt",
+          "value": 20,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/c/c4/Battle_icon_selection_ability_up_atk_S.png/70px-Battle_icon_selection_ability_up_atk_S.png"
+    },
+    {
+      "id": "intensification_a",
+      "familyId": "intensification",
+      "familyName": "Intensification",
+      "name": "Intensification+",
+      "japaneseName": "蓄積+",
+      "rarity": "A",
+      "description": "Increases ongoing DMG dealt by 15%.",
+      "effectTags": [
+        "Ongoing DMG Dealt+"
+      ],
+      "effects": [
+        {
+          "stat": "ongoing_dmg_dealt",
+          "value": 15,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/e/ef/Battle_icon_selection_ability_up_atk_A.png/70px-Battle_icon_selection_ability_up_atk_A.png"
+    },
+    {
+      "id": "intensification_b",
+      "familyId": "intensification",
+      "familyName": "Intensification",
+      "name": "Intensification",
+      "japaneseName": "蓄積",
+      "rarity": "B",
+      "description": "Increases ongoing DMG dealt by 8%.",
+      "effectTags": [
+        "Ongoing DMG Dealt+"
+      ],
+      "effects": [
+        {
+          "stat": "ongoing_dmg_dealt",
+          "value": 8,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/1/15/Battle_icon_selection_ability_up_atk_B.png/70px-Battle_icon_selection_ability_up_atk_B.png"
+    },
+    {
+      "id": "mana_infusion_s",
+      "familyId": "mana_infusion",
+      "familyName": "Mana Infusion",
+      "name": "Mana Infusion++",
+      "japaneseName": "魔填++",
+      "rarity": "S",
+      "description": "Increases MP recovery rate by 10%.",
+      "effectTags": [
+        "MP Recovery Rate UP"
+      ],
+      "effects": [
+        {
+          "stat": "mp_recovery_rate",
+          "value": 10,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/5/5f/Battle_icon_selection_ability_up_mp_S.png/70px-Battle_icon_selection_ability_up_mp_S.png"
+    },
+    {
+      "id": "mana_infusion_a",
+      "familyId": "mana_infusion",
+      "familyName": "Mana Infusion",
+      "name": "Mana Infusion+",
+      "japaneseName": "魔填+",
+      "rarity": "A",
+      "description": "Increases MP recovery rate by 8%.",
+      "effectTags": [
+        "MP Recovery Rate UP"
+      ],
+      "effects": [
+        {
+          "stat": "mp_recovery_rate",
+          "value": 8,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/1/18/Battle_icon_selection_ability_up_mp_A.png/70px-Battle_icon_selection_ability_up_mp_A.png"
+    },
+    {
+      "id": "mana_infusion_b",
+      "familyId": "mana_infusion",
+      "familyName": "Mana Infusion",
+      "name": "Mana Infusion",
+      "japaneseName": "魔填",
+      "rarity": "B",
+      "description": "Increases MP recovery rate by 6.4%.",
+      "effectTags": [
+        "MP Recovery Rate UP"
+      ],
+      "effects": [
+        {
+          "stat": "mp_recovery_rate",
+          "value": 6.4,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/9/97/Battle_icon_selection_ability_up_mp_B.png/70px-Battle_icon_selection_ability_up_mp_B.png"
+    },
+    {
+      "id": "mighty_hit_s",
+      "familyId": "mighty_hit",
+      "familyName": "Mighty Hit",
+      "name": "Mighty Hit++",
+      "japaneseName": "極意・覇++",
+      "rarity": "S",
+      "description": "Increases critical DMG by 20%.",
+      "effectTags": [
+        "Crit DMG+"
+      ],
+      "effects": [
+        {
+          "stat": "crit_dmg",
+          "value": 20,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/c/c5/Battle_icon_selection_ability_up_ctd_S.png/70px-Battle_icon_selection_ability_up_ctd_S.png"
+    },
+    {
+      "id": "mighty_hit_a",
+      "familyId": "mighty_hit",
+      "familyName": "Mighty Hit",
+      "name": "Mighty Hit+",
+      "japaneseName": "極意・覇+",
+      "rarity": "A",
+      "description": "Increases critical DMG by 15%.",
+      "effectTags": [
+        "Crit DMG+"
+      ],
+      "effects": [
+        {
+          "stat": "crit_dmg",
+          "value": 15,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/b/b0/Battle_icon_selection_ability_up_ctd_A.png/70px-Battle_icon_selection_ability_up_ctd_A.png"
+    },
+    {
+      "id": "mighty_hit_b",
+      "familyId": "mighty_hit",
+      "familyName": "Mighty Hit",
+      "name": "Mighty Hit",
+      "japaneseName": "極意・覇",
+      "rarity": "B",
+      "description": "Increases critical DMG by 5%.",
+      "effectTags": [
+        "Crit DMG+"
+      ],
+      "effects": [
+        {
+          "stat": "crit_dmg",
+          "value": 5,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/7/7b/Battle_icon_selection_ability_up_ctd_B.png/70px-Battle_icon_selection_ability_up_ctd_B.png"
+    },
+    {
+      "id": "nullity_s",
+      "familyId": "nullity",
+      "familyName": "Nullity",
+      "name": "Nullity++",
+      "japaneseName": "虚空++",
+      "rarity": "S",
+      "description": "On void attack, increases DMG dealt by 20%.",
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "effects": [
+        {
+          "stat": "element_dmg_dealt",
+          "element": "Void",
+          "value": 20,
+          "unit": "percent",
+          "trigger": "on_element_attack"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/c/ce/Battle_icon_selection_ability_up_neutral_dmg_S.png/70px-Battle_icon_selection_ability_up_neutral_dmg_S.png"
+    },
+    {
+      "id": "nullity_a",
+      "familyId": "nullity",
+      "familyName": "Nullity",
+      "name": "Nullity+",
+      "japaneseName": "虚空+",
+      "rarity": "A",
+      "description": "On void attack, increases DMG dealt by 15%.",
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "effects": [
+        {
+          "stat": "element_dmg_dealt",
+          "element": "Void",
+          "value": 15,
+          "unit": "percent",
+          "trigger": "on_element_attack"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/6/62/Battle_icon_selection_ability_up_neutral_dmg_A.png/70px-Battle_icon_selection_ability_up_neutral_dmg_A.png"
+    },
+    {
+      "id": "nullity_b",
+      "familyId": "nullity",
+      "familyName": "Nullity",
+      "name": "Nullity",
+      "japaneseName": "虚空",
+      "rarity": "B",
+      "description": "On void attack, increases DMG dealt by 8%.",
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "effects": [
+        {
+          "stat": "element_dmg_dealt",
+          "element": "Void",
+          "value": 8,
+          "unit": "percent",
+          "trigger": "on_element_attack"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/e/ea/Battle_icon_selection_ability_up_neutral_dmg_B.png/70px-Battle_icon_selection_ability_up_neutral_dmg_B.png"
+    },
+    {
+      "id": "onslaught_s",
+      "familyId": "onslaught",
+      "familyName": "Onslaught",
+      "name": "Onslaught++",
+      "japaneseName": "猛攻++",
+      "rarity": "S",
+      "description": "Increases follow-up attack and counterattack DMG dealt by 30%.",
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "effects": [
+        {
+          "stat": "followup_counter_dmg_dealt",
+          "value": 30,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/c/c4/Battle_icon_selection_ability_up_atk_S.png/70px-Battle_icon_selection_ability_up_atk_S.png"
+    },
+    {
+      "id": "onslaught_a",
+      "familyId": "onslaught",
+      "familyName": "Onslaught",
+      "name": "Onslaught+",
+      "japaneseName": "猛攻+",
+      "rarity": "A",
+      "description": "Increases follow-up attack and counterattack DMG dealt by 20%.",
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "effects": [
+        {
+          "stat": "followup_counter_dmg_dealt",
+          "value": 20,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/e/ef/Battle_icon_selection_ability_up_atk_A.png/70px-Battle_icon_selection_ability_up_atk_A.png"
+    },
+    {
+      "id": "onslaught_b",
+      "familyId": "onslaught",
+      "familyName": "Onslaught",
+      "name": "Onslaught",
+      "japaneseName": "猛攻",
+      "rarity": "B",
+      "description": "Increases follow-up attack and counterattack DMG dealt by 10%.",
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "effects": [
+        {
+          "stat": "followup_counter_dmg_dealt",
+          "value": 10,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/1/15/Battle_icon_selection_ability_up_atk_B.png/70px-Battle_icon_selection_ability_up_atk_B.png"
+    },
+    {
+      "id": "perseverance_s",
+      "familyId": "perseverance",
+      "familyName": "Perseverance",
+      "name": "Perseverance++",
+      "japaneseName": "忍耐++",
+      "rarity": "S",
+      "description": "Increases debuff RES by 48%.",
+      "effectTags": [
+        "Debuff RES+"
+      ],
+      "effects": [
+        {
+          "stat": "debuff_res",
+          "value": 48,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/f/fa/Battle_icon_selection_ability_up_effect_parry_S.png/70px-Battle_icon_selection_ability_up_effect_parry_S.png"
+    },
+    {
+      "id": "perseverance_a",
+      "familyId": "perseverance",
+      "familyName": "Perseverance",
+      "name": "Perseverance+",
+      "japaneseName": "忍耐+",
+      "rarity": "A",
+      "description": "Increases debuff RES by 38.4%.",
+      "effectTags": [
+        "Debuff RES+"
+      ],
+      "effects": [
+        {
+          "stat": "debuff_res",
+          "value": 38.4,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/1/1c/Battle_icon_selection_ability_up_effect_parry_A.png/70px-Battle_icon_selection_ability_up_effect_parry_A.png"
+    },
+    {
+      "id": "perseverance_b",
+      "familyId": "perseverance",
+      "familyName": "Perseverance",
+      "name": "Perseverance",
+      "japaneseName": "忍耐",
+      "rarity": "B",
+      "description": "Increases debuff RES by 30.7%.",
+      "effectTags": [
+        "Debuff RES+"
+      ],
+      "effects": [
+        {
+          "stat": "debuff_res",
+          "value": 30.7,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/8/81/Battle_icon_selection_ability_up_effect_parry_B.png/70px-Battle_icon_selection_ability_up_effect_parry_B.png"
+    },
+    {
+      "id": "precise_impairment_s",
+      "familyId": "precise_impairment",
+      "familyName": "Precise Impairment",
+      "name": "Precise Impairment++",
+      "japaneseName": "命中・堕++",
+      "rarity": "S",
+      "description": "Increases debuff hit rate by 50%.",
+      "effectTags": [
+        "Debuff Hit Rate+"
+      ],
+      "effects": [
+        {
+          "stat": "debuff_hit_rate",
+          "value": 50,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/c/cc/Battle_icon_selection_ability_up_effect_hit_S.png/70px-Battle_icon_selection_ability_up_effect_hit_S.png"
+    },
+    {
+      "id": "precise_impairment_a",
+      "familyId": "precise_impairment",
+      "familyName": "Precise Impairment",
+      "name": "Precise Impairment+",
+      "japaneseName": "命中・堕+",
+      "rarity": "A",
+      "description": "Increases debuff hit rate by 40%.",
+      "effectTags": [
+        "Debuff Hit Rate+"
+      ],
+      "effects": [
+        {
+          "stat": "debuff_hit_rate",
+          "value": 40,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/8/84/Battle_icon_selection_ability_up_effect_hit_A.png/70px-Battle_icon_selection_ability_up_effect_hit_A.png"
+    },
+    {
+      "id": "precise_impairment_b",
+      "familyId": "precise_impairment",
+      "familyName": "Precise Impairment",
+      "name": "Precise Impairment",
+      "japaneseName": "命中・堕",
+      "rarity": "B",
+      "description": "Increases debuff hit rate by 30%.",
+      "effectTags": [
+        "Debuff Hit Rate+"
+      ],
+      "effects": [
+        {
+          "stat": "debuff_hit_rate",
+          "value": 30,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/3/3b/Battle_icon_selection_ability_up_effect_hit_B.png/70px-Battle_icon_selection_ability_up_effect_hit_B.png"
+    },
+    {
+      "id": "precise_malady_s",
+      "familyId": "precise_malady",
+      "familyName": "Precise Malady",
+      "name": "Precise Malady++",
+      "japaneseName": "命中・禍++",
+      "rarity": "S",
+      "description": "Increases ailment hit rate by 30%.",
+      "effectTags": [
+        "Ailment Hit Rate+"
+      ],
+      "effects": [
+        {
+          "stat": "ailment_hit_rate",
+          "value": 30,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/c/cc/Battle_icon_selection_ability_up_effect_hit_S.png/70px-Battle_icon_selection_ability_up_effect_hit_S.png"
+    },
+    {
+      "id": "precise_malady_a",
+      "familyId": "precise_malady",
+      "familyName": "Precise Malady",
+      "name": "Precise Malady+",
+      "japaneseName": "命中・禍+",
+      "rarity": "A",
+      "description": "Increases ailment hit rate by 24%.",
+      "effectTags": [
+        "Ailment Hit Rate+"
+      ],
+      "effects": [
+        {
+          "stat": "ailment_hit_rate",
+          "value": 24,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/8/84/Battle_icon_selection_ability_up_effect_hit_A.png/70px-Battle_icon_selection_ability_up_effect_hit_A.png"
+    },
+    {
+      "id": "precise_malady_b",
+      "familyId": "precise_malady",
+      "familyName": "Precise Malady",
+      "name": "Precise Malady",
+      "japaneseName": "命中・禍",
+      "rarity": "B",
+      "description": "Increases ailment hit rate by 12%.",
+      "effectTags": [
+        "Ailment Hit Rate+"
+      ],
+      "effects": [
+        {
+          "stat": "ailment_hit_rate",
+          "value": 12,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/3/3b/Battle_icon_selection_ability_up_effect_hit_B.png/70px-Battle_icon_selection_ability_up_effect_hit_B.png"
+    },
+    {
+      "id": "quickstep_s",
+      "familyId": "quickstep",
+      "familyName": "Quickstep",
+      "name": "Quickstep++",
+      "japaneseName": "瞬速++",
+      "rarity": "S",
+      "description": "Increases SPD by 8.",
+      "effectTags": [
+        "SPD+"
+      ],
+      "effects": [
+        {
+          "stat": "spd",
+          "value": 8,
+          "unit": "flat"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/d/de/Battle_icon_selection_ability_up_spd_S.png/70px-Battle_icon_selection_ability_up_spd_S.png"
+    },
+    {
+      "id": "quickstep_a",
+      "familyId": "quickstep",
+      "familyName": "Quickstep",
+      "name": "Quickstep+",
+      "japaneseName": "瞬速+",
+      "rarity": "A",
+      "description": "Increases SPD by 6.",
+      "effectTags": [
+        "SPD+"
+      ],
+      "effects": [
+        {
+          "stat": "spd",
+          "value": 6,
+          "unit": "flat"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/1/1f/Battle_icon_selection_ability_up_spd_A.png/70px-Battle_icon_selection_ability_up_spd_A.png"
+    },
+    {
+      "id": "quickstep_b",
+      "familyId": "quickstep",
+      "familyName": "Quickstep",
+      "name": "Quickstep",
+      "japaneseName": "瞬速",
+      "rarity": "B",
+      "description": "Increases SPD by 4.",
+      "effectTags": [
+        "SPD+"
+      ],
+      "effects": [
+        {
+          "stat": "spd",
+          "value": 4,
+          "unit": "flat"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/a/a9/Battle_icon_selection_ability_up_spd_B.png/70px-Battle_icon_selection_ability_up_spd_B.png"
+    },
+    {
+      "id": "radiance_s",
+      "familyId": "radiance",
+      "familyName": "Radiance",
+      "name": "Radiance++",
+      "japaneseName": "光輝++",
+      "rarity": "S",
+      "description": "On light attack, increases DMG dealt by 20%.",
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "effects": [
+        {
+          "stat": "element_dmg_dealt",
+          "element": "Light",
+          "value": 20,
+          "unit": "percent",
+          "trigger": "on_element_attack"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/9/98/Battle_icon_selection_ability_up_light_dmg_S.png/70px-Battle_icon_selection_ability_up_light_dmg_S.png"
+    },
+    {
+      "id": "radiance_a",
+      "familyId": "radiance",
+      "familyName": "Radiance",
+      "name": "Radiance+",
+      "japaneseName": "光輝+",
+      "rarity": "A",
+      "description": "On light attack, increases DMG dealt by 15%.",
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "effects": [
+        {
+          "stat": "element_dmg_dealt",
+          "element": "Light",
+          "value": 15,
+          "unit": "percent",
+          "trigger": "on_element_attack"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/f/f8/Battle_icon_selection_ability_up_light_dmg_A.png/70px-Battle_icon_selection_ability_up_light_dmg_A.png"
+    },
+    {
+      "id": "radiance_b",
+      "familyId": "radiance",
+      "familyName": "Radiance",
+      "name": "Radiance",
+      "japaneseName": "光輝",
+      "rarity": "B",
+      "description": "On light attack, increases DMG dealt by 8%.",
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "effects": [
+        {
+          "stat": "element_dmg_dealt",
+          "element": "Light",
+          "value": 8,
+          "unit": "percent",
+          "trigger": "on_element_attack"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/e/e0/Battle_icon_selection_ability_up_light_dmg_B.png/70px-Battle_icon_selection_ability_up_light_dmg_B.png"
+    },
+    {
+      "id": "rigorous_bulwark_s",
+      "familyId": "rigorous_bulwark",
+      "familyName": "Rigorous Bulwark",
+      "name": "Rigorous Bulwark++",
+      "japaneseName": "堅牢・剛++",
+      "rarity": "S",
+      "description": "Increases DEF by 120.",
+      "effectTags": [
+        "DEF+"
+      ],
+      "effects": [
+        {
+          "stat": "def",
+          "value": 120,
+          "unit": "flat"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/5/54/Battle_icon_selection_ability_up_def_S.png/70px-Battle_icon_selection_ability_up_def_S.png"
+    },
+    {
+      "id": "rigorous_bulwark_a",
+      "familyId": "rigorous_bulwark",
+      "familyName": "Rigorous Bulwark",
+      "name": "Rigorous Bulwark+",
+      "japaneseName": "堅牢・剛+",
+      "rarity": "A",
+      "description": "Increases DEF by 75.",
+      "effectTags": [
+        "DEF+"
+      ],
+      "effects": [
+        {
+          "stat": "def",
+          "value": 75,
+          "unit": "flat"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/c/c3/Battle_icon_selection_ability_up_def_A.png/70px-Battle_icon_selection_ability_up_def_A.png"
+    },
+    {
+      "id": "rigorous_bulwark_b",
+      "familyId": "rigorous_bulwark",
+      "familyName": "Rigorous Bulwark",
+      "name": "Rigorous Bulwark",
+      "japaneseName": "堅牢・剛",
+      "rarity": "B",
+      "description": "Increases DEF by 40.",
+      "effectTags": [
+        "DEF+"
+      ],
+      "effects": [
+        {
+          "stat": "def",
+          "value": 40,
+          "unit": "flat"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/0/0a/Battle_icon_selection_ability_up_def_B.png/70px-Battle_icon_selection_ability_up_def_B.png"
+    },
+    {
+      "id": "rigorous_offense_s",
+      "familyId": "rigorous_offense",
+      "familyName": "Rigorous Offense",
+      "name": "Rigorous Offense++",
+      "japaneseName": "武威・剛++",
+      "rarity": "S",
+      "description": "Increases ATK by 120.",
+      "effectTags": [
+        "ATK+"
+      ],
+      "effects": [
+        {
+          "stat": "atk",
+          "value": 120,
+          "unit": "flat"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/c/c4/Battle_icon_selection_ability_up_atk_S.png/70px-Battle_icon_selection_ability_up_atk_S.png"
+    },
+    {
+      "id": "rigorous_offense_a",
+      "familyId": "rigorous_offense",
+      "familyName": "Rigorous Offense",
+      "name": "Rigorous Offense+",
+      "japaneseName": "武威・剛+",
+      "rarity": "A",
+      "description": "Increases ATK by 75.",
+      "effectTags": [
+        "ATK+"
+      ],
+      "effects": [
+        {
+          "stat": "atk",
+          "value": 75,
+          "unit": "flat"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/e/ef/Battle_icon_selection_ability_up_atk_A.png/70px-Battle_icon_selection_ability_up_atk_A.png"
+    },
+    {
+      "id": "rigorous_offense_b",
+      "familyId": "rigorous_offense",
+      "familyName": "Rigorous Offense",
+      "name": "Rigorous Offense",
+      "japaneseName": "武威・剛",
+      "rarity": "B",
+      "description": "Increases ATK by 40.",
+      "effectTags": [
+        "ATK+"
+      ],
+      "effects": [
+        {
+          "stat": "atk",
+          "value": 40,
+          "unit": "flat"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/1/15/Battle_icon_selection_ability_up_atk_B.png/70px-Battle_icon_selection_ability_up_atk_B.png"
+    },
+    {
+      "id": "swift_grace_s",
+      "familyId": "swift_grace",
+      "familyName": "Swift Grace",
+      "name": "Swift Grace++",
+      "japaneseName": "天恵・迅++",
+      "rarity": "S",
+      "description": "On enemy break, increases break bonus by 30% (2 turns) and SPD by 20% (1 turn).",
+      "effectTags": [
+        "Break Multiplier UP",
+        "SPD+"
+      ],
+      "effects": [
+        {
+          "stat": "break_bonus",
+          "value": 30,
+          "unit": "percent",
+          "trigger": "on_enemy_break",
+          "turns": 2
+        },
+        {
+          "stat": "spd",
+          "value": 20,
+          "unit": "percent",
+          "trigger": "on_enemy_break",
+          "turns": 1
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/d/de/Battle_icon_selection_ability_up_spd_S.png/70px-Battle_icon_selection_ability_up_spd_S.png"
+    },
+    {
+      "id": "swift_grace_a",
+      "familyId": "swift_grace",
+      "familyName": "Swift Grace",
+      "name": "Swift Grace+",
+      "japaneseName": "天恵・迅+",
+      "rarity": "A",
+      "description": "On enemy break, increases break bonus by 20% (2 turns) and SPD by 15% (1 turn).",
+      "effectTags": [
+        "Break Multiplier UP",
+        "SPD+"
+      ],
+      "effects": [
+        {
+          "stat": "break_bonus",
+          "value": 20,
+          "unit": "percent",
+          "trigger": "on_enemy_break",
+          "turns": 2
+        },
+        {
+          "stat": "spd",
+          "value": 15,
+          "unit": "percent",
+          "trigger": "on_enemy_break",
+          "turns": 1
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/1/1f/Battle_icon_selection_ability_up_spd_A.png/70px-Battle_icon_selection_ability_up_spd_A.png"
+    },
+    {
+      "id": "swift_grace_b",
+      "familyId": "swift_grace",
+      "familyName": "Swift Grace",
+      "name": "Swift Grace",
+      "japaneseName": "天恵・迅",
+      "rarity": "B",
+      "description": "On enemy break, increases break bonus by 10% (2 turns) and SPD by 10% (1 turn).",
+      "effectTags": [
+        "Break Multiplier UP",
+        "SPD+"
+      ],
+      "effects": [
+        {
+          "stat": "break_bonus",
+          "value": 10,
+          "unit": "percent",
+          "trigger": "on_enemy_break",
+          "turns": 2
+        },
+        {
+          "stat": "spd",
+          "value": 10,
+          "unit": "percent",
+          "trigger": "on_enemy_break",
+          "turns": 1
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/a/a9/Battle_icon_selection_ability_up_spd_B.png/70px-Battle_icon_selection_ability_up_spd_B.png"
+    },
+    {
+      "id": "torrent_s",
+      "familyId": "torrent",
+      "familyName": "Torrent",
+      "name": "Torrent++",
+      "japaneseName": "激流++",
+      "rarity": "S",
+      "description": "On aqua attack, increases DMG dealt by 20%.",
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "effects": [
+        {
+          "stat": "element_dmg_dealt",
+          "element": "Aqua",
+          "value": 20,
+          "unit": "percent",
+          "trigger": "on_element_attack"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/d/d1/Battle_icon_selection_ability_up_aqua_dmg_S.png/70px-Battle_icon_selection_ability_up_aqua_dmg_S.png"
+    },
+    {
+      "id": "torrent_a",
+      "familyId": "torrent",
+      "familyName": "Torrent",
+      "name": "Torrent+",
+      "japaneseName": "激流+",
+      "rarity": "A",
+      "description": "On aqua attack, increases DMG dealt by 15%.",
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "effects": [
+        {
+          "stat": "element_dmg_dealt",
+          "element": "Aqua",
+          "value": 15,
+          "unit": "percent",
+          "trigger": "on_element_attack"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/1/17/Battle_icon_selection_ability_up_aqua_dmg_A.png/70px-Battle_icon_selection_ability_up_aqua_dmg_A.png"
+    },
+    {
+      "id": "torrent_b",
+      "familyId": "torrent",
+      "familyName": "Torrent",
+      "name": "Torrent",
+      "japaneseName": "激流",
+      "rarity": "B",
+      "description": "On aqua attack, increases DMG dealt by 8%.",
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "effects": [
+        {
+          "stat": "element_dmg_dealt",
+          "element": "Aqua",
+          "value": 8,
+          "unit": "percent",
+          "trigger": "on_element_attack"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/9/98/Battle_icon_selection_ability_up_aqua_dmg_B.png/70px-Battle_icon_selection_ability_up_aqua_dmg_B.png"
+    },
+    {
+      "id": "towering_bulwark_s",
+      "familyId": "towering_bulwark",
+      "familyName": "Towering Bulwark",
+      "name": "Towering Bulwark++",
+      "japaneseName": "堅牢・巧++",
+      "rarity": "S",
+      "description": "Increases DEF by 15%.",
+      "effectTags": [
+        "DEF+"
+      ],
+      "effects": [
+        {
+          "stat": "def",
+          "value": 15,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/5/54/Battle_icon_selection_ability_up_def_S.png/70px-Battle_icon_selection_ability_up_def_S.png"
+    },
+    {
+      "id": "towering_bulwark_a",
+      "familyId": "towering_bulwark",
+      "familyName": "Towering Bulwark",
+      "name": "Towering Bulwark+",
+      "japaneseName": "堅牢・巧+",
+      "rarity": "A",
+      "description": "Increases DEF by 10%.",
+      "effectTags": [
+        "DEF+"
+      ],
+      "effects": [
+        {
+          "stat": "def",
+          "value": 10,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/c/c3/Battle_icon_selection_ability_up_def_A.png/70px-Battle_icon_selection_ability_up_def_A.png"
+    },
+    {
+      "id": "towering_bulwark_b",
+      "familyId": "towering_bulwark",
+      "familyName": "Towering Bulwark",
+      "name": "Towering Bulwark",
+      "japaneseName": "堅牢・巧",
+      "rarity": "B",
+      "description": "Increases DEF by 5%.",
+      "effectTags": [
+        "DEF+"
+      ],
+      "effects": [
+        {
+          "stat": "def",
+          "value": 5,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/0/0a/Battle_icon_selection_ability_up_def_B.png/70px-Battle_icon_selection_ability_up_def_B.png"
+    },
+    {
+      "id": "towering_offense_s",
+      "familyId": "towering_offense",
+      "familyName": "Towering Offense",
+      "name": "Towering Offense++",
+      "japaneseName": "武威・巧++",
+      "rarity": "S",
+      "description": "Increases ATK by 25%.",
+      "effectTags": [
+        "ATK+"
+      ],
+      "effects": [
+        {
+          "stat": "atk",
+          "value": 25,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/c/c4/Battle_icon_selection_ability_up_atk_S.png/70px-Battle_icon_selection_ability_up_atk_S.png"
+    },
+    {
+      "id": "towering_offense_a",
+      "familyId": "towering_offense",
+      "familyName": "Towering Offense",
+      "name": "Towering Offense+",
+      "japaneseName": "武威・巧+",
+      "rarity": "A",
+      "description": "Increases ATK by 15%.",
+      "effectTags": [
+        "ATK+"
+      ],
+      "effects": [
+        {
+          "stat": "atk",
+          "value": 15,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/e/ef/Battle_icon_selection_ability_up_atk_A.png/70px-Battle_icon_selection_ability_up_atk_A.png"
+    },
+    {
+      "id": "towering_offense_b",
+      "familyId": "towering_offense",
+      "familyName": "Towering Offense",
+      "name": "Towering Offense",
+      "japaneseName": "武威・巧",
+      "rarity": "B",
+      "description": "Increases ATK by 8%.",
+      "effectTags": [
+        "ATK+"
+      ],
+      "effects": [
+        {
+          "stat": "atk",
+          "value": 8,
+          "unit": "percent"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/1/15/Battle_icon_selection_ability_up_atk_B.png/70px-Battle_icon_selection_ability_up_atk_B.png"
+    },
+    {
+      "id": "verdure_s",
+      "familyId": "verdure",
+      "familyName": "Verdure",
+      "name": "Verdure++",
+      "japaneseName": "聖樹++",
+      "rarity": "S",
+      "description": "On forest attack, increases DMG dealt by 20%.",
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "effects": [
+        {
+          "stat": "element_dmg_dealt",
+          "element": "Forest",
+          "value": 20,
+          "unit": "percent",
+          "trigger": "on_element_attack"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/a/ac/Battle_icon_selection_ability_up_forest_dmg_S.png/70px-Battle_icon_selection_ability_up_forest_dmg_S.png"
+    },
+    {
+      "id": "verdure_a",
+      "familyId": "verdure",
+      "familyName": "Verdure",
+      "name": "Verdure+",
+      "japaneseName": "聖樹+",
+      "rarity": "A",
+      "description": "On forest attack, increases DMG dealt by 15%.",
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "effects": [
+        {
+          "stat": "element_dmg_dealt",
+          "element": "Forest",
+          "value": 15,
+          "unit": "percent",
+          "trigger": "on_element_attack"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/1/12/Battle_icon_selection_ability_up_forest_dmg_A.png/70px-Battle_icon_selection_ability_up_forest_dmg_A.png"
+    },
+    {
+      "id": "verdure_b",
+      "familyId": "verdure",
+      "familyName": "Verdure",
+      "name": "Verdure",
+      "japaneseName": "聖樹",
+      "rarity": "B",
+      "description": "On forest attack, increases DMG dealt by 8%.",
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "effects": [
+        {
+          "stat": "element_dmg_dealt",
+          "element": "Forest",
+          "value": 8,
+          "unit": "percent",
+          "trigger": "on_element_attack"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/0/0b/Battle_icon_selection_ability_up_forest_dmg_B.png/70px-Battle_icon_selection_ability_up_forest_dmg_B.png"
+    },
+    {
+      "id": "vitality_s",
+      "familyId": "vitality",
+      "familyName": "Vitality",
+      "name": "Vitality++",
+      "japaneseName": "命脈++",
+      "rarity": "S",
+      "description": "Increases max HP by 450.",
+      "effectTags": [
+        "Max HP+"
+      ],
+      "effects": [
+        {
+          "stat": "max_hp",
+          "value": 450,
+          "unit": "flat"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/1/1c/Battle_icon_selection_ability_up_hp_S.png/70px-Battle_icon_selection_ability_up_hp_S.png"
+    },
+    {
+      "id": "vitality_a",
+      "familyId": "vitality",
+      "familyName": "Vitality",
+      "name": "Vitality+",
+      "japaneseName": "命脈+",
+      "rarity": "A",
+      "description": "Increases max HP by 360.",
+      "effectTags": [
+        "Max HP+"
+      ],
+      "effects": [
+        {
+          "stat": "max_hp",
+          "value": 360,
+          "unit": "flat"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/a/af/Battle_icon_selection_ability_up_hp_A.png/70px-Battle_icon_selection_ability_up_hp_A.png"
+    },
+    {
+      "id": "vitality_b",
+      "familyId": "vitality",
+      "familyName": "Vitality",
+      "name": "Vitality",
+      "japaneseName": "命脈",
+      "rarity": "B",
+      "description": "Increases max HP by 288.",
+      "effectTags": [
+        "Max HP+"
+      ],
+      "effects": [
+        {
+          "stat": "max_hp",
+          "value": 288,
+          "unit": "flat"
+        }
+      ],
+      "iconUrl": "https://exedra.wiki/w/images/thumb/b/b3/Battle_icon_selection_ability_up_hp_B.png/70px-Battle_icon_selection_ability_up_hp_B.png"
+    }
+  ],
+  "boosts": [
+    {
+      "id": "boost_atk_flat_r10",
+      "stat": "atk",
+      "rank": 10,
+      "name": "Increases ATK by 60.",
+      "japaneseName": "攻撃力+60",
+      "description": "Increases ATK by 60.",
+      "effectTags": [
+        "ATK+"
+      ],
+      "effect": {
+        "stat": "atk",
+        "value": 60,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_atk_flat_r9",
+      "stat": "atk",
+      "rank": 9,
+      "name": "ATK +30",
+      "japaneseName": "攻撃力+30",
+      "description": "ATK +30",
+      "effectTags": [
+        "ATK+"
+      ],
+      "effect": {
+        "stat": "atk",
+        "value": 30,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_atk_flat_r8",
+      "stat": "atk",
+      "rank": 8,
+      "name": "ATK +20",
+      "japaneseName": "攻撃力+20",
+      "description": "ATK +20",
+      "effectTags": [
+        "ATK+"
+      ],
+      "effect": {
+        "stat": "atk",
+        "value": 20,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_atk_flat_r7",
+      "stat": "atk",
+      "rank": 7,
+      "name": "ATK +15",
+      "japaneseName": "攻撃力+15",
+      "description": "ATK +15",
+      "effectTags": [
+        "ATK+"
+      ],
+      "effect": {
+        "stat": "atk",
+        "value": 15,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_atk_flat_r6",
+      "stat": "atk",
+      "rank": 6,
+      "name": "ATK +12",
+      "japaneseName": "攻撃力+12",
+      "description": "ATK +12",
+      "effectTags": [
+        "ATK+"
+      ],
+      "effect": {
+        "stat": "atk",
+        "value": 12,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_atk_flat_r5",
+      "stat": "atk",
+      "rank": 5,
+      "name": "ATK +10",
+      "japaneseName": "攻撃力+10",
+      "description": "ATK +10",
+      "effectTags": [
+        "ATK+"
+      ],
+      "effect": {
+        "stat": "atk",
+        "value": 10,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_atk_flat_r4",
+      "stat": "atk",
+      "rank": 4,
+      "name": "ATK +9",
+      "japaneseName": "攻撃力+9",
+      "description": "ATK +9",
+      "effectTags": [
+        "ATK+"
+      ],
+      "effect": {
+        "stat": "atk",
+        "value": 9,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_atk_flat_r3",
+      "stat": "atk",
+      "rank": 3,
+      "name": "ATK +8",
+      "japaneseName": "攻撃力+8",
+      "description": "ATK +8",
+      "effectTags": [
+        "ATK+"
+      ],
+      "effect": {
+        "stat": "atk",
+        "value": 8,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_atk_flat_r2",
+      "stat": "atk",
+      "rank": 2,
+      "name": "ATK +7",
+      "japaneseName": "攻撃力+7",
+      "description": "ATK +7",
+      "effectTags": [
+        "ATK+"
+      ],
+      "effect": {
+        "stat": "atk",
+        "value": 7,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_atk_flat_r1",
+      "stat": "atk",
+      "rank": 1,
+      "name": "ATK +6",
+      "japaneseName": "攻撃力+6",
+      "description": "ATK +6",
+      "effectTags": [
+        "ATK+"
+      ],
+      "effect": {
+        "stat": "atk",
+        "value": 6,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_def_flat_r10",
+      "stat": "def",
+      "rank": 10,
+      "name": "DEF +45",
+      "japaneseName": "防御力+45",
+      "description": "DEF +45",
+      "effectTags": [
+        "DEF+"
+      ],
+      "effect": {
+        "stat": "def",
+        "value": 45,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_def_flat_r9",
+      "stat": "def",
+      "rank": 9,
+      "name": "DEF +23",
+      "japaneseName": "防御力+23",
+      "description": "DEF +23",
+      "effectTags": [
+        "DEF+"
+      ],
+      "effect": {
+        "stat": "def",
+        "value": 23,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_def_flat_r8",
+      "stat": "def",
+      "rank": 8,
+      "name": "DEF +15",
+      "japaneseName": "防御力+15",
+      "description": "DEF +15",
+      "effectTags": [
+        "DEF+"
+      ],
+      "effect": {
+        "stat": "def",
+        "value": 15,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_def_flat_r7",
+      "stat": "def",
+      "rank": 7,
+      "name": "DEF +11",
+      "japaneseName": "防御力+11",
+      "description": "DEF +11",
+      "effectTags": [
+        "DEF+"
+      ],
+      "effect": {
+        "stat": "def",
+        "value": 11,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_def_flat_r6",
+      "stat": "def",
+      "rank": 6,
+      "name": "DEF +10",
+      "japaneseName": "防御力+10",
+      "description": "DEF +10",
+      "effectTags": [
+        "DEF+"
+      ],
+      "effect": {
+        "stat": "def",
+        "value": 10,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_def_flat_r5",
+      "stat": "def",
+      "rank": 5,
+      "name": "DEF +9",
+      "japaneseName": "防御力+9",
+      "description": "DEF +9",
+      "effectTags": [
+        "DEF+"
+      ],
+      "effect": {
+        "stat": "def",
+        "value": 9,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_def_flat_r4",
+      "stat": "def",
+      "rank": 4,
+      "name": "DEF +8",
+      "japaneseName": "防御力+8",
+      "description": "DEF +8",
+      "effectTags": [
+        "DEF+"
+      ],
+      "effect": {
+        "stat": "def",
+        "value": 8,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_def_flat_r3",
+      "stat": "def",
+      "rank": 3,
+      "name": "DEF +7",
+      "japaneseName": "防御力+7",
+      "description": "DEF +7",
+      "effectTags": [
+        "DEF+"
+      ],
+      "effect": {
+        "stat": "def",
+        "value": 7,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_def_flat_r2",
+      "stat": "def",
+      "rank": 2,
+      "name": "DEF +6",
+      "japaneseName": "防御力+6",
+      "description": "DEF +6",
+      "effectTags": [
+        "DEF+"
+      ],
+      "effect": {
+        "stat": "def",
+        "value": 6,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_def_flat_r1",
+      "stat": "def",
+      "rank": 1,
+      "name": "DEF +5",
+      "japaneseName": "防御力+5",
+      "description": "DEF +5",
+      "effectTags": [
+        "DEF+"
+      ],
+      "effect": {
+        "stat": "def",
+        "value": 5,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_hp_recovery_amount_percent_r10",
+      "stat": "hp_recovery_amount",
+      "rank": 10,
+      "name": "Increases HP recovery amount by 8%.",
+      "japaneseName": "HP回復量+8%",
+      "description": "Increases HP recovery amount by 8%.",
+      "effectTags": [
+        "Recovery Amount+"
+      ],
+      "effect": {
+        "stat": "hp_recovery_amount",
+        "value": 8,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_hp_recovery_amount_percent_r9",
+      "stat": "hp_recovery_amount",
+      "rank": 9,
+      "name": "Increases HP recovery amount by 4.5%.",
+      "japaneseName": "HP回復量+4.5%",
+      "description": "Increases HP recovery amount by 4.5%.",
+      "effectTags": [
+        "Recovery Amount+"
+      ],
+      "effect": {
+        "stat": "hp_recovery_amount",
+        "value": 4.5,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_hp_recovery_amount_percent_r8",
+      "stat": "hp_recovery_amount",
+      "rank": 8,
+      "name": "Increases HP recovery amount by 4%.",
+      "japaneseName": "HP回復量+4%",
+      "description": "Increases HP recovery amount by 4%.",
+      "effectTags": [
+        "Recovery Amount+"
+      ],
+      "effect": {
+        "stat": "hp_recovery_amount",
+        "value": 4,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_hp_recovery_amount_percent_r7",
+      "stat": "hp_recovery_amount",
+      "rank": 7,
+      "name": "Increases HP recovery amount by 3.5%.",
+      "japaneseName": "HP回復量+3.5%",
+      "description": "Increases HP recovery amount by 3.5%.",
+      "effectTags": [
+        "Recovery Amount+"
+      ],
+      "effect": {
+        "stat": "hp_recovery_amount",
+        "value": 3.5,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_hp_recovery_amount_percent_r6",
+      "stat": "hp_recovery_amount",
+      "rank": 6,
+      "name": "Increases HP recovery amount by 3%.",
+      "japaneseName": "HP回復量+3%",
+      "description": "Increases HP recovery amount by 3%.",
+      "effectTags": [
+        "Recovery Amount+"
+      ],
+      "effect": {
+        "stat": "hp_recovery_amount",
+        "value": 3,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_hp_recovery_amount_percent_r5",
+      "stat": "hp_recovery_amount",
+      "rank": 5,
+      "name": "Increases HP recovery amount by 2.5%.",
+      "japaneseName": "HP回復量+2.5%",
+      "description": "Increases HP recovery amount by 2.5%.",
+      "effectTags": [
+        "Recovery Amount+"
+      ],
+      "effect": {
+        "stat": "hp_recovery_amount",
+        "value": 2.5,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_hp_recovery_amount_percent_r4",
+      "stat": "hp_recovery_amount",
+      "rank": 4,
+      "name": "Increases HP recovery amount by 2%.",
+      "japaneseName": "HP回復量+2%",
+      "description": "Increases HP recovery amount by 2%.",
+      "effectTags": [
+        "Recovery Amount+"
+      ],
+      "effect": {
+        "stat": "hp_recovery_amount",
+        "value": 2,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_hp_recovery_amount_percent_r3",
+      "stat": "hp_recovery_amount",
+      "rank": 3,
+      "name": "Increases HP recovery amount by 1.5%.",
+      "japaneseName": "HP回復量+1.5%",
+      "description": "Increases HP recovery amount by 1.5%.",
+      "effectTags": [
+        "Recovery Amount+"
+      ],
+      "effect": {
+        "stat": "hp_recovery_amount",
+        "value": 1.5,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_hp_recovery_amount_percent_r2",
+      "stat": "hp_recovery_amount",
+      "rank": 2,
+      "name": "Increases HP recovery amount by 1.2%.",
+      "japaneseName": "HP回復量+1.2%",
+      "description": "Increases HP recovery amount by 1.2%.",
+      "effectTags": [
+        "Recovery Amount+"
+      ],
+      "effect": {
+        "stat": "hp_recovery_amount",
+        "value": 1.2,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_hp_recovery_amount_percent_r1",
+      "stat": "hp_recovery_amount",
+      "rank": 1,
+      "name": "Increases HP recovery amount by 1%.",
+      "japaneseName": "HP回復量+1%",
+      "description": "Increases HP recovery amount by 1%.",
+      "effectTags": [
+        "Recovery Amount+"
+      ],
+      "effect": {
+        "stat": "hp_recovery_amount",
+        "value": 1,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_spd_flat_r4",
+      "stat": "spd",
+      "rank": 4,
+      "name": "Increases SPD by 4.",
+      "japaneseName": "スピード+4",
+      "description": "Increases SPD by 4.",
+      "effectTags": [
+        "SPD+"
+      ],
+      "effect": {
+        "stat": "spd",
+        "value": 4,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_spd_flat_r3",
+      "stat": "spd",
+      "rank": 3,
+      "name": "Increases SPD by 3.",
+      "japaneseName": "スピード+3",
+      "description": "Increases SPD by 3.",
+      "effectTags": [
+        "SPD+"
+      ],
+      "effect": {
+        "stat": "spd",
+        "value": 3,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_spd_flat_r2",
+      "stat": "spd",
+      "rank": 2,
+      "name": "Increases SPD by 2.",
+      "japaneseName": "スピード+2",
+      "description": "Increases SPD by 2.",
+      "effectTags": [
+        "SPD+"
+      ],
+      "effect": {
+        "stat": "spd",
+        "value": 2,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_spd_flat_r1",
+      "stat": "spd",
+      "rank": 1,
+      "name": "Increases SPD by 1.",
+      "japaneseName": "スピード+1",
+      "description": "Increases SPD by 1.",
+      "effectTags": [
+        "SPD+"
+      ],
+      "effect": {
+        "stat": "spd",
+        "value": 1,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_break_effect_percent_r10",
+      "stat": "break_effect",
+      "rank": 10,
+      "name": "Increases break effect by 12%.",
+      "japaneseName": "ブレイク特効+12%",
+      "description": "Increases break effect by 12%.",
+      "effectTags": [
+        "Break Effect+"
+      ],
+      "effect": {
+        "stat": "break_effect",
+        "value": 12,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_break_effect_percent_r9",
+      "stat": "break_effect",
+      "rank": 9,
+      "name": "Increases break effect by 6.6%.",
+      "japaneseName": "ブレイク特効+6.6%",
+      "description": "Increases break effect by 6.6%.",
+      "effectTags": [
+        "Break Effect+"
+      ],
+      "effect": {
+        "stat": "break_effect",
+        "value": 6.6,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_break_effect_percent_r8",
+      "stat": "break_effect",
+      "rank": 8,
+      "name": "Increases break effect by 6.4%.",
+      "japaneseName": "ブレイク特効+6.4%",
+      "description": "Increases break effect by 6.4%.",
+      "effectTags": [
+        "Break Effect+"
+      ],
+      "effect": {
+        "stat": "break_effect",
+        "value": 6.4,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_break_effect_percent_r7",
+      "stat": "break_effect",
+      "rank": 7,
+      "name": "Increases break effect by 6.2%.",
+      "japaneseName": "ブレイク特効+6.2%",
+      "description": "Increases break effect by 6.2%.",
+      "effectTags": [
+        "Break Effect+"
+      ],
+      "effect": {
+        "stat": "break_effect",
+        "value": 6.2,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_break_effect_percent_r6",
+      "stat": "break_effect",
+      "rank": 6,
+      "name": "Increases break effect by 6%.",
+      "japaneseName": "ブレイク特効+6%",
+      "description": "Increases break effect by 6%.",
+      "effectTags": [
+        "Break Effect+"
+      ],
+      "effect": {
+        "stat": "break_effect",
+        "value": 6,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_break_effect_percent_r5",
+      "stat": "break_effect",
+      "rank": 5,
+      "name": "Increases break effect by 5.8%.",
+      "japaneseName": "ブレイク特効+5.8%",
+      "description": "Increases break effect by 5.8%.",
+      "effectTags": [
+        "Break Effect+"
+      ],
+      "effect": {
+        "stat": "break_effect",
+        "value": 5.8,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_break_effect_percent_r4",
+      "stat": "break_effect",
+      "rank": 4,
+      "name": "Increases break effect by 5.6%.",
+      "japaneseName": "ブレイク特効+5.6%",
+      "description": "Increases break effect by 5.6%.",
+      "effectTags": [
+        "Break Effect+"
+      ],
+      "effect": {
+        "stat": "break_effect",
+        "value": 5.6,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_break_effect_percent_r3",
+      "stat": "break_effect",
+      "rank": 3,
+      "name": "Increases break effect by 5.4%.",
+      "japaneseName": "ブレイク特効+5.4%",
+      "description": "Increases break effect by 5.4%.",
+      "effectTags": [
+        "Break Effect+"
+      ],
+      "effect": {
+        "stat": "break_effect",
+        "value": 5.4,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_break_effect_percent_r2",
+      "stat": "break_effect",
+      "rank": 2,
+      "name": "Increases break effect by 5.2%.",
+      "japaneseName": "ブレイク特効+5.2%",
+      "description": "Increases break effect by 5.2%.",
+      "effectTags": [
+        "Break Effect+"
+      ],
+      "effect": {
+        "stat": "break_effect",
+        "value": 5.2,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_break_effect_percent_r1",
+      "stat": "break_effect",
+      "rank": 1,
+      "name": "Increases break effect by 5%.",
+      "japaneseName": "ブレイク特効+5%",
+      "description": "Increases break effect by 5%.",
+      "effectTags": [
+        "Break Effect+"
+      ],
+      "effect": {
+        "stat": "break_effect",
+        "value": 5,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_crit_dmg_percent_r10",
+      "stat": "crit_dmg",
+      "rank": 10,
+      "name": "Increases critical DMG by 10%.",
+      "japaneseName": "クリティカルダメージ+10%",
+      "description": "Increases critical DMG by 10%.",
+      "effectTags": [
+        "Crit DMG+"
+      ],
+      "effect": {
+        "stat": "crit_dmg",
+        "value": 10,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_crit_dmg_percent_r9",
+      "stat": "crit_dmg",
+      "rank": 9,
+      "name": "Increases critical DMG by 8.1%.",
+      "japaneseName": "クリティカルダメージ+8.1%",
+      "description": "Increases critical DMG by 8.1%.",
+      "effectTags": [
+        "Crit DMG+"
+      ],
+      "effect": {
+        "stat": "crit_dmg",
+        "value": 8.1,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_crit_dmg_percent_r8",
+      "stat": "crit_dmg",
+      "rank": 8,
+      "name": "Increases critical DMG by 7.2%.",
+      "japaneseName": "クリティカルダメージ+7.2%",
+      "description": "Increases critical DMG by 7.2%.",
+      "effectTags": [
+        "Crit DMG+"
+      ],
+      "effect": {
+        "stat": "crit_dmg",
+        "value": 7.2,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_crit_dmg_percent_r7",
+      "stat": "crit_dmg",
+      "rank": 7,
+      "name": "Increases critical DMG by 6.3%.",
+      "japaneseName": "クリティカルダメージ+6.3%",
+      "description": "Increases critical DMG by 6.3%.",
+      "effectTags": [
+        "Crit DMG+"
+      ],
+      "effect": {
+        "stat": "crit_dmg",
+        "value": 6.3,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_crit_dmg_percent_r6",
+      "stat": "crit_dmg",
+      "rank": 6,
+      "name": "Increases critical DMG by 5.4%.",
+      "japaneseName": "クリティカルダメージ+5.4%",
+      "description": "Increases critical DMG by 5.4%.",
+      "effectTags": [
+        "Crit DMG+"
+      ],
+      "effect": {
+        "stat": "crit_dmg",
+        "value": 5.4,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_crit_dmg_percent_r5",
+      "stat": "crit_dmg",
+      "rank": 5,
+      "name": "Increases critical DMG by 4.5%.",
+      "japaneseName": "クリティカルダメージ+4.5%",
+      "description": "Increases critical DMG by 4.5%.",
+      "effectTags": [
+        "Crit DMG+"
+      ],
+      "effect": {
+        "stat": "crit_dmg",
+        "value": 4.5,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_crit_dmg_percent_r4",
+      "stat": "crit_dmg",
+      "rank": 4,
+      "name": "Increases critical DMG by 3.6%.",
+      "japaneseName": "クリティカルダメージ+3.6%",
+      "description": "Increases critical DMG by 3.6%.",
+      "effectTags": [
+        "Crit DMG+"
+      ],
+      "effect": {
+        "stat": "crit_dmg",
+        "value": 3.6,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_crit_dmg_percent_r3",
+      "stat": "crit_dmg",
+      "rank": 3,
+      "name": "Increases critical DMG by 2.7%.",
+      "japaneseName": "クリティカルダメージ+2.7%",
+      "description": "Increases critical DMG by 2.7%.",
+      "effectTags": [
+        "Crit DMG+"
+      ],
+      "effect": {
+        "stat": "crit_dmg",
+        "value": 2.7,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_crit_dmg_percent_r2",
+      "stat": "crit_dmg",
+      "rank": 2,
+      "name": "Increases critical DMG by 1.8%.",
+      "japaneseName": "クリティカルダメージ+1.8%",
+      "description": "Increases critical DMG by 1.8%.",
+      "effectTags": [
+        "Crit DMG+"
+      ],
+      "effect": {
+        "stat": "crit_dmg",
+        "value": 1.8,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_crit_dmg_percent_r1",
+      "stat": "crit_dmg",
+      "rank": 1,
+      "name": "Increases critical DMG by 0.9%.",
+      "japaneseName": "クリティカルダメージ+0.9%",
+      "description": "Increases critical DMG by 0.9%.",
+      "effectTags": [
+        "Crit DMG+"
+      ],
+      "effect": {
+        "stat": "crit_dmg",
+        "value": 0.9,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_crit_rate_percent_r10",
+      "stat": "crit_rate",
+      "rank": 10,
+      "name": "Increases critical rate by 5%.",
+      "japaneseName": "クリティカル率+5%",
+      "description": "Increases critical rate by 5%.",
+      "effectTags": [
+        "Crit Rate+"
+      ],
+      "effect": {
+        "stat": "crit_rate",
+        "value": 5,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_crit_rate_percent_r9",
+      "stat": "crit_rate",
+      "rank": 9,
+      "name": "Increases critical rate by 4.5%.",
+      "japaneseName": "クリティカル率+4.5%",
+      "description": "Increases critical rate by 4.5%.",
+      "effectTags": [
+        "Crit Rate+"
+      ],
+      "effect": {
+        "stat": "crit_rate",
+        "value": 4.5,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_crit_rate_percent_r8",
+      "stat": "crit_rate",
+      "rank": 8,
+      "name": "Increases critical rate by 4%.",
+      "japaneseName": "クリティカル率+4%",
+      "description": "Increases critical rate by 4%.",
+      "effectTags": [
+        "Crit Rate+"
+      ],
+      "effect": {
+        "stat": "crit_rate",
+        "value": 4,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_crit_rate_percent_r7",
+      "stat": "crit_rate",
+      "rank": 7,
+      "name": "Increases critical rate by 3.5%.",
+      "japaneseName": "クリティカル率+3.5%",
+      "description": "Increases critical rate by 3.5%.",
+      "effectTags": [
+        "Crit Rate+"
+      ],
+      "effect": {
+        "stat": "crit_rate",
+        "value": 3.5,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_crit_rate_percent_r6",
+      "stat": "crit_rate",
+      "rank": 6,
+      "name": "Increases critical rate by 3%.",
+      "japaneseName": "クリティカル率+3%",
+      "description": "Increases critical rate by 3%.",
+      "effectTags": [
+        "Crit Rate+"
+      ],
+      "effect": {
+        "stat": "crit_rate",
+        "value": 3,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_crit_rate_percent_r5",
+      "stat": "crit_rate",
+      "rank": 5,
+      "name": "Increases critical rate by 2.5%.",
+      "japaneseName": "クリティカル率+2.5%",
+      "description": "Increases critical rate by 2.5%.",
+      "effectTags": [
+        "Crit Rate+"
+      ],
+      "effect": {
+        "stat": "crit_rate",
+        "value": 2.5,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_crit_rate_percent_r4",
+      "stat": "crit_rate",
+      "rank": 4,
+      "name": "Increases critical rate by 2%.",
+      "japaneseName": "クリティカル率+2%",
+      "description": "Increases critical rate by 2%.",
+      "effectTags": [
+        "Crit Rate+"
+      ],
+      "effect": {
+        "stat": "crit_rate",
+        "value": 2,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_crit_rate_percent_r3",
+      "stat": "crit_rate",
+      "rank": 3,
+      "name": "Increases critical rate by 1.5%.",
+      "japaneseName": "クリティカル率+1.5%",
+      "description": "Increases critical rate by 1.5%.",
+      "effectTags": [
+        "Crit Rate+"
+      ],
+      "effect": {
+        "stat": "crit_rate",
+        "value": 1.5,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_crit_rate_percent_r2",
+      "stat": "crit_rate",
+      "rank": 2,
+      "name": "Increases critical rate by 1%.",
+      "japaneseName": "クリティカル率+1%",
+      "description": "Increases critical rate by 1%.",
+      "effectTags": [
+        "Crit Rate+"
+      ],
+      "effect": {
+        "stat": "crit_rate",
+        "value": 1,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_crit_rate_percent_r1",
+      "stat": "crit_rate",
+      "rank": 1,
+      "name": "Increases critical rate by 0.5%.",
+      "japaneseName": "クリティカル率+0.5%",
+      "description": "Increases critical rate by 0.5%.",
+      "effectTags": [
+        "Crit Rate+"
+      ],
+      "effect": {
+        "stat": "crit_rate",
+        "value": 0.5,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_debuff_res_percent_r10",
+      "stat": "debuff_res",
+      "rank": 10,
+      "name": "Increases Debuff RES by 8%.",
+      "japaneseName": "デバフ耐性+8%",
+      "description": "Increases Debuff RES by 8%.",
+      "effectTags": [
+        "Debuff RES+"
+      ],
+      "effect": {
+        "stat": "debuff_res",
+        "value": 8,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_debuff_res_percent_r9",
+      "stat": "debuff_res",
+      "rank": 9,
+      "name": "Increases debuff RES by 4.5%.",
+      "japaneseName": "デバフ耐性+4.5%",
+      "description": "Increases debuff RES by 4.5%.",
+      "effectTags": [
+        "Debuff RES+"
+      ],
+      "effect": {
+        "stat": "debuff_res",
+        "value": 4.5,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_debuff_res_percent_r8",
+      "stat": "debuff_res",
+      "rank": 8,
+      "name": "Increases debuff RES by 4%.",
+      "japaneseName": "デバフ耐性+4%",
+      "description": "Increases debuff RES by 4%.",
+      "effectTags": [
+        "Debuff RES+"
+      ],
+      "effect": {
+        "stat": "debuff_res",
+        "value": 4,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_debuff_res_percent_r7",
+      "stat": "debuff_res",
+      "rank": 7,
+      "name": "Increases debuff RES by 3.5%.",
+      "japaneseName": "デバフ耐性+3.5%",
+      "description": "Increases debuff RES by 3.5%.",
+      "effectTags": [
+        "Debuff RES+"
+      ],
+      "effect": {
+        "stat": "debuff_res",
+        "value": 3.5,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_debuff_res_percent_r6",
+      "stat": "debuff_res",
+      "rank": 6,
+      "name": "Increases debuff RES by 3%.",
+      "japaneseName": "デバフ耐性+3%",
+      "description": "Increases debuff RES by 3%.",
+      "effectTags": [
+        "Debuff RES+"
+      ],
+      "effect": {
+        "stat": "debuff_res",
+        "value": 3,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_debuff_res_percent_r5",
+      "stat": "debuff_res",
+      "rank": 5,
+      "name": "Increases debuff RES by 2.5%.",
+      "japaneseName": "デバフ耐性+2.5%",
+      "description": "Increases debuff RES by 2.5%.",
+      "effectTags": [
+        "Debuff RES+"
+      ],
+      "effect": {
+        "stat": "debuff_res",
+        "value": 2.5,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_debuff_res_percent_r4",
+      "stat": "debuff_res",
+      "rank": 4,
+      "name": "Increases debuff RES by 2%.",
+      "japaneseName": "デバフ耐性+2%",
+      "description": "Increases debuff RES by 2%.",
+      "effectTags": [
+        "Debuff RES+"
+      ],
+      "effect": {
+        "stat": "debuff_res",
+        "value": 2,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_debuff_res_percent_r3",
+      "stat": "debuff_res",
+      "rank": 3,
+      "name": "Increases debuff RES by 1.5%.",
+      "japaneseName": "デバフ耐性+1.5%",
+      "description": "Increases debuff RES by 1.5%.",
+      "effectTags": [
+        "Debuff RES+"
+      ],
+      "effect": {
+        "stat": "debuff_res",
+        "value": 1.5,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_debuff_res_percent_r2",
+      "stat": "debuff_res",
+      "rank": 2,
+      "name": "Increases debuff RES by 1.2%.",
+      "japaneseName": "デバフ耐性+1.2%",
+      "description": "Increases debuff RES by 1.2%.",
+      "effectTags": [
+        "Debuff RES+"
+      ],
+      "effect": {
+        "stat": "debuff_res",
+        "value": 1.2,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_debuff_res_percent_r1",
+      "stat": "debuff_res",
+      "rank": 1,
+      "name": "Increases debuff RES by 1%.",
+      "japaneseName": "デバフ耐性+1%",
+      "description": "Increases debuff RES by 1%.",
+      "effectTags": [
+        "Debuff RES+"
+      ],
+      "effect": {
+        "stat": "debuff_res",
+        "value": 1,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_debuff_hit_rate_percent_r10",
+      "stat": "debuff_hit_rate",
+      "rank": 10,
+      "name": "Increases debuff hit rate by 8%.",
+      "japaneseName": "デバフ命中率+8%",
+      "description": "Increases debuff hit rate by 8%.",
+      "effectTags": [
+        "Debuff Hit Rate+"
+      ],
+      "effect": {
+        "stat": "debuff_hit_rate",
+        "value": 8,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_debuff_hit_rate_percent_r9",
+      "stat": "debuff_hit_rate",
+      "rank": 9,
+      "name": "Increases debuff hit rate by 4.5%.",
+      "japaneseName": "デバフ命中率+4.5%",
+      "description": "Increases debuff hit rate by 4.5%.",
+      "effectTags": [
+        "Debuff Hit Rate+"
+      ],
+      "effect": {
+        "stat": "debuff_hit_rate",
+        "value": 4.5,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_debuff_hit_rate_percent_r8",
+      "stat": "debuff_hit_rate",
+      "rank": 8,
+      "name": "Increases debuff hit rate by 4%.",
+      "japaneseName": "デバフ命中率+4%",
+      "description": "Increases debuff hit rate by 4%.",
+      "effectTags": [
+        "Debuff Hit Rate+"
+      ],
+      "effect": {
+        "stat": "debuff_hit_rate",
+        "value": 4,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_debuff_hit_rate_percent_r7",
+      "stat": "debuff_hit_rate",
+      "rank": 7,
+      "name": "Increases debuff hit rate by 3.5%.",
+      "japaneseName": "デバフ命中率+3.5%",
+      "description": "Increases debuff hit rate by 3.5%.",
+      "effectTags": [
+        "Debuff Hit Rate+"
+      ],
+      "effect": {
+        "stat": "debuff_hit_rate",
+        "value": 3.5,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_debuff_hit_rate_percent_r6",
+      "stat": "debuff_hit_rate",
+      "rank": 6,
+      "name": "Increases debuff hit rate by 3%.",
+      "japaneseName": "デバフ命中率+3%",
+      "description": "Increases debuff hit rate by 3%.",
+      "effectTags": [
+        "Debuff Hit Rate+"
+      ],
+      "effect": {
+        "stat": "debuff_hit_rate",
+        "value": 3,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_debuff_hit_rate_percent_r5",
+      "stat": "debuff_hit_rate",
+      "rank": 5,
+      "name": "Increases debuff hit rate by 2.5%.",
+      "japaneseName": "デバフ命中率+2.5%",
+      "description": "Increases debuff hit rate by 2.5%.",
+      "effectTags": [
+        "Debuff Hit Rate+"
+      ],
+      "effect": {
+        "stat": "debuff_hit_rate",
+        "value": 2.5,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_debuff_hit_rate_percent_r4",
+      "stat": "debuff_hit_rate",
+      "rank": 4,
+      "name": "Increases debuff hit rate by 2%.",
+      "japaneseName": "デバフ命中率+2%",
+      "description": "Increases debuff hit rate by 2%.",
+      "effectTags": [
+        "Debuff Hit Rate+"
+      ],
+      "effect": {
+        "stat": "debuff_hit_rate",
+        "value": 2,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_debuff_hit_rate_percent_r3",
+      "stat": "debuff_hit_rate",
+      "rank": 3,
+      "name": "Increases debuff hit rate by 1.5%.",
+      "japaneseName": "デバフ命中率+1.5%",
+      "description": "Increases debuff hit rate by 1.5%.",
+      "effectTags": [
+        "Debuff Hit Rate+"
+      ],
+      "effect": {
+        "stat": "debuff_hit_rate",
+        "value": 1.5,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_debuff_hit_rate_percent_r2",
+      "stat": "debuff_hit_rate",
+      "rank": 2,
+      "name": "Increases debuff hit rate by 1.2%.",
+      "japaneseName": "デバフ命中率+1.2%",
+      "description": "Increases debuff hit rate by 1.2%.",
+      "effectTags": [
+        "Debuff Hit Rate+"
+      ],
+      "effect": {
+        "stat": "debuff_hit_rate",
+        "value": 1.2,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_debuff_hit_rate_percent_r1",
+      "stat": "debuff_hit_rate",
+      "rank": 1,
+      "name": "Increases debuff hit rate by 1%.",
+      "japaneseName": "デバフ命中率+1%",
+      "description": "Increases debuff hit rate by 1%.",
+      "effectTags": [
+        "Debuff Hit Rate+"
+      ],
+      "effect": {
+        "stat": "debuff_hit_rate",
+        "value": 1,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "boost_max_hp_flat_r10",
+      "stat": "max_hp",
+      "rank": 10,
+      "name": "Max HP +420",
+      "japaneseName": "最大HP+420",
+      "description": "Max HP +420",
+      "effectTags": [
+        "Max HP+"
+      ],
+      "effect": {
+        "stat": "max_hp",
+        "value": 420,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_max_hp_flat_r9",
+      "stat": "max_hp",
+      "rank": 9,
+      "name": "Max HP +377",
+      "japaneseName": "最大HP+377",
+      "description": "Max HP +377",
+      "effectTags": [
+        "Max HP+"
+      ],
+      "effect": {
+        "stat": "max_hp",
+        "value": 377,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_max_hp_flat_r8",
+      "stat": "max_hp",
+      "rank": 8,
+      "name": "Max HP +335",
+      "japaneseName": "最大HP+335",
+      "description": "Max HP +335",
+      "effectTags": [
+        "Max HP+"
+      ],
+      "effect": {
+        "stat": "max_hp",
+        "value": 335,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_max_hp_flat_r7",
+      "stat": "max_hp",
+      "rank": 7,
+      "name": "Max HP +293",
+      "japaneseName": "最大HP+293",
+      "description": "Max HP +293",
+      "effectTags": [
+        "Max HP+"
+      ],
+      "effect": {
+        "stat": "max_hp",
+        "value": 293,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_max_hp_flat_r6",
+      "stat": "max_hp",
+      "rank": 6,
+      "name": "Max HP +251",
+      "japaneseName": "最大HP+251",
+      "description": "Max HP +251",
+      "effectTags": [
+        "Max HP+"
+      ],
+      "effect": {
+        "stat": "max_hp",
+        "value": 251,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_max_hp_flat_r5",
+      "stat": "max_hp",
+      "rank": 5,
+      "name": "Max HP +208",
+      "japaneseName": "最大HP+208",
+      "description": "Max HP +208",
+      "effectTags": [
+        "Max HP+"
+      ],
+      "effect": {
+        "stat": "max_hp",
+        "value": 208,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_max_hp_flat_r4",
+      "stat": "max_hp",
+      "rank": 4,
+      "name": "Max HP +166",
+      "japaneseName": "最大HP+166",
+      "description": "Max HP +166",
+      "effectTags": [
+        "Max HP+"
+      ],
+      "effect": {
+        "stat": "max_hp",
+        "value": 166,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_max_hp_flat_r3",
+      "stat": "max_hp",
+      "rank": 3,
+      "name": "Max HP +124",
+      "japaneseName": "最大HP+124",
+      "description": "Max HP +124",
+      "effectTags": [
+        "Max HP+"
+      ],
+      "effect": {
+        "stat": "max_hp",
+        "value": 124,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_max_hp_flat_r2",
+      "stat": "max_hp",
+      "rank": 2,
+      "name": "Max HP +82",
+      "japaneseName": "最大HP+82",
+      "description": "Max HP +82",
+      "effectTags": [
+        "Max HP+"
+      ],
+      "effect": {
+        "stat": "max_hp",
+        "value": 82,
+        "unit": "flat"
+      }
+    },
+    {
+      "id": "boost_max_hp_flat_r1",
+      "stat": "max_hp",
+      "rank": 1,
+      "name": "Max HP +40",
+      "japaneseName": "最大HP+40",
+      "description": "Max HP +40",
+      "effectTags": [
+        "Max HP+"
+      ],
+      "effect": {
+        "stat": "max_hp",
+        "value": 40,
+        "unit": "flat"
+      }
+    }
+  ],
+  "uniqueAbilitiesSummary": {
+    "wikiRowCount": 125,
+    "matchedAgainstCharactersJson": 103,
+    "missingInWiki": [],
+    "note": "Authoritative Unique Crystalis Ability DSL is embedded inside data/characters/*.json (skills.uniqueCrystalis)."
+  }
+}
