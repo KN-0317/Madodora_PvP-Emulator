@@ -79,8 +79,8 @@
 > 進め方変更: 先に `docs/PARTY_BUILDER_SPEC.md` で仕様を確定して **編成画面（味方/相手 5 名・晶花最大 3・サポート・ポートレイト・JSON 保存/読込）** を作成し、その後に PvP 戦闘仕様・バトルエンジン実装へ進む。
 
 - [ ] **3-0. 編成画面（Party Builder）仕様確定・実装**
-  - [ ] `docs/PARTY_BUILDER_SPEC.md` の記入・仕様確定
-  - [ ] 編成画面 UI ＋ JSON 保存/読込 ＋ 重複バリデーション実装
+  - [x] `docs/PARTY_BUILDER_SPEC.md` の記入・仕様確定（Q1〜Q6 確定済み・未解消事項なし）
+  - [ ] 編成画面 UI ＋ JSON 保存/読込（味方/相手 10 枠＋`data/parties/` 直接保存 API＋`localStorage`＋ファイル DL/UL）＋ 重複バリデーション＋初期 SPD/行動値プレビュー実装
 
 - [ ] **3-1. `docs/PVP_SPEC.md` 作成：進行・リソース・ブレイク**
   - タイムライン・行動順（SPD / AV、行動順短縮・遅延）
