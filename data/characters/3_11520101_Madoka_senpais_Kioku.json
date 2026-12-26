@@ -1,0 +1,426 @@
+{
+  "key": "3_11520101_Madoka_senpais_Kioku",
+  "id": "11520101",
+  "characterId": "1152",
+  "rarity": 3,
+  "name": "Madoka-senpai's Kioku",
+  "japaneseName": "まどか先輩のキオク",
+  "character": "Madoka-senpai",
+  "characterJapaneseName": "まどか先輩",
+  "characterReading": "まどかせんぱい かなめまどか",
+  "element": "Light",
+  "role": "Attacker",
+  "releaseDate": "2026-04-01",
+  "howToObtain": "Event",
+  "breakGaugePvp": 125,
+  "targetingWeight": 5,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/3_11520101_Madoka_senpais_Kioku.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Madoka-senpai%27s_Kioku",
+    "oldid": "134169",
+    "lastModified": "2026年11月20日 (金) 05:21"
+  },
+  "image": {
+    "filename": "3_11520101_Madoka_senpais_Kioku.png",
+    "localPath": "data/characters/images/3_11520101_Madoka_senpais_Kioku.png",
+    "webpFilename": "3_11520101_Madoka_senpais_Kioku.webp",
+    "webpPath": "data/characters/images/3_11520101_Madoka_senpais_Kioku.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/d/d0/Madoka-senpai%27s_Kioku_Kioku_Artwork.png/299px-Madoka-senpai%27s_Kioku_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/d/d0/Madoka-senpai%27s_Kioku_Kioku_Artwork.png/600px-Madoka-senpai%27s_Kioku_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Madoka-senpai's_Kioku_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 88,
+      "atk": 88,
+      "def": 88,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 116
+    },
+    "level": {
+      "hp": 4966,
+      "atk": 2534,
+      "def": 1762,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 496,
+      "atk": 253,
+      "def": 176,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 450,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 2840,
+      "atk": 1104,
+      "def": 1104,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 8752,
+      "atk": 4011,
+      "def": 3162,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 116
+    }
+  },
+  "skills": {
+    "specialAttack": null,
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "All-Target Attack",
+      "name": "Crabby Madokancer",
+      "japaneseName": "怒りのまどキャンサー",
+      "description": "Deals 120% light DMG to all enemies.\nIncreases own ATK by 13% (2 turns).",
+      "breakGaugeDepletion": {
+        "raw": "12",
+        "mode": "single",
+        "values": [
+          12
+        ]
+      },
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "ATK+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "All",
+              "Damage": "120%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "13%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% light DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Assault Blast",
+      "japaneseName": "アサルトブラスト",
+      "description": "On enemy break, increases ATK by 13% (2 turns), and increases DMG dealt by 13% (2 turns).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "ATK+",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "13%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "13%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Blast",
+      "japaneseName": "ブラスト",
+      "description": "Equipped to Attacker:\nIncreases DMG dealt by 5%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Attacker",
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "It's a Non-Binding Verbal Agreement!",
+      "japaneseName": "口約束だから平気だよ！",
+      "description": "Increases ATK by 8.8% and DMG dealt by 8.8%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "ATK+",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "8.8%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "8.8%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nAt battle start, increases SPD by 10 (2 turns).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_FIXED",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "10"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases DMG dealt by 8.8%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "8.8%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases DMG dealt by 5%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn enemy break, advances action order by 10%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Haste"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases DMG dealt by 5%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  ]
+}

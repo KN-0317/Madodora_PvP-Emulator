@@ -249,7 +249,7 @@ describe('buildCombinedTurnOrder', () => {
 });
 
 describe('Japanese character names and search', () => {
-  it('populates characterJapaneseName and characterReading for all 103 Kioku', () => {
+  it('populates characterJapaneseName and characterReading for all 125 Kioku', () => {
     for (const c of db.characters) {
       expect(c.characterJapaneseName, `${c.id} ${c.name}`).toBeTruthy();
       expect(c.characterReading, `${c.id} ${c.name}`).toBeTruthy();
@@ -360,7 +360,7 @@ describe('Japanese portrait names and search', () => {
 });
 
 describe('formatSupportAbilitySummary', () => {
-  it('returns detailed Japanese effect summaries for all 103 Kioku with no raw DSL tokens', () => {
+  it('returns detailed Japanese effect summaries for all 125 Kioku with no raw DSL tokens', () => {
     const rawDslPattern = /(Self\.|OpponentTeam\.|ActorSkillType|EachTarget\.|FriendTeam\.|MainTarget\.|BARRIER in)/;
     for (const c of db.characters) {
       const summary = formatSupportAbilitySummary(c);

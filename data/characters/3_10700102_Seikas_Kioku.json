@@ -1,0 +1,401 @@
+{
+  "key": "3_10700102_Seikas_Kioku",
+  "id": "10700102",
+  "characterId": "1070",
+  "rarity": 3,
+  "name": "Seika's Kioku",
+  "japaneseName": "せいかのキオク",
+  "character": "Seika Kumi",
+  "characterJapaneseName": "桑水せいか",
+  "characterReading": "くみせいか",
+  "element": "Aqua",
+  "role": "Breaker",
+  "releaseDate": "2025-03-27",
+  "howToObtain": "Permanent",
+  "breakGaugePvp": 125,
+  "targetingWeight": 5,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/3_10700102_Seikas_Kioku.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Seika%27s_Kioku",
+    "oldid": "125514",
+    "lastModified": "2026年10月2日 (金) 10:24"
+  },
+  "image": {
+    "filename": "3_10700102_Seikas_Kioku.png",
+    "localPath": "data/characters/images/3_10700102_Seikas_Kioku.png",
+    "webpFilename": "3_10700102_Seikas_Kioku.webp",
+    "webpPath": "data/characters/images/3_10700102_Seikas_Kioku.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/7/7f/Seika%27s_Kioku_Kioku_Artwork.png/299px-Seika%27s_Kioku_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/7/7f/Seika%27s_Kioku_Kioku_Artwork.png/600px-Seika%27s_Kioku_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Seika's_Kioku_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 291,
+      "atk": 82,
+      "def": 97,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 111
+    },
+    "level": {
+      "hp": 6015,
+      "atk": 1798,
+      "def": 2127,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 601,
+      "atk": 179,
+      "def": 212,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 2840,
+      "atk": 1104,
+      "def": 1104,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 9726,
+      "atk": 3201,
+      "def": 3563,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 111
+    }
+  },
+  "skills": {
+    "specialAttack": null,
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "Single-Target Attack",
+      "name": "Aqua Whip",
+      "japaneseName": "アクアウィップ",
+      "description": "Deals 160% aqua DMG to a single enemy.\nIncreases own break effect by 50% (1 turn).",
+      "breakGaugeDepletion": {
+        "raw": "63",
+        "mode": "single",
+        "values": [
+          63
+        ]
+      },
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "Break Effect+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Target",
+              "Damage": "160%",
+              "Break Gauge Depletion": "63"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_BREAK_EFFECT",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "50%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% aqua DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "24",
+        "mode": "single",
+        "values": [
+          24
+        ]
+      },
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Target",
+              "Damage": "100%",
+              "Break Gauge Depletion": "24"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Haste",
+      "japaneseName": "ヘイスト",
+      "description": "On enemy break, increases SPD by 18 (2 turns).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_SPD_FIXED",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "18"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Haste",
+      "japaneseName": "ヘイスト",
+      "description": "Equipped to Aqua:\nIncreases SPD by 8%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Aqua",
+      "effectTags": [
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "8%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "I Can Do It... I Know I Can!",
+      "japaneseName": "私にだって…できるはず！",
+      "description": "On enemy break, increases SPD by 20% (2 turns).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases break effect by 30%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Break Effect+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_EFFECT",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nBreak Gauge Depletion+ (5)",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Break Gauge Depletion+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nAt battle start, increases SPD by 5%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn maxed enemy break bonus, advances all allies' action order by 10%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Haste"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakBonusBecameMaxUnitCount >= 1"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "All",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nAt battle start, increases SPD by 5%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  ]
+}

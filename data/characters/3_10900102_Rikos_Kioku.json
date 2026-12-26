@@ -1,0 +1,425 @@
+{
+  "key": "3_10900102_Rikos_Kioku",
+  "id": "10900102",
+  "characterId": "1090",
+  "rarity": 3,
+  "name": "Riko's Kioku",
+  "japaneseName": "理子のキオク",
+  "character": "Riko Chiaki",
+  "characterJapaneseName": "千秋理子",
+  "characterReading": "ちあきりこ",
+  "element": "Light",
+  "role": "Breaker",
+  "releaseDate": "2025-03-27",
+  "howToObtain": "Permanent",
+  "breakGaugePvp": 125,
+  "targetingWeight": 5,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/3_10900102_Rikos_Kioku.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Riko%27s_Kioku",
+    "oldid": "125509",
+    "lastModified": "2026年10月2日 (金) 10:24"
+  },
+  "image": {
+    "filename": "3_10900102_Rikos_Kioku.png",
+    "localPath": "data/characters/images/3_10900102_Rikos_Kioku.png",
+    "webpFilename": "3_10900102_Rikos_Kioku.webp",
+    "webpPath": "data/characters/images/3_10900102_Rikos_Kioku.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/e/e8/Riko%27s_Kioku_Kioku_Artwork.png/299px-Riko%27s_Kioku_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/e/e8/Riko%27s_Kioku_Kioku_Artwork.png/600px-Riko%27s_Kioku_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Riko's_Kioku_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 289,
+      "atk": 83,
+      "def": 96,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 114
+    },
+    "level": {
+      "hp": 5686,
+      "atk": 2026,
+      "def": 2016,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 568,
+      "atk": 202,
+      "def": 201,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 2840,
+      "atk": 1104,
+      "def": 1104,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 9364,
+      "atk": 3452,
+      "def": 3441,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 114
+    }
+  },
+  "skills": {
+    "specialAttack": null,
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "Proximity Attack",
+      "name": "Pick of Plenty",
+      "japaneseName": "おおもりピック",
+      "description": "Deals 130% light DMG to a single enemy and 100% light DMG to enemies in proximity.",
+      "breakGaugeDepletion": {
+        "raw": "49/21",
+        "mode": "proximity",
+        "values": [
+          49,
+          21
+        ]
+      },
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "Proximity",
+              "Damage": "130%",
+              "Proximity Damage": "100%",
+              "Break Gauge Depletion": "49",
+              "Proximity Break Gauge Depletion": "21"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% light DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "24",
+        "mode": "single",
+        "values": [
+          24
+        ]
+      },
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Light",
+              "Range": "Target",
+              "Damage": "100%",
+              "Break Gauge Depletion": "24"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Haste Breakage",
+      "japaneseName": "ヘイストブレイカブル",
+      "description": "Increases break effect by 40%, and on enemy break, increases SPD by 15 (2 turns).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Break Effect+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_EFFECT",
+            "params": {
+              "Range": "Self",
+              "Amount": "40%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_SPD_FIXED",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "15"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Guard",
+      "japaneseName": "ガード",
+      "description": "Equipped to Breaker:\nIncreases DEF by 7.5%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Breaker",
+      "effectTags": [
+        "DEF+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEF_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "7.5%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "I Can Handle It on My Own!",
+      "japaneseName": "ひとりでできますから！",
+      "description": "On battle skill use, increases break gauge depletion (5) (2 turns).\nOn basic attack, increases SPD by 10% (1 turn).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Break Gauge Depletion+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Basic Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases break effect by 30%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Break Effect+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BREAK_EFFECT",
+            "params": {
+              "Range": "Self",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nBreak Gauge Depletion+ (5)",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Break Gauge Depletion+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nAt battle start, increases SPD by 5%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn maxed enemy break bonus, advances all allies' action order by 10%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Haste"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakBonusBecameMaxUnitCount >= 1"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "All",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nAt battle start, increases SPD by 5%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  ]
+}

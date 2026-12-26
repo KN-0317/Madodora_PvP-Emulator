@@ -1,0 +1,475 @@
+{
+  "key": "3_11140102_Kushs_Kioku",
+  "id": "11140102",
+  "characterId": "1114",
+  "rarity": 3,
+  "name": "Kush's Kioku",
+  "japaneseName": "クシュのキオク",
+  "character": "Kush Irina",
+  "characterJapaneseName": "入名クシュ",
+  "characterReading": "いりなくしゅ",
+  "element": "Dark",
+  "role": "Attacker",
+  "releaseDate": "2025-03-27",
+  "howToObtain": "Permanent",
+  "breakGaugePvp": 125,
+  "targetingWeight": 5,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/3_11140102_Kushs_Kioku.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Kush%27s_Kioku",
+    "oldid": "125475",
+    "lastModified": "2026年10月2日 (金) 10:23"
+  },
+  "image": {
+    "filename": "3_11140102_Kushs_Kioku.png",
+    "localPath": "data/characters/images/3_11140102_Kushs_Kioku.png",
+    "webpFilename": "3_11140102_Kushs_Kioku.webp",
+    "webpPath": "data/characters/images/3_11140102_Kushs_Kioku.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/7/77/Kush%27s_Kioku_Kioku_Artwork.png/299px-Kush%27s_Kioku_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/7/77/Kush%27s_Kioku_Kioku_Artwork.png/600px-Kush%27s_Kioku_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Kush's_Kioku_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 230,
+      "atk": 120,
+      "def": 78,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 96
+    },
+    "level": {
+      "hp": 4760,
+      "atk": 2649,
+      "def": 1721,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 476,
+      "atk": 264,
+      "def": 172,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 2840,
+      "atk": 1104,
+      "def": 1104,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 8346,
+      "atk": 4137,
+      "def": 3117,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 96
+    }
+  },
+  "skills": {
+    "specialAttack": null,
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "All-Target Attack",
+      "name": "Blade of Conviction",
+      "japaneseName": "断罪の剣",
+      "description": "Deals 120% dark DMG to all enemies, and deals 30% dark DMG if own HP 80% or higher.",
+      "breakGaugeDepletion": {
+        "raw": "12, 1",
+        "mode": "sequence",
+        "values": [
+          12,
+          1
+        ]
+      },
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Damage": "120%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.HP% >= 80%"
+              ]
+            ],
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Damage": "30%",
+              "Break Gauge Depletion": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% dark DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Blast Edge",
+      "japaneseName": "ブラストシャープ",
+      "description": "0 Magic at battle start.\nOn DMG dealt to an enemy, grants 1 Magic.\nAt max Magic, increases DMG dealt by 18% and critical rate by 18%.\nMax 5 Magic.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Generate Magic",
+        "Magic Added",
+        "Crit Rate+",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "CHARGE",
+            "params": {
+              "Range": "Self",
+              "Max Stacks": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.TotalDamage >= 1",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "18%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic == 5"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "18%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic == 5"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Defense",
+      "japaneseName": "ディフェンド",
+      "description": "Equipped to Attacker:\nDecreases DMG taken by 5%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Attacker",
+      "effectTags": [
+        "DMG Taken-"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "DWN_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "I Would Move Forward",
+      "japaneseName": "まっすぐ前を向いて歩いていく",
+      "description": "At turn start, grants 1 Magic (1 time per battle).\nOn battle skill use, increases ATK by 20% (2 turns).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Magic Added",
+        "ATK+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "TURN_START"
+            ],
+            "condition": [
+              [
+                "Self.Turn == 1",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nAt battle start, increases SPD by 10 (2 turns).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_FIXED",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "10"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nAt max Magic, increases critical DMG by 8%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Crit DMG+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTD_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "8%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic == 5"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases DMG dealt by 5%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn enemy break, advances action order by 10%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Haste"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases DMG dealt by 5%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  ]
+}

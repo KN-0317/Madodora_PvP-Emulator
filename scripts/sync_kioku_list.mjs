@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Compares data/list.txt against Markdown files in data/raw_wiki/kioku/
+ * Compares data/list.md against Markdown files in data/raw_wiki/kioku/
  * strictly by Name (independent of filename prefix/order).
  *
  * Usage:
@@ -16,11 +16,13 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '..');
 
-const LIST_REL = 'data/list.txt';
+const LIST_REL = 'data/list.md';
 const KIOKU_DIR_REL = 'data/raw_wiki/kioku';
 const LIST_PATH = path.join(REPO_ROOT, LIST_REL);
 const KIOKU_DIR = path.join(REPO_ROOT, KIOKU_DIR_REL);
 
+const TABLE_HEADER =
+  '|Image|Name|Character|Rarity|Element|Role|Release Date|Date Added to Permanent Fate Weave|';
 const RARITY_ICON_RE =
   /!\[\]\(https:\/\/exedra\.wiki\/w\/images\/thumb\/e\/ef\/Rarity_Icon\.png\/20px-Rarity_Icon\.png\)/g;
 
@@ -49,47 +51,58 @@ function sanitizeName(name) {
     .replace(/^_|_$/g, '');
 }
 
-function buildWikiUrl(name) {
-  return `https://exedra.wiki/wiki/${encodeURIComponent(name.replace(/ /g, '_'))}`;
-}
+function parseListMd(filePath) {
+  const raw = fs.readFileSync(filePath, 'utf8').replace(/\r\n/g, '\n');
+  const lines = raw.split('\n');
 
-function parseListTxt(filePath) {
-  const lines = fs.readFileSync(filePath, 'utf8').split(/\r?\n/);
+  const headerIdx = lines.findIndex((l) => l.trim() === TABLE_HEADER);
+  if (headerIdx === -1) {
+    throw new Error(`Could not find expected table header in ${LIST_REL}.`);
+  }
+
   const records = [];
+  for (let i = headerIdx + 2; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (!line.startsWith('|')) break;
 
-  for (let i = 1; i < lines.length; i++) {
-    const line = lines[i];
-    if (!line.startsWith('\t')) continue;
-
-    const p1 = line.split('\t');
-    const name = (p1[1] || '').trim();
-    const character = (p1[2] || '').trim();
-
-    let blanks = 0;
-    let j = i + 1;
-    while (j < lines.length && lines[j] === '') {
-      blanks++;
-      j++;
+    const cols = line
+      .slice(1, -1)
+      .split('|')
+      .map((c) => c.trim());
+    if (cols.length !== 8) {
+      throw new Error(`${LIST_REL} line ${i + 1}: expected 8 columns, got ${cols.length}.`);
     }
-    if (j >= lines.length) {
-      throw new Error(`Unexpected end of ${LIST_REL} after "${name}".`);
+
+    const nameMatch = cols[1].match(/^\[([^\]]+)\]\((https:\/\/[^ )]+)/);
+    const charMatch = cols[2].match(/^\[([^\]]+)\]/);
+    const rarityMatches = cols[3].match(RARITY_ICON_RE);
+    const elemMatch = cols[4].match(/\[([A-Za-z]+)\]\(https:\/\/exedra\.wiki\/wiki\/[A-Za-z]+ /);
+    const roleMatch = cols[5].match(/\[([A-Za-z]+)\]\(https:\/\/exedra\.wiki\/wiki\/[A-Za-z]+ /);
+
+    if (!nameMatch || !charMatch || !rarityMatches || !elemMatch || !roleMatch) {
+      throw new Error(`${LIST_REL} line ${i + 1}: failed to parse Kioku row "${line.slice(0, 120)}".`);
     }
-    const p2 = lines[j].split('\t');
-    const element = (p2[0] || '').trim();
-    const role = (p2[1] || '').trim();
-    const releaseDate = (p2[2] || '').trim();
 
     records.push({
-      name,
-      character,
-      rarity: blanks,
-      element,
-      role,
-      releaseDate,
-      wikiUrl: buildWikiUrl(name),
+      index: records.length + 1,
+      name: nameMatch[1].trim(),
+      wikiUrl: nameMatch[2].trim(),
+      character: charMatch[1].trim(),
+      rarity: rarityMatches.length,
+      element: elemMatch[1].trim(),
+      role: roleMatch[1].trim(),
+      releaseDate: cols[6].trim(),
     });
+  }
 
-    i = j;
+  const declaredMatch = raw.match(/There are \*\*(\d+)\*\* Kiokus:/i);
+  if (declaredMatch) {
+    const declared = Number(declaredMatch[1]);
+    if (declared !== records.length) {
+      throw new Error(
+        `${LIST_REL}: declared ${declared} Kiokus, but parsed ${records.length} table rows.`,
+      );
+    }
   }
 
   return records;
@@ -148,7 +161,7 @@ function scanKiokuDir(dirPath) {
 function main() {
   const { createMissing } = parseArgs(process.argv.slice(2));
 
-  const listRecords = parseListTxt(LIST_PATH);
+  const listRecords = parseListMd(LIST_PATH);
   const { byName, emptyFiles, totalFiles } = scanKiokuDir(KIOKU_DIR);
 
   const listNameSet = new Set(listRecords.map((r) => r.name));
@@ -189,7 +202,14 @@ function main() {
     }
   }
 
-  console.log(`List records : ${listRecords.length}`);
+  const rarityCounts = listRecords.reduce((acc, r) => {
+    acc[r.rarity] = (acc[r.rarity] || 0) + 1;
+    return acc;
+  }, {});
+
+  console.log(
+    `List records : ${listRecords.length} (5★:${rarityCounts[5] || 0}, 4★:${rarityCounts[4] || 0}, 3★:${rarityCounts[3] || 0})`,
+  );
   console.log(`Kioku files  : ${totalFiles} (${emptyFiles.length} empty)`);
   console.log(`Matched      : ${matched}`);
   console.log(`Missing      : ${missing.length}`);
@@ -204,13 +224,13 @@ function main() {
   }
 
   if (missing.length > 0) {
-    console.log('\nMissing (in list.txt, not in data/raw_wiki/kioku/):');
+    console.log(`\nMissing (in ${LIST_REL}, not populated in ${KIOKU_DIR_REL}/):`);
     for (const rec of missing) {
       console.log(
-        `  - [${rec.rarity}★ ${rec.element} ${rec.role}] ${rec.name} (${rec.character}, ${rec.releaseDate}) -> ${rec.wikiUrl}`,
+        `  - #${String(rec.index).padStart(3, '0')} [${rec.rarity}★ ${rec.element} ${rec.role}] ${rec.name} (${rec.character}, ${rec.releaseDate}) -> ${rec.wikiUrl}`,
       );
       if (createMissing) {
-        const fname = `new_${sanitizeName(rec.name)}.md`;
+        const fname = `new_${String(rec.index).padStart(3, '0')}_${sanitizeName(rec.name)}.md`;
         const fullPath = path.join(KIOKU_DIR, fname);
         if (!fs.existsSync(fullPath)) {
           fs.writeFileSync(fullPath, '', 'utf8');
@@ -223,7 +243,7 @@ function main() {
   }
 
   if (extra.length > 0) {
-    console.log('\nExtra (in data/raw_wiki/kioku/, not in list.txt):');
+    console.log(`\nExtra (in ${KIOKU_DIR_REL}/, not in ${LIST_REL}):`);
     for (const info of extra) {
       console.log(`  - ${info.file} (${info.name}, ID=${info.id})`);
     }
@@ -236,8 +256,13 @@ function main() {
     }
   }
 
-  if (missing.length === 0 && extra.length === 0 && mismatches.length === 0 && emptyFiles.length === 0) {
-    console.log('\nSync OK: list.txt and data/raw_wiki/kioku/ are completely in sync.');
+  if (
+    missing.length === 0 &&
+    extra.length === 0 &&
+    mismatches.length === 0 &&
+    emptyFiles.length === 0
+  ) {
+    console.log(`\nSync OK: ${LIST_REL} and ${KIOKU_DIR_REL}/ are completely in sync.`);
   }
 }
 

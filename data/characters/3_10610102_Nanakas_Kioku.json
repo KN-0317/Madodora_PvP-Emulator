@@ -1,0 +1,417 @@
+{
+  "key": "3_10610102_Nanakas_Kioku",
+  "id": "10610102",
+  "characterId": "1061",
+  "rarity": 3,
+  "name": "Nanaka's Kioku",
+  "japaneseName": "ななかのキオク",
+  "character": "Nanaka Tokiwa",
+  "characterJapaneseName": "常盤ななか",
+  "characterReading": "ときわななか",
+  "element": "Forest",
+  "role": "Buffer",
+  "releaseDate": "2025-03-27",
+  "howToObtain": "Permanent",
+  "breakGaugePvp": 137,
+  "targetingWeight": 10,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/3_10610102_Nanakas_Kioku.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Nanaka%27s_Kioku",
+    "oldid": "125495",
+    "lastModified": "2026年10月2日 (金) 10:24"
+  },
+  "image": {
+    "filename": "3_10610102_Nanakas_Kioku.png",
+    "localPath": "data/characters/images/3_10610102_Nanakas_Kioku.png",
+    "webpFilename": "3_10610102_Nanakas_Kioku.webp",
+    "webpPath": "data/characters/images/3_10610102_Nanakas_Kioku.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/2/2b/Nanaka%27s_Kioku_Kioku_Artwork.png/299px-Nanaka%27s_Kioku_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/2/2b/Nanaka%27s_Kioku_Kioku_Artwork.png/600px-Nanaka%27s_Kioku_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Nanaka's_Kioku_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 276,
+      "atk": 91,
+      "def": 93,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 116
+    },
+    "level": {
+      "hp": 5139,
+      "atk": 2400,
+      "def": 1837,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 513,
+      "atk": 240,
+      "def": 183,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 2840,
+      "atk": 1104,
+      "def": 1104,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 8762,
+      "atk": 3864,
+      "def": 3244,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 116
+    }
+  },
+  "skills": {
+    "specialAttack": null,
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "DMG Dealt UP",
+      "name": "Hollyhock",
+      "japaneseName": "立葵",
+      "description": "Deals 200% forest DMG to a single enemy.\nIncreases all allies' DMG dealt by 16% (2 turns).",
+      "breakGaugeDepletion": {
+        "raw": "20",
+        "mode": "single",
+        "values": [
+          20
+        ]
+      },
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "Target",
+              "Damage": "200%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "16%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% forest DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Blast",
+      "japaneseName": "ブラスト",
+      "description": "When an enemy is defeated, increases all allies' DMG dealt by 15% (2 turns).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "TURN_START",
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.KilledUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Guard",
+      "japaneseName": "ガード",
+      "description": "Equipped to Buffer:\nIncreases DEF by 7.5%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Buffer",
+      "effectTags": [
+        "DEF+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEF_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "7.5%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "I've Already Made My Move",
+      "japaneseName": "布石はすでに打っています",
+      "description": "On basic attack, increases SPD by 15% (1 turn).\nOn battle skill use, increases all allies' ATK by 5% (2 turns).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "ATK+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Basic Attack",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nAt battle start, advances action order by 10%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Haste"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases all allies' ATK by 8%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "ATK+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "8%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nAt battle start, increases SPD by 5%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nAt battle start, increases SPD by 25 (2 turns).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_FIXED",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "25"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nAt battle start, increases SPD by 5%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  ]
+}

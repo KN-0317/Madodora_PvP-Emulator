@@ -97,7 +97,7 @@ export interface Kioku {
     total: FullStatBlock;
   };
   skills: {
-    specialAttack: SkillBlock;
+    specialAttack: SkillBlock | null;
     battleSkill: SkillBlock;
     basicAttack: SkillBlock;
     ability: SkillBlock;

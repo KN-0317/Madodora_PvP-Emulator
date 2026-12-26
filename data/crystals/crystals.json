@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T07:17:50.303Z",
+  "generatedAt": "2026-12-26T08:00:14.839Z",
   "source": {
     "rawFile": "data/raw_wiki/crystals/Crystals-Abilities.md",
     "wikiUrl": "https://exedra.wiki/wiki/Kiokus/Crystalis_Abilities",
@@ -3444,7 +3444,7 @@
   ],
   "uniqueAbilitiesSummary": {
     "wikiRowCount": 125,
-    "matchedAgainstCharactersJson": 103,
+    "matchedAgainstCharactersJson": 125,
     "missingInWiki": [],
     "note": "Authoritative Unique Crystalis Ability DSL is embedded inside data/characters/*.json (skills.uniqueCrystalis)."
   }

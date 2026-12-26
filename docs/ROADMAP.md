@@ -4,9 +4,9 @@
 
 | データ / コンポーネント | 状態 | 備考 |
 |---|---|---|
-| キオク生データ（`data/raw_wiki/kioku/`） | 完了 | ★5 86件（`001`–`086`）＋ ★4 17件（`087`–`103`）＝計 103件。全件整合・内部ID重複なし・折りたたみ全展開済み |
-| キオク構造化 JSON（`data/characters/`） | 完了 | 個別 JSON 103 件 ＋ `characters.json` ＋ `docs/dsl_catalog.md` 生成済み（警告 0 件） |
-| キオク画像（`data/characters/images/`） | 完了 | `600px` PNG 103/103（43.23 MB）→ WebP q=0.95 103/103（8.96 MB、-79.3%） |
+| キオク生データ（`data/raw_wiki/kioku/`） | 完了 | ★5 86件 ＋ ★4 17件 ＋ ★3 22件 ＝計 125件。全件整合・内部ID重複なし・折りたたみ全展開済み |
+| キオク構造化 JSON（`data/characters/`） | 完了 | 個別 JSON 125 件 ＋ `characters.json` ＋ `docs/dsl_catalog.md` 生成済み（警告 0 件） |
+| キオク画像（`data/characters/images/`） | 完了 | `600px` PNG 125/125 → WebP q=0.95 125/125 |
 | ポートレイト（`data/portraits/portraits.json`） | 完了（★5） | ★5 216件生成済み。PNG（11.10 MB）→ WebP q=0.95（2.59 MB、-76.6%） |
 | 汎用クリスタリス（`data/crystals/crystals.json`） | 完了 | 汎用 29 系統 87 件 ＋ ブースト 10 系統 94 件 ＋ 固有 103/103 照合済み |
 | 共通マスターデータ（`data/master/master.json`） | 完了 | 6 属性 / 6 ロール / 12 サポート条件 / 23 統計マップ / 5 Field / 46 Unique State 統合検証済み |
@@ -15,7 +15,7 @@
 
 ### 全 103 キオク生データ 検証結果（2026-12-25）
 
-- **件数・整合性**: 103/103 合格（警告 0 件）。`data/list.txt` の Name・Character・Element・Role・Rarity と完全一致
+- **件数・整合性**: 125/125 合格（警告 0 件）。`data/list.md` の Name・Character・Element・Role・Rarity と完全一致（★5 86件・★4 17件・★3 22件）
 - **内部 ID**: 103/103 ユニーク。★5（`001`–`086`）・★4（`087`–`103`）それぞれで厳密な昇順を確認済み
 - **必須項目**: 全 103 件に `Japanese Name`、`ID`、`Break Gauge (PvP)`、`Targeting weight`、`Stats`（`Total` 行）、`Skills` 全 6 種（固有クリスタリス含む）、`Ascensions` 全 5 段が存在
 - **展開済みロジック**: 全 103 件で `Skills` 14 行（ヘッダー2 + スキル6 + ロジック6）・`Ascensions` 10 行（ヘッダー2 + 凸5 + ロジック3）、計 9 ブロックの `On / If / Do` ロジックを確認（空欄・折りたたみ漏れ 0 件）
@@ -28,7 +28,7 @@
 
 ## Phase 0: 完了済み（初期収集・検証）
 
-- [x] `data/list.txt` の整備（★5 86件 ＋ ★4 17件 ＝ 103件）
+- [x] `data/list.md` の整備（★5 86件 ＋ ★4 17件 ＋ ★3 22件 ＝ 125件、`list.txt` から移行済み）
 - [x] `data/` 配下のディレクトリ構造作成（`raw_wiki/kioku/`, `raw_wiki/portraits/`, `raw_wiki/crystals/`, `characters/`）
 - [x] 全 103 キオクの Wiki 生データ収集（折りたたみ全展開済み）
 - [x] 全 103 キオクの整合性・内部ID重複・構造・展開漏れチェック（警告 0 件）
@@ -42,7 +42,7 @@
   - `scripts/normalize_raw_kioku.mjs` を作成し、全 103 件を `{rarity}_{id}_{Name}.md`（例: `5_10010101_Lux_Magica.md`, `4_10170101_Purple_Will_o_Wisp.md`）へリネーム済み
   - Wiki ヘッダー/メニュー/フッターを除去し、本文＋1行のメタデータコメント（`<!-- Source / OldID / Last Modified -->`）のみに整形済み（全 103 件エラー 0 件・`img/` 未変更）
 - [x] **1-2. 新規追加検出スクリプト `scripts/sync_kioku_list.mjs` の作成**
-  - `data/list.txt` 更新時に既存ファイルと `Name` 基準で差分比較し、未収録キオク一覧・Wiki URL を出力（`--create-missing` で空ファイル作成対応）
+  - `data/list.md` 更新時に既存ファイルと `Name` 基準で差分比較し、未収録キオク一覧・Wiki URL を出力（`--create-missing` で空ファイル作成対応）
   - 実行確認済み: 103 件一致 / 欠損 0 / 余剰 0 / 不一致 0
 - [x] **1-3. キオク JSON 変換パーサー `scripts/build_kioku_data.mjs` の作成**
   - `data/characters/` にキャラ別 JSON 103 件および統合インデックス `data/characters/characters.json` を出力（レアリティ降順・内部 ID 昇順）
@@ -125,4 +125,4 @@
 - [ ] **5-2. シミュレーション実行＆結果ビュー**
   - 1 戦の詳細タイムライン / 戦闘ログ表示、および複数回試行の勝率・統計表示
 - [ ] **5-3. データ更新運用マニュアル整備**
-  - 新キャラ追加・上方修正・バランス調整時の `list.txt` 差分取り込み〜JSON 再生成手順の文書化
+  - 新キャラ追加・上方修正・バランス調整時の `list.md` 差分取り込み〜JSON 再生成手順の文書化

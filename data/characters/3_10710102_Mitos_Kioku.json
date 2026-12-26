@@ -1,0 +1,427 @@
+{
+  "key": "3_10710102_Mitos_Kioku",
+  "id": "10710102",
+  "characterId": "1071",
+  "rarity": 3,
+  "name": "Mito's Kioku",
+  "japaneseName": "みとのキオク",
+  "character": "Mito Aino",
+  "characterJapaneseName": "相野みと",
+  "characterReading": "あいのみと",
+  "element": "Forest",
+  "role": "Debuffer",
+  "releaseDate": "2025-03-27",
+  "howToObtain": "Permanent",
+  "breakGaugePvp": 137,
+  "targetingWeight": 10,
+  "source": {
+    "rawFile": "data/raw_wiki/kioku/3_10710102_Mitos_Kioku.md",
+    "wikiUrl": "https://exedra.wiki/wiki/Mito%27s_Kioku",
+    "oldid": "125492",
+    "lastModified": "2026年10月2日 (金) 10:23"
+  },
+  "image": {
+    "filename": "3_10710102_Mitos_Kioku.png",
+    "localPath": "data/characters/images/3_10710102_Mitos_Kioku.png",
+    "webpFilename": "3_10710102_Mitos_Kioku.webp",
+    "webpPath": "data/characters/images/3_10710102_Mitos_Kioku.webp",
+    "thumb299Url": "https://exedra.wiki/w/images/thumb/3/37/Mito%27s_Kioku_Kioku_Artwork.png/299px-Mito%27s_Kioku_Kioku_Artwork.png",
+    "sourceUrl": "https://exedra.wiki/w/images/thumb/3/37/Mito%27s_Kioku_Kioku_Artwork.png/600px-Mito%27s_Kioku_Kioku_Artwork.png",
+    "rawManualFilename": "600px-Mito's_Kioku_Kioku_Artwork.png"
+  },
+  "stats": {
+    "base": {
+      "hp": 275,
+      "atk": 91,
+      "def": 93,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 116
+    },
+    "level": {
+      "hp": 5959,
+      "atk": 1812,
+      "def": 2134,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 595,
+      "atk": 181,
+      "def": 213,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 2840,
+      "atk": 1104,
+      "def": 1104,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 9664,
+      "atk": 3217,
+      "def": 3571,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 116
+    }
+  },
+  "skills": {
+    "specialAttack": null,
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": "DMG Taken UP",
+      "name": "Admonishing Arrow",
+      "japaneseName": "イマシメノヤ",
+      "description": "Deals 160% forest DMG to a single enemy and 120% forest DMG to enemies in proximity.\nIncreases targets' DMG taken by 6% (2 turns).",
+      "breakGaugeDepletion": {
+        "raw": "15/10",
+        "mode": "proximity",
+        "values": [
+          15,
+          10
+        ]
+      },
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)",
+        "DMG Taken+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "Proximity",
+              "Damage": "160%",
+              "Proximity Damage": "120%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_RCV_DMG_RATIO",
+            "params": {
+              "Range": "Proximity",
+              "Turn": "2",
+              "Amount": "6%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": "Single-Target Attack",
+      "name": null,
+      "japaneseName": null,
+      "description": "Deals 100% forest DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DMG (ATK)"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Forest",
+              "Range": "Target",
+              "Damage": "100%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Haste",
+      "japaneseName": "ヘイスト",
+      "description": "Increases SPD by 15, and on DMG dealt by self, increases SPD by 5% (2 turns / Stacks 5 times).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "SPD+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "15"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.TotalDamage >= 1",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "UP_SPD_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "5%",
+              "Max Stacks": "5"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Toughness",
+      "japaneseName": "タフネス",
+      "description": "Equipped to Debuffer:\nIncreases max HP by 5%.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Debuffer",
+      "effectTags": [
+        "Max HP+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_HP_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "Let's Find a Four-Leaf Clover!",
+      "japaneseName": "四つ葉のクローバーを探しに行こうよ！",
+      "description": "Increases debuff effects applied by 20% (* excluding action order delay effects).\nOn battle skill use, decreases target's DEF by 5% (2 turns).\n* Not affected by increases to debuff effects.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "DEF-",
+        "Debuff Effect+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_DEBUFF_EFFECT_VALUE",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "ActorSkillType == Battle Skill",
+                "EachTarget.IsAttacked",
+                "Self.IsActor"
+              ]
+            ],
+            "opcode": "DWN_DEF_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nAt battle start, advances action order by 10%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Haste"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "HASTE",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases SPD by 5.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases debuff hit rate by 25%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Debuff Hit Rate+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_EFFECT_HIT_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "25%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases SPD by 10.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "10"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases debuff hit rate by 25%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Debuff Hit Rate+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_EFFECT_HIT_RATE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "25%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  ]
+}

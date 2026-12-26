@@ -72,6 +72,13 @@ export function KiokuPickerModal({
           >
             ★4
           </button>
+          <button
+            type="button"
+            className={`chip-btn ${rarity === 3 ? 'active' : ''}`}
+            onClick={() => setRarity(3)}
+          >
+            ★3
+          </button>
         </div>
         <div className="filter-row">
           <button

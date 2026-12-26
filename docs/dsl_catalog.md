@@ -1,86 +1,86 @@
 # まどドラ キオク DSL 仕様カタログ
 
-> 自動生成ファイル（`scripts/build_kioku_data.mjs` 出力）。対象: 全 **103** キオク / 合計 **3234** 効果ブロック。
+> 自動生成ファイル（`scripts/build_kioku_data.mjs` 出力）。対象: 全 **125** キオク / 合計 **3505** 効果ブロック。
 
 ## 概要
 
 | 項目 | 件数 |
 |---|---|
-| 対象キオク数 | 103 |
-| 効果ブロック総数（`Do`） | 3234 |
+| 対象キオク数 | 125 |
+| 効果ブロック総数（`Do`） | 3505 |
 | トリガー種別（`On`） | 4 |
 | オペコード種別（`Do`） | 110 |
 | パラメータキー種別 | 45 |
 | 条件式ユニーク数（`If` / `Effect Conditions`） | 387 |
 | `Unique Skill ID` 種別 | 46 |
 | `Field ID` 種別 | 5 |
-| 派生スキル（`Conditional Skills`） | 73 |
+| 派生スキル（`Conditional Skills`） | 76 |
 
 ## トリガー（`On`）
 
 | トリガー | 出現回数 |
 |---|---|
-| `BATTLE_START` | 1259 |
-| `ATTACK_END` | 659 |
-| `TURN_START` | 49 |
+| `BATTLE_START` | 1397 |
+| `ATTACK_END` | 723 |
+| `TURN_START` | 52 |
 | `AFTER_PROCESS` | 30 |
 
 ## オペコード（`Do`）
 
 | オペコード | 出現回数 | 使用例（最大3件） |
 |---|---|---|
-| `DMG_ATK` | 433 | Lux☆Magica (specialAttack), Lux☆Magica (battleSkill), Lux☆Magica (basicAttack) |
-| `UP_SPD_RATIO` | 250 | Pluvia☆Neujahr (ability), Pluvia☆Clara (supportAbility), Pluvia☆Clara (A2) |
-| `GAIN_CHARGE_POINT` | 189 | Lux☆Magica (A1), Pluvia☆Neujahr (basicAttack), Pluvia☆Neujahr (ability) |
-| `UP_GIV_DMG_RATIO` | 183 | Time Stop Strike (specialAttack), Time Stop Strike (uniqueCrystalis), Concentrated Missile Fire (battleSkill) |
-| `GAIN_EP_FIXED` | 162 | Lux☆Magica (A2), Pluvia☆Clara (battleSkill), Pluvia☆Magica (specialAttack) |
-| `UP_GIV_BREAK_POINT_DMG_FIXED` | 154 | Lux☆Magica (battleSkill), Lux☆Magica (supportAbility), Lux☆Magica (uniqueCrystalis) |
-| `HASTE` | 120 | Pluvia☆Neujahr (uniqueCrystalis), Pluvia☆Clara (ability), Pluvia☆Clara (ability:650910) |
-| `UP_ATK_RATIO` | 113 | Pluvia☆Neujahr (ability), Pluvia☆Neujahr (ability:651710), Pluvia☆Clara (specialAttack) |
-| `UP_BREAK_DAMAGE_RECEIVE_RATIO` | 105 | Lux☆Magica (uniqueCrystalis), Pluvia☆Magica (ability), Pluvia☆Magica (supportAbility) |
-| `DWN_RCV_DMG_RATIO` | 72 | Dark Art Dominion (ability), Metallicized Projectile (basicAttack), Metallicized Projectile (supportAbility) |
-| `ADDITIONAL_SKILL_ACT` | 68 | Lux☆Magica (A1), Pluvia☆Neujahr (ability), Pluvia☆Clara (ability) |
-| `UP_CTR_FIXED` | 67 | Pluvia☆Neujahr (ability), Pluvia☆Neujahr (supportAbility), Metallicized Projectile (ability) |
+| `DMG_ATK` | 479 | Lux☆Magica (specialAttack), Lux☆Magica (battleSkill), Lux☆Magica (basicAttack) |
+| `UP_SPD_RATIO` | 284 | Pluvia☆Neujahr (ability), Pluvia☆Clara (supportAbility), Pluvia☆Clara (A2) |
+| `UP_GIV_DMG_RATIO` | 220 | Time Stop Strike (specialAttack), Time Stop Strike (uniqueCrystalis), Concentrated Missile Fire (battleSkill) |
+| `GAIN_CHARGE_POINT` | 191 | Lux☆Magica (A1), Pluvia☆Neujahr (basicAttack), Pluvia☆Neujahr (ability) |
+| `GAIN_EP_FIXED` | 164 | Lux☆Magica (A2), Pluvia☆Clara (battleSkill), Pluvia☆Magica (specialAttack) |
+| `UP_GIV_BREAK_POINT_DMG_FIXED` | 159 | Lux☆Magica (battleSkill), Lux☆Magica (supportAbility), Lux☆Magica (uniqueCrystalis) |
+| `HASTE` | 142 | Pluvia☆Neujahr (uniqueCrystalis), Pluvia☆Clara (ability), Pluvia☆Clara (ability:650910) |
+| `UP_ATK_RATIO` | 131 | Pluvia☆Neujahr (ability), Pluvia☆Neujahr (ability:651710), Pluvia☆Clara (specialAttack) |
+| `UP_BREAK_DAMAGE_RECEIVE_RATIO` | 109 | Lux☆Magica (uniqueCrystalis), Pluvia☆Magica (ability), Pluvia☆Magica (supportAbility) |
+| `DWN_RCV_DMG_RATIO` | 75 | Dark Art Dominion (ability), Metallicized Projectile (basicAttack), Metallicized Projectile (supportAbility) |
+| `UP_CTR_FIXED` | 74 | Pluvia☆Neujahr (ability), Pluvia☆Neujahr (supportAbility), Metallicized Projectile (ability) |
+| `ADDITIONAL_SKILL_ACT` | 71 | Lux☆Magica (A1), Pluvia☆Neujahr (ability), Pluvia☆Clara (ability) |
 | `CONSUME_CHARGE_POINT` | 66 | Lux☆Magica (A1), Pluvia☆Neujahr (ability), Pluvia☆Neujahr (ability:651710) |
 | `UP_WEAK_ELEMENT_DMG_RATIO` | 62 | Pluvia☆Clara (battleSkill), Pluvia☆Clara (supportAbility), Pluvia☆Clara (uniqueCrystalis) |
-| `CHARGE` | 48 | Lux☆Magica (A1), Pluvia☆Neujahr (ability), Pluvia☆Clara (ability) |
-| `UP_RCV_DMG_RATIO` | 45 | Vinctio☆Magica (specialAttack), Splashin' Kyubey Blast (battleSkill), Bebe-O'-Lantern (specialAttack) |
+| `CHARGE` | 49 | Lux☆Magica (A1), Pluvia☆Neujahr (ability), Pluvia☆Clara (ability) |
+| `UP_RCV_DMG_RATIO` | 47 | Vinctio☆Magica (specialAttack), Splashin' Kyubey Blast (battleSkill), Bebe-O'-Lantern (specialAttack) |
 | `GAIN_SP_FIXED` | 44 | Pluvia☆Neujahr (A4), Pluvia☆Clara (A4), Vinctio☆Magica (specialAttack) |
 | `DWN_ELEMENT_RESIST_ACCUM_RATIO` | 43 | Vinctio☆Magica (ability), Splashin' Kyubey Blast (supportAbility), Splashin' Kyubey Blast (A2) |
+| `UP_DEF_RATIO` | 43 | Vinctio☆Magica (uniqueCrystalis), Spietata Scarica (ability), Spietata Scarica (A4) |
 | `UP_ATK_ACCUM_RATIO` | 42 | Pluvia☆Neujahr (ability), Metallicized Projectile (ability), Bebe-O'-Lantern (uniqueCrystalis) |
 | `UP_EP_RECOVER_RATE_RATIO` | 42 | Pluvia☆Neujahr (A2), Pluvia☆Clara (A1), Tiro Finale (specialAttack) |
-| `RECOVERY_HP` | 36 | Pluvia☆Neujahr (basicAttack), Pluvia☆Neujahr (uniqueCrystalis), Pluvia☆Clara (specialAttack) |
-| `UP_CTD_FIXED` | 36 | Pluvia☆Neujahr (specialAttack), Pluvia☆Neujahr (ability), Doppel of Invitations (specialAttack) |
+| `UP_CTD_FIXED` | 41 | Pluvia☆Neujahr (specialAttack), Pluvia☆Neujahr (ability), Doppel of Invitations (specialAttack) |
+| `RECOVERY_HP` | 39 | Pluvia☆Neujahr (basicAttack), Pluvia☆Neujahr (uniqueCrystalis), Pluvia☆Clara (specialAttack) |
+| `UP_HEAL_RATE_RATIO` | 36 | Pluvia☆Clara (uniqueCrystalis), Pluvia☆Clara (A2), Pluvia☆Magica (uniqueCrystalis) |
+| `UP_SPD_FIXED` | 36 | Lux☆Magica (ability), Dark Art Dominion (supportAbility), Panna Vorticosa (supportAbility) |
 | `GAIN_EP_RATIO` | 35 | Pluvia☆Neujahr (battleSkill), Pluvia☆Neujahr (ability), Pluvia☆Neujahr (ability:651710) |
-| `UP_DEF_RATIO` | 32 | Vinctio☆Magica (uniqueCrystalis), Spietata Scarica (ability), Spietata Scarica (A4) |
 | `UNIQUE_BUFF` | 30 | Pluvia☆Neujahr (battleSkill), Metallicized Projectile (specialAttack), Panna Vorticosa (battleSkill) |
-| `UP_HEAL_RATE_RATIO` | 29 | Pluvia☆Clara (uniqueCrystalis), Pluvia☆Clara (A2), Pluvia☆Magica (uniqueCrystalis) |
-| `UP_SPD_ACCUM_RATIO` | 27 | Pluvia☆Neujahr (A2), Splashin' Kyubey Blast (ability), Splashin' Kyubey Blast (ability:652910) |
+| `UP_HP_RATIO` | 30 | Pluvia☆Clara (supportAbility), Pluvia☆Clara (A4), Panna Vorticosa (supportAbility) |
+| `UP_SPD_ACCUM_RATIO` | 29 | Pluvia☆Neujahr (A2), Splashin' Kyubey Blast (ability), Splashin' Kyubey Blast (ability:652910) |
 | `ADD_BUFF_TURN` | 26 | Pluvia☆Neujahr (A1), Time Stop Strike (A1), Tiro Finale (A1) |
+| `UP_BREAK_EFFECT` | 26 | Lux☆Magica (ability), Lux☆Magica (supportAbility), Strada Futuro (ability) |
+| `DWN_DEF_RATIO` | 25 | Splashin' Kyubey Blast (ability), Splashin' Kyubey Blast (ability:652910), Splashin' Kyubey Blast (ability:652810) |
 | `UNIQUE_BUFF_ACCUM` | 25 | Venusta Dissonanza (battleSkill), Venusta Dissonanza (ability:653901), Venusta Dissonanza (A2) |
-| `DWN_DEF_RATIO` | 23 | Splashin' Kyubey Blast (ability), Splashin' Kyubey Blast (ability:652910), Splashin' Kyubey Blast (ability:652810) |
+| `SHIELD` | 22 | Pluvia☆Clara (battleSkill), Pluvia☆Clara (ability), Pluvia☆Clara (ability:650910) |
 | `UP_AIM_RCV_DMG_RATIO` | 22 | Splashin' Kyubey Blast (specialAttack), Splashin' Kyubey Blast (ability), Metallicized Projectile (ability:7011) |
-| `UP_DEBUFF_EFFECT_VALUE` | 21 | Vinctio☆Magica (supportAbility), Vinctio☆Magica (A2), Vinctio☆Magica (A4) |
-| `SHIELD` | 20 | Pluvia☆Clara (battleSkill), Pluvia☆Clara (ability), Pluvia☆Clara (ability:650910) |
-| `UP_HP_RATIO` | 20 | Pluvia☆Clara (supportAbility), Pluvia☆Clara (A4), Panna Vorticosa (supportAbility) |
+| `UP_DEBUFF_EFFECT_VALUE` | 22 | Vinctio☆Magica (supportAbility), Vinctio☆Magica (A2), Vinctio☆Magica (A4) |
 | `BARRIER` | 19 | Spietata Scarica (battleSkill), Baldamente Fortissimo (battleSkill), Thunderous Waltz (battleSkill) |
 | `UP_GIV_DMG_ACCUM_RATIO` | 19 | Metallicized Projectile (ability:800301), Metallicized Projectile (ability:800302), Metallicized Projectile (A4) |
 | `ADD_DEBUFF_TURN` | 18 | Vinctio☆Magica (A1), Splashin' Kyubey Blast (A1), Bebe-O'-Lantern (A1) |
 | `ADDITIONAL_TURN_UNIT_ACT` | 17 | Concentrated Missile Fire (A4), Fiore Finale (A4), Kugatachi (A4) |
 | `UNIQUE_DEBUFF` | 17 | Vinctio☆Magica (specialAttack), Splashin' Kyubey Blast (specialAttack), Splashin' Kyubey Blast (ability) |
-| `UP_DEF_ACCUM_RATIO` | 16 | Baldamente Fortissimo (ability), Baldamente Fortissimo (supportAbility), Baldamente Fortissimo (A2) |
-| `UP_SPD_FIXED` | 16 | Lux☆Magica (ability), Dark Art Dominion (supportAbility), Panna Vorticosa (supportAbility) |
+| `UP_DEF_ACCUM_RATIO` | 17 | Baldamente Fortissimo (ability), Baldamente Fortissimo (supportAbility), Baldamente Fortissimo (A2) |
+| `UP_BUFF_EFFECT_VALUE` | 16 | Pluvia☆Neujahr (A4), Time Stop Strike (A4), Tiro Finale (A4) |
 | `RCV_FINAL_DAMAGE` | 15 | Vinctio☆Magica (ability), Infinite Cheers (ability), Pumpkin Death Squall (ability) |
 | `RECOVERY_HP_ATK` | 15 | Venusta Dissonanza (specialAttack), Venusta Dissonanza (ability:653901), Venusta Dissonanza (A2) |
+| `REMOVE_ALL_BUFF` | 14 | Vinctio☆Magica (specialAttack), Dark Art Dominion (specialAttack), Splashin' Kyubey Blast (specialAttack) |
 | `SWITCH_SKILL` | 14 | Vinctio☆Magica (ability), Metallicized Projectile (ability), Absolute Venus (ability) |
-| `UP_BREAK_EFFECT` | 14 | Lux☆Magica (ability), Lux☆Magica (supportAbility), Strada Futuro (ability) |
-| `UP_BUFF_EFFECT_VALUE` | 14 | Pluvia☆Neujahr (A4), Time Stop Strike (A4), Tiro Finale (A4) |
 | `UP_CTD_ACCUM_RATIO` | 14 | Pluvia☆Neujahr (supportAbility), Dark Art Dominion (ability), Helpers on Parade (ability) |
-| `REMOVE_ALL_BUFF` | 13 | Vinctio☆Magica (specialAttack), Dark Art Dominion (specialAttack), Splashin' Kyubey Blast (specialAttack) |
 | `UP_GIV_SLIP_DMG_RATIO` | 13 | Bebe-O'-Lantern (ability), Bebe-O'-Lantern (supportAbility), Bebe-O'-Lantern (uniqueCrystalis) |
 | `ADDITIONAL_DAMAGE` | 12 | Pluvia☆Neujahr (ability), Scorchin' Summer Spike (specialAttack), Scorchin' Summer Spike (ability) |
+| `REMOVE_ALL_DEBUFF` | 12 | Panna Vorticosa (specialAttack), Panna Vorticosa (A2), Spietata Scarica (specialAttack) |
 | `GAIN_BP_FIXED` | 11 | Vinctio☆Magica (specialAttack), Vinctio☆Magica (ability), Vinctio☆Magica (A2) |
-| `REMOVE_ALL_DEBUFF` | 11 | Panna Vorticosa (specialAttack), Panna Vorticosa (A2), Spietata Scarica (specialAttack) |
 | `UP_CTR_RATIO` | 11 | Dark Art Dominion (A2), Dark Art Dominion (A4), Crimson Confectioner (uniqueCrystalis) |
 | `UP_ELEMENT_DMG_RATE_RATIO` | 11 | Metallicized Projectile (ability), Fiore Finale (uniqueCrystalis), Venusta Dissonanza (ability) |
 | `DMG_DEF` | 10 | Baldamente Fortissimo (specialAttack), Baldamente Fortissimo (battleSkill), Baldamente Fortissimo (basicAttack) |
@@ -99,6 +99,7 @@
 | `SLOW` | 7 | Vinctio☆Magica (A1), Yuletide Gift (specialAttack), Infinite Poseidon (specialAttack) |
 | `UNIQUE_DEBUFF_ACCUM` | 7 | Yuletide Gift (battleSkill), Yuletide Gift (ability), Yuletide Gift (A2) |
 | `UNIQUE_ZONE` | 7 | Metallicized Projectile (battleSkill), Venusta Dissonanza (battleSkill), Evoluzione Presente (ability) |
+| `UP_EFFECT_HIT_RATE_RATIO` | 7 | Désintégration (supportAbility), Unknown Flying Fire (ability), Mito's Kioku (A3) |
 | `UP_HATE` | 7 | Spietata Scarica (uniqueCrystalis), Folter Gefängnis (supportAbility), Folter Gefängnis (A2) |
 | `ZONE_EXPAND` | 7 | Metallicized Projectile (battleSkill), Venusta Dissonanza (battleSkill), Evoluzione Presente (ability) |
 | `CONSUME_ZONE_STACK` | 6 | Metallicized Projectile (basicAttack), Venusta Dissonanza (basicAttack), Evoluzione Presente (basicAttack) |
@@ -125,7 +126,6 @@
 | `REGAIN_ATK` | 2 | Panna Vorticosa (battleSkill), Grandioso Sinfonia (battleSkill) |
 | `STEP_UP_SKILL` | 2 | Venusta Dissonanza (ability) |
 | `STUN` | 2 | Ultra Great Big Hammer (specialAttack), Ultra Great Big Hammer (battleSkill) |
-| `UP_EFFECT_HIT_RATE_RATIO` | 2 | Désintégration (supportAbility), Unknown Flying Fire (ability) |
 | `UP_RCV_CTD_RATIO` | 2 | Pumpkin Death Squall (specialAttack), Pumpkin Death Squall (ability) |
 | `BLEED_ATK` | 1 | Soul Salvation (battleSkill) |
 | `CONSUME_SELF_HP` | 1 | Venusta Dissonanza (battleSkill) |
@@ -144,27 +144,27 @@
 
 | キー | 出現回数 |
 |---|---|
-| `Range` | 3234 |
-| `Amount` | 2444 |
-| `Turn` | 614 |
-| `Element` | 601 |
-| `Damage` | 507 |
-| `Max Stacks` | 255 |
-| `Break Gauge Depletion` | 204 |
+| `Range` | 3505 |
+| `Amount` | 2663 |
+| `Turn` | 685 |
+| `Element` | 647 |
+| `Damage` | 553 |
+| `Max Stacks` | 259 |
+| `Break Gauge Depletion` | 224 |
 | `Unique Skill ID` | 103 |
-| `Skill ID` | 68 |
-| `Target` | 68 |
-| `Base` | 44 |
+| `Skill ID` | 71 |
+| `Target` | 71 |
+| `Base` | 46 |
 | `Break Bonus Growth` | 39 |
-| `Proximity Damage` | 29 |
-| `RemainCount` | 25 |
+| `Proximity Damage` | 32 |
+| `RemainCount` | 27 |
 | `role` | 25 |
 | `Field ID` | 14 |
 | `Switches To` | 14 |
 | `Replaces` | 13 |
+| `Proximity Break Gauge Depletion` | 11 |
 | `Hits` | 10 |
 | `Visual Effect` | 10 |
-| `Proximity Break Gauge Depletion` | 9 |
 | `Level Group` | 8 |
 | `Levels per Special Attack (matching role; others +1)` | 8 |
 | `Stacks` | 8 |
@@ -269,6 +269,9 @@
 | `7012` | Cross Death Scythe - Switch Skill, replaces Battle Skill | Pumpkin Death Squall (`10170201`) | `ability` | 4 |
 | `7013` | Frozen Trident - Switch Skill, replaces Battle Skill | Infinite Cheers (`10150201`) | `ability` | 5 |
 | `7014` | Steam 'n Crush - Switch Skill, replaces Battle Skill | Quantum Collapse (`11570101`) | `ability` | 5 |
+| `630110` | Follow-up | Rika's Kioku (`10860102`) | `ability` | 1 |
+| `630210` | Follow-up | Ashley's Kioku (`11070102`) | `ability` | 1 |
+| `630310` | Follow-up | Masara's Kioku (`10840102`) | `ability` | 1 |
 | `640110` | Follow-up | Diamond Splash (`10700101`) | `ability` | 2 |
 | `640310` | Follow-up | Invisible Assassin (`10840101`) | `ability` | 1 |
 | `640410` | Follow-up | Glittering Hurricane (`11070101`) | `ability` | 1 |

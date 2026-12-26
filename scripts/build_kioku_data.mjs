@@ -425,7 +425,7 @@ function parseStats(content, filename, warnings) {
   return stats;
 }
 
-function parseSkills(content, filename) {
+function parseSkills(content, filename, rarity) {
   const match = content.match(/### Skills([\s\S]*?)### Ascensions/);
   if (!match) {
     throw new Error(`${filename}: Missing ### Skills section.`);
@@ -435,11 +435,14 @@ function parseSkills(content, filename) {
     .filter((l) => l.startsWith('|'))
     .slice(2);
 
-  if (rows.length !== 12) {
-    throw new Error(`${filename}: Expected 12 skill table rows (6 skill + 6 logic), got ${rows.length}.`);
+  const expectedRows = rarity === 3 ? 10 : 12;
+  if (rows.length !== expectedRows) {
+    throw new Error(
+      `${filename}: Expected ${expectedRows} skill table rows for ${rarity}-star Kioku, got ${rows.length}.`,
+    );
   }
 
-  const skills = {};
+  const parsed = {};
 
   for (let i = 0; i < rows.length; i += 2) {
     const skillCols = splitTableRow(rows[i]);
@@ -496,7 +499,7 @@ function parseSkills(content, filename) {
     const description = descLines.join('\n').trim();
     const logic = parseLogicCell(logicCols[0], `${filename} [${rawType}]`);
 
-    skills[skillKey] = {
+    parsed[skillKey] = {
       type: rawType,
       subtype,
       name: skillName,
@@ -511,7 +514,14 @@ function parseSkills(content, filename) {
     };
   }
 
-  return skills;
+  return {
+    specialAttack: parsed.specialAttack ?? null,
+    battleSkill: parsed.battleSkill ?? null,
+    basicAttack: parsed.basicAttack ?? null,
+    ability: parsed.ability ?? null,
+    supportAbility: parsed.supportAbility ?? null,
+    uniqueCrystalis: parsed.uniqueCrystalis ?? null,
+  };
 }
 
 function parseAscensions(content, filename) {
@@ -603,7 +613,7 @@ function parseKiokuFile(filename, warnings) {
 
   const rarityMatches = content.match(RARITY_ICON_RE);
   const rarity = rarityMatches ? rarityMatches.length : 0;
-  if (rarity !== 4 && rarity !== 5) {
+  if (rarity !== 3 && rarity !== 4 && rarity !== 5) {
     throw new Error(`${filename}: Unexpected rarity ${rarity}.`);
   }
 
@@ -653,7 +663,7 @@ function parseKiokuFile(filename, warnings) {
   const rawManualFilename = decodeURIComponent(path.posix.basename(new URL(sourceUrl).pathname));
 
   const stats = parseStats(content, filename, warnings);
-  const skills = parseSkills(content, filename);
+  const skills = parseSkills(content, filename, rarity);
   const ascensions = parseAscensions(content, filename);
 
   const jaMeta = CHARACTER_NAMES_JA[character];
@@ -753,6 +763,7 @@ function collectDslStats(characters) {
 
   for (const char of characters) {
     for (const [skillKey, skill] of Object.entries(char.skills)) {
+      if (!skill) continue;
       for (const eff of skill.logic.effects) {
         recordEffect(eff, char, skillKey);
       }
@@ -917,7 +928,7 @@ function main() {
   const dslStats = collectDslStats(characters);
 
   console.log(
-    `Parsed ${characters.length} Kiokus successfully (5-star: ${characters.filter((c) => c.rarity === 5).length}, 4-star: ${characters.filter((c) => c.rarity === 4).length}).`,
+    `Parsed ${characters.length} Kiokus successfully (5-star: ${characters.filter((c) => c.rarity === 5).length}, 4-star: ${characters.filter((c) => c.rarity === 4).length}, 3-star: ${characters.filter((c) => c.rarity === 3).length}).`,
   );
   console.log(
     `DSL: ${dslStats.totalBlocks} effect blocks | ${dslStats.triggerCounts.size} triggers | ${dslStats.opcodeInfo.size} opcodes | ${dslStats.conditionalSkills.length} conditional skills.`,

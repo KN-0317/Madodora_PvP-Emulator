@@ -171,7 +171,7 @@ function evaluateBattleStartCondition(
 /**
  * Computes main Kioku base stats for ascension level A0..A5.
  * Formula (Q6-2): Lvl. + floor(Lvl. * 0.02 * ascension) + Heartphial + Magic Lvl.
- * At A5 this matches data/characters/*.json stats.total with 0 error across all 103 Kioku.
+ * At A5 this matches data/characters/*.json stats.total with 0 error across all 125 Kioku.
  */
 export function computeMainBaseStats(kioku: Kioku, ascension: number): {
   hp: number;

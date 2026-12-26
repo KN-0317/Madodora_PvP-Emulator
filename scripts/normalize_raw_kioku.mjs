@@ -27,8 +27,9 @@ const KIOKU_DIR = path.join(REPO_ROOT, KIOKU_DIR_REL);
 const RARITY_ICON_RE =
   /!\[\]\(https:\/\/exedra\.wiki\/w\/images\/thumb\/e\/ef\/Rarity_Icon\.png\/20px-Rarity_Icon\.png\)/g;
 const KIOKU_TAB_RE = /^\[Kioku\]\(https:\/\/exedra\.wiki\/wiki\/Special:MyLanguage\/[^\r\n]*$/m;
+const TOOLS_END_RE = /^- \[\]\(https:\/\/exedra\.wiki\/wiki\/[^\r\n]*折り畳み可能な要素をすべて[^\r\n]*\)$/m;
 const CATEGORY_FOOTER_RE = /^\[カテゴリ\]\(https:\/\/exedra\.wiki\/wiki\/Special:Categories[^\r\n]*$/m;
-const TARGET_FILENAME_RE = /^[45]_\d{8}_[A-Za-z0-9_]+\.md$/;
+const TARGET_FILENAME_RE = /^[345]_\d{8}_[A-Za-z0-9_]+\.md$/;
 
 const REQUIRED_MARKERS = [
   'Japanese Name',
@@ -95,8 +96,8 @@ function normalizeContent(filename, rawContent) {
   const id = idMatch[1];
 
   const rarity = countRarity(content);
-  if (rarity !== 4 && rarity !== 5) {
-    throw new Error(`${filename}: Unexpected rarity icon count ${rarity} (expected 4 or 5).`);
+  if (rarity !== 3 && rarity !== 4 && rarity !== 5) {
+    throw new Error(`${filename}: Unexpected rarity icon count ${rarity} (expected 3, 4, or 5).`);
   }
 
   const sanitized = sanitizeName(h1Name);
@@ -105,7 +106,7 @@ function normalizeContent(filename, rawContent) {
     throw new Error(`${filename}: Invalid target filename "${targetName}" for "${h1Name}".`);
   }
 
-  const tabMatch = KIOKU_TAB_RE.exec(content);
+  const tabMatch = KIOKU_TAB_RE.exec(content) || TOOLS_END_RE.exec(content);
   const catMatch = CATEGORY_FOOTER_RE.exec(content);
 
   let normalized;
@@ -209,9 +210,10 @@ function main() {
   const alreadyClean = plans.filter((p) => p.mode === 'already-clean').length;
   const star5 = plans.filter((p) => p.rarity === 5).length;
   const star4 = plans.filter((p) => p.rarity === 4).length;
+  const star3 = plans.filter((p) => p.rarity === 3).length;
 
   console.log(
-    `Pre-flight passed for ${plans.length} files (5-star: ${star5}, 4-star: ${star4}).`,
+    `Pre-flight passed for ${plans.length} files (5-star: ${star5}, 4-star: ${star4}, 3-star: ${star3}).`,
   );
   console.log(
     `Mode: ${stripped} stripped, ${alreadyClean} already-clean | Updates: ${toRename} rename, ${toRewrite} rewrite.`,

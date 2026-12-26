@@ -110,6 +110,7 @@ function parseArgs(argv) {
 function iterAllEffects(char) {
   const out = [];
   for (const s of Object.values(char.skills)) {
+    if (!s) continue;
     for (const e of s.logic.effects) out.push(e);
     for (const cs of s.logic.conditionalSkills) {
       for (const e of cs.effects) out.push(e);

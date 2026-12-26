@@ -131,7 +131,7 @@ describe('statCalculator', () => {
     expect(stats2[1]!.hastePct).toBeGreaterThanOrEqual(60);
   });
 
-  it('matches stats.total at A5 for all 103 Kioku and applies support 16% & portrait statsMax to base', () => {
+  it('matches stats.total at A5 for all 125 Kioku and applies support 16% & portrait statsMax to base', () => {
     for (const k of db.characters) {
       const a5 = computeMainBaseStats(k, 5);
       expect(a5.hp).toBe(k.stats.total.hp);
