@@ -1,0 +1,1880 @@
+import type {
+  DslEffect,
+  ElementType,
+  GameDatabase,
+  PartyPreset,
+  RoleType,
+  SkillBlock,
+} from '../types';
+import { calcBaseAV, f32Add, f32Sub } from '../float32';
+import {
+  chooseActionType,
+  chooseAllyTarget,
+  chooseEnemyTarget,
+  expandTargets,
+  isAllyTargetingSingleSkill,
+} from './ai';
+import { evaluateConditions } from './conditions';
+import {
+  applyHasteToUnits,
+  applySlowToUnit,
+  calcAdditionalDamage,
+  calcBarrierAmount,
+  calcBreakBonusIncrease,
+  calcBreakGaugeDepletion,
+  calcDotDamage,
+  calcHealAmount,
+  calcHitMpRaw,
+  calcMpGain,
+  calcStandardDamage,
+  calcStatusHitChance,
+  compareTimelineUnits,
+  getPhaseForTotalAV,
+  scaleAvOnSpdChange,
+} from './formulas';
+import { createInitialBattleState, resolveSwitchSkillEffects } from './unitInit';
+import type {
+  ActionSkillType,
+  BattleEvent,
+  BattleModifier,
+  BattleOptions,
+  BattleResult,
+  BattleSide,
+  BattleState,
+  BattleUnit,
+  MonteCarloOptions,
+  MonteCarloSummary,
+} from './types';
+
+const MAX_SP = 6;
+const MAX_FOLLOWUP_DEPTH = 10;
+const MAX_EXTRA_TURNS_PER_STEP = 6;
+
+const ALLY_TARGET_OPCODES = new Set([
+  'UP_ATK_RATIO', 'UP_ATK_FIXED', 'UP_ATK_ACCUM_RATIO',
+  'UP_DEF_RATIO', 'UP_DEF_FIXED', 'UP_DEF_ACCUM_RATIO',
+  'UP_HP_RATIO', 'UP_HP_FIXED',
+  'UP_SPD_RATIO', 'UP_SPD_FIXED', 'UP_SPD_ACCUM_RATIO',
+  'UP_CTR_FIXED', 'UP_CTR_RATIO', 'UP_CTR_ACCUM_RATIO',
+  'UP_CTD_FIXED', 'UP_CTD_RATIO', 'UP_CTD_ACCUM_RATIO',
+  'UP_GIV_DMG_RATIO', 'UP_GIV_DMG_ACCUM_RATIO',
+  'DWN_RCV_DMG_RATIO',
+  'UP_WEAK_ELEMENT_DMG_RATIO', 'UP_ELEMENT_DMG_RATE_RATIO',
+  'UP_HEAL_RATE_RATIO', 'UP_EP_RECOVER_RATE_RATIO',
+  'UP_BREAK_EFFECT', 'UP_BREAK_DAMAGE_RECEIVE_RATIO',
+  'UP_GIV_BREAK_POINT_DMG_FIXED', 'DRIVE_UP_BREAK_POINT_DMG_FIXED',
+  'UP_GIV_SLIP_DMG_RATIO',
+  'UP_ABNORMAL_HIT_RATE_RATIO', 'UP_DEBUFF_HIT_RATE_RATIO',
+  'UP_ABNORMAL_RESIST_RATIO', 'UP_DEBUFF_RESIST_RATIO',
+  'UP_BUFF_EFFECT_VALUE', 'UP_DEBUFF_EFFECT_VALUE',
+  'ADD_BUFF_TURN', 'ADD_BUFF_TURN_IMM', 'ADD_DEBUFF_TURN', 'ADD_DEBUFF_TURN_IMM',
+  'UP_HATE', 'UP_RCV_CTR_RATIO',
+  'BARRIER', 'SHIELD', 'RECOVERY_HP', 'RECOVERY_HP_ATK', 'CONTINUOUS_RECOVERY',
+  'GAIN_EP_FIXED', 'GAIN_EP_RATIO', 'GAIN_SP_FIXED',
+  'HASTE', 'CUTOUT', 'ADDITIONAL_DAMAGE', 'TSUBAME_CORE', 'TSUBAME_LINK',
+  'UNIQUE_BUFF', 'UNIQUE_BUFF_ACCUM', 'RESET_UNIQUE_BUFF',
+  'REMOVE_ALL_DEBUFF', 'REMOVE_ALL_ABNORMAL',
+  'CHARGE', 'GAIN_CHARGE_POINT', 'CONSUME_CHARGE_POINT',
+  'COUNT', 'GAIN_COUNT_POINT', 'CONSUME_COUNT_POINT',
+  'ADDITIONAL_TURN_UNIT_ACT', 'RE_ACTION_TURN_UNIT_ACT',
+  'UNIQUE_ELEMENT_DRIVE', 'OVER_BREAK_DAMAGE_RECEIVE_RATE_DRIVE',
+  'REFLECTION_RATIO', 'CONSUME_SELF_HP',
+  'ZONE_EXPAND', 'UNIQUE_ZONE', 'ZONE_STACK', 'GAIN_ZONE_STACK', 'CONSUME_ZONE_STACK',
+  'SWITCH_SKILL', 'STEP_UP_SKILL', 'ADDITIONAL_SKILL_ACT',
+]);
+
+const BUFF_AMP_EXCLUDED_OPCODES = new Set([
+  'HASTE', 'SLOW', 'GAIN_EP_FIXED', 'GAIN_EP_RATIO', 'GAIN_SP_FIXED',
+  'ADDITIONAL_DAMAGE', 'TSUBAME_CORE', 'TSUBAME_LINK',
+  'UP_BUFF_EFFECT_VALUE', 'UP_DEBUFF_EFFECT_VALUE',
+  'ADD_BUFF_TURN', 'ADD_BUFF_TURN_IMM', 'ADD_DEBUFF_TURN', 'ADD_DEBUFF_TURN_IMM',
+  'BARRIER', 'SHIELD', 'RECOVERY_HP', 'RECOVERY_HP_ATK', 'CONTINUOUS_RECOVERY',
+  'CHARGE', 'GAIN_CHARGE_POINT', 'CONSUME_CHARGE_POINT',
+  'COUNT', 'GAIN_COUNT_POINT', 'CONSUME_COUNT_POINT',
+  'CUTOUT', 'UNIQUE_BUFF', 'UNIQUE_BUFF_ACCUM', 'RESET_UNIQUE_BUFF',
+  'REMOVE_ALL_BUFF', 'REMOVE_ALL_DEBUFF', 'REMOVE_ALL_ABNORMAL',
+  'SWITCH_SKILL', 'STEP_UP_SKILL', 'ADDITIONAL_SKILL_ACT',
+  'ADDITIONAL_TURN_UNIT_ACT', 'RE_ACTION_TURN_UNIT_ACT',
+  'UP_GIV_BREAK_POINT_DMG_FIXED', 'DRIVE_UP_BREAK_POINT_DMG_FIXED',
+  'UNIQUE_ELEMENT_DRIVE', 'OVER_BREAK_DAMAGE_RECEIVE_RATE_DRIVE',
+]);
+
+const DEBUFF_AMP_EXCLUDED_OPCODES = new Set([
+  'SLOW', 'STUN', 'UNIQUE_DEBUFF', 'UNIQUE_DEBUFF_ACCUM',
+]);
+
+const PASSIVE_ONLY_STAT_OPCODES = new Set([
+  'UP_HP_RATIO', 'UP_HP_FIXED',
+  'UP_ATK_RATIO', 'UP_ATK_FIXED',
+  'UP_DEF_RATIO', 'UP_DEF_FIXED',
+  'UP_SPD_RATIO', 'UP_SPD_FIXED',
+  'UP_CTR_FIXED', 'UP_CTR_RATIO',
+  'UP_CTD_FIXED', 'UP_CTD_RATIO',
+  'UP_GIV_DMG_RATIO', 'DWN_RCV_DMG_RATIO',
+  'UP_WEAK_ELEMENT_DMG_RATIO', 'UP_ELEMENT_DMG_RATE_RATIO',
+  'UP_HEAL_RATE_RATIO', 'UP_EP_RECOVER_RATE_RATIO',
+  'UP_BREAK_EFFECT', 'UP_BREAK_DAMAGE_RECEIVE_RATIO',
+  'UP_GIV_BREAK_POINT_DMG_FIXED', 'DRIVE_UP_BREAK_POINT_DMG_FIXED',
+  'UP_GIV_SLIP_DMG_RATIO',
+  'UP_ABNORMAL_HIT_RATE_RATIO', 'UP_DEBUFF_HIT_RATE_RATIO',
+  'UP_ABNORMAL_RESIST_RATIO', 'UP_DEBUFF_RESIST_RATIO',
+  'UP_BUFF_EFFECT_VALUE', 'UP_DEBUFF_EFFECT_VALUE',
+  'ADD_BUFF_TURN', 'ADD_BUFF_TURN_IMM', 'ADD_DEBUFF_TURN', 'ADD_DEBUFF_TURN_IMM',
+  'UP_HATE', 'UP_RCV_CTR_RATIO',
+  'DWN_ATK_RATIO', 'DWN_DEF_RATIO', 'DWN_SPD_RATIO',
+  'UP_RCV_DMG_RATIO', 'UP_AIM_RCV_DMG_RATIO', 'UP_RCV_BREAK_POINT_DMG_RATIO',
+  'REFLECTION_RATIO', 'OVER_BREAK_DAMAGE_RECEIVE_RATE_DRIVE',
+  'ADDITIONAL_DAMAGE',
+]);
+
+interface PendingFollowUp {
+  owner: BattleUnit;
+  skillId: string;
+  targetSide: BattleSide;
+  mainTarget: BattleUnit | null;
+  depth: number;
+}
+
+interface PendingActionMeta {
+  pendingFollowUps: PendingFollowUp[];
+  pendingExtraTurns: BattleUnit[];
+  turnActorUid: string;
+}
+
+function parsePct(raw: string | undefined): number {
+  if (!raw) return 0;
+  const n = Number.parseFloat(raw.trim().replace(/%$/, ''));
+  return Number.isFinite(n) ? n : 0;
+}
+
+function parseIntParam(raw: string | undefined, fallback = 0): number {
+  if (!raw) return fallback;
+  const n = Number.parseInt(raw.trim(), 10);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+function emitEvent(state: BattleState, ev: Omit<BattleEvent, 'phase' | 'totalAV'>): void {
+  if (!state.recordLog) return;
+  state.log.push({
+    phase: state.phase,
+    totalAV: state.totalAV,
+    ...ev,
+  });
+}
+
+function getLivingAllies(state: BattleState, side: BattleSide): BattleUnit[] {
+  return state.units
+    .filter((u) => u.side === side && u.alive)
+    .sort((a, b) => a.sideSlotOrder - b.sideSlotOrder);
+}
+
+function getLivingOpponents(state: BattleState, side: BattleSide): BattleUnit[] {
+  return getLivingAllies(state, side === 'ally' ? 'enemy' : 'ally');
+}
+
+function getAllUnitsInActivationOrder(state: BattleState): BattleUnit[] {
+  const allies = state.units
+    .filter((u) => u.side === 'ally' && u.alive)
+    .sort((a, b) => a.sideSlotOrder - b.sideSlotOrder);
+  const enemies = state.units
+    .filter((u) => u.side === 'enemy' && u.alive)
+    .sort((a, b) => a.sideSlotOrder - b.sideSlotOrder);
+  return [...allies, ...enemies];
+}
+
+function getModifierActive(
+  state: BattleState,
+  unit: BattleUnit,
+  mod: BattleModifier,
+  ctx?: {
+    actor?: BattleUnit | null;
+    actorSkillType?: ActionSkillType | null;
+    actorSkillRange?: string | null;
+    mainTarget?: BattleUnit | null;
+    eachTarget?: BattleUnit | null;
+    allTargets?: BattleUnit[];
+  },
+): boolean {
+  if (!mod.effectConditions || mod.effectConditions.length === 0) return true;
+  return evaluateConditions(mod.effectConditions, {
+    state,
+    self: unit,
+    actor: ctx?.actor ?? unit,
+    actorSkillType: ctx?.actorSkillType ?? null,
+    actorSkillRange: ctx?.actorSkillRange ?? null,
+    mainTarget: ctx?.mainTarget ?? null,
+    eachTarget: ctx?.eachTarget ?? null,
+    allTargets: ctx?.allTargets,
+    getUnitMaxHp: (u) => getUnitMaxHp(state, u),
+  });
+}
+
+function sumMods(
+  state: BattleState,
+  unit: BattleUnit,
+  opcodes: readonly string[],
+  ctx?: {
+    actor?: BattleUnit | null;
+    actorSkillType?: ActionSkillType | null;
+    actorSkillRange?: string | null;
+    mainTarget?: BattleUnit | null;
+    eachTarget?: BattleUnit | null;
+    allTargets?: BattleUnit[];
+    element?: ElementType | null;
+  },
+): number {
+  let total = 0;
+  for (const m of unit.modifiers) {
+    if (!opcodes.includes(m.opcode)) continue;
+    if (m.element && ctx?.element && m.element !== ctx.element) continue;
+    if (m.element && !ctx?.element && (m.opcode === 'UP_ELEMENT_DMG_RATE_RATIO' || m.opcode === 'UP_AIM_RCV_DMG_RATIO' || m.opcode === 'DWN_ELEMENT_RESIST_ACCUM_RATIO')) {
+      continue;
+    }
+    if (!getModifierActive(state, unit, m, ctx)) continue;
+    total += m.amount * m.stacks;
+  }
+  return total;
+}
+
+export function getUnitMaxHp(state: BattleState, u: BattleUnit): number {
+  const ratio = sumMods(state, u, ['UP_HP_RATIO']);
+  const flat = sumMods(state, u, ['UP_HP_FIXED']);
+  return Math.max(1, Math.floor(u.baseHp * Math.max(0, 1 + ratio / 100) + flat));
+}
+
+/** Keeps fractional decimals (verified 0-error in PVP_SPEC Q3-1 / Q3-2). */
+export function getUnitTotalAtk(state: BattleState, u: BattleUnit): number {
+  const ratio = sumMods(state, u, ['UP_ATK_RATIO', 'UP_ATK_ACCUM_RATIO']) - sumMods(state, u, ['DWN_ATK_RATIO']);
+  const flat = sumMods(state, u, ['UP_ATK_FIXED']);
+  return Math.max(0, u.baseAtk * Math.max(0, 1 + ratio / 100) + flat);
+}
+
+/** Separate DEF debuff sources multiply (PVP_SPEC Q3-1). */
+export function getUnitTotalDef(state: BattleState, u: BattleUnit): number {
+  const ratioUp = sumMods(state, u, ['UP_DEF_RATIO', 'UP_DEF_ACCUM_RATIO']);
+  const flat = sumMods(state, u, ['UP_DEF_FIXED']);
+  let def = Math.max(0, u.baseDef * (1 + ratioUp / 100) + flat);
+  for (const m of u.modifiers) {
+    if (m.opcode === 'DWN_DEF_RATIO' || m.opcode === 'DWN_DEF_ACCUM_RATIO') {
+      if (!getModifierActive(state, u, m)) continue;
+      def *= Math.max(0, 1 - (m.amount * m.stacks) / 100);
+    }
+  }
+  return Math.max(0, def);
+}
+
+export function getUnitSpd(state: BattleState, u: BattleUnit): number {
+  const ratioUp = sumMods(state, u, ['UP_SPD_RATIO', 'UP_SPD_ACCUM_RATIO']);
+  const flat = sumMods(state, u, ['UP_SPD_FIXED']);
+  const buffed = Math.max(1, u.baseSpd * (1 + ratioUp / 100) + flat);
+  const ratioDown = sumMods(state, u, ['DWN_SPD_RATIO']);
+  return Math.max(1, buffed * Math.max(0.05, 1 - ratioDown / 100));
+}
+
+function getUnitCritRate(state: BattleState, u: BattleUnit, target?: BattleUnit | null): number {
+  const fixed = sumMods(state, u, ['UP_CTR_FIXED', 'UP_CTR_ACCUM_RATIO']);
+  const ratio = sumMods(state, u, ['UP_CTR_RATIO']);
+  const targetRcv = target ? sumMods(state, target, ['UP_RCV_CTR_RATIO']) : 0;
+  return Math.max(0, Math.min(100, u.baseCritRate * (1 + ratio / 100) + fixed + targetRcv));
+}
+
+function getUnitCritDmg(state: BattleState, u: BattleUnit): number {
+  const fixed = sumMods(state, u, ['UP_CTD_FIXED', 'UP_CTD_ACCUM_RATIO']);
+  const ratio = sumMods(state, u, ['UP_CTD_RATIO']);
+  return Math.max(0, u.baseCritDmg * (1 + ratio / 100) + fixed);
+}
+
+function getUnitBuffAmpMultiplier(state: BattleState, u: BattleUnit): number {
+  return 1 + sumMods(state, u, ['UP_BUFF_EFFECT_VALUE']) / 100;
+}
+
+function getUnitDebuffAmpMultiplier(state: BattleState, u: BattleUnit): number {
+  return 1 + sumMods(state, u, ['UP_DEBUFF_EFFECT_VALUE']) / 100;
+}
+
+function getUnitMpRecoveryRatePct(state: BattleState, u: BattleUnit): number {
+  return sumMods(state, u, ['UP_EP_RECOVER_RATE_RATIO']);
+}
+
+function getUnitHealRatePct(state: BattleState, u: BattleUnit): number {
+  return sumMods(state, u, ['UP_HEAL_RATE_RATIO']);
+}
+
+function getUnitBreakBonusIncreaseRatePct(state: BattleState, u: BattleUnit): number {
+  return sumMods(state, u, ['UP_BREAK_DAMAGE_RECEIVE_RATIO']);
+}
+
+function getUnitBreakBonusCap(state: BattleState, actor: BattleUnit): number {
+  let cap = 200;
+  for (const drive of state.elementDrives.values()) {
+    if (drive.ownerSide === actor.side && drive.remainingTurns > 0) {
+      for (const ally of getLivingAllies(state, actor.side)) {
+        for (const m of ally.modifiers) {
+          if (m.opcode === 'OVER_BREAK_DAMAGE_RECEIVE_RATE_DRIVE' && (!m.element || m.element === drive.element)) {
+            cap = Math.max(cap, 200 + m.amount);
+          }
+        }
+      }
+    }
+  }
+  return cap;
+}
+
+function getUnitFixedBreakBonus(state: BattleState, actor: BattleUnit, skillType: ActionSkillType): number {
+  let fixed = 0;
+  for (const m of actor.modifiers) {
+    if (m.opcode === 'UP_GIV_BREAK_POINT_DMG_FIXED') {
+      if (!getModifierActive(state, actor, m, { actor, actorSkillType: skillType })) continue;
+      fixed += m.amount * m.stacks;
+    } else if (m.opcode === 'DRIVE_UP_BREAK_POINT_DMG_FIXED') {
+      if (m.attackTypeFilter && m.attackTypeFilter !== skillType) continue;
+      if (m.roleFilter && m.roleFilter !== actor.kioku.role) continue;
+      const drive = m.element ? state.elementDrives.get(`${actor.side}:${m.element}`) : null;
+      if (drive && drive.remainingTurns > 0 && drive.level >= (m.driveLevelReq ?? 1)) {
+        fixed += m.amount;
+      }
+    }
+  }
+  return fixed;
+}
+
+function getBaseBreakBonusForRole(role: RoleType): number {
+  switch (role) {
+    case 'Buffer':
+    case 'Debuffer':
+      return 12;
+    case 'Defender':
+    case 'Healer':
+      return 10;
+    case 'Attacker':
+      return 5;
+    case 'Breaker':
+      return 15;
+  }
+}
+
+function getUnitDmgDealtPct(
+  state: BattleState,
+  actor: BattleUnit,
+  skillType: ActionSkillType,
+  element: ElementType,
+  isDot = false,
+): number {
+  if (isDot) {
+    return sumMods(state, actor, ['UP_GIV_SLIP_DMG_RATIO'], { actor, actorSkillType: skillType, element });
+  }
+  const gen = sumMods(state, actor, ['UP_GIV_DMG_RATIO', 'UP_GIV_DMG_ACCUM_RATIO'], {
+    actor,
+    actorSkillType: skillType,
+    element,
+  });
+  const ele = sumMods(state, actor, ['UP_ELEMENT_DMG_RATE_RATIO'], {
+    actor,
+    actorSkillType: skillType,
+    element,
+  });
+  return gen + ele;
+}
+
+function getUnitDmgTakenPct(
+  state: BattleState,
+  target: BattleUnit,
+  element: ElementType,
+): number {
+  const up = sumMods(state, target, ['UP_RCV_DMG_RATIO'], { element });
+  const aim = sumMods(state, target, ['UP_AIM_RCV_DMG_RATIO'], { element });
+  const down = sumMods(state, target, ['DWN_RCV_DMG_RATIO'], { element });
+  return up + aim - down;
+}
+
+function getUnitEleResPct(state: BattleState, target: BattleUnit, element: ElementType): number {
+  return -sumMods(state, target, ['DWN_ELEMENT_RESIST_ACCUM_RATIO'], { element });
+}
+
+function addOrUpdateModifier(
+  state: BattleState,
+  target: BattleUnit,
+  mod: Omit<BattleModifier, 'id'>,
+  ownTurnActorUid: string | null,
+): void {
+  const oldSpd = getUnitSpd(state, target);
+
+  // Deduplicate / stack logic
+  const key = mod.dedupeKey ?? `${mod.sourceUnitUid}:${mod.opcode}:${mod.uniqueStateName ?? ''}:${mod.element ?? ''}`;
+  const isAccum = mod.opcode.includes('ACCUM') || mod.maxStacks > 1;
+  const existing = target.modifiers.find(
+    (m) => (m.dedupeKey ?? `${m.sourceUnitUid}:${m.opcode}:${m.uniqueStateName ?? ''}:${m.element ?? ''}`) === key,
+  );
+
+  if (existing) {
+    if (isAccum) {
+      existing.stacks = Math.min(existing.maxStacks, existing.stacks + mod.stacks);
+      existing.amount = Math.max(existing.amount, mod.amount);
+    } else {
+      existing.amount = mod.amount;
+      existing.stacks = mod.stacks;
+    }
+    if (mod.remainingTurns !== null) {
+      existing.remainingTurns = Math.max(existing.remainingTurns ?? 0, mod.remainingTurns);
+    }
+    if (mod.remainingHits !== null) {
+      existing.remainingHits = Math.max(existing.remainingHits ?? 0, mod.remainingHits);
+    }
+    if (ownTurnActorUid === target.uid && existing.remainingTurns !== null) {
+      existing.justAppliedOnOwnTurn = true;
+    }
+  } else {
+    state.modifierSeqCounter += 1;
+    target.modifiers.push({
+      ...mod,
+      id: `mod-${state.modifierSeqCounter}`,
+      dedupeKey: key,
+      justAppliedOnOwnTurn: ownTurnActorUid === target.uid && mod.remainingTurns !== null,
+    });
+  }
+
+  if (mod.category === 'buff' && mod.remainingTurns !== null) {
+    target.actionRemovableBuffsReceived += 1;
+  }
+
+  if (mod.opcode === 'UP_SPD_RATIO' || mod.opcode === 'UP_SPD_FIXED' || mod.opcode === 'UP_SPD_ACCUM_RATIO' || mod.opcode === 'DWN_SPD_RATIO') {
+    const newSpd = getUnitSpd(state, target);
+    if (newSpd !== oldSpd) {
+      scaleAvOnSpdChange(target, oldSpd, newSpd);
+    }
+  }
+}
+
+function grantMp(state: BattleState, unit: BattleUnit, rawAmount: number, label: string): void {
+  if (!unit.alive || rawAmount <= 0) return;
+  const gain = calcMpGain(rawAmount, getUnitMpRecoveryRatePct(state, unit));
+  if (gain <= 0) return;
+  const before = unit.mp;
+  unit.mp = Math.min(unit.maxMp, unit.mp + gain);
+  if (unit.mp !== before) {
+    emitEvent(state, { type: 'mp', targetUid: unit.uid, value: gain, label });
+  }
+}
+
+function grantSp(state: BattleState, side: BattleSide, amount: number, label: string): void {
+  if (amount <= 0) return;
+  const before = state.sp[side];
+  state.sp[side] = Math.min(MAX_SP, state.sp[side] + amount);
+  if (state.sp[side] !== before) {
+    emitEvent(state, { type: 'sp', value: state.sp[side] - before, label });
+  }
+}
+
+function checkWinner(state: BattleState): boolean {
+  const allyAlive = state.units.some((u) => u.side === 'ally' && u.alive);
+  const enemyAlive = state.units.some((u) => u.side === 'enemy' && u.alive);
+  if (!enemyAlive) {
+    state.winner = 'ally';
+    state.endReason = 'elimination';
+    return true;
+  }
+  if (!allyAlive) {
+    state.winner = 'enemy';
+    state.endReason = 'elimination';
+    return true;
+  }
+  return false;
+}
+
+function clearActionFlags(state: BattleState): void {
+  for (const u of state.units) {
+    u.actionDamageTaken = 0;
+    u.actionAttacked = false;
+    u.actionBarrierAttacked = false;
+    u.actionBarrierDestroyed = false;
+    u.actionRecovered = false;
+    u.actionConsumedHp = false;
+    u.actionRemovableBuffsReceived = 0;
+    u.actionCritHit = false;
+    u.actionBroke = false;
+    u.actionBreakBonusMaxed = false;
+    u.actionKilled = false;
+    u.actionOngoingDamaged = false;
+    u.actionHitWithCurse = false;
+    u.actionHitWithWeakness = false;
+    u.actionHitWithCount = false;
+  }
+}
+
+/**
+ * Applies damage to a target through Shield (simultaneous reduction, NOT halved in PvP)
+ * and Barrier (PvP 0.5x; HP takes 0 until barrier breaks).
+ */
+function applyDamageToUnit(
+  state: BattleState,
+  attacker: BattleUnit | null,
+  target: BattleUnit,
+  rawDamage: number,
+  options: {
+    bypassBarrierAndShield?: boolean;
+    isCrit?: boolean;
+    isDot?: boolean;
+    isAdditional?: boolean;
+    label?: string;
+  } = {},
+): number {
+  if (!target.alive) return 0;
+
+  let dmg = Math.max(1, rawDamage);
+
+  if (!options.bypassBarrierAndShield) {
+    // Shield reduces incoming damage and consumes 1 hit
+    const shields = target.modifiers.filter((m) => m.opcode === 'SHIELD' && (m.remainingHits ?? 1) > 0);
+    if (shields.length > 0) {
+      const reductionPct = Math.min(90, shields.reduce((s, m) => s + m.amount, 0));
+      dmg = Math.max(1, Math.ceil(dmg * (1 - reductionPct / 100)));
+      for (const sh of shields) {
+        if (sh.remainingHits !== null) {
+          sh.remainingHits -= 1;
+        }
+      }
+      target.modifiers = target.modifiers.filter((m) => m.opcode !== 'SHIELD' || (m.remainingHits ?? 1) > 0);
+    }
+
+    target.actionAttacked = true;
+    if (options.isCrit) target.actionCritHit = true;
+
+    if (target.barrier > 0) {
+      target.actionBarrierAttacked = true;
+      if (dmg <= target.barrier) {
+        target.barrier -= dmg;
+        if (target.barrier === 0) {
+          target.barrierTurns = 0;
+          target.barrierSourceUid = null;
+          target.actionBarrierDestroyed = true;
+        }
+        dmg = 0;
+      } else {
+        dmg -= target.barrier;
+        target.barrier = 0;
+        target.barrierTurns = 0;
+        target.barrierSourceUid = null;
+        target.actionBarrierDestroyed = true;
+      }
+    }
+  }
+
+  if (dmg > 0) {
+    target.hp = Math.max(0, target.hp - dmg);
+    target.actionDamageTaken += dmg;
+    if (options.isDot) {
+      target.actionOngoingDamaged = true;
+    }
+    if (target.modifiers.some((m) => m.opcode === 'CURSE_ATK')) {
+      target.actionHitWithCurse = true;
+    }
+    if (target.modifiers.some((m) => m.opcode === 'WEAKNESS')) {
+      target.actionHitWithWeakness = true;
+    }
+    if (target.countPoint > 0) {
+      target.actionHitWithCount = true;
+    }
+  }
+
+  emitEvent(state, {
+    type: options.isDot ? 'dot' : options.isAdditional ? 'additional_damage' : 'damage',
+    actorUid: attacker?.uid,
+    targetUid: target.uid,
+    value: dmg,
+    isCrit: options.isCrit,
+    label: options.label,
+  });
+
+  // MP on hit (including barrier-absorbed hits and DoT)
+  if (target.hp > 0) {
+    if (options.isDot) {
+      grantMp(state, target, 2, 'dot_mp');
+    } else if (!options.isAdditional) {
+      const maxHp = getUnitMaxHp(state, target);
+      const hpPct = maxHp > 0 ? (target.hp / maxHp) * 100 : 100;
+      grantMp(state, target, calcHitMpRaw(hpPct), 'hit_mp');
+    }
+  } else {
+    target.alive = false;
+    target.actionKilled = true;
+    emitEvent(state, { type: 'ko', actorUid: attacker?.uid, targetUid: target.uid });
+    if (attacker && attacker.alive) {
+      grantMp(state, attacker, 10, 'kill_mp');
+    }
+  }
+
+  // Reflection (REFLECTION_RATIO)
+  if (!options.bypassBarrierAndShield && !options.isAdditional && attacker && attacker.alive && attacker.side !== target.side) {
+    const reflPct = sumMods(state, target, ['REFLECTION_RATIO']);
+    if (reflPct > 0 && rawDamage > 0) {
+      const reflDmg = Math.max(1, Math.ceil(rawDamage * (reflPct / 100)));
+      applyDamageToUnit(state, target, attacker, reflDmg, { isAdditional: true, label: 'reflection' });
+    }
+  }
+
+  return dmg;
+}
+
+function getBreakDepletionForTarget(
+  skill: SkillBlock | null,
+  targetIndex: number,
+  skillType: ActionSkillType,
+  range: string | undefined,
+): number {
+  const vals = skill?.breakGaugeDepletion?.values;
+  if (vals && vals.length > 0) {
+    return targetIndex === 0 ? vals[0] : (vals[Math.min(targetIndex, vals.length - 1)] ?? vals[0]);
+  }
+  const r = (range ?? 'Target').trim();
+  if (skillType === 'Basic Attack') return 10;
+  if (skillType === 'Battle Skill') {
+    if (r === 'All') return 12;
+    if (r === 'Proximity') return targetIndex === 0 ? 15 : 10;
+    return 20;
+  }
+  if (skillType === 'Special Attack') {
+    if (r === 'All') return 25;
+    if (r === 'Proximity') return targetIndex === 0 ? 30 : 20;
+    return 35;
+  }
+  return targetIndex === 0 ? 5 : 2;
+}
+
+function applyBreakGaugeDamage(
+  state: BattleState,
+  actor: BattleUnit,
+  target: BattleUnit,
+  baseDepletion: number,
+  skillType: ActionSkillType,
+): void {
+  if (!target.alive) return;
+
+  if (target.isBroken) {
+    // Increase Break Bonus BEFORE damage calculation (PVP_SPEC Q2-2)
+    const baseInc = getBaseBreakBonusForRole(actor.kioku.role);
+    const incRatio = getUnitBreakBonusIncreaseRatePct(state, actor);
+    const inc = calcBreakBonusIncrease(baseInc, incRatio);
+    const cap = getUnitBreakBonusCap(state, actor);
+    const before = target.breakBonusPct;
+    target.breakBonusPct = Math.min(cap, target.breakBonusPct + inc);
+    if (before < cap && target.breakBonusPct >= cap) {
+      target.actionBreakBonusMaxed = true;
+    }
+    return;
+  }
+
+  const fixedAdd = getUnitFixedBreakBonus(state, actor, skillType);
+  const rcvRatio = sumMods(state, target, ['UP_RCV_BREAK_POINT_DMG_RATIO']);
+  const depletion = calcBreakGaugeDepletion(baseDepletion, fixedAdd, rcvRatio);
+  target.breakGauge = Math.max(0, target.breakGauge - depletion);
+
+  if (target.breakGauge <= 0) {
+    target.isBroken = true;
+    target.breakBonusPct = 100;
+    target.actionBroke = true;
+    // Delay by 25% of base AV (PVP_SPEC Q2-2)
+    applySlowToUnit(target, 25, getUnitSpd(state, target));
+    emitEvent(state, { type: 'break', actorUid: actor.uid, targetUid: target.uid });
+  }
+}
+
+function applyAdditionalDamageProcs(
+  state: BattleState,
+  actor: BattleUnit,
+  target: BattleUnit,
+  skillType: ActionSkillType,
+): void {
+  if (!target.alive) return;
+  for (const m of actor.modifiers) {
+    if (m.opcode !== 'ADDITIONAL_DAMAGE' && m.opcode !== 'TSUBAME_LINK') continue;
+    if (!getModifierActive(state, actor, m, { actor, actorSkillType: skillType, mainTarget: target, eachTarget: target })) {
+      continue;
+    }
+    const caster = state.units.find((u) => u.uid === m.sourceUnitUid);
+    const casterBaseAtk = m.casterBaseAtk ?? caster?.baseAtk ?? actor.baseAtk;
+    const critRate = getUnitCritRate(state, actor, target);
+    const isCrit = state.rng.chance(critRate / 100);
+    const dmg = calcAdditionalDamage({
+      casterBaseAtk,
+      addMul: m.amount / 100,
+      actorTotalAtk: getUnitTotalAtk(state, actor),
+      targetTotalDef: getUnitTotalDef(state, target),
+      isCrit,
+      actorCritDmgPct: getUnitCritDmg(state, actor),
+      dmgDealtPct: getUnitDmgDealtPct(state, actor, skillType, actor.kioku.element),
+      dmgTakenPct: getUnitDmgTakenPct(state, target, actor.kioku.element),
+      actorEleResPct: getUnitEleResPct(state, target, actor.kioku.element),
+      breakBonusPct: target.isBroken ? target.breakBonusPct : 100,
+      isPvp: state.isPvp,
+    });
+    applyDamageToUnit(state, actor, target, dmg, {
+      isCrit,
+      isAdditional: true,
+      label: m.sourceLabel,
+    });
+  }
+}
+
+function executeSingleEffect(
+  state: BattleState,
+  sourceUnit: BattleUnit,
+  sourceLabel: string,
+  effect: DslEffect,
+  opts: {
+    allowBuffAmp: boolean;
+    allowDebuffAmp: boolean;
+    isPassiveInit: boolean;
+    skill: SkillBlock | null;
+    skillType: ActionSkillType;
+    mainTarget: BattleUnit | null;
+    allTargets?: BattleUnit[];
+    meta: PendingActionMeta;
+    followUpDepth: number;
+  },
+): void {
+  const { opcode, params } = effect;
+  const range = params.Range ?? 'Self';
+
+  // Evaluate effect.condition (trigger gate)
+  if (!opts.isPassiveInit && effect.condition && effect.condition.length > 0) {
+    const ok = evaluateConditions(effect.condition, {
+      state,
+      self: sourceUnit,
+      actor: opts.meta.turnActorUid ? state.units.find((u) => u.uid === opts.meta.turnActorUid) ?? sourceUnit : sourceUnit,
+      actorSkillType: opts.skillType,
+      actorSkillRange: range,
+      mainTarget: opts.mainTarget,
+      eachTarget: opts.mainTarget,
+      allTargets: opts.allTargets,
+      getUnitMaxHp: (u) => getUnitMaxHp(state, u),
+    });
+    if (!ok) return;
+  }
+
+  // Decide target side
+  const oppSide: BattleSide = sourceUnit.side === 'ally' ? 'enemy' : 'ally';
+  const isAllyOp = ALLY_TARGET_OPCODES.has(opcode);
+  const targetSide: BattleSide = isAllyOp ? sourceUnit.side : oppSide;
+  const baseTarget = range === 'Self'
+    ? sourceUnit
+    : targetSide === sourceUnit.side
+      ? (opts.mainTarget?.side === sourceUnit.side ? opts.mainTarget : sourceUnit)
+      : (opts.mainTarget?.side === oppSide ? opts.mainTarget : getLivingOpponents(state, sourceUnit.side)[0] ?? null);
+
+  const targets = expandTargets(state, targetSide, baseTarget, range);
+  if (targets.length === 0 && opcode !== 'ZONE_EXPAND' && opcode !== 'UNIQUE_ZONE' && opcode !== 'GAIN_SP_FIXED') {
+    return;
+  }
+
+  // Buff / debuff amp
+  const buffAmp = opts.allowBuffAmp && !BUFF_AMP_EXCLUDED_OPCODES.has(opcode)
+    ? getUnitBuffAmpMultiplier(state, sourceUnit)
+    : 1;
+  const debuffAmp = opts.allowDebuffAmp && !DEBUFF_AMP_EXCLUDED_OPCODES.has(opcode)
+    ? getUnitDebuffAmpMultiplier(state, sourceUnit)
+    : 1;
+
+  const extraBuffTurns = Math.floor(
+    sumMods(state, sourceUnit, opcode === 'ADDITIONAL_TURN_UNIT_ACT' ? [] : ['ADD_BUFF_TURN']),
+  );
+  const extraDebuffTurns = Math.floor(sumMods(state, sourceUnit, ['ADD_DEBUFF_TURN']));
+  const rawTurn = params.Turn ? parseIntParam(params.Turn, 1) : null;
+
+  // --- Damage opcodes ---
+  if (opcode === 'DMG_ATK' || opcode === 'DMG_DEF' || opcode === 'DMG_RANDOM') {
+    const mul = parsePct(params.Damage) / 100;
+    const hitCount = opcode === 'DMG_RANDOM' ? Math.max(1, parseIntParam(params.Hits ?? params['Hit Count'], 1)) : 1;
+    const ele = (params.Element as ElementType | undefined) ?? sourceUnit.kioku.element;
+    const isDefScaling = opcode === 'DMG_DEF';
+
+    for (let h = 0; h < hitCount; h++) {
+      const hitTargets = opcode === 'DMG_RANDOM'
+        ? (() => {
+            const t = chooseEnemyTarget(state, sourceUnit);
+            return t ? [t] : [];
+          })()
+        : targets;
+
+      hitTargets.forEach((t, idx) => {
+        if (!t.alive) return;
+        // 1. Break gauge depletion & break bonus increase BEFORE damage (PVP_SPEC Q2-2)
+        const baseDep = getBreakDepletionForTarget(opts.skill, idx, opts.skillType, range);
+        applyBreakGaugeDamage(state, sourceUnit, t, baseDep, opts.skillType);
+
+        // 2. Calculate & apply damage
+        const critRate = getUnitCritRate(state, sourceUnit, t);
+        const isCrit = state.rng.chance(critRate / 100);
+        const baseStat = isDefScaling ? sourceUnit.baseDef : sourceUnit.baseAtk;
+        const totalStat = isDefScaling ? getUnitTotalDef(state, sourceUnit) : getUnitTotalAtk(state, sourceUnit);
+        const dmg = calcStandardDamage({
+          baseStat,
+          totalStat,
+          skillMul: mul,
+          targetTotalDef: getUnitTotalDef(state, t),
+          isCrit,
+          critDmgPct: getUnitCritDmg(state, sourceUnit),
+          dmgDealtPct: getUnitDmgDealtPct(state, sourceUnit, opts.skillType, ele),
+          dmgTakenPct: getUnitDmgTakenPct(state, t, ele),
+          eleResPct: getUnitEleResPct(state, t, ele),
+          breakBonusPct: t.isBroken ? t.breakBonusPct : 100,
+          isPvp: state.isPvp,
+        });
+        applyDamageToUnit(state, sourceUnit, t, dmg, { isCrit, label: sourceLabel });
+
+        // 3. Trigger additional damage procs (on last hit of target)
+        if (h === hitCount - 1) {
+          applyAdditionalDamageProcs(state, sourceUnit, t, opts.skillType);
+        }
+      });
+    }
+    return;
+  }
+
+  // --- Healing & Barrier ---
+  if (opcode === 'RECOVERY_HP' || opcode === 'RECOVERY_HP_ATK') {
+    const mul = parsePct(params.Amount) / 100;
+    const flat = parsePct(params.Base);
+    const stat = opcode === 'RECOVERY_HP_ATK' ? getUnitTotalAtk(state, sourceUnit) : getUnitMaxHp(state, sourceUnit);
+    const healRate = getUnitHealRatePct(state, sourceUnit);
+    const amt = calcHealAmount(stat, mul, flat, healRate, state.isPvp);
+    for (const t of targets) {
+      if (!t.alive) continue;
+      const maxHp = getUnitMaxHp(state, t);
+      const before = t.hp;
+      t.hp = Math.min(maxHp, t.hp + amt);
+      t.actionRecovered = true;
+      emitEvent(state, { type: 'heal', actorUid: sourceUnit.uid, targetUid: t.uid, value: t.hp - before, label: sourceLabel });
+    }
+    return;
+  }
+
+  if (opcode === 'CONTINUOUS_RECOVERY') {
+    const amt = parsePct(params.Amount);
+    const turns = (rawTurn ?? 2) + extraBuffTurns;
+    for (const t of targets) {
+      addOrUpdateModifier(state, t, {
+        sourceUnitUid: sourceUnit.uid,
+        sourceLabel,
+        opcode,
+        category: 'buff',
+        amount: amt,
+        stacks: 1,
+        maxStacks: 1,
+        remainingTurns: turns,
+        remainingHits: null,
+      }, opts.meta.turnActorUid);
+    }
+    return;
+  }
+
+  if (opcode === 'BARRIER') {
+    const mul = parsePct(params.Amount) / 100;
+    const flat = parsePct(params.Base);
+    const turns = (rawTurn ?? 2) + extraBuffTurns;
+    const amount = calcBarrierAmount(getUnitTotalDef(state, sourceUnit), mul, flat, state.isPvp);
+    for (const t of targets) {
+      if (!t.alive) continue;
+      // Overwrite with max(existing, new) (PVP_SPEC Q3-4)
+      if (amount >= t.barrier) {
+        t.barrier = amount;
+        t.barrierTurns = turns;
+        t.barrierSourceUid = sourceUnit.uid;
+      }
+      emitEvent(state, { type: 'barrier', actorUid: sourceUnit.uid, targetUid: t.uid, value: t.barrier, label: sourceLabel });
+    }
+    return;
+  }
+
+  if (opcode === 'SHIELD') {
+    const amt = parsePct(params.Amount);
+    const hits = parseIntParam(params.RemainCount, 1);
+    for (const t of targets) {
+      addOrUpdateModifier(state, t, {
+        sourceUnitUid: sourceUnit.uid,
+        sourceLabel,
+        opcode,
+        category: 'buff',
+        amount: amt,
+        stacks: 1,
+        maxStacks: 1,
+        remainingTurns: null,
+        remainingHits: hits,
+      }, opts.meta.turnActorUid);
+    }
+    return;
+  }
+
+  if (opcode === 'CONSUME_SELF_HP') {
+    const pct = parsePct(params.Amount);
+    const cost = Math.floor(getUnitMaxHp(state, sourceUnit) * (pct / 100));
+    sourceUnit.hp = Math.max(1, sourceUnit.hp - cost);
+    sourceUnit.actionConsumedHp = true;
+    return;
+  }
+
+  // --- Resources ---
+  if (opcode === 'GAIN_EP_FIXED') {
+    const amt = parsePct(params.Amount);
+    for (const t of targets) grantMp(state, t, amt, sourceLabel);
+    return;
+  }
+
+  if (opcode === 'GAIN_EP_RATIO') {
+    const pct = parsePct(params.Amount);
+    for (const t of targets) grantMp(state, t, Math.floor(t.maxMp * (pct / 100)), sourceLabel);
+    return;
+  }
+
+  if (opcode === 'GAIN_SP_FIXED') {
+    grantSp(state, sourceUnit.side, parseIntParam(params.Amount, 1), sourceLabel);
+    return;
+  }
+
+  if (opcode === 'CHARGE') {
+    sourceUnit.magicMax = parseIntParam(params['Max Stacks'], 5);
+    return;
+  }
+
+  if (opcode === 'GAIN_CHARGE_POINT') {
+    const amt = parseIntParam(params.Amount, 1);
+    for (const t of targets) {
+      const cap = t.magicMax > 0 ? t.magicMax : 9999;
+      t.magic = Math.min(cap, t.magic + amt);
+    }
+    return;
+  }
+
+  if (opcode === 'CONSUME_CHARGE_POINT') {
+    const amt = parseIntParam(params.Amount, 1);
+    for (const t of targets) {
+      t.magic = Math.max(0, t.magic - amt);
+    }
+    return;
+  }
+
+  if (opcode === 'COUNT') {
+    sourceUnit.countMax = parseIntParam(params['Max Stacks'], 10);
+    return;
+  }
+
+  if (opcode === 'GAIN_COUNT_POINT') {
+    const amt = parseIntParam(params.Amount, 1);
+    for (const t of targets) {
+      const cap = t.countMax > 0 ? t.countMax : 99;
+      t.countPoint = Math.min(cap, t.countPoint + amt);
+    }
+    return;
+  }
+
+  if (opcode === 'CONSUME_COUNT_POINT') {
+    const amt = parseIntParam(params.Amount, 1);
+    for (const t of targets) {
+      t.countPoint = Math.max(0, t.countPoint - amt);
+    }
+    return;
+  }
+
+  // --- Action order manipulation ---
+  if (opcode === 'HASTE') {
+    const pct = parsePct(params.Amount);
+    applyHasteToUnits(state, targets, pct, (u) => getUnitSpd(state, u));
+    emitEvent(state, { type: 'haste', actorUid: sourceUnit.uid, value: pct, label: sourceLabel });
+    return;
+  }
+
+  if (opcode === 'SLOW') {
+    const pct = parsePct(params.Amount);
+    for (const t of targets) {
+      const hitChance = calcStatusHitChance(
+        1.0,
+        sumMods(state, sourceUnit, ['UP_DEBUFF_HIT_RATE_RATIO']),
+        0,
+        sumMods(state, t, ['UP_DEBUFF_RESIST_RATIO']),
+      );
+      if (state.rng.chance(hitChance)) {
+        applySlowToUnit(t, pct, getUnitSpd(state, t));
+        emitEvent(state, { type: 'slow', actorUid: sourceUnit.uid, targetUid: t.uid, value: pct, label: sourceLabel });
+      }
+    }
+    return;
+  }
+
+  // --- Extra turns / Follow-ups / Switches ---
+  if (opcode === 'ADDITIONAL_TURN_UNIT_ACT' || opcode === 'RE_ACTION_TURN_UNIT_ACT') {
+    for (const t of targets) {
+      if (t.alive && opts.meta.pendingExtraTurns.length < MAX_EXTRA_TURNS_PER_STEP) {
+        opts.meta.pendingExtraTurns.push(t);
+      }
+    }
+    return;
+  }
+
+  if (opcode === 'ADDITIONAL_SKILL_ACT') {
+    const skillId = params['Skill ID'] ?? '';
+    if (skillId && opts.followUpDepth < MAX_FOLLOWUP_DEPTH) {
+      opts.meta.pendingFollowUps.push({
+        owner: sourceUnit,
+        skillId,
+        targetSide: oppSide,
+        mainTarget: opts.mainTarget?.side === oppSide ? opts.mainTarget : null,
+        depth: opts.followUpDepth + 1,
+      });
+    }
+    return;
+  }
+
+  if (opcode === 'SWITCH_SKILL') {
+    // Handled dynamically when resolving unit's Battle Skill via effectConditions
+    return;
+  }
+
+  if (opcode === 'STEP_UP_SKILL') {
+    sourceUnit.stepUpLevel = Math.min(3, sourceUnit.stepUpLevel + 1);
+    return;
+  }
+
+  // --- Zones & Element Drives ---
+  if (opcode === 'ZONE_EXPAND' || opcode === 'UNIQUE_ZONE') {
+    const zoneName = params['Zone Name'] ?? params.Field ?? params['Unique Skill ID'] ?? 'Field';
+    const turns = rawTurn ?? 3;
+    const existing = state.zones.find((z) => z.name === zoneName);
+    if (existing) {
+      existing.remainingTurns = Math.max(existing.remainingTurns, turns);
+      existing.ownerSide = sourceUnit.side;
+    } else {
+      state.zones.push({ name: zoneName, ownerSide: sourceUnit.side, stacks: 1, maxStacks: 3, remainingTurns: turns });
+    }
+    return;
+  }
+
+  if (opcode === 'ZONE_STACK') {
+    // Declares max stacks for active zone
+    return;
+  }
+
+  if (opcode === 'GAIN_ZONE_STACK') {
+    const amt = parseIntParam(params.Amount, 1);
+    for (const z of state.zones) {
+      if (z.ownerSide === sourceUnit.side) {
+        z.stacks = Math.min(z.maxStacks, z.stacks + amt);
+      }
+    }
+    return;
+  }
+
+  if (opcode === 'CONSUME_ZONE_STACK') {
+    const amt = parseIntParam(params.Amount, 1);
+    for (const z of state.zones) {
+      if (z.ownerSide === sourceUnit.side) {
+        z.stacks = Math.max(0, z.stacks - amt);
+      }
+    }
+    return;
+  }
+
+  if (opcode === 'UNIQUE_ELEMENT_DRIVE') {
+    const ele = (params.Element as ElementType | undefined) ?? sourceUnit.kioku.element;
+    const key = `${sourceUnit.side}:${ele}`;
+    const existing = state.elementDrives.get(key);
+    const turns = rawTurn ?? 2;
+    const role = (params.role as RoleType | undefined) ?? null;
+    const perUlt = parseIntParam(params['Levels per Special Attack (matching role; others +1)'], 1);
+    if (existing) {
+      existing.remainingTurns = Math.max(existing.remainingTurns, turns);
+    } else {
+      state.elementDrives.set(key, {
+        element: ele,
+        role,
+        ownerSide: sourceUnit.side,
+        level: 0,
+        maxLevel: 3,
+        levelsPerMatchingUlt: perUlt,
+        remainingTurns: turns,
+      });
+    }
+    return;
+  }
+
+  // --- Removals ---
+  if (opcode === 'REMOVE_ALL_DEBUFF') {
+    const count = parseIntParam(params.Amount, 1);
+    for (const t of targets) {
+      let removed = 0;
+      t.modifiers = t.modifiers.filter((m) => {
+        if (removed < count && (m.category === 'debuff' || m.category === 'ailment')) {
+          removed += 1;
+          return false;
+        }
+        return true;
+      });
+    }
+    return;
+  }
+
+  if (opcode === 'REMOVE_ALL_ABNORMAL') {
+    const count = parseIntParam(params.Amount, 1);
+    for (const t of targets) {
+      let removed = 0;
+      t.modifiers = t.modifiers.filter((m) => {
+        if (removed < count && m.category === 'ailment') {
+          removed += 1;
+          return false;
+        }
+        return true;
+      });
+    }
+    return;
+  }
+
+  if (opcode === 'REMOVE_ALL_BUFF') {
+    const count = parseIntParam(params.Amount, 1);
+    for (const t of targets) {
+      let removed = 0;
+      t.modifiers = t.modifiers.filter((m) => {
+        if (removed < count && m.category === 'buff' && m.remainingTurns !== null) {
+          removed += 1;
+          return false;
+        }
+        return true;
+      });
+    }
+    return;
+  }
+
+  if (opcode === 'RESET_UNIQUE_BUFF') {
+    const uid = params['Unique Skill ID'];
+    const name = uid ? state.uniqueStateNamesById.get(uid) : null;
+    for (const t of targets) {
+      t.modifiers = t.modifiers.filter((m) => {
+        if (uid && m.uniqueSkillId === uid) return false;
+        if (name && m.uniqueStateName === name) return false;
+        return true;
+      });
+    }
+    return;
+  }
+
+  // --- Ailments & DoTs ---
+  if (opcode === 'CURSE_ATK' || opcode === 'BURN_ATK' || opcode === 'STUN' || opcode === 'WEAKNESS') {
+    const baseProb = params.Probability ? parsePct(params.Probability) / 100 : 1.0;
+    const hitRate = sumMods(state, sourceUnit, ['UP_ABNORMAL_HIT_RATE_RATIO']);
+    const amt = parsePct(params.Damage || params.Amount);
+    const turns = rawTurn !== null ? rawTurn + (opcode === 'STUN' ? 0 : extraDebuffTurns) : 2;
+    for (const t of targets) {
+      if (!t.alive) continue;
+      const indRes = sumMods(state, t, ['UP_ABNORMAL_RESIST_RATIO']);
+      const genRes = sumMods(state, t, ['UP_DEBUFF_RESIST_RATIO']);
+      const chance = calcStatusHitChance(baseProb, hitRate, indRes, genRes);
+      if (state.rng.chance(chance)) {
+        addOrUpdateModifier(state, t, {
+          sourceUnitUid: sourceUnit.uid,
+          sourceLabel,
+          opcode,
+          category: 'ailment',
+          amount: amt,
+          stacks: 1,
+          maxStacks: 1,
+          remainingTurns: turns,
+          remainingHits: null,
+          element: opcode === 'CURSE_ATK' ? 'Dark' : opcode === 'BURN_ATK' ? 'Flame' : null,
+          casterBaseAtk: sourceUnit.baseAtk,
+        }, opts.meta.turnActorUid);
+        emitEvent(state, { type: 'status_apply', actorUid: sourceUnit.uid, targetUid: t.uid, label: opcode });
+      } else {
+        emitEvent(state, { type: 'status_resist', actorUid: sourceUnit.uid, targetUid: t.uid, label: opcode });
+      }
+    }
+    return;
+  }
+
+  // --- Unique buffs / debuffs / CUTOUT ---
+  if (opcode === 'UNIQUE_BUFF' || opcode === 'UNIQUE_BUFF_ACCUM' || opcode === 'CUTOUT') {
+    const uid = params['Unique Skill ID'];
+    const uniqueName = uid ? (state.uniqueStateNamesById.get(uid) ?? `State_${uid}`) : (opcode === 'CUTOUT' ? 'Cutout' : null);
+    const maxStacks = opcode === 'UNIQUE_BUFF_ACCUM' ? parseIntParam(params['Max Stacks'], 10) : 1;
+    const turns = rawTurn !== null ? rawTurn + extraBuffTurns : null;
+    for (const t of targets) {
+      addOrUpdateModifier(state, t, {
+        sourceUnitUid: sourceUnit.uid,
+        sourceLabel,
+        opcode,
+        category: 'buff',
+        amount: parsePct(params.Amount),
+        stacks: 1,
+        maxStacks,
+        remainingTurns: turns,
+        remainingHits: null,
+        uniqueSkillId: uid ?? null,
+        uniqueStateName: uniqueName,
+      }, opts.meta.turnActorUid);
+    }
+    return;
+  }
+
+  if (opcode === 'UNIQUE_DEBUFF' || opcode === 'UNIQUE_DEBUFF_ACCUM') {
+    const uid = params['Unique Skill ID'];
+    const uniqueName = uid ? (state.uniqueStateNamesById.get(uid) ?? `State_${uid}`) : null;
+    const maxStacks = opcode === 'UNIQUE_DEBUFF_ACCUM' ? parseIntParam(params['Max Stacks'], 20) : 1;
+    const turns = rawTurn !== null ? rawTurn + extraDebuffTurns : null;
+    for (const t of targets) {
+      addOrUpdateModifier(state, t, {
+        sourceUnitUid: sourceUnit.uid,
+        sourceLabel,
+        opcode,
+        category: 'debuff',
+        amount: parsePct(params.Amount),
+        stacks: 1,
+        maxStacks,
+        remainingTurns: turns,
+        remainingHits: null,
+        uniqueSkillId: uid ?? null,
+        uniqueStateName: uniqueName,
+      }, opts.meta.turnActorUid);
+    }
+    return;
+  }
+
+  // --- Standard stat / damage / utility buffs & debuffs ---
+  if (PASSIVE_ONLY_STAT_OPCODES.has(opcode)) {
+    const isDebuff =
+      opcode.startsWith('DWN_') && opcode !== 'DWN_RCV_DMG_RATIO' ||
+      opcode === 'UP_RCV_DMG_RATIO' ||
+      opcode === 'UP_AIM_RCV_DMG_RATIO' ||
+      opcode === 'UP_RCV_BREAK_POINT_DMG_RATIO';
+
+    const rawAmt = parsePct(
+      params.Amount ?? params.Damage ?? params['Break Gauge Depletion +'] ?? params['Over Break Cap (break DMG rate +)'],
+    );
+    const amp = isDebuff ? debuffAmp : buffAmp;
+    const effAmt = rawAmt * amp;
+    const maxStacks = opcode.includes('ACCUM') ? parseIntParam(params['Max Stacks'], 10) : 1;
+    const turns = rawTurn !== null
+      ? rawTurn + (isDebuff ? extraDebuffTurns : extraBuffTurns)
+      : null;
+
+    for (const t of targets) {
+      if (isDebuff && !opts.isPassiveInit) {
+        const hitRate = sumMods(state, sourceUnit, ['UP_DEBUFF_HIT_RATE_RATIO']);
+        const genRes = sumMods(state, t, ['UP_DEBUFF_RESIST_RATIO']);
+        const chance = calcStatusHitChance(1.0, hitRate, 0, genRes);
+        if (!state.rng.chance(chance)) {
+          emitEvent(state, { type: 'status_resist', actorUid: sourceUnit.uid, targetUid: t.uid, label: opcode });
+          continue;
+        }
+      }
+      addOrUpdateModifier(state, t, {
+        sourceUnitUid: sourceUnit.uid,
+        sourceLabel,
+        opcode,
+        category: isDebuff ? 'debuff' : opts.isPassiveInit ? 'passive' : 'buff',
+        amount: effAmt,
+        stacks: 1,
+        maxStacks,
+        remainingTurns: turns,
+        remainingHits: null,
+        element: (params.Element as ElementType | undefined) ?? null,
+        roleFilter: (params.role as RoleType | undefined) ?? null,
+        attackTypeFilter: (params['Attack Type'] as ActionSkillType | undefined) ?? null,
+        driveLevelReq: params['Needs Drive Level'] ? parseIntParam(params['Needs Drive Level'], 1) : null,
+        casterBaseAtk: opcode === 'ADDITIONAL_DAMAGE' ? sourceUnit.baseAtk : undefined,
+        effectConditions: effect.effectConditions,
+      }, opts.isPassiveInit ? null : opts.meta.turnActorUid);
+    }
+  }
+}
+
+function firePassivesByTrigger(
+  state: BattleState,
+  trigger: 'BATTLE_START' | 'TURN_START' | 'ATTACK_END' | 'AFTER_PROCESS',
+  meta: PendingActionMeta,
+  ctx?: {
+    actor?: BattleUnit | null;
+    actorSkillType?: ActionSkillType | null;
+    mainTarget?: BattleUnit | null;
+    allTargets?: BattleUnit[];
+  },
+): void {
+  const ordered = getAllUnitsInActivationOrder(state);
+  for (const unit of ordered) {
+    if (!unit.alive) continue;
+    for (const p of unit.passives) {
+      if (!p.effect.triggers || !p.effect.triggers.includes(trigger)) continue;
+
+      if (p.effect.condition && p.effect.condition.length > 0) {
+        const ok = evaluateConditions(p.effect.condition, {
+          state,
+          self: unit,
+          actor: ctx?.actor ?? unit,
+          actorSkillType: ctx?.actorSkillType ?? null,
+          mainTarget: ctx?.mainTarget ?? null,
+          allTargets: ctx?.allTargets,
+          getUnitMaxHp: (u) => getUnitMaxHp(state, u),
+        });
+        if (!ok) continue;
+      }
+
+      executeSingleEffect(state, unit, p.sourceLabel, p.effect, {
+        allowBuffAmp: p.allowBuffAmp,
+        allowDebuffAmp: p.allowDebuffAmp,
+        isPassiveInit: trigger === 'BATTLE_START',
+        skill: null,
+        skillType: ctx?.actorSkillType ?? 'Basic Attack',
+        mainTarget: ctx?.mainTarget ?? null,
+        allTargets: ctx?.allTargets,
+        meta,
+        followUpDepth: 0,
+      });
+    }
+  }
+}
+
+function resolvePendingFollowUps(state: BattleState, meta: PendingActionMeta): void {
+  while (meta.pendingFollowUps.length > 0) {
+    if (checkWinner(state)) return;
+    const fu = meta.pendingFollowUps.shift()!;
+    if (!fu.owner.alive) continue;
+    const effects = fu.owner.conditionalSkillsById.get(fu.skillId);
+    if (!effects || effects.length === 0) continue;
+
+    clearActionFlags(state);
+    const mainTarget =
+      fu.mainTarget && fu.mainTarget.alive
+        ? fu.mainTarget
+        : chooseEnemyTarget(state, fu.owner);
+    if (!mainTarget) continue;
+
+    emitEvent(state, {
+      type: 'follow_up',
+      actorUid: fu.owner.uid,
+      targetUid: mainTarget.uid,
+      skillType: 'Follow-up',
+      label: `${fu.owner.kioku.japaneseName}（追撃 ${fu.skillId}）`,
+    });
+
+    for (const eff of effects) {
+      executeSingleEffect(state, fu.owner, `${fu.owner.kioku.japaneseName}（追撃）`, eff, {
+        allowBuffAmp: true,
+        allowDebuffAmp: true,
+        isPassiveInit: false,
+        skill: null,
+        skillType: 'Follow-up',
+        mainTarget,
+        meta,
+        followUpDepth: fu.depth,
+      });
+    }
+
+    firePassivesByTrigger(state, 'ATTACK_END', meta, {
+      actor: fu.owner,
+      actorSkillType: 'Follow-up',
+      mainTarget,
+    });
+  }
+}
+
+function executeSkillEffects(
+  state: BattleState,
+  actor: BattleUnit,
+  skillType: ActionSkillType,
+  meta: PendingActionMeta,
+): void {
+  if (!actor.alive) return;
+  if (checkWinner(state)) return;
+
+  const kioku = actor.kioku;
+  let skill: SkillBlock | null = null;
+  let effects: DslEffect[] = [];
+
+  if (skillType === 'Basic Attack') {
+    skill = kioku.skills.basicAttack;
+    effects = skill.logic?.effects ?? [];
+  } else if (skillType === 'Battle Skill') {
+    skill = kioku.skills.battleSkill;
+    effects = skill.logic?.effects ?? [];
+    // Check dynamic SWITCH_SKILL overrides
+    for (const p of actor.passives) {
+      if (p.effect.opcode === 'SWITCH_SKILL' && p.effect.params.Replaces === 'Battle Skill') {
+        const active = evaluateConditions(p.effect.effectConditions, {
+          state,
+          self: actor,
+          actor,
+          actorSkillType: skillType,
+          getUnitMaxHp: (u) => getUnitMaxHp(state, u),
+        });
+        if (active && p.effect.params['Switches To']) {
+          const switched = resolveSwitchSkillEffects(actor, p.effect.params['Switches To']);
+          if (switched) {
+            effects = switched;
+            break;
+          }
+        }
+      }
+    }
+  } else if (skillType === 'Special Attack') {
+    skill = kioku.skills.specialAttack;
+    effects = skill?.logic?.effects ?? [];
+  }
+
+  // Choose main target
+  let mainTarget: BattleUnit | null = null;
+  if (skillType === 'Battle Skill' && isAllyTargetingSingleSkill(kioku.id)) {
+    mainTarget = chooseAllyTarget(state, actor);
+  } else {
+    mainTarget = chooseEnemyTarget(state, actor);
+  }
+
+  // Update SP & MP
+  if (skillType === 'Basic Attack') {
+    grantSp(state, actor.side, 1, 'basic_sp');
+    grantMp(state, actor, skill?.mpGain ?? 15, 'basic_mp');
+  } else if (skillType === 'Battle Skill') {
+    state.sp[actor.side] = Math.max(0, state.sp[actor.side] - 1);
+    grantMp(state, actor, skill?.mpGain ?? 30, 'skill_mp');
+  } else if (skillType === 'Special Attack') {
+    actor.mp = 0;
+    grantMp(state, actor, skill?.mpGain ?? 5, 'ult_mp');
+    // Advance matching element drives on Special Attack
+    for (const drive of state.elementDrives.values()) {
+      if (drive.ownerSide === actor.side && drive.remainingTurns > 0) {
+        const inc = drive.role && actor.kioku.role === drive.role ? drive.levelsPerMatchingUlt : 1;
+        drive.level = Math.min(drive.maxLevel, drive.level + inc);
+      }
+    }
+  }
+
+  clearActionFlags(state);
+
+  emitEvent(state, {
+    type: skillType === 'Special Attack' ? 'ultimate' : 'action',
+    actorUid: actor.uid,
+    targetUid: mainTarget?.uid,
+    skillType,
+    label: skill?.japaneseName ?? skill?.name ?? skillType,
+  });
+
+  // Execute DSL effects
+  const allTargets = mainTarget
+    ? expandTargets(state, mainTarget.side, mainTarget, effects[0]?.params?.Range ?? 'Target')
+    : [];
+  for (const eff of effects) {
+    executeSingleEffect(state, actor, `${kioku.japaneseName}（${skillType}）`, eff, {
+      allowBuffAmp: true,
+      allowDebuffAmp: true,
+      isPassiveInit: false,
+      skill,
+      skillType,
+      mainTarget,
+      allTargets,
+      meta,
+      followUpDepth: 0,
+    });
+  }
+
+  // Trigger ATTACK_END passives (break-once-per-action guaranteed by actionBroke flag)
+  firePassivesByTrigger(state, 'ATTACK_END', meta, {
+    actor,
+    actorSkillType: skillType,
+    mainTarget,
+    allTargets,
+  });
+
+  // Resolve follow-ups spawned by this action
+  resolvePendingFollowUps(state, meta);
+}
+
+function getReadyUltUnits(state: BattleState, side: BattleSide): BattleUnit[] {
+  return state.units.filter(
+    (u) =>
+      u.side === side &&
+      u.alive &&
+      !u.isBroken &&
+      !u.modifiers.some((m) => m.opcode === 'STUN') &&
+      u.kioku.skills.specialAttack != null &&
+      u.mp >= u.maxMp,
+  );
+}
+
+function fireInterruptUltimate(
+  state: BattleState,
+  meta: PendingActionMeta,
+  restrictToSide?: BattleSide,
+): void {
+  if (checkWinner(state)) return;
+
+  // Post-action interrupt: strictly Ally (offense) priority, at most 1 total (PVP_SPEC Q1-2)
+  let candidates: BattleUnit[] = [];
+  if (restrictToSide) {
+    candidates = getReadyUltUnits(state, restrictToSide);
+  } else {
+    const allyReady = getReadyUltUnits(state, 'ally');
+    if (allyReady.length > 0) {
+      candidates = allyReady;
+    } else {
+      candidates = getReadyUltUnits(state, 'enemy');
+    }
+  }
+
+  if (candidates.length === 0) return;
+  const chosen = state.rng.pickOne(candidates);
+  executeSkillEffects(state, chosen, 'Special Attack', meta);
+}
+
+function firePreActionAllUltimates(
+  state: BattleState,
+  side: BattleSide,
+  meta: PendingActionMeta,
+): void {
+  // Acting side fires ALL ready ultimates in random order (PVP_SPEC Q1-2)
+  for (let safety = 0; safety < 10; safety++) {
+    if (checkWinner(state)) return;
+    const ready = getReadyUltUnits(state, side);
+    if (ready.length === 0) return;
+    const chosen = state.rng.pickOne(ready);
+    executeSkillEffects(state, chosen, 'Special Attack', meta);
+  }
+}
+
+function processTurnStartDotsAndRegen(state: BattleState, unit: BattleUnit): void {
+  if (!unit.alive) return;
+
+  // 1. DoT (Curse / Burn) ticks BEFORE unit's own TURN_START buffs (verified on Center enemy 1120)
+  const dots = unit.modifiers.filter((m) => m.opcode === 'CURSE_ATK' || m.opcode === 'BURN_ATK');
+  for (const dot of dots) {
+    if (!unit.alive) break;
+    const caster = state.units.find((u) => u.uid === dot.sourceUnitUid);
+    const ele: ElementType = dot.opcode === 'CURSE_ATK' ? 'Dark' : 'Flame';
+    const slipPct = caster ? sumMods(state, caster, ['UP_GIV_SLIP_DMG_RATIO']) : 0;
+    const dmg = calcDotDamage({
+      casterBaseAtk: dot.casterBaseAtk ?? caster?.baseAtk ?? 0,
+      dotMul: dot.amount / 100,
+      casterCurrentTotalAtk: caster ? getUnitTotalAtk(state, caster) : 0,
+      targetCurrentTotalDef: getUnitTotalDef(state, unit),
+      slipDmgDealtPct: slipPct,
+      dmgTakenPct: getUnitDmgTakenPct(state, unit, ele),
+      eleResPct: getUnitEleResPct(state, unit, ele),
+      isPvp: state.isPvp,
+    });
+    applyDamageToUnit(state, caster ?? null, unit, dmg, {
+      bypassBarrierAndShield: true,
+      isDot: true,
+      label: dot.opcode,
+    });
+  }
+
+  if (!unit.alive) return;
+
+  // 2. Regeneration (CONTINUOUS_RECOVERY) uses acting unit's heal-up rate (PVP_SPEC Q3-4)
+  const regens = unit.modifiers.filter((m) => m.opcode === 'CONTINUOUS_RECOVERY');
+  for (const rg of regens) {
+    const maxHp = getUnitMaxHp(state, unit);
+    const heal = calcHealAmount(maxHp, rg.amount / 100, 0, getUnitHealRatePct(state, unit), state.isPvp);
+    if (heal > 0) {
+      const before = unit.hp;
+      unit.hp = Math.min(maxHp, unit.hp + heal);
+      unit.actionRecovered = true;
+      emitEvent(state, { type: 'heal', actorUid: unit.uid, targetUid: unit.uid, value: unit.hp - before, label: 'regen' });
+    }
+  }
+}
+
+function decrementTurnModifiers(state: BattleState, unit: BattleUnit): void {
+  const oldSpd = getUnitSpd(state, unit);
+
+  // Decrement unit's timed buffs/debuffs (skipping 1T buffs applied to self on this same turn)
+  unit.modifiers = unit.modifiers.filter((m) => {
+    if (m.remainingTurns === null) return true;
+    if (m.justAppliedOnOwnTurn) {
+      m.justAppliedOnOwnTurn = false;
+      return true;
+    }
+    m.remainingTurns -= 1;
+    return m.remainingTurns > 0;
+  });
+
+  // Decrement barrier duration
+  if (unit.barrier > 0 && unit.barrierTurns > 0) {
+    unit.barrierTurns -= 1;
+    if (unit.barrierTurns <= 0) {
+      unit.barrier = 0;
+      unit.barrierSourceUid = null;
+    }
+  }
+
+  const newSpd = getUnitSpd(state, unit);
+  if (newSpd !== oldSpd) {
+    scaleAvOnSpdChange(unit, oldSpd, newSpd);
+  }
+
+  // Decrement zones/drives owned by this unit when its turn ends? Keep simple: only decrement once per phase or per turn by owner side leader.
+}
+
+function runExtraTurns(
+  state: BattleState,
+  meta: PendingActionMeta,
+): void {
+  let guard = 0;
+  while (meta.pendingExtraTurns.length > 0 && guard < MAX_EXTRA_TURNS_PER_STEP) {
+    if (checkWinner(state)) return;
+    guard += 1;
+    const extraActor = meta.pendingExtraTurns.shift()!;
+    if (!extraActor.alive) continue;
+
+    // Special video-confirmed exception (PVP_SPEC Q1-2 step 5):
+    // Before an Extra Turn starts, opponent side gets 1 interrupt Ultimate check.
+    const oppSide: BattleSide = extraActor.side === 'ally' ? 'enemy' : 'ally';
+    fireInterruptUltimate(state, meta, oppSide);
+    if (checkWinner(state)) return;
+    if (!extraActor.alive || extraActor.isBroken) continue;
+
+    emitEvent(state, { type: 'extra_turn', actorUid: extraActor.uid, label: extraActor.kioku.japaneseName });
+    // Extra turn does NOT consume/reset AV and does NOT decrement buff/debuff turns (PVP_SPEC Q1-3)
+    const actionType = chooseActionType(state, extraActor);
+    executeSkillEffects(state, extraActor, actionType, meta);
+  }
+}
+
+export function simulateBattle(
+  db: GameDatabase,
+  allyPreset: PartyPreset,
+  enemyPreset: PartyPreset,
+  options: BattleOptions = {},
+): BattleResult {
+  const seed = options.seed ?? 1;
+  const state = createInitialBattleState(db, allyPreset, enemyPreset, {
+    seed,
+    isPvp: options.isPvp ?? true,
+    maxPhases: options.maxPhases ?? 15,
+    maxTurns: options.maxTurns ?? 400,
+    recordLog: options.recordLog ?? false,
+  });
+
+  // Handle empty teams safely
+  if (checkWinner(state)) {
+    return finalizeResult(state, seed, null, null);
+  }
+
+  emitEvent(state, { type: 'battle_start', label: 'BATTLE_START' });
+
+  // 1. BATTLE_START initialization (ally #1→#5 → enemy #5→#1)
+  const initMeta: PendingActionMeta = { pendingFollowUps: [], pendingExtraTurns: [], turnActorUid: '' };
+  firePassivesByTrigger(state, 'BATTLE_START', initMeta);
+  // Set initial HP to final maxHp after BATTLE_START UP_HP_* buffs
+  for (const u of state.units) {
+    u.hp = getUnitMaxHp(state, u);
+  }
+  resolvePendingFollowUps(state, initMeta);
+
+  let firstActorUid: string | null = null;
+  let firstActorSide: BattleSide | null = null;
+
+  // 2. Main timeline loop
+  while (state.winner === null) {
+    if (checkWinner(state)) break;
+    if (state.turnsExecuted >= state.maxTurns) {
+      state.winner = 'enemy';
+      state.endReason = 'turn_limit';
+      break;
+    }
+
+    const living = state.units.filter((u) => u.alive);
+    living.sort(compareTimelineUnits);
+    const actor = living[0];
+
+    // Advance AV to next actor
+    const deltaAV = Math.max(0, actor.av);
+    if (deltaAV > 0) {
+      state.totalAV = f32Add(state.totalAV, deltaAV);
+      const nextPhase = getPhaseForTotalAV(state.totalAV);
+      if (nextPhase > state.maxPhases) {
+        state.winner = 'enemy';
+        state.endReason = 'timeout';
+        break;
+      }
+      state.phase = nextPhase;
+      for (const u of living) {
+        u.av = Math.max(0, f32Sub(u.av, deltaAV));
+      }
+    }
+
+    state.turnsExecuted += 1;
+    if (!firstActorUid) {
+      firstActorUid = actor.uid;
+      firstActorSide = actor.side;
+    }
+
+    const meta: PendingActionMeta = {
+      pendingFollowUps: [],
+      pendingExtraTurns: [],
+      turnActorUid: actor.uid,
+    };
+
+    emitEvent(state, { type: 'turn_start', actorUid: actor.uid, label: actor.kioku.japaneseName });
+
+    // Break recovery (no turn skip, PVP_SPEC Q2-2)
+    if (actor.isBroken) {
+      actor.isBroken = false;
+      actor.breakGauge = actor.maxBreakGauge;
+      actor.breakBonusPct = 100;
+      emitEvent(state, { type: 'break_recover', actorUid: actor.uid });
+    }
+
+    // TURN_START: DoT & Regen → TURN_START passives → Stun check → All ready ults on acting side
+    clearActionFlags(state);
+    processTurnStartDotsAndRegen(state, actor);
+    if (checkWinner(state)) break;
+    if (!actor.alive) {
+      resolvePendingFollowUps(state, meta);
+      continue;
+    }
+
+    firePassivesByTrigger(state, 'TURN_START', meta, { actor });
+    resolvePendingFollowUps(state, meta);
+    if (checkWinner(state)) break;
+
+    const isStunned = actor.modifiers.some((m) => m.opcode === 'STUN');
+    if (isStunned) {
+      // Stun skips action and resets AV
+      actor.av = calcBaseAV(getUnitSpd(state, actor));
+      actor.lastHasteSeq = 0;
+      decrementTurnModifiers(state, actor);
+      firePassivesByTrigger(state, 'AFTER_PROCESS', meta, { actor });
+      resolvePendingFollowUps(state, meta);
+      continue;
+    }
+
+    // Pre-action: acting side fires ALL ready ultimates
+    firePreActionAllUltimates(state, actor.side, meta);
+    if (checkWinner(state)) break;
+
+    // Reset actor's AV BEFORE/AT action resolution so ults/extra-turns/breaks act on reset AV (PVP_SPEC Q1-3)
+    actor.av = calcBaseAV(getUnitSpd(state, actor));
+    actor.lastHasteSeq = 0;
+
+    // Main action (Battle Skill or Basic Attack)
+    if (actor.alive && !actor.isBroken) {
+      const actionType = chooseActionType(state, actor);
+      executeSkillEffects(state, actor, actionType, meta);
+    }
+    if (checkWinner(state)) break;
+
+    // Decrement timed buffs/debuffs BEFORE post-action interrupt Ultimate (PVP_SPEC Q3-5)
+    decrementTurnModifiers(state, actor);
+
+    // AFTER_PROCESS passives
+    firePassivesByTrigger(state, 'AFTER_PROCESS', meta, { actor });
+    resolvePendingFollowUps(state, meta);
+    if (checkWinner(state)) break;
+
+    // Post-action interrupt Ultimate (at most 1 total, Ally priority, PVP_SPEC Q1-2)
+    fireInterruptUltimate(state, meta);
+    if (checkWinner(state)) break;
+
+    // Extra turns (with special pre-extra-turn opponent interrupt hook)
+    if (meta.pendingExtraTurns.length > 0) {
+      runExtraTurns(state, meta);
+    }
+  }
+
+  emitEvent(state, {
+    type: 'battle_end',
+    label: `${state.winner} (${state.endReason})`,
+  });
+
+  return finalizeResult(state, seed, firstActorUid, firstActorSide);
+}
+
+function finalizeResult(
+  state: BattleState,
+  seed: number,
+  firstActorUid: string | null,
+  firstActorSide: BattleSide | null,
+): BattleResult {
+  const winner = state.winner ?? 'enemy';
+  const endReason = state.endReason ?? 'timeout';
+  const allySurvivors = state.units.filter((u) => u.side === 'ally' && u.alive).length;
+  const enemySurvivors = state.units.filter((u) => u.side === 'enemy' && u.alive).length;
+  return {
+    seed,
+    winner,
+    endReason,
+    phase: state.phase,
+    totalAV: state.totalAV,
+    turnsExecuted: state.turnsExecuted,
+    firstActorUid,
+    firstActorSide,
+    allySurvivors,
+    enemySurvivors,
+    units: state.units.map((u) => ({
+      uid: u.uid,
+      side: u.side,
+      position: u.position,
+      kiokuId: u.kioku.id,
+      japaneseName: u.kioku.japaneseName,
+      alive: u.alive,
+      hp: u.hp,
+      maxHp: getUnitMaxHp(state, u),
+      mp: u.mp,
+      maxMp: u.maxMp,
+      barrier: u.barrier,
+      isBroken: u.isBroken,
+    })),
+    log: state.log,
+  };
+}
+
+export function runMonteCarlo(
+  db: GameDatabase,
+  allyPreset: PartyPreset,
+  enemyPreset: PartyPreset,
+  options: MonteCarloOptions,
+): MonteCarloSummary {
+  const runs = Math.max(1, Math.floor(options.runs));
+  const baseSeed = options.baseSeed ?? 1;
+  let allyWins = 0;
+  let enemyWins = 0;
+  let timeouts = 0;
+  let sumPhase = 0;
+  let sumTotalAV = 0;
+  let sumTurns = 0;
+  let allyFirstCount = 0;
+  let sumAllySurvivors = 0;
+  let sumEnemySurvivors = 0;
+  const firstActorCounts: Record<string, number> = {};
+
+  for (let i = 0; i < runs; i++) {
+    const res = simulateBattle(db, allyPreset, enemyPreset, {
+      seed: baseSeed + i,
+      isPvp: options.isPvp ?? true,
+      maxPhases: options.maxPhases ?? 15,
+      maxTurns: options.maxTurns ?? 400,
+      recordLog: false,
+    });
+    if (res.winner === 'ally') allyWins += 1;
+    else enemyWins += 1;
+    if (res.endReason === 'timeout' || res.endReason === 'turn_limit') timeouts += 1;
+    sumPhase += res.phase;
+    sumTotalAV += res.totalAV;
+    sumTurns += res.turnsExecuted;
+    if (res.firstActorSide === 'ally') allyFirstCount += 1;
+    if (res.firstActorUid) {
+      firstActorCounts[res.firstActorUid] = (firstActorCounts[res.firstActorUid] ?? 0) + 1;
+    }
+    sumAllySurvivors += res.allySurvivors;
+    sumEnemySurvivors += res.enemySurvivors;
+  }
+
+  return {
+    runs,
+    allyWins,
+    enemyWins,
+    allyWinRate: allyWins / runs,
+    timeouts,
+    avgPhase: sumPhase / runs,
+    avgTotalAV: sumTotalAV / runs,
+    avgTurns: sumTurns / runs,
+    allyFirstRate: allyFirstCount / runs,
+    avgAllySurvivors: sumAllySurvivors / runs,
+    avgEnemySurvivors: sumEnemySurvivors / runs,
+    firstActorCounts,
+  };
+}
