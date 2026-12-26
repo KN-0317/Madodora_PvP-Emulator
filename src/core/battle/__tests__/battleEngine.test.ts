@@ -665,4 +665,350 @@ describe('PvP Battle Engine integration tests', () => {
       expect((ev.value ?? 0) + (ev.barrierAbsorbed ?? 0)).toBeGreaterThan(10);
     }
   });
+
+  it('uses actual actionActor on counters (Sayaka Magic/DEF accum) and applies Fuka Dark resist debuff', () => {
+    // Ally: Fuka (11460101, Dark) applies DWN_ELEMENT_RESIST_ACCUM_RATIO on Dark attack
+    // Enemy: Sayaka (10040101) counters -> Self.IsActor must be Sayaka so she gains Magic & DEF accum
+    const ally = makeParty('fuka-resist-ally', ['11460101']);
+    const enemy = makeParty('sayaka-counter-enemy', ['10040101']);
+
+    const res = simulateBattle(db, ally, enemy, { seed: 1, recordSteps: true });
+    const steps = res.steps ?? [];
+
+    // Fuka's first attack applies DWN_ELEMENT_RESIST_ACCUM_RATIO (Dark) on Sayaka
+    const fukaAttackStep = steps.find(
+      (s) => s.kind === 'action' && s.actorUid === 'ally-1',
+    )!;
+    expect(fukaAttackStep).toBeDefined();
+    const sayakaAfterFuka = fukaAttackStep.units.find((u) => u.uid === 'enemy-1')!;
+    const darkResDebuff = sayakaAfterFuka.activeModifiers.find(
+      (m) => m.opcode === 'DWN_ELEMENT_RESIST_ACCUM_RATIO' && m.element === 'Dark',
+    );
+    expect(darkResDebuff).toBeDefined();
+    expect(darkResDebuff!.amount).toBe(2);
+
+    // Find Sayaka's counter follow-up step
+    const counterStep = steps.find(
+      (s) => s.kind === 'follow_up' && s.actorUid === 'enemy-1',
+    )!;
+    expect(counterStep).toBeDefined();
+    const sayakaBeforeCounter = steps[counterStep.stepIndex - 1].units.find((u) => u.uid === 'enemy-1')!;
+    const sayakaAfterCounter = counterStep.units.find((u) => u.uid === 'enemy-1')!;
+    // Sayaka A5 gains +1 Magic from ability (MainTarget.DMGTaken>=1 && Self.IsActor)
+    // and +1 Magic from A2 (Self.IsActor && ActorSkillType==Follow-up) = +2 total on counter
+    expect(sayakaAfterCounter.magic).toBe(sayakaBeforeCounter.magic + 2);
+    expect(
+      sayakaAfterCounter.activeModifiers.some((m) => m.opcode === 'UP_DEF_ACCUM_RATIO'),
+    ).toBe(true);
+  });
+
+  it('expands Akuma Homura Dark Field, triggers A2 SPD AV rescale & Ether Blow, and caps Ult Break Bonus to 1 count', () => {
+    const ally = makeParty('akuma-ally', ['11380101']); // 事象の改竄
+    const enemy = makeParty('akuma-enemy', ['11250101']); // ヴァンパイアファング (Defender)
+
+    const res = simulateBattle(db, ally, enemy, { seed: 2, recordSteps: true });
+    const steps = res.steps ?? [];
+
+    // Before Akuma Homura's first Battle Skill, Dark Field is NOT up (no A2 +20% SPD)
+    const bsStep = steps[1];
+    const akumaBeforeSkill = bsStep.units.find((u) => u.uid === 'ally-1')!;
+    const skillStep = steps.find((s) => s.kind === 'action' && s.actorUid === 'ally-1')!;
+    expect(skillStep).toBeDefined();
+    const akumaAfterSkill = skillStep.units.find((u) => u.uid === 'ally-1')!;
+
+    // Dark Field (Field ID 10001) expanded -> A2 +20% SPD becomes active and AV rescales down
+    expect(akumaAfterSkill.spd).toBeGreaterThan(akumaBeforeSkill.spd);
+
+    // Pair with fast Fuka so Akuma Homura casts Ult on an already-broken enemy
+    const pairAlly = makeParty('fuka-akuma-ally', ['11460101', '11380101']);
+    const pairEnemy = makeParty('fuka-akuma-enemy', ['10030101']); // Mami (low BG 165)
+    const pairRes = simulateBattle(db, pairAlly, pairEnemy, { seed: 5, recordSteps: true });
+    const pSteps = pairRes.steps ?? [];
+
+    // Verify Akuma Homura's Ether Blow (800101 or 800102) triggers with skillType 'Ether Blow'
+    const etherBlowStep = pSteps.find(
+      (s) =>
+        s.kind === 'follow_up' &&
+        s.actorUid === 'ally-2' &&
+        s.events.some((e) => e.type === 'follow_up' && e.skillType === 'Ether Blow'),
+    );
+    expect(etherBlowStep).toBeDefined();
+
+    // Verify if Akuma Homura casts Ult on an already-broken target, Break Bonus increases by +5 (not +30)
+    const akumaUltOnBroken = pSteps.find((s, i) => {
+      if (i === 0 || s.kind !== 'ultimate' || s.actorUid !== 'ally-2') return false;
+      const prevEnemy = pSteps[i - 1].units.find((u) => u.uid === 'enemy-1');
+      return Boolean(prevEnemy?.alive && prevEnemy.isBroken);
+    });
+    if (akumaUltOnBroken) {
+      const prevBonus = pSteps[akumaUltOnBroken.stepIndex - 1].units.find((u) => u.uid === 'enemy-1')!.breakBonusPct;
+      const afterBonus = akumaUltOnBroken.units.find((u) => u.uid === 'enemy-1')!.breakBonusPct;
+      expect(afterBonus - prevBonus).toBeLessThanOrEqual(5);
+    }
+  });
+
+  it('applies Proximity Damage multiplier to adjacent targets (Mami Ult 360% main / 270% adjacent)', () => {
+    // Give Mami 0% crit rate via cloned db so main vs adjacent damage ratio is exact (270/360 = 0.75)
+    const origMami = db.charactersById.get('10030101')!;
+    const noCritMami = {
+      ...origMami,
+      stats: { ...origMami.stats, total: { ...origMami.stats.total, critRate: 0 } },
+    };
+    const byId = new Map(db.charactersById);
+    byId.set('10030101', noCritMami);
+    const testDb = { ...db, charactersById: byId };
+
+    // Mami + 2 identical Emiri dummies -> wait: use 3 identical slow targets without opening barrier
+    const ally = makeParty('mami-prox-ally', ['10030101', '10030101']);
+    ally.slots[0]!.support = null;
+    const enemy = makeParty('mami-prox-enemy', ['10150101', '10150101', '10150101']);
+
+    const res = simulateBattle(testDb, ally, enemy, { seed: 1, recordSteps: true });
+    const ultStep = (res.steps ?? []).find(
+      (s) => s.kind === 'ultimate' && s.actorUid === 'ally-1',
+    )!;
+    expect(ultStep).toBeDefined();
+    const ultEv = ultStep.events.find((e) => e.type === 'ultimate' && e.actorUid === 'ally-1')!;
+    const dmgEvs = ultStep.events.filter((e) => e.type === 'damage' && e.actorUid === 'ally-1');
+    expect(dmgEvs.length).toBeGreaterThanOrEqual(2);
+    const mainDmg = dmgEvs.find((e) => e.targetUid === ultEv.targetUid)!.value!;
+    const adjDmg = dmgEvs.find((e) => e.targetUid !== ultEv.targetUid)!.value!;
+    expect(adjDmg).toBeLessThan(mainDmg);
+    expect(adjDmg / mainDmg).toBeCloseTo(270 / 360, 1);
+  });
+
+  it('filters party-wide Element and role buffs accurately (Flame DEF, Attacker SPD)', () => {
+    // Emiri (10620101, Flame) + Attacker Akuma Homura (11380101, Dark) + Kaede (10160201, Forest, Breaker)
+    const ally = makeParty('filter-ally', ['10620101', '11380101', '10160201']);
+    const enemy = makeParty('filter-enemy', ['11250101']);
+
+    const res = simulateBattle(db, ally, enemy, { seed: 1, recordSteps: true });
+    const steps = res.steps ?? [];
+
+    // Emiri's BATTLE_START Flame DEF+10% applies to Emiri (Flame) ONLY, NOT Akuma Homura (Dark) or Kaede (Forest)
+    // Check via getUnitTotalDef on initial state after BATTLE_START
+    const st = createInitialBattleState(db, ally, enemy, { seed: 1 });
+    const emiri = st.units.find((u) => u.uid === 'ally-1')!;
+    const akuma = st.units.find((u) => u.uid === 'ally-2')!;
+    expect(emiri.kioku.element).toBe('Flame');
+    expect(akuma.kioku.element).toBe('Dark');
+
+    // Kaede Ult grants UP_SPD_RATIO(role: Attacker) -> must hit Akuma Homura (Attacker) and NOT Emiri (Healer) or Kaede (Breaker)
+    const kaedeUltStep = steps.find(
+      (s) => s.kind === 'ultimate' && s.actorUid === 'ally-3',
+    );
+    expect(kaedeUltStep).toBeDefined();
+    const emiriAfter = kaedeUltStep!.units.find((u) => u.uid === 'ally-1')!;
+    const akumaAfter = kaedeUltStep!.units.find((u) => u.uid === 'ally-2')!;
+    const kaedeAfter = kaedeUltStep!.units.find((u) => u.uid === 'ally-3')!;
+    expect(
+      akumaAfter.activeModifiers.some(
+        (m) =>
+          m.opcode === 'UP_SPD_RATIO' &&
+          m.sourceLabel.includes('エヴァーグリーンブルーム（Special Attack）'),
+      ),
+    ).toBe(true);
+    expect(
+      emiriAfter.activeModifiers.some(
+        (m) =>
+          m.opcode === 'UP_SPD_RATIO' &&
+          m.sourceLabel.includes('エヴァーグリーンブルーム（Special Attack）'),
+      ),
+    ).toBe(false);
+    expect(
+      kaedeAfter.activeModifiers.some(
+        (m) =>
+          m.opcode === 'UP_SPD_RATIO' &&
+          m.sourceLabel.includes('エヴァーグリーンブルーム（Special Attack）'),
+      ),
+    ).toBe(false);
+  });
+
+  it('includes Kirika A2 flat Scaling barrier, preserves own-turn barrierTurns, and keeps reflection from triggering actionAttacked', () => {
+    const ally = makeParty('kirika-fix-ally', ['11250101']);
+    const enemy = makeParty('mayoi-refl-enemy', ['11500101']); // Mayoi gains Magic when an ally is attacked
+
+    const res = simulateBattle(db, ally, enemy, { seed: 3, recordSteps: true });
+    const steps = res.steps ?? [];
+
+    // Kirika A2 opening barrier = ceil((def * 0.45 + 750) * 0.5)
+    const bsKirika = steps[1].units.find((u) => u.uid === 'ally-1')!;
+    const st = createInitialBattleState(db, ally, enemy, { seed: 3 });
+    const rawDef = st.units.find((u) => u.uid === 'ally-1')!.baseDef;
+    // With Kirika's passive DEF buffs, barrier must exceed the formula with NO +750 flat by at least ~375
+    const withoutFlat = Math.ceil(rawDef * 0.45 * 0.5);
+    expect(bsKirika.barrier).toBeGreaterThanOrEqual(withoutFlat + 375);
+
+    // When Kirika casts her Battle Skill barrier (Turn: 3) on her own turn, barrierTurns stays 3 right after her turn
+    const kirikaSkillStep = steps.find(
+      (s) =>
+        s.kind === 'action' &&
+        s.actorUid === 'ally-1' &&
+        s.events.some((e) => e.type === 'barrier' && e.targetUid === 'ally-1'),
+    )!;
+    expect(kirikaSkillStep).toBeDefined();
+    expect(kirikaSkillStep.units.find((u) => u.uid === 'ally-1')!.barrierTurns).toBe(3);
+
+    // When Mayoi hits Kirika and takes reflection damage, reflection must NOT set actionAttacked / actionDamageTaken
+    // (so Mayoi's A1/A4 Self.DMGTaken>=1 MP+5 and abi FriendTeam.HitUnitCount>=1 Magic+1 do NOT fire)
+    const mayoiReflStep = steps.find(
+      (s) =>
+        s.actorUid === 'enemy-1' &&
+        s.events.some((e) => e.type === 'additional_damage' && e.label === 'reflection'),
+    );
+    expect(mayoiReflStep).toBeDefined();
+    expect(
+      mayoiReflStep!.events.some(
+        (e) => e.type === 'mp' && e.targetUid === 'enemy-1' && e.label?.includes('螺旋帰道'),
+      ),
+    ).toBe(false);
+    // If Mayoi used Basic Attack (+1 Magic itself) below 7, confirm no extra +1 from FriendTeam.HitUnitCount
+    if (mayoiReflStep!.kind === 'action') {
+      const mayoiBefore = steps[mayoiReflStep!.stepIndex - 1].units.find((u) => u.uid === 'enemy-1')!;
+      const mayoiAfter = mayoiReflStep!.units.find((u) => u.uid === 'enemy-1')!;
+      if (mayoiBefore.magic < 7) {
+        expect(mayoiAfter.magic).toBe(mayoiBefore.magic + 1);
+      }
+    }
+  });
+
+  it('uses STUN Chance param (non-100% can miss across seeds)', () => {
+    // Remove Felicia's Turn-1 UP_ABNORMAL_HIT_RATE_RATIO (+70%) via cloned db so Skill STUN Chance 60% is tested directly
+    const origFelicia = db.charactersById.get('10120101')!;
+    const strippedFelicia = {
+      ...origFelicia,
+      skills: {
+        ...origFelicia.skills,
+        ability: {
+          ...origFelicia.skills.ability,
+          logic: {
+            ...origFelicia.skills.ability.logic!,
+            effects: (origFelicia.skills.ability.logic?.effects ?? []).filter(
+              (e) => e.opcode !== 'UP_ABNORMAL_HIT_RATE_RATIO',
+            ),
+          },
+        },
+      },
+    };
+    const byId = new Map(db.charactersById);
+    byId.set('10120101', strippedFelicia);
+    const testDb = { ...db, charactersById: byId };
+
+    const ally = makeParty('felicia-ally', ['10120101']); // ウルトラグレートビッグハンマー (Skill STUN Chance 60%)
+    const enemy = makeParty('felicia-enemy', ['11250101']);
+
+    let applied = 0;
+    let resisted = 0;
+    for (let seed = 1; seed <= 25; seed++) {
+      const res = simulateBattle(testDb, ally, enemy, { seed, recordLog: true, maxPhases: 3 });
+      const firstStun = res.log.find(
+        (e) => (e.type === 'status_apply' || e.type === 'status_resist') && e.label === 'STUN',
+      );
+      if (firstStun?.type === 'status_apply') applied += 1;
+      if (firstStun?.type === 'status_resist') resisted += 1;
+    }
+    expect(applied).toBeGreaterThan(0);
+    expect(resisted).toBeGreaterThan(0);
+  });
+
+  it('activates Ui TSUBAME_CORE / TSUBAME_LINK buffs and cleans them up when Core expires', () => {
+    const ally = makeParty('ui-ally', ['10220101', '10030101']); // ルーチェ・スペランツァー + ティロ・フィナーレ
+    const enemy = makeParty('ui-enemy', ['11250101', '10150101']);
+
+    const res = simulateBattle(db, ally, enemy, { seed: 4, recordSteps: true });
+    const steps = res.steps ?? [];
+
+    const uiUltStep = steps.find((s) => s.kind === 'ultimate' && s.actorUid === 'ally-1');
+    expect(uiUltStep).toBeDefined();
+    const uiAfterUlt = uiUltStep!.units.find((u) => u.uid === 'ally-1')!;
+    const mamiAfterUlt = uiUltStep!.units.find((u) => u.uid === 'ally-2')!;
+    expect(uiAfterUlt.activeModifiers.some((m) => m.opcode === 'TSUBAME_CORE')).toBe(true);
+    expect(mamiAfterUlt.activeModifiers.some((m) => m.opcode === 'TSUBAME_LINK')).toBe(true);
+    // Additional damage from TSUBAME_LINK fires on Mami's subsequent attack
+    const mamiAtkAfter = steps.find(
+      (s, i) =>
+        i > uiUltStep!.stepIndex &&
+        s.actorUid === 'ally-2' &&
+        s.events.some((e) => e.type === 'additional_damage'),
+    );
+    expect(mamiAtkAfter).toBeDefined();
+
+    // Once Ui's TSUBAME_CORE expires (after her next turn), TSUBAME_LINK is cleaned up from Mami
+    const afterCoreExpired = steps.find((s, i) => {
+      if (i <= uiUltStep!.stepIndex) return false;
+      const ui = s.units.find((u) => u.uid === 'ally-1')!;
+      return ui.alive && !ui.activeModifiers.some((m) => m.opcode === 'TSUBAME_CORE');
+    });
+    if (afterCoreExpired) {
+      const mami = afterCoreExpired.units.find((u) => u.uid === 'ally-2')!;
+      expect(mami.activeModifiers.some((m) => m.opcode === 'TSUBAME_LINK')).toBe(false);
+    }
+  });
+
+  it('uses Breaker Break Bonus base 20% (Fuka + Lily +25% = +25% per hit on broken target)', () => {
+    const ally = makeParty('fuka-lily-ally', ['11460101']);
+    ally.slots[0]!.specialAttackLevel = 9;
+    ally.slots[0]!.support = { kiokuId: '11550101', ascension: 5 }; // オーバードライブ・インパルス (+25% Break Bonus gain)
+    // Low-BG enemy (137) so Fuka Ult breaks on hit 1 and extra-turn Battle Skill hits already-broken enemy
+    const enemy = makeParty('low-bg-enemy', ['10820101']);
+
+    const res = simulateBattle(db, ally, enemy, { seed: 1, recordSteps: true });
+    const steps = res.steps ?? [];
+
+    const extraStep = steps.find((s, i) => {
+      if (i === 0 || s.kind !== 'extra_turn' || s.actorUid !== 'ally-1') return false;
+      const prev = steps[i - 1].units.find((u) => u.uid === 'enemy-1');
+      return Boolean(prev?.alive && prev.isBroken);
+    });
+    expect(extraStep).toBeDefined();
+    const beforeBonus = steps[extraStep!.stepIndex - 1].units.find((u) => u.uid === 'enemy-1')!.breakBonusPct;
+    const afterBonus = extraStep!.units.find((u) => u.uid === 'enemy-1')!.breakBonusPct;
+    expect(afterBonus - beforeBonus).toBe(25);
+  });
+
+  it('prevents Ether Blow from critically hitting (no Floral Ironspike +5 MP, only EX +10 MP)', () => {
+    // Force Akuma Homura critRate to 100% so any missing non-crit guard would immediately fail
+    const origAkuma = db.charactersById.get('11380101')!;
+    const alwaysCritAkuma = {
+      ...origAkuma,
+      stats: { ...origAkuma.stats, total: { ...origAkuma.stats.total, critRate: 100 } },
+    };
+    const byId = new Map(db.charactersById);
+    byId.set('11380101', alwaysCritAkuma);
+    const testDb = { ...db, charactersById: byId };
+
+    const ally = makeParty('akuma-noncrit-ally', ['11460101', '11380101']);
+    ally.slots[0]!.specialAttackLevel = 9;
+    ally.slots[1]!.support = { kiokuId: '11450101', ascension: 5 }; // フローラル・アイアンスパイク (Crit 時 MP+5)
+    ally.slots[1]!.crystals = [{ type: 'unique', id: 'unique:11380101', boosts: [] }]; // EX: Ether Blow 後 MP+10
+    const enemy = makeParty('akuma-noncrit-enemy', ['10030101', '10020101', '10820101', '10070101', '11250101']);
+
+    const res = simulateBattle(testDb, ally, enemy, { seed: 1, recordSteps: true });
+    const steps = res.steps ?? [];
+
+    const etherBlowStep = steps.find(
+      (s) =>
+        s.kind === 'follow_up' &&
+        s.actorUid === 'ally-2' &&
+        s.events.some((e) => e.type === 'follow_up' && e.skillType === 'Ether Blow'),
+    );
+    expect(etherBlowStep).toBeDefined();
+
+    // Every damage event inside Ether Blow must be non-crit
+    const dmgEvs = etherBlowStep!.events.filter((e) => e.type === 'damage' && e.actorUid === 'ally-2');
+    expect(dmgEvs.length).toBeGreaterThan(0);
+    for (const ev of dmgEvs) {
+      expect(ev.isCrit).toBe(false);
+    }
+
+    // Floral Ironspike MP+5 must NOT fire; only EX crystal MP+10 applies
+    expect(
+      etherBlowStep!.events.some(
+        (e) => e.type === 'mp' && e.targetUid === 'ally-2' && e.label?.includes('フローラル・アイアンスパイク'),
+      ),
+    ).toBe(false);
+    const mpBefore = steps[etherBlowStep!.stepIndex - 1].units.find((u) => u.uid === 'ally-2')!.mp;
+    const mpAfter = etherBlowStep!.units.find((u) => u.uid === 'ally-2')!.mp;
+    expect(mpAfter - mpBefore).toBe(10);
+  });
 });

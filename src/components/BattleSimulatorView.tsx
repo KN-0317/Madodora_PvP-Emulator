@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { GameDatabase, PartyPreset } from '../core/types';
+import type { GameDatabase, PartyPreset, PartySlot } from '../core/types';
 import { getSpecialAttackLevelTable } from '../core/specialAttackLevels';
 import {
   simulateBattle,
@@ -291,6 +291,241 @@ function BattleUnitCard({
   );
 }
 
+function formatCompactBoost(name: string): string {
+  return name
+    .replace('クリティカルダメージ', 'Critダメ')
+    .replace('クリティカル率', 'Crit率')
+    .replace('スピード', 'SPD')
+    .replace('デバフ耐性', 'デバフ耐')
+    .replace('デバフ命中率', 'デバフ命中')
+    .replace('状態異常耐性', '異常耐')
+    .replace('状態異常命中率', '異常命中')
+    .replace('防御力', 'DEF')
+    .replace('攻撃力', 'ATK')
+    .replace('最大HP', 'HP')
+    .replace('HP回復量', '回復量')
+    .replace('ブレイク効率', 'BR効率');
+}
+
+function LoadoutSlotCard({
+  db,
+  side,
+  position,
+  slot,
+}: {
+  db: GameDatabase;
+  side: BattleSide;
+  position: number;
+  slot: PartySlot | null;
+}) {
+  if (!slot) {
+    return (
+      <div className={`sim-loadout-card ${side} empty`}>
+        <div className="sim-loadout-main">
+          <span className={`sim-pos-pill ${side}`}>#{position}</span>
+          <span className="sim-loadout-empty-label">（空枠）</span>
+        </div>
+      </div>
+    );
+  }
+
+  const main = db.charactersById.get(slot.kiokuId);
+  const mainImg = main ? getImageUrl(main.image.webpPath, main.image.localPath) : '';
+  const mainCharName = main?.characterJapaneseName ?? main?.character ?? '';
+  const support = slot.support ? db.charactersById.get(slot.support.kiokuId) : null;
+  const supImg = support ? getImageUrl(support.image.webpPath, support.image.localPath) : '';
+  const portrait = slot.portraitId ? db.portraitsById.get(slot.portraitId) : null;
+  const potImg = portrait ? getImageUrl(portrait.image.webpPath, portrait.image.localPath) : '';
+  const hasCustomUltLv = slot.specialAttackLevel !== undefined && slot.specialAttackLevel < 10;
+
+  return (
+    <div className={`sim-loadout-card ${side}`}>
+      <div className="sim-loadout-main">
+        <span className={`sim-pos-pill ${side}`}>#{slot.position}</span>
+        {mainImg && (
+          <img className="sim-loadout-avatar main" src={mainImg} alt={main?.japaneseName ?? ''} />
+        )}
+        <div className="sim-loadout-main-text">
+          <div className="sim-loadout-name-row">
+            <span
+              className="sim-loadout-kioku"
+              title={main ? `${main.japaneseName}（${mainCharName}）` : slot.kiokuId}
+            >
+              {main?.japaneseName ?? slot.kiokuId}
+            </span>
+          </div>
+          <div className="sim-loadout-sub-row">
+            <span className="sim-loadout-char">{mainCharName}</span>
+            <span className="sim-loadout-asc">A{slot.ascension}</span>
+            {hasCustomUltLv && (
+              <span className="sim-loadout-ult-lv tabular">必殺Lv.{slot.specialAttackLevel}</span>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div className="sim-loadout-equip-row">
+        <span className="sim-loadout-k">ポトレ</span>
+        {portrait ? (
+          <div
+            className="sim-loadout-v"
+            title={portrait.japaneseName ?? portrait.name}
+          >
+            {potImg && (
+              <img
+                className="sim-loadout-avatar equip portrait"
+                src={potImg}
+                alt={portrait.japaneseName ?? portrait.name}
+              />
+            )}
+            <span className="sim-loadout-eq-name">{portrait.japaneseName ?? portrait.name}</span>
+          </div>
+        ) : (
+          <span className="sim-loadout-none">-</span>
+        )}
+      </div>
+
+      <div className="sim-loadout-equip-row">
+        <span className="sim-loadout-k">サポ</span>
+        {support ? (
+          <div
+            className="sim-loadout-v"
+            title={`${support.japaneseName}（${support.characterJapaneseName ?? support.character}）`}
+          >
+            {supImg && (
+              <img
+                className="sim-loadout-avatar equip"
+                src={supImg}
+                alt={support.japaneseName}
+              />
+            )}
+            <span className="sim-loadout-eq-name">{support.japaneseName}</span>
+          </div>
+        ) : (
+          <span className="sim-loadout-none">-</span>
+        )}
+      </div>
+
+      <div className="sim-loadout-crystals">
+        {slot.crystals.length === 0 ? (
+          <div className="sim-loadout-none">晶花: -</div>
+        ) : (
+          slot.crystals.slice(0, 3).map((c, idx) => {
+            const isUnique = c.type === 'unique';
+            const fullName = isUnique
+              ? main?.skills.uniqueCrystalis?.japaneseName ?? '固有EX'
+              : db.sharedCrystalsById.get(c.id)?.japaneseName ?? c.id;
+            const fullBoosts = c.boosts
+              .map((bid) => db.boostsById.get(bid)?.japaneseName ?? bid);
+            const compactBoosts = fullBoosts.map(formatCompactBoost).join(' / ');
+            return (
+              <div
+                key={`${c.id}-${idx}`}
+                className="sim-loadout-crystal-row"
+                title={fullBoosts.length > 0 ? `${fullName} [${fullBoosts.join(', ')}]` : fullName}
+              >
+                <span className={`sim-loadout-cry-name ${isUnique ? 'ex' : ''}`}>
+                  {isUnique && <span className="sim-loadout-ex-badge">EX</span>}
+                  {fullName}
+                </span>
+                {compactBoosts && (
+                  <span className="sim-loadout-boosts tabular">{compactBoosts}</span>
+                )}
+              </div>
+            );
+          })
+        )}
+      </div>
+    </div>
+  );
+}
+
+function PartyLoadoutSection({
+  db,
+  allyParty,
+  enemyParty,
+  showLoadout,
+  onToggle,
+  onEditSide,
+}: {
+  db: GameDatabase;
+  allyParty: PartyPreset;
+  enemyParty: PartyPreset;
+  showLoadout: boolean;
+  onToggle: () => void;
+  onEditSide: (side: BattleSide) => void;
+}) {
+  return (
+    <section className="sim-loadout-panel">
+      <div className="sim-loadout-header">
+        <div className="sim-loadout-title">
+          <strong>編成確認</strong>
+          <span className="hint-text">（メイン・ポトレ・サポ・晶花）</span>
+        </div>
+        <div className="sim-loadout-actions">
+          <button
+            type="button"
+            className="btn btn-xs"
+            onClick={() => onEditSide('ally')}
+          >
+            味方編成を編集
+          </button>
+          <button
+            type="button"
+            className="btn btn-xs"
+            onClick={() => onEditSide('enemy')}
+          >
+            相手編成を編集
+          </button>
+          <button type="button" className="btn btn-xs" onClick={onToggle}>
+            {showLoadout ? '折りたたむ ▲' : '展開 ▼'}
+          </button>
+        </div>
+      </div>
+
+      {showLoadout && (
+        <div className="sim-loadout-body">
+          <div className="sim-loadout-side enemy">
+            <div className="sim-loadout-side-label">
+              <span>相手（防衛側）</span>
+              <span className="sim-side-sub">{enemyParty.name}</span>
+            </div>
+            <div className="sim-loadout-grid">
+              {[0, 1, 2, 3, 4].map((idx) => (
+                <LoadoutSlotCard
+                  key={`enemy-loadout-${idx}`}
+                  db={db}
+                  side="enemy"
+                  position={idx + 1}
+                  slot={enemyParty.slots[idx] ?? null}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="sim-loadout-side ally">
+            <div className="sim-loadout-side-label">
+              <span>味方（攻撃側）</span>
+              <span className="sim-side-sub">{allyParty.name}</span>
+            </div>
+            <div className="sim-loadout-grid">
+              {[0, 1, 2, 3, 4].map((idx) => (
+                <LoadoutSlotCard
+                  key={`ally-loadout-${idx}`}
+                  db={db}
+                  side="ally"
+                  position={idx + 1}
+                  slot={allyParty.slots[idx] ?? null}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
 function SpDots({ side, sp }: { side: BattleSide; sp: number }) {
   return (
     <div className={`sim-sp-box ${side}`}>
@@ -320,6 +555,7 @@ export function BattleSimulatorView({
   const [seed, setSeed] = useState(1);
   const [stepIndex, setStepIndex] = useState(0);
   const [showResourceLogs, setShowResourceLogs] = useState(true);
+  const [showLoadout, setShowLoadout] = useState(true);
   const [savingLog, setSavingLog] = useState(false);
   const [lastSavedLogPath, setLastSavedLogPath] = useState<string | null>(null);
   const activeStepItemRef = useRef<HTMLButtonElement | null>(null);
@@ -803,6 +1039,16 @@ export function BattleSimulatorView({
               ))}
             </div>
           </section>
+
+          {/* Compact Dual-Party Loadout Summary */}
+          <PartyLoadoutSection
+            db={db}
+            allyParty={allyParty}
+            enemyParty={enemyParty}
+            showLoadout={showLoadout}
+            onToggle={() => setShowLoadout((v) => !v)}
+            onEditSide={onBackToEditor}
+          />
         </div>
 
         {/* Right: Event Log & Step List */}

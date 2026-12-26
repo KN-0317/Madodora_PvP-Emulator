@@ -206,6 +206,14 @@ function evaluateSingleClause(rawClause: string, ctx: ConditionEvalContext): boo
     return compareOp(pct, hpMatch[2], Number.parseFloat(hpMatch[3]));
   }
 
+  const breakBonusMatch = /^(Self|EachTarget|MainTarget)\.BreakBonus\s*(>=|<=|==|!=|>|<)\s*([0-9.]+)%?$/.exec(clause);
+  if (breakBonusMatch) {
+    const u = resolveTargetUnit(breakBonusMatch[1], ctx);
+    if (!u) return false;
+    const bonus = u.isBroken ? u.breakBonusPct : 100;
+    return compareOp(bonus, breakBonusMatch[2], Number.parseFloat(breakBonusMatch[3]));
+  }
+
   const magicMatch = /^Self\.Magic\s*(>=|<=|==|!=|>|<)\s*([0-9]+)$/.exec(clause);
   if (magicMatch) {
     return compareOp(self.magic, magicMatch[1], Number.parseInt(magicMatch[2], 10));
@@ -243,9 +251,14 @@ function evaluateSingleClause(rawClause: string, ctx: ConditionEvalContext): boo
       return allTargets.some((t) => t.actionBarrierAttacked || t.barrier > 0);
     }
     if (clause.includes('UNIQUE_BUFF')) {
-      return self.actionAttacked;
+      return allTargets.some((t) => hasAbilityEffect(t, 'UNIQUE_BUFF'));
     }
     return false;
+  }
+
+  const ftSpMatch = /^FriendTeam\.SP\s*(>=|<=|==|!=|>|<)\s*([0-9]+)$/.exec(clause);
+  if (ftSpMatch) {
+    return compareOp(state.sp[self.side], ftSpMatch[1], Number.parseInt(ftSpMatch[2], 10));
   }
 
   const ftHitMatch = /^FriendTeam\.HitUnitCount\s*(>=|<=|==|!=|>|<)\s*([0-9]+)$/.exec(clause);
@@ -335,10 +348,11 @@ function evaluateSingleClause(rawClause: string, ctx: ConditionEvalContext): boo
     return compareOp(total, otStateStacksMatch[3], Number.parseInt(otStateStacksMatch[4], 10));
   }
 
-  const otStateCountMatch = /^OpponentTeam\.UnitCountWithUniqueState\((.+?)\)\s*(>=|<=|==|!=|>|<)\s*([0-9]+)$/.exec(clause);
-  if (otStateCountMatch) {
-    const count = opponents.filter((u) => hasUniqueState(u, otStateCountMatch[1])).length;
-    return compareOp(count, otStateCountMatch[2], Number.parseInt(otStateCountMatch[3], 10));
+  const stateCountMatch = /^(OpponentTeam|FriendTeam)\.UnitCountWithUniqueState\((.+?)\)\s*(>=|<=|==|!=|>|<)\s*([0-9]+)$/.exec(clause);
+  if (stateCountMatch) {
+    const pool = stateCountMatch[1] === 'FriendTeam' ? friends : opponents;
+    const count = pool.filter((u) => hasUniqueState(u, stateCountMatch[2])).length;
+    return compareOp(count, stateCountMatch[3], Number.parseInt(stateCountMatch[4], 10));
   }
 
   const otEffCountMatch = /^OpponentTeam\.AbilityEffectUnitCount\(effect=(.+?)\)\s*(>=|<=|==|!=|>|<)\s*([0-9]+)$/.exec(clause);

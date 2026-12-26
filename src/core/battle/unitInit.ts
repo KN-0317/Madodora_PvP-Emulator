@@ -11,6 +11,7 @@ import type {
 import { computeMainBaseStats } from '../statCalculator';
 import { getEffectiveSpecialAttackLevel } from '../specialAttackLevels';
 import { isPortraitConditionMet, isSupportConditionMet } from '../validation';
+import { isPortraitEffectConditionMet } from '../portraitCategories';
 import { calcBaseAV } from '../float32';
 import { SeededRng } from './rng';
 import type {
@@ -181,10 +182,37 @@ function registerConditionalSkills(unit: BattleUnit, kioku: Kioku): void {
     for (const cs of logic.conditionalSkills) {
       if (cs.skillId) {
         unit.conditionalSkillsById.set(cs.skillId, cs.effects ?? []);
+        const lowerLabel = cs.label?.toLowerCase() ?? '';
+        unit.conditionalSkillTypesById.set(
+          cs.skillId,
+          lowerLabel.includes('ether blow') ? 'Ether Blow' : 'Follow-up',
+        );
       }
       if (cs.label) {
         unit.conditionalSkillsByName.set(cs.label.trim().toLowerCase(), cs.effects ?? []);
       }
+    }
+  }
+
+  // Handle normalized data quirk (e.g., Akuma Homura 11380101 A4 800103):
+  // untrigged follow-up effects placed directly in the block's `effects` array.
+  const passiveBlocks = [
+    kioku.skills.ability?.logic,
+    ...kioku.ascensions.map((a) => a.logic),
+  ];
+  for (const logic of passiveBlocks) {
+    if (!logic?.effects) continue;
+    const untriggedEffects = logic.effects.filter((eff) => !eff.triggers || eff.triggers.length === 0);
+    if (untriggedEffects.length === 0) continue;
+    for (const eff of logic.effects) {
+      if (eff.opcode !== 'ADDITIONAL_SKILL_ACT') continue;
+      const skillId = eff.params?.['Skill ID'];
+      if (!skillId || unit.conditionalSkillsById.has(skillId)) continue;
+      unit.conditionalSkillsById.set(skillId, untriggedEffects);
+      unit.conditionalSkillTypesById.set(
+        skillId,
+        kioku.id === '11380101' ? 'Ether Blow' : 'Follow-up',
+      );
     }
   }
 }
@@ -203,6 +231,7 @@ export function resolveSwitchSkillEffects(
 
   // Known mappings from the 40 priority Kioku
   const nameToId: Record<string, string> = {
+    'radiant arrow': '7001',
     'doll assault': '7005',
     'rose smite': '7008',
     "steam 'n crush": '7014',
@@ -252,6 +281,7 @@ function buildUnitPassives(
   // 3. Portrait (allowBuffAmp = false)
   if (unit.portrait && isPortraitConditionMet(main, unit.portrait)) {
     for (const pe of unit.portrait.ability.effects as PortraitEffect[]) {
+      if (!isPortraitEffectConditionMet(main, pe.condition)) continue;
       const dslList = convertStatEffectToDsl(pe.stat, pe.value, pe.unit, pe.element, pe.trigger);
       for (const eff of dslList) {
         passives.push({
@@ -403,6 +433,7 @@ function createBattleUnit(
     barrier: 0,
     barrierTurns: 0,
     barrierSourceUid: null,
+    barrierJustAppliedOnOwnTurn: false,
 
     magic: 0,
     magicMax: 0,
@@ -416,6 +447,7 @@ function createBattleUnit(
     passives: [],
     conditionalSkillsById: new Map(),
     conditionalSkillsByName: new Map(),
+    conditionalSkillTypesById: new Map(),
     stepUpLevel: 0,
 
     actionDamageTaken: 0,
@@ -427,6 +459,7 @@ function createBattleUnit(
     actionRemovableBuffsReceived: 0,
     actionCritHit: false,
     actionBroke: false,
+    actionBreakBonusApplied: false,
     actionBreakBonusMaxed: false,
     actionKilled: false,
     actionOngoingDamaged: false,
@@ -455,6 +488,10 @@ export function createInitialBattleState(
   const uniqueStateNamesById = new Map<string, string>();
   for (const [id, info] of Object.entries(db.master.uniqueStates ?? {})) {
     uniqueStateNamesById.set(id, info.name);
+  }
+  const fieldNamesById = new Map<string, string>();
+  for (const [id, info] of Object.entries(db.master.fields ?? {})) {
+    fieldNamesById.set(id, info.name);
   }
 
   const units: BattleUnit[] = [];
@@ -493,6 +530,7 @@ export function createInitialBattleState(
     recordLog: options.recordLog ?? false,
     log: [],
     uniqueStateNamesById,
+    fieldNamesById,
     winner: null,
     endReason: null,
   };

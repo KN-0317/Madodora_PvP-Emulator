@@ -104,6 +104,7 @@ export interface BattleUnit {
   barrier: number;
   barrierTurns: number;
   barrierSourceUid: string | null;
+  barrierJustAppliedOnOwnTurn: boolean;
 
   magic: number;
   magicMax: number;
@@ -119,6 +120,7 @@ export interface BattleUnit {
   passives: RegisteredPassive[];
   conditionalSkillsById: Map<string, DslEffect[]>;
   conditionalSkillsByName: Map<string, DslEffect[]>;
+  conditionalSkillTypesById: Map<string, ActionSkillType>;
   stepUpLevel: number;
 
   // Action-scoped flags (cleared before each action resolution)
@@ -131,6 +133,7 @@ export interface BattleUnit {
   actionRemovableBuffsReceived: number;
   actionCritHit: boolean;
   actionBroke: boolean;
+  actionBreakBonusApplied: boolean;
   actionBreakBonusMaxed: boolean;
   actionKilled: boolean;
   actionOngoingDamaged: boolean;
@@ -142,19 +145,23 @@ export interface BattleUnit {
 export interface BattleZone {
   name: string;
   ownerSide: BattleSide;
+  ownerUid: string;
   stacks: number;
   maxStacks: number;
   remainingTurns: number;
+  justAppliedOnOwnTurn?: boolean;
 }
 
 export interface ElementDriveState {
   element: ElementType;
   role: RoleType | null;
   ownerSide: BattleSide;
+  ownerUid: string;
   level: number;
   maxLevel: number;
   levelsPerMatchingUlt: number;
   remainingTurns: number;
+  justAppliedOnOwnTurn?: boolean;
 }
 
 export type BattleEventType =
@@ -222,6 +229,7 @@ export interface BattleState {
   recordLog: boolean;
   log: BattleEvent[];
   uniqueStateNamesById: Map<string, string>;
+  fieldNamesById: Map<string, string>;
   winner: BattleSide | null;
   endReason: 'elimination' | 'timeout' | 'turn_limit' | null;
 }

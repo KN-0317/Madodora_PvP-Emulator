@@ -253,6 +253,68 @@ describe('buildCombinedTurnOrder', () => {
     expect(order[1].deltaFromFirstAV).toBeCloseTo(0.716, 3);
     expect(order[2].deltaFromFirstAV).toBeCloseTo(6.319, 3);
   });
+
+  it('breaks exact AV ties by defense (enemy) priority, then ally #1→#5 and enemy #5→#1 (PVP_SPEC Q1-1)', () => {
+    const base = {
+      kiokuId: '10020101',
+      hp: { mainBase: 0, supportBase16: 0, portraitBase: 0, baseTotal: 0, ratioPct: 0, flatBonus: 0, finalValue: 0 },
+      atk: { mainBase: 0, supportBase16: 0, portraitBase: 0, baseTotal: 0, ratioPct: 0, flatBonus: 0, finalValue: 0 },
+      def: { mainBase: 0, supportBase16: 0, portraitBase: 0, baseTotal: 0, ratioPct: 0, flatBonus: 0, finalValue: 0 },
+      spd: { mainBase: 0, supportBase16: 0, portraitBase: 0, baseTotal: 0, ratioPct: 0, flatBonus: 0, finalValue: 0 },
+      critRate: 10,
+      critDmg: 20,
+      breakGaugePvp: 100,
+      targetingWeight: 10,
+      partyTargetingWeightTotal: 10,
+      targetingProbabilityPct: 100,
+      buffAmpPct: 0,
+      buffAmpMultiplier: 1,
+      debuffAmpPct: 0,
+      buffedSpd: 300,
+      spdDebuffRatioPct: 0,
+      spdDebuffFlat: 0,
+      spdDebuffSources: [],
+      finalSpdAfterDebuff: 300,
+      hastePct: 0,
+      baseAV: 30,
+      initialAV: Math.fround(50),
+      initialMagic: 0,
+      hasInitialBarrier: false,
+      maxMp: 90,
+      isBpUnit: false,
+      initialMp: 0,
+      initialMpRaw: 0,
+      mpRecoveryRatePct: 0,
+      mpGainDetails: [],
+      supportConditionMet: null,
+      portraitConditionMet: null,
+      effectTags: [],
+      sourceDetails: [],
+      warnings: [],
+    };
+    const allyStats = [
+      { ...base, position: 1 as const },
+      { ...base, position: 3 as const },
+      null,
+      null,
+      null,
+    ];
+    const enemyStats = [
+      { ...base, position: 1 as const },
+      null,
+      null,
+      null,
+      { ...base, position: 5 as const },
+    ];
+
+    const order = buildCombinedTurnOrder(allyStats, enemyStats);
+    expect(order.map((e) => `${e.side}-${e.position}`)).toEqual([
+      'enemy-5',
+      'enemy-1',
+      'ally-1',
+      'ally-3',
+    ]);
+  });
 });
 
 describe('Japanese character names and search', () => {

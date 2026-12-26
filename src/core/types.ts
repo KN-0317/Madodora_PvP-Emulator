@@ -209,12 +209,20 @@ export interface MasterUniqueState {
   kind: string;
 }
 
+export interface MasterField {
+  id: string;
+  name: string;
+  element?: ElementType;
+  sourceKiokus?: string[];
+}
+
 export interface MasterData {
   elements: Array<{ id: ElementType; japaneseName: string; kiokuCount: number }>;
   roles: Array<{ id: RoleType; kiokuCount: number; targetingWeights: Record<string, number> }>;
   supportConditions: Array<{ value: string; type: 'element' | 'role' }>;
   triggers: string[];
   statToOpcodeMap: Record<string, { opcodes: string[]; units: string[] }>;
+  fields?: Record<string, MasterField>;
   uniqueStates?: Record<string, MasterUniqueState>;
 }
 

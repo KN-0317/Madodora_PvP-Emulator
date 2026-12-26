@@ -21,7 +21,8 @@ export interface CombinedTurnOrderEntry {
 /**
  * Merges ally and enemy computed slot stats into a single timeline sorted by
  * initial action value (AV) ascending (left = acts first).
- * Tie-breaker (within 1e-9): ally before enemy, then slot position ascending.
+ * Exact AV tie-break (PVP_SPEC Q1-1): defense (enemy) before offense (ally),
+ * then sideSlotOrder (ally #1→#5, enemy #5→#1).
  */
 export function buildCombinedTurnOrder(
   allyStats: Array<SlotComputedStats | null>,
@@ -69,9 +70,11 @@ export function buildCombinedTurnOrder(
       return a.initialAV - b.initialAV;
     }
     if (a.side !== b.side) {
-      return a.side === 'ally' ? -1 : 1;
+      return a.side === 'enemy' ? -1 : 1;
     }
-    return a.position - b.position;
+    const orderA = a.side === 'ally' ? a.position - 1 : 5 - a.position;
+    const orderB = b.side === 'ally' ? b.position - 1 : 5 - b.position;
+    return orderA - orderB;
   });
 
   const firstAV = entries.length > 0 ? entries[0].initialAV : 0;
