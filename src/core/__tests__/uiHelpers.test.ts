@@ -7,6 +7,13 @@ import {
   isElementCrystalMatchingKioku,
 } from '../crystalMetadata';
 import {
+  compareKiokuByPvpTier,
+  getPvpKiokuTier,
+  PVP_KIOKU_BY_ID,
+  PVP_KIOKU_TIER_GROUPS,
+  PVP_KIOKU_TOTAL_COUNT,
+} from '../kiokuTiers';
+import {
   compareCuratedPortraits,
   comparePortraitsForCategory,
   CURATED_PORTRAITS,
@@ -465,5 +472,37 @@ describe('curated portraits', () => {
       '014_orbit_of_sora',
       '118_for_hope_that_lies_ahead',
     ]);
+  });
+});
+
+describe('PvP priority Kioku tiers', () => {
+  it('references 40 real unique Kioku across 4 tiers and sorts tier1 -> tier4 -> others', () => {
+    expect(PVP_KIOKU_TIER_GROUPS.map((g) => g.ids.length)).toEqual([4, 13, 13, 10]);
+    expect(PVP_KIOKU_TOTAL_COUNT).toBe(40);
+    expect(PVP_KIOKU_BY_ID.size).toBe(40);
+
+    const seen = new Set<string>();
+    for (const group of PVP_KIOKU_TIER_GROUPS) {
+      for (const id of group.ids) {
+        expect(db.charactersById.has(id), `Missing Kioku id: ${id}`).toBe(true);
+        expect(seen.has(id), `Duplicate PvP Kioku id: ${id}`).toBe(false);
+        seen.add(id);
+      }
+    }
+
+    expect(getPvpKiokuTier('10020101')?.tier).toBe('tier1');
+    expect(getPvpKiokuTier('10620101')?.tier).toBe('tier2'); // あーしのヤバめなハート
+    expect(getPvpKiokuTier('10120101')?.tier).toBe('tier3'); // ウルトラグレートビッグハンマー
+    expect(getPvpKiokuTier('10080102')?.tier).toBe('tier4'); // 沈黙のドッペル
+
+    const sorted = [...db.characters].sort(compareKiokuByPvpTier);
+    expect(sorted.slice(0, 4).map((c) => c.id)).toEqual([
+      '10020101',
+      '10030101',
+      '10820101',
+      '11460101',
+    ]);
+    expect(getPvpKiokuTier(sorted[39].id)?.tier).toBe('tier4');
+    expect(getPvpKiokuTier(sorted[40].id)).toBeNull();
   });
 });

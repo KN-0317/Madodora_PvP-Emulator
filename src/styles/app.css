@@ -3002,3 +3002,27 @@
   border-color: rgba(148, 163, 184, 0.4);
   color: var(--text-secondary);
 }
+
+/* PvP Kioku Tier Badges */
+.badge-tier1 {
+  background: rgba(251, 191, 36, 0.22);
+  border-color: rgba(251, 191, 36, 0.78);
+  color: #fde68a;
+  font-weight: 800;
+}
+.badge-tier2 {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.6);
+  color: #bae6fd;
+  font-weight: 700;
+}
+.badge-tier3 {
+  background: rgba(52, 211, 153, 0.14);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #a7f3d0;
+}
+.badge-tier4 {
+  background: rgba(148, 163, 184, 0.14);
+  border-color: rgba(148, 163, 184, 0.4);
+  color: var(--text-secondary);
+}
