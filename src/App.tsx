@@ -545,7 +545,7 @@ export function App() {
         onOpenScreenshotImport={() =>
           setModal({
             kind: 'screenshotImport',
-            initialSide: viewMode === 'enemy' ? 'enemy' : 'ally',
+            initialSide: viewMode === 'ally' ? 'ally' : 'enemy',
           })
         }
         lastSavedAt={lastSavedAt}

@@ -1,4 +1,5 @@
 import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
+import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline';
 
@@ -15,13 +16,17 @@ export interface WorkerResponse {
   captureSupported?: boolean;
   screenAiAvailable?: boolean;
   result?: unknown;
+  results?: unknown[];
+  capturedFrames?: number;
   previewDataUrl?: string;
+  debugLogDir?: string | null;
 }
 
 export class ScreenshotWorkerBridge {
   private readonly scriptPath: string;
   private child: ChildProcessWithoutNullStreams | null = null;
   private rl: readline.Interface | null = null;
+  private scriptMtimeMs: number | null = null;
   private pending = new Map<string, PendingRequest>();
   private reqSeq = 0;
   private hasCompletedFirstRequest = false;
@@ -33,9 +38,27 @@ export class ScreenshotWorkerBridge {
   }
 
   private ensureStarted(): void {
-    if (this.child && !this.child.killed && this.child.exitCode === null) {
-      return;
+    let currentMtimeMs: number | null = null;
+    try {
+      currentMtimeMs = fs.statSync(this.scriptPath).mtimeMs;
+    } catch {
+      currentMtimeMs = null;
     }
+
+    if (this.child && !this.child.killed && this.child.exitCode === null) {
+      if (
+        currentMtimeMs !== null &&
+        this.scriptMtimeMs !== null &&
+        currentMtimeMs !== this.scriptMtimeMs
+      ) {
+        process.stderr.write('[screenshot-bridge] Detected script update; restarting Python worker...\n');
+        this.dispose();
+      } else {
+        return;
+      }
+    }
+
+    this.scriptMtimeMs = currentMtimeMs;
 
     const pythonBin = process.env.PYTHON_BIN || 'python';
     const child = spawn(pythonBin, [this.scriptPath, '--worker'], {
@@ -112,7 +135,10 @@ export class ScreenshotWorkerBridge {
     }
   }
 
-  public request(payload: Record<string, unknown>): Promise<WorkerResponse> {
+  public request(
+    payload: Record<string, unknown>,
+    customTimeoutMs?: number,
+  ): Promise<WorkerResponse> {
     const run = async (): Promise<WorkerResponse> => {
       this.ensureStarted();
       const child = this.child;
@@ -120,7 +146,8 @@ export class ScreenshotWorkerBridge {
         throw new Error('スクショ解析ワーカーを起動できませんでした。');
       }
       const id = `req_${++this.reqSeq}`;
-      const timeoutMs = this.hasCompletedFirstRequest ? 15_000 : 30_000;
+      const timeoutMs =
+        customTimeoutMs ?? (this.hasCompletedFirstRequest ? 15_000 : 30_000);
 
       return await new Promise<WorkerResponse>((resolve, reject) => {
         const timer = setTimeout(() => {

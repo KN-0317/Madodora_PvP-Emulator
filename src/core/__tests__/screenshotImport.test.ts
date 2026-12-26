@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { deserializeParty } from '../serialization';
+import { validateParty } from '../validation';
 import {
   buildCrystalsFromHints,
   buildPartySlotFromDraft,
@@ -8,7 +10,9 @@ import {
   isDefaultPartyName,
   isPartyPresetEmpty,
   mergeAnalyzeResultIntoDrafts,
+  mergeParsedCrystalSlots,
   type AnalyzedSlotDraft,
+  type ParsedCrystalSlot,
   type ScreenshotAnalyzeResult,
 } from '../screenshotImport';
 import type {
@@ -107,7 +111,7 @@ describe('screenshotImport helpers', () => {
     });
     expect(res[1]).toEqual({
       type: 'unique',
-      id: tsukasa.id,
+      id: `unique:${tsukasa.id}`,
       boosts: [DEFAULT_SPEED_BOOST_ID],
     });
     expect(res[2]).toEqual({
@@ -133,7 +137,7 @@ describe('screenshotImport helpers', () => {
     // 'none' preset keeps only EX when detected
     const nonePreset = buildCrystalsFromHints(tsukasa, ['generic', 'ex', 'empty'], 'none', db);
     expect(nonePreset).toEqual([
-      { type: 'unique', id: tsukasa.id, boosts: [DEFAULT_SPEED_BOOST_ID] },
+      { type: 'unique', id: `unique:${tsukasa.id}`, boosts: [DEFAULT_SPEED_BOOST_ID] },
     ]);
   });
 
@@ -232,5 +236,275 @@ describe('screenshotImport helpers', () => {
       ],
     };
     expect(isPartyPresetEmpty(nonEmpty)).toBe(false);
+  });
+
+  it('merges top/bottom crystal tab captures for the same Kioku and restores all 3 crystals & 9 boosts', () => {
+    const hazuki = db.characters.find((c) => c.japaneseName === 'サンダー・トレント')!;
+
+    const topCrystals: Array<ParsedCrystalSlot | null> = [
+      {
+        slotIndex: 1,
+        type: 'shared',
+        id: 'quickstep_s',
+        rarity: 'S',
+        label: '瞬速++',
+        boosts: ['boost_max_hp_flat_r1', 'boost_spd_flat_r4', 'boost_hp_recovery_amount_percent_r2'],
+        confidence: 1,
+        isClippedTop: false,
+        isClippedBottom: false,
+      },
+      {
+        slotIndex: 2,
+        type: 'shared',
+        id: 'mana_infusion_s',
+        rarity: 'S',
+        label: '魔填++',
+        boosts: ['boost_atk_flat_r9', 'boost_spd_flat_r4'],
+        confidence: 1,
+        isClippedTop: false,
+        isClippedBottom: true,
+      },
+      null,
+    ];
+    const botCrystals: Array<ParsedCrystalSlot | null> = [
+      null,
+      {
+        slotIndex: 2,
+        type: 'shared',
+        id: 'mana_infusion_s',
+        rarity: 'S',
+        label: '魔填++',
+        boosts: ['boost_atk_flat_r9', 'boost_spd_flat_r4', 'boost_debuff_hit_rate_percent_r5'],
+        confidence: 1,
+        isClippedTop: true,
+        isClippedBottom: false,
+      },
+      {
+        slotIndex: 3,
+        type: 'shared',
+        id: 'swift_grace_s',
+        rarity: 'S',
+        label: '天恵・迅++',
+        boosts: ['boost_spd_flat_r4', 'boost_atk_flat_r1', 'boost_hp_recovery_amount_percent_r5'],
+        confidence: 1,
+        isClippedTop: false,
+        isClippedBottom: false,
+      },
+    ];
+
+    const resTop: ScreenshotAnalyzeResult = {
+      screenType: 'party_detail',
+      suggestedSide: 'enemy',
+      activeTab: 'crystal',
+      slots: [makeDraft({ position: 2, mainKiokuId: hazuki.id, parsedCrystals: topCrystals })],
+      warnings: [],
+    };
+    const resBot: ScreenshotAnalyzeResult = {
+      screenType: 'party_detail',
+      suggestedSide: 'enemy',
+      activeTab: 'crystal',
+      slots: [makeDraft({ position: 2, mainKiokuId: hazuki.id, parsedCrystals: botCrystals })],
+      warnings: [],
+    };
+
+    let drafts: Array<AnalyzedSlotDraft | null> = [null, null, null, null, null];
+    drafts = mergeAnalyzeResultIntoDrafts(drafts, resTop);
+    drafts = mergeAnalyzeResultIntoDrafts(drafts, resBot);
+
+    const slot = buildPartySlotFromDraft(drafts[1]!, db, 'enemy_worst')!;
+    expect(slot.crystals).toHaveLength(3);
+    expect(slot.crystals[0].id).toBe('quickstep_s');
+    expect(slot.crystals[0].boosts).toEqual([
+      'boost_max_hp_flat_r1',
+      'boost_spd_flat_r4',
+      'boost_hp_recovery_amount_percent_r2',
+    ]);
+    expect(slot.crystals[1].id).toBe('mana_infusion_s');
+    expect(slot.crystals[1].boosts).toEqual([
+      'boost_atk_flat_r9',
+      'boost_spd_flat_r4',
+      'boost_debuff_hit_rate_percent_r5',
+    ]);
+    expect(slot.crystals[2].id).toBe('swift_grace_s');
+    expect(slot.crystals[2].boosts).toEqual([
+      'boost_spd_flat_r4',
+      'boost_atk_flat_r1',
+      'boost_hp_recovery_amount_percent_r5',
+    ]);
+  });
+
+  it('preserves 0-boost parsed crystals, discards old crystals on Kioku switch, and fills only missing slots without duplicates', () => {
+    const tsukasa = db.characters.find((c) => c.japaneseName === '桜語り')!;
+    const homura = db.characters.find((c) => c.japaneseName === '時間停止攻撃')!;
+
+    const tsukasaParsed: Array<ParsedCrystalSlot | null> = [
+      null,
+      {
+        slotIndex: 2,
+        type: 'shared',
+        id: 'focused_guard_s',
+        rarity: 'S',
+        label: '攻勢・堅++',
+        boosts: [],
+        confidence: 1,
+      },
+      {
+        slotIndex: 3,
+        type: 'unique',
+        id: tsukasa.id,
+        rarity: 'EX',
+        label: tsukasa.skills.uniqueCrystalis!.japaneseName!,
+        boosts: ['boost_def_flat_r5', 'boost_spd_flat_r4', 'boost_break_effect_percent_r3'],
+        confidence: 1,
+      },
+    ];
+
+    const built = buildCrystalsFromHints(
+      tsukasa,
+      ['generic', 'generic', 'generic'],
+      'enemy_worst',
+      db,
+      tsukasaParsed,
+    );
+    expect(built).toHaveLength(3);
+    // Missing slot 1 filled from preset (quickstep_s + SPD+4)
+    expect(built[0]).toEqual({
+      type: 'shared',
+      id: 'quickstep_s',
+      boosts: [DEFAULT_SPEED_BOOST_ID],
+    });
+    // Slot 2 keeps 0 boosts (NOT overwritten with SPD+4)
+    expect(built[1]).toEqual({
+      type: 'shared',
+      id: 'focused_guard_s',
+      boosts: [],
+    });
+    // Slot 3 keeps EX + exact 3 boosts
+    expect(built[2]).toEqual({
+      type: 'unique',
+      id: `unique:${tsukasa.id}`,
+      boosts: ['boost_def_flat_r5', 'boost_spd_flat_r4', 'boost_break_effect_percent_r3'],
+    });
+
+    // Different Kioku on same position discards previous parsedCrystals
+    let drafts = mergeAnalyzeResultIntoDrafts([null, null, null, null, null], {
+      screenType: 'party_detail',
+      suggestedSide: 'enemy',
+      activeTab: 'crystal',
+      slots: [makeDraft({ position: 1, mainKiokuId: tsukasa.id, parsedCrystals: tsukasaParsed })],
+      warnings: [],
+    });
+    drafts = mergeAnalyzeResultIntoDrafts(drafts, {
+      screenType: 'party_detail',
+      suggestedSide: 'enemy',
+      activeTab: 'detail',
+      slots: [makeDraft({ position: 1, mainKiokuId: homura.id, parsedCrystals: null })],
+      warnings: [],
+    });
+    expect(drafts[0]?.mainKiokuId).toBe(homura.id);
+    expect(drafts[0]?.parsedCrystals).toBeNull();
+
+    // mergeParsedCrystalSlots prefers clean non-clipped entry when boost counts tie
+    const merged = mergeParsedCrystalSlots(
+      [
+        {
+          slotIndex: 1,
+          type: 'shared',
+          id: 'quickstep_s',
+          rarity: 'S',
+          label: '瞬速++',
+          boosts: ['boost_spd_flat_r4'],
+          confidence: 1,
+          isClippedTop: false,
+          isClippedBottom: false,
+        },
+        null,
+        null,
+      ],
+      [
+        {
+          slotIndex: 1,
+          type: 'shared',
+          id: 'quickstep_s',
+          rarity: 'S',
+          label: '瞬速++',
+          boosts: ['boost_atk_flat_r9'],
+          confidence: 1,
+          isClippedTop: true,
+          isClippedBottom: false,
+        },
+        null,
+        null,
+      ],
+    );
+    expect(merged?.[0]?.boosts).toEqual(['boost_spd_flat_r4']);
+  });
+
+  it('produces valid unique EX crystal IDs and auto-repairs legacy saved unique IDs on deserialize', () => {
+    const tsukasa = db.characters.find((c) => c.japaneseName === '桜語り')!;
+    const homura = db.characters.find((c) => c.japaneseName === '時間停止攻撃')!;
+
+    const slot = buildPartySlotFromDraft(
+      makeDraft({
+        position: 1,
+        mainKiokuId: tsukasa.id,
+        crystalSlots: ['ex', 'empty', 'empty'],
+        parsedCrystals: [
+          {
+            slotIndex: 1,
+            type: 'unique',
+            id: tsukasa.id,
+            rarity: 'EX',
+            label: tsukasa.skills.uniqueCrystalis!.japaneseName!,
+            boosts: ['boost_spd_flat_r4'],
+            confidence: 1,
+          },
+          null,
+          null,
+        ],
+      }),
+      db,
+      'none',
+    )!;
+    const party: PartyPreset = {
+      schemaVersion: 1,
+      name: 'テスト',
+      updatedAt: '2026-01-01T00:00:00.000Z',
+      slots: [slot, null, null, null, null],
+    };
+    const validation = validateParty(party, db);
+    expect(validation.valid).toBe(true);
+    expect(validation.issues).toEqual([]);
+
+    // Legacy self unique ID (missing "unique:" prefix) is auto-repaired
+    const repaired = deserializeParty({
+      schemaVersion: 1,
+      name: '旧保存',
+      updatedAt: '2026-01-01T00:00:00.000Z',
+      slots: [
+        {
+          position: 1,
+          kiokuId: tsukasa.id,
+          ascension: 5,
+          support: null,
+          portraitId: null,
+          crystals: [{ type: 'unique', id: tsukasa.id, boosts: ['boost_spd_flat_r4'] }],
+        },
+        {
+          position: 2,
+          kiokuId: homura.id,
+          ascension: 5,
+          support: null,
+          portraitId: null,
+          crystals: [{ type: 'unique', id: tsukasa.id, boosts: [] }],
+        },
+      ],
+    });
+    expect(repaired.slots[0]?.crystals[0].id).toBe(`unique:${tsukasa.id}`);
+    // Other Kioku's unique ID is NOT rewritten so validation still catches it
+    expect(repaired.slots[1]?.crystals[0].id).toBe(tsukasa.id);
+    const repairedValidation = validateParty(repaired, db);
+    expect(repairedValidation.valid).toBe(false);
+    expect(repairedValidation.issues.map((i) => i.code)).toEqual(['INVALID_UNIQUE_CRYSTAL']);
   });
 });

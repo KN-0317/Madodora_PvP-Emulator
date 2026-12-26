@@ -15,11 +15,13 @@ import argparse
 import base64
 import ctypes
 from ctypes import wintypes
+from datetime import datetime
 import io
 import json
 import os
 import re
 import sys
+import time
 import traceback
 import unicodedata
 from typing import Any
@@ -39,16 +41,19 @@ except ImportError:
     mss = None
 
 try:
+    import win32api
     import win32con
     import win32gui
     import win32process
 except ImportError:
+    win32api = None
     win32con = None
     win32gui = None
     win32process = None
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
+DEBUG_LOG_ROOT = os.path.join(REPO_ROOT, ".local_logs", "screenshot_import")
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 
@@ -59,6 +64,65 @@ REF_H = 1080
 TARGET_GAME_EXE = "MadokaExedra.exe"
 MIN_WINDOW_CLIENT_W = 640
 MIN_WINDOW_CLIENT_H = 480
+
+# Win32 SendInput constants
+INPUT_MOUSE = 0
+INPUT_KEYBOARD = 1
+MOUSEEVENTF_WHEEL = 0x0800
+WHEEL_DELTA = 120
+KEYEVENTF_KEYUP = 0x0002
+VK_D = 0x44
+VK_Q = 0x51
+VK_E = 0x45
+
+ULONG_PTR = ctypes.c_uint64 if ctypes.sizeof(ctypes.c_void_p) == 8 else ctypes.c_uint32
+
+
+class _MOUSEINPUT(ctypes.Structure):
+    _fields_ = [
+        ("dx", wintypes.LONG),
+        ("dy", wintypes.LONG),
+        ("mouseData", ctypes.c_int32),
+        ("dwFlags", wintypes.DWORD),
+        ("time", wintypes.DWORD),
+        ("dwExtraInfo", ULONG_PTR),
+    ]
+
+
+class _KEYBDINPUT(ctypes.Structure):
+    _fields_ = [
+        ("wVk", wintypes.WORD),
+        ("wScan", wintypes.WORD),
+        ("dwFlags", wintypes.DWORD),
+        ("time", wintypes.DWORD),
+        ("dwExtraInfo", ULONG_PTR),
+    ]
+
+
+class _HARDWAREINPUT(ctypes.Structure):
+    _fields_ = [
+        ("uMsg", wintypes.DWORD),
+        ("wParamL", wintypes.WORD),
+        ("wParamH", wintypes.WORD),
+    ]
+
+
+class _INPUT_UNION(ctypes.Union):
+    _fields_ = [
+        ("mi", _MOUSEINPUT),
+        ("ki", _KEYBDINPUT),
+        ("hi", _HARDWAREINPUT),
+    ]
+
+
+class _INPUT(ctypes.Structure):
+    _fields_ = [
+        ("type", wintypes.DWORD),
+        ("union", _INPUT_UNION),
+    ]
+
+
+_JP_CHAR_RE = re.compile(r"[\u3040-\u30ff\u3400-\u9fff]")
 
 # 頻出 CJK 異体字 / OCR 誤認文字の正規化マップ
 _CJK_NORM_TABLE = str.maketrans(
@@ -126,6 +190,32 @@ _NUM_RE = re.compile(r"\d+(?:\.\d+)?")
 _PORTRAIT_PLUS_RE = re.compile(r"\s*[+＋]\s*\d+\s*$")
 _EQUIP_HEADER_RE = re.compile(r"[【\[](.+?)に装備時[】\]]")
 _LV_RE = re.compile(r"Lv\.?\s*\d+", re.IGNORECASE)
+_SLOT_HEADER_RE = re.compile(r"アビリティスロット\s*([123])")
+_BOOST_PREFIX_RE = re.compile(r"^[+＋✦◆◇・\*]\s*")
+_BOOST_CLEAN_PREFIX_RE = re.compile(r"^[+＋✦◆◇・\*\-\s]+")
+_BOOST_LINE_RE = re.compile(
+    r"^(最大HP|攻撃力|防御力|スピード|クリティカル率|クリティカルダメージ|ブレイク特効|HP回復量|デバフ命中率|デバフ耐性)\s*\+\s*(\d+(?:\.\d+)?)\s*(%?)$"
+)
+
+_BOOST_STAT_MAP = {
+    "最大HP": "max_hp",
+    "攻撃力": "atk",
+    "防御力": "def",
+    "スピード": "spd",
+    "クリティカル率": "crit_rate",
+    "クリティカルダメージ": "crit_dmg",
+    "ブレイク特効": "break_effect",
+    "HP回復量": "hp_recovery_amount",
+    "デバフ命中率": "debuff_hit_rate",
+    "デバフ耐性": "debuff_res",
+}
+
+_MAX_BOOSTS_BY_RARITY = {
+    "EX": 3,
+    "S": 3,
+    "A": 2,
+    "B": 1,
+}
 
 
 def log_err(msg: str) -> None:
@@ -242,8 +332,15 @@ class MasterIndex:
         self.portrait_by_id: dict[str, dict[str, Any]] = {}
         self.portrait_templates: list[tuple[str, np.ndarray]] = []
 
+        self.shared_crystals: list[dict[str, Any]] = []
+        self.shared_by_family_rarity: dict[tuple[str, str], dict[str, Any]] = {}
+        self.crystal_families: list[tuple[str, str]] = []  # (familyId, baseJapaneseName)
+        self.boost_lookup: dict[tuple[str, str, float], dict[str, Any]] = {}
+        self.boosts_by_stat_unit: dict[tuple[str, str], list[tuple[float, dict[str, Any]]]] = {}
+
         self._load_characters()
         self._load_portraits()
+        self._load_crystals()
 
     def _load_characters(self) -> None:
         path = os.path.join(self.repo_root, "data", "characters", "characters.json")
@@ -271,6 +368,7 @@ class MasterIndex:
                 "element": str(c.get("element") or ""),
                 "role": str(c.get("role") or ""),
                 "hasUniqueCrystalis": skills.get("uniqueCrystalis") is not None,
+                "uniqueCrystalisName": str((skills.get("uniqueCrystalis") or {}).get("japaneseName") or ""),
                 "supportAbilityName": str(sa.get("japaneseName") or ""),
                 "supportCondition": str(sa.get("supportCondition") or ""),
                 "supportNumbers": sa_nums,
@@ -318,6 +416,45 @@ class MasterIndex:
                     sm = cv2.resize(im, (64, 36), interpolation=cv2.INTER_AREA).astype(np.float32)
                     sm = (sm - float(sm.mean())) / (float(sm.std()) + 1e-6)
                     self.portrait_templates.append((entry["id"], sm))
+
+    def _load_crystals(self) -> None:
+        path = os.path.join(self.repo_root, "data", "crystals", "crystals.json")
+        with open(path, "r", encoding="utf-8") as f:
+            raw = json.load(f)
+
+        seen_families: set[str] = set()
+        for c in raw.get("sharedAbilities") or []:
+            jp_name = str(c.get("japaneseName") or c.get("name") or "")
+            base_jp = re.sub(r"[+＋]+$", "", jp_name).strip()
+            entry = {
+                "id": str(c["id"]),
+                "familyId": str(c.get("familyId") or ""),
+                "rarity": str(c.get("rarity") or "S"),
+                "japaneseName": jp_name,
+                "baseJapaneseName": base_jp,
+            }
+            self.shared_crystals.append(entry)
+            self.shared_by_family_rarity[(entry["familyId"], entry["rarity"])] = entry
+            if entry["familyId"] and entry["familyId"] not in seen_families:
+                seen_families.add(entry["familyId"])
+                self.crystal_families.append((entry["familyId"], base_jp))
+
+        for b in raw.get("boosts") or []:
+            eff = b.get("effect") or {}
+            stat = str(b.get("stat") or eff.get("stat") or "")
+            unit = str(eff.get("unit") or "flat")
+            val = float(eff.get("value") or 0.0)
+            entry = {
+                "id": str(b["id"]),
+                "stat": stat,
+                "rank": int(b.get("rank") or 0),
+                "unit": unit,
+                "value": val,
+                "japaneseName": str(b.get("japaneseName") or ""),
+            }
+            key = (stat, unit, round(val, 4))
+            self.boost_lookup[key] = entry
+            self.boosts_by_stat_unit.setdefault((stat, unit), []).append((val, entry))
 
 
 def _line_cx(ln: dict[str, Any]) -> float:
@@ -681,6 +818,229 @@ def parse_party_overview(
     }
 
 
+def _normalize_crystal_text(text: str) -> str:
+    s = unicodedata.normalize("NFKC", str(text or ""))
+    s = s.translate(_CJK_NORM_TABLE)
+    return re.sub(r"\s+", "", s)
+
+
+def _match_boost_line(
+    master: MasterIndex, raw_text: str, warnings: list[str]
+) -> str | None:
+    cleaned = _BOOST_CLEAN_PREFIX_RE.sub("", str(raw_text or "")).strip()
+    norm = _normalize_crystal_text(cleaned).replace("％", "%")
+    m = _BOOST_LINE_RE.match(norm)
+    if not m:
+        return None
+    stat_jp, num_str, pct = m.group(1), m.group(2), m.group(3)
+    stat = _BOOST_STAT_MAP.get(stat_jp)
+    if not stat:
+        return None
+    unit = "percent" if pct == "%" else "flat"
+    val = float(num_str)
+    exact = master.boost_lookup.get((stat, unit, round(val, 4)))
+    if exact:
+        return exact["id"]
+
+    # 微小差フォールバック
+    cands = master.boosts_by_stat_unit.get((stat, unit)) or []
+    if not cands:
+        return None
+    best_val, best_entry = min(cands, key=lambda item: abs(item[0] - val))
+    if abs(best_val - val) <= max(0.5, abs(best_val) * 0.15):
+        warnings.append(
+            f"ブースト値 '{raw_text}' を近似一致 '{best_entry['japaneseName']}' として解釈しました。"
+        )
+        return best_entry["id"]
+    return None
+
+
+def parse_crystal_tab(
+    master: MasterIndex,
+    lines: list[dict[str, Any]],
+    main_char: dict[str, Any] | None,
+    slot_warnings: list[str],
+) -> list[dict[str, Any] | None]:
+    """能力晶花タブの左ペインからスロット 1..3 の実晶花とブーストを読み取る."""
+    result: list[dict[str, Any] | None] = [None, None, None]
+    left_lines = [
+        ln for ln in lines if float(ln.get("x", 0)) < 680 and 275 <= float(ln.get("y", 0)) <= 920
+    ]
+    left_lines.sort(key=lambda ln: (float(ln.get("y", 0)), float(ln.get("x", 0))))
+    if not left_lines:
+        return result
+
+    # アビリティスロット見出しを検出
+    headers: list[tuple[int, float]] = []
+    for ln in left_lines:
+        if float(ln.get("x", 0)) < 80:
+            m = _SLOT_HEADER_RE.search(_normalize_crystal_text(str(ln.get("text", ""))))
+            if m:
+                headers.append((int(m.group(1)), float(ln.get("y", 0))))
+
+    blocks: list[tuple[int, float, float, bool]] = []  # (slot_num, y_start, y_end, is_clipped_top)
+    if headers:
+        first_slot, first_y = headers[0]
+        pre_lines = [
+            ln for ln in left_lines if float(ln.get("y", 0)) < first_y - 10
+        ]
+        if pre_lines and first_slot >= 2:
+            blocks.append((first_slot - 1, 275.0, first_y - 2.0, True))
+        for idx, (slot_num, hy) in enumerate(headers):
+            y_end = headers[idx + 1][1] - 2.0 if idx + 1 < len(headers) else 925.0
+            blocks.append((slot_num, hy + 5.0, y_end, False))
+    else:
+        return result
+
+    for b_idx, (slot_num, y_start, y_end, is_clipped_top) in enumerate(blocks):
+        if not (1 <= slot_num <= 3):
+            continue
+        blk_lines = [
+            ln for ln in left_lines if y_start <= float(ln.get("y", 0)) < y_end
+        ]
+        if not blk_lines:
+            continue
+
+        # レアリティバッジ (EX / S / A / B)
+        badge_rarity: str | None = None
+        badge_y: float | None = None
+        for ln in blk_lines:
+            lx = float(ln.get("x", 0))
+            if 130 <= lx <= 185:
+                raw_b = _normalize_crystal_text(str(ln.get("text", ""))).upper()
+                if raw_b in ("EX", "S", "A", "B"):
+                    badge_rarity = raw_b
+                    badge_y = float(ln.get("y", 0))
+                    break
+                if raw_b in ("5", "8", "$", "3"):
+                    badge_rarity = "S"
+                    badge_y = float(ln.get("y", 0))
+                    break
+
+        # 晶花名行（日本語文字を含む行を優先し、誤読された 1〜2 文字英数字バッジを除外）
+        name_line: dict[str, Any] | None = None
+        fallback_name_line: dict[str, Any] | None = None
+        for ln in blk_lines:
+            lx = float(ln.get("x", 0))
+            ly = float(ln.get("y", 0))
+            if badge_y is not None and ly <= badge_y + 6:
+                continue
+            if 118 <= lx <= 170:
+                txt = str(ln.get("text", "")).strip()
+                norm_t = _normalize_crystal_text(txt)
+                if not norm_t or norm_t.upper() in ("EX", "S", "A", "B", "5", "8", "$", "3", "O", "0"):
+                    continue
+                if _JP_CHAR_RE.search(txt):
+                    name_line = ln
+                    break
+                if len(norm_t) >= 3 and fallback_name_line is None:
+                    fallback_name_line = ln
+        if name_line is None:
+            name_line = fallback_name_line
+        if name_line is None:
+            continue
+
+        raw_name = str(name_line.get("text", "")).strip()
+        name_y = float(name_line.get("y", 0))
+        norm_name = _normalize_crystal_text(raw_name)
+
+        # EX 固有晶花チェック
+        ex_name = (main_char or {}).get("uniqueCrystalisName", "")
+        has_ex = bool((main_char or {}).get("hasUniqueCrystalis"))
+        ex_sim = text_similarity(raw_name, ex_name) if (has_ex and ex_name) else 0.0
+
+        crystal_type: str
+        crystal_id: str
+        rarity: str
+        label: str
+        confidence: float
+
+        if badge_rarity == "EX" or (has_ex and ex_sim >= 0.70):
+            crystal_type = "unique"
+            crystal_id = str(main_char["id"]) if main_char else ""
+            rarity = "EX"
+            label = ex_name or raw_name
+            confidence = round(max(ex_sim, 0.95 if badge_rarity == "EX" else ex_sim), 4)
+            if not crystal_id:
+                continue
+        else:
+            plus_match = re.search(r"([+＋]+)$", norm_name)
+            plus_count = len(plus_match.group(1)) if plus_match else 0
+            base_name = re.sub(r"[+＋]+$", "", norm_name).strip()
+
+            # 末尾 ++ / + を優先しつつレアリティバッジで決定
+            if plus_count >= 2:
+                rarity = "S"
+            elif badge_rarity in ("S", "A", "B"):
+                rarity = badge_rarity
+            elif plus_count == 1:
+                rarity = "A"
+            else:
+                rarity = "B"
+
+            best_fam = ""
+            best_sim = -1.0
+            for fam_id, fam_jp in master.crystal_families:
+                sim = text_similarity(base_name, fam_jp)
+                if sim > best_sim:
+                    best_sim = sim
+                    best_fam = fam_id
+
+            matched_shared = master.shared_by_family_rarity.get((best_fam, rarity))
+            if not matched_shared:
+                matched_shared = master.shared_by_family_rarity.get((best_fam, "S"))
+            if not matched_shared:
+                continue
+
+            crystal_type = "shared"
+            crystal_id = matched_shared["id"]
+            rarity = matched_shared["rarity"]
+            label = matched_shared["japaneseName"]
+            confidence = round(best_sim, 4)
+            if confidence < 0.75:
+                slot_warnings.append(
+                    f"晶花スロット{slot_num}の判別信頼度が低めです（OCR: {raw_name} → {label}）"
+                )
+
+        # ブースト行抽出（0..3 個）
+        max_boosts = _MAX_BOOSTS_BY_RARITY.get(rarity, 3)
+        boosts: list[str] = []
+        last_line_y = name_y
+        for ln in blk_lines:
+            ly = float(ln.get("y", 0))
+            lx = float(ln.get("x", 0))
+            last_line_y = max(last_line_y, ly)
+            if ly <= name_y + 25:
+                continue
+            raw_t = str(ln.get("text", "")).strip()
+            if not raw_t:
+                continue
+            if not (lx >= 73 or _BOOST_PREFIX_RE.match(raw_t)):
+                continue
+            bid = _match_boost_line(master, raw_t, slot_warnings)
+            if bid:
+                boosts.append(bid)
+                if len(boosts) >= max_boosts:
+                    break
+
+        is_last_block = b_idx == len(blocks) - 1
+        is_clipped_bottom = is_last_block and last_line_y >= 850 and len(boosts) < max_boosts
+
+        result[slot_num - 1] = {
+            "slotIndex": slot_num,
+            "type": crystal_type,
+            "id": crystal_id,
+            "rarity": rarity,
+            "label": label,
+            "boosts": boosts,
+            "confidence": confidence,
+            "isClippedTop": is_clipped_top,
+            "isClippedBottom": is_clipped_bottom,
+        }
+
+    return result
+
+
 def parse_party_detail(
     master: MasterIndex,
     bgr: np.ndarray,
@@ -691,11 +1051,6 @@ def parse_party_detail(
 ) -> dict[str, Any]:
     position, _widths = detect_detail_focused_slot(bgr)
     slot_warnings: list[str] = []
-
-    if active_tab == "crystal":
-        slot_warnings.append(
-            "能力晶花タブを検出しました（メイン・ポトレ・サポを取り込み済み。実晶花・ブーストの自動読取は Step 2 対応予定）"
-        )
 
     # メインキオク (x=20..450, y=145..225)
     main_lines = _lines_in_box(lines, 16, 145, 480, 226)
@@ -819,6 +1174,10 @@ def parse_party_detail(
         if sup_review:
             slot_warnings.append(f"サポートキオク判別要確認（サポアビOCR: {sup_name}）")
 
+    parsed_crystals: list[dict[str, Any] | None] | None = None
+    if active_tab == "crystal":
+        parsed_crystals = parse_crystal_tab(master, lines, main_char, slot_warnings)
+
     slot_obj = {
         "position": position,
         "mainKiokuId": main_id,
@@ -834,6 +1193,7 @@ def parse_party_detail(
         "supportConfidence": sup_conf,
         "supportNeedsReview": sup_review,
         "crystalSlots": ["generic", "generic", "generic"],
+        "parsedCrystals": parsed_crystals,
         "warnings": slot_warnings,
     }
 
@@ -847,9 +1207,44 @@ def parse_party_detail(
     }
 
 
-def analyze_pil_image(
+def _create_debug_session_dir(tag: str) -> str:
+    ts = datetime.now().strftime("%Y%m%d_%H%M%S_%f")[:19]
+    safe_tag = re.sub(r"[^a-zA-Z0-9_-]+", "_", tag).strip("_") or "session"
+    session_dir = os.path.join(DEBUG_LOG_ROOT, f"{ts}_{safe_tag}")
+    os.makedirs(session_dir, exist_ok=True)
+    return session_dir
+
+
+def _to_repo_rel_posix(abs_path: str) -> str:
+    return os.path.relpath(abs_path, REPO_ROOT).replace("\\", "/")
+
+
+def _save_debug_step(
+    session_dir: str,
+    step_name: str,
+    pil_img: Image.Image,
+    ocr_lines: list[dict[str, Any]],
+    result: dict[str, Any],
+) -> None:
+    try:
+        safe_step = re.sub(r"[^a-zA-Z0-9_-]+", "_", step_name).strip("_") or "step"
+        webp_path = os.path.join(session_dir, f"{safe_step}.webp")
+        json_path = os.path.join(session_dir, f"{safe_step}.json")
+        pil_img.convert("RGB").save(webp_path, format="WEBP", quality=80, method=4)
+        payload = {
+            "step": safe_step,
+            "ocrLines": ocr_lines,
+            "result": result,
+        }
+        with open(json_path, "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, indent=2)
+    except Exception as exc:
+        log_err(f"Failed to save debug step {step_name}: {exc}")
+
+
+def _analyze_pil_image_internal(
     master: MasterIndex, pil_img: Image.Image, filename: str | None = None
-) -> dict[str, Any]:
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     raw_bgr = pil_to_bgr(pil_img)
     norm_bgr, warnings = normalize_screenshot_frame(raw_bgr)
     norm_pil = bgr_to_pil(norm_bgr)
@@ -875,6 +1270,13 @@ def analyze_pil_image(
         for sl in res.get("slots") or []:
             if sl is not None:
                 sl["sourceFilename"] = filename
+    return res, lines
+
+
+def analyze_pil_image(
+    master: MasterIndex, pil_img: Image.Image, filename: str | None = None
+) -> dict[str, Any]:
+    res, _lines = _analyze_pil_image_internal(master, pil_img, filename=filename)
     return res
 
 
@@ -949,20 +1351,12 @@ def _find_game_window(target_exe: str = TARGET_GAME_EXE) -> tuple[int | None, st
     return non_minimized[0][0], None
 
 
-def capture_game_window_pil(target_exe: str = TARGET_GAME_EXE) -> Image.Image:
-    _set_dpi_awareness()
-    hwnd, err = _find_game_window(target_exe)
-    if err or hwnd is None:
-        raise RuntimeError(err or "ゲームウィンドウを特定できませんでした。")
-
-    left, top, right, bottom = win32gui.GetClientRect(hwnd)
-    width = right - left
-    height = bottom - top
+def _grab_client_pil(bbox: tuple[int, int, int, int]) -> Image.Image:
+    origin_x, origin_y, right, bottom = bbox
+    width = right - origin_x
+    height = bottom - origin_y
     if width < MIN_WINDOW_CLIENT_W or height < MIN_WINDOW_CLIENT_H:
         raise RuntimeError(f"ゲーム画面サイズが小さすぎます ({width}x{height})。")
-
-    origin_x, origin_y = win32gui.ClientToScreen(hwnd, (left, top))
-    bbox = (origin_x, origin_y, origin_x + width, origin_y + height)
 
     img: Image.Image | None = None
     if mss is not None:
@@ -983,6 +1377,334 @@ def capture_game_window_pil(target_exe: str = TARGET_GAME_EXE) -> Image.Image:
             "取得した画像が真っ暗です。ゲームをフルスクリーンではなくウィンドウ表示にし、他ウィンドウに隠れない状態でお試しください。"
         )
     return img
+
+
+def _get_client_bbox(hwnd: int) -> tuple[int, int, int, int]:
+    left, top, right, bottom = win32gui.GetClientRect(hwnd)
+    width = right - left
+    height = bottom - top
+    origin_x, origin_y = win32gui.ClientToScreen(hwnd, (left, top))
+    return (origin_x, origin_y, origin_x + width, origin_y + height)
+
+
+def _wait_for_game_foreground(
+    hwnd: int,
+    timeout_s: float = 12.0,
+    poll_s: float = 0.1,
+    click_effect_wait_s: float = 1.0,
+) -> tuple[int, int, int, int]:
+    """ユーザーが手動でゲーム画面を前面にするまで待機し、クリックエフェクト消しのため 1 秒待ってから返す."""
+    deadline = time.monotonic() + timeout_s
+    while time.monotonic() < deadline:
+        if win32gui.IsIconic(hwnd):
+            time.sleep(poll_s)
+            continue
+        if win32gui.GetForegroundWindow() == hwnd:
+            time.sleep(click_effect_wait_s)
+            if win32gui.IsIconic(hwnd) or win32gui.GetForegroundWindow() != hwnd:
+                raise RuntimeError(
+                    "待機中にゲーム画面からフォーカスが外れたため中止しました。前面にしたままお待ちください。"
+                )
+            return _get_client_bbox(hwnd)
+        time.sleep(poll_s)
+    raise RuntimeError(
+        f"{int(timeout_s)} 秒以内にゲーム画面が前面にならなかったため中止しました。ボタンを押したあとゲーム画面をクリックしてください。"
+    )
+
+
+def _assert_still_foreground(hwnd: int) -> None:
+    if win32gui.IsIconic(hwnd) or win32gui.GetForegroundWindow() != hwnd:
+        raise RuntimeError("巡回中にゲーム画面からフォーカスが外れたため安全中止しました。")
+
+
+def _beep_done() -> None:
+    try:
+        import winsound
+
+        winsound.Beep(880, 110)
+    except Exception:
+        pass
+
+
+def _send_mouse_wheel(notches: int, delta_per_notch: int = WHEEL_DELTA, interval_ms: int = 18) -> None:
+    count = abs(int(notches))
+    if count == 0:
+        return
+    step_delta = int(delta_per_notch) if notches > 0 else -int(delta_per_notch)
+    sleep_sec = max(0.0, interval_ms / 1000.0)
+    for idx in range(count):
+        inp = _INPUT()
+        inp.type = INPUT_MOUSE
+        inp.union.mi = _MOUSEINPUT(
+            dx=0, dy=0, mouseData=step_delta, dwFlags=MOUSEEVENTF_WHEEL, time=0, dwExtraInfo=0
+        )
+        sent = ctypes.windll.user32.SendInput(1, ctypes.byref(inp), ctypes.sizeof(_INPUT))
+        if sent != 1:
+            raise RuntimeError("SendInput によるホイール送信がブロックされました。")
+        if sleep_sec > 0 and idx + 1 < count:
+            time.sleep(sleep_sec)
+
+
+def _send_key_press(vk: int, hold_ms: int = 45) -> None:
+    scan = int(ctypes.windll.user32.MapVirtualKeyW(int(vk), 0))
+    inp_down = _INPUT()
+    inp_down.type = INPUT_KEYBOARD
+    inp_down.union.ki = _KEYBDINPUT(wVk=int(vk), wScan=scan, dwFlags=0, time=0, dwExtraInfo=0)
+    sent_d = ctypes.windll.user32.SendInput(1, ctypes.byref(inp_down), ctypes.sizeof(_INPUT))
+    if sent_d != 1:
+        raise RuntimeError("SendInput によるキー送信がブロックされました。")
+    time.sleep(max(0.015, hold_ms / 1000.0))
+    inp_up = _INPUT()
+    inp_up.type = INPUT_KEYBOARD
+    inp_up.union.ki = _KEYBDINPUT(
+        wVk=int(vk), wScan=scan, dwFlags=KEYEVENTF_KEYUP, time=0, dwExtraInfo=0
+    )
+    ctypes.windll.user32.SendInput(1, ctypes.byref(inp_up), ctypes.sizeof(_INPUT))
+
+
+def _crop_rel_gray(pil_img: Image.Image, rel_rect: tuple[float, float, float, float]) -> np.ndarray:
+    w, h = pil_img.size
+    x1 = max(0, min(w - 1, int(round(w * rel_rect[0]))))
+    y1 = max(0, min(h - 1, int(round(h * rel_rect[1]))))
+    x2 = max(x1 + 1, min(w, int(round(w * rel_rect[2]))))
+    y2 = max(y1 + 1, min(h, int(round(h * rel_rect[3]))))
+    sub = np.asarray(pil_img.crop((x1, y1, x2, y2)), dtype=np.uint8)
+    return cv2.cvtColor(sub, cv2.COLOR_RGB2GRAY)
+
+
+def _wait_for_region_stable(
+    bbox: tuple[int, int, int, int],
+    rel_rect: tuple[float, float, float, float] = (0.04, 0.27, 0.48, 0.85),
+    timeout_s: float = 0.75,
+    poll_s: float = 0.055,
+    mad_thresh: float = 1.8,
+) -> Image.Image:
+    time.sleep(0.08)
+    prev_img = _grab_client_pil(bbox)
+    prev_gray = _crop_rel_gray(prev_img, rel_rect)
+    stable_count = 0
+    deadline = time.monotonic() + timeout_s
+    while time.monotonic() < deadline:
+        time.sleep(poll_s)
+        cur_img = _grab_client_pil(bbox)
+        cur_gray = _crop_rel_gray(cur_img, rel_rect)
+        if cur_gray.shape == prev_gray.shape:
+            mad = float(np.mean(np.abs(cur_gray.astype(np.float32) - prev_gray.astype(np.float32))))
+            if mad <= mad_thresh:
+                stable_count += 1
+                if stable_count >= 2:
+                    return cur_img
+            else:
+                stable_count = 0
+        prev_img = cur_img
+        prev_gray = cur_gray
+    return prev_img
+
+
+def _wait_for_slot_change(
+    bbox: tuple[int, int, int, int],
+    prev_pos: int,
+    timeout_s: float = 1.2,
+    poll_s: float = 0.05,
+) -> tuple[int, Image.Image]:
+    deadline = time.monotonic() + timeout_s
+    last_img = _grab_client_pil(bbox)
+    while time.monotonic() < deadline:
+        time.sleep(poll_s)
+        cur_img = _grab_client_pil(bbox)
+        norm_bgr, _ = normalize_screenshot_frame(pil_to_bgr(cur_img))
+        new_pos, _ = detect_detail_focused_slot(norm_bgr)
+        if new_pos != prev_pos:
+            time.sleep(0.08)
+            settled = _grab_client_pil(bbox)
+            settled_bgr, _ = normalize_screenshot_frame(pil_to_bgr(settled))
+            settled_pos, _ = detect_detail_focused_slot(settled_bgr)
+            return settled_pos, settled
+        last_img = cur_img
+    return prev_pos, last_img
+
+
+def _needs_middle_crystal_frame(
+    res_top: dict[str, Any], res_bot: dict[str, Any]
+) -> bool:
+    top_arr = ((res_top.get("slots") or [{}])[0] or {}).get("parsedCrystals") or [None, None, None]
+    bot_arr = ((res_bot.get("slots") or [{}])[0] or {}).get("parsedCrystals") or [None, None, None]
+    t2 = top_arr[1] if len(top_arr) >= 2 else None
+    b2 = bot_arr[1] if len(bot_arr) >= 2 else None
+    if t2 is None and b2 is None:
+        return True
+    max_b = 3
+    ref = t2 or b2
+    if ref and ref.get("rarity") == "A":
+        max_b = 2
+    elif ref and ref.get("rarity") == "B":
+        max_b = 1
+    top_ok = t2 is not None and (not t2.get("isClippedBottom") or len(t2.get("boosts") or []) >= max_b)
+    bot_ok = b2 is not None and (not b2.get("isClippedTop") or len(b2.get("boosts") or []) >= max_b)
+    return not (top_ok or bot_ok)
+
+
+def capture_game_window_pil(target_exe: str = TARGET_GAME_EXE) -> Image.Image:
+    _set_dpi_awareness()
+    hwnd, err = _find_game_window(target_exe)
+    if err or hwnd is None:
+        raise RuntimeError(err or "ゲームウィンドウを特定できませんでした。")
+    bbox = _get_client_bbox(hwnd)
+    return _grab_client_pil(bbox)
+
+
+def capture_party_tour(
+    master: MasterIndex,
+    include_crystals: bool = False,
+    save_debug_log: bool = True,
+    target_exe: str = TARGET_GAME_EXE,
+) -> tuple[list[dict[str, Any]], str, str | None]:
+    _set_dpi_awareness()
+    if not is_capture_supported() or win32api is None:
+        raise RuntimeError("この環境では自動巡回キャプチャに対応していません。")
+
+    hwnd, err = _find_game_window(target_exe)
+    if err or hwnd is None:
+        raise RuntimeError(err or "ゲームウィンドウを特定できませんでした。")
+
+    # ウィンドウ強制操作は一切行わず、ユーザーが前面にするのを待機（＋クリックエフェクト消し 1 秒）
+    bbox = _wait_for_game_foreground(hwnd, timeout_s=12.0, click_effect_wait_s=1.0)
+    orig_cursor = win32api.GetCursorPos()
+    session_dir: str | None = None
+    if save_debug_log:
+        session_dir = _create_debug_session_dir("tour_crystal" if include_crystals else "tour_detail")
+
+    results: list[dict[str, Any]] = []
+    last_img: Image.Image | None = None
+
+    left, top, right, bottom = bbox
+    win_w = right - left
+    win_h = bottom - top
+    scroll_pos = (left + int(win_w * 0.25), top + int(win_h * 0.55))
+    park_pos = (left + int(win_w * 0.88), top + int(win_h * 0.78))
+
+    def _scroll_and_park(notches: int) -> None:
+        _assert_still_foreground(hwnd)
+        win32api.SetCursorPos(scroll_pos)
+        time.sleep(0.03)
+        _send_mouse_wheel(notches)
+        win32api.SetCursorPos(park_pos)
+        time.sleep(0.02)
+
+    try:
+        # 初期撮影前にクリック位置のカーソルを右下の余白へ退避（詳細・晶花両モード共通）
+        _assert_still_foreground(hwnd)
+        win32api.SetCursorPos(park_pos)
+        time.sleep(0.03)
+
+        init_img = _grab_client_pil(bbox)
+        init_res, init_lines = _analyze_pil_image_internal(master, init_img, filename="tour_init.jpg")
+        last_img = init_img
+
+        if init_res.get("screenType") != "party_detail":
+            if session_dir:
+                _save_debug_step(session_dir, "aborted_not_detail", init_img, init_lines, init_res)
+            raise RuntimeError(
+                "ゲーム画面が「パーティ詳細」画面ではありません。対戦相手のパーティ詳細画面を開いてから実行してください。"
+            )
+
+        if not include_crystals:
+            # モード A: 詳細のみ高速（D キーで 5 枠巡回）
+            cur_res, cur_img, cur_lines = init_res, init_img, init_lines
+            for step in range(5):
+                cur_pos = int(((cur_res.get("slots") or [{}])[0] or {}).get("position") or (step + 1))
+                fname = f"slot{cur_pos}_detail.webp"
+                cur_res["sourceFilename"] = fname
+                for sl in cur_res.get("slots") or []:
+                    if sl is not None:
+                        sl["sourceFilename"] = fname
+                results.append(cur_res)
+                last_img = cur_img
+                if session_dir:
+                    _save_debug_step(session_dir, f"slot{cur_pos}_detail", cur_img, cur_lines, cur_res)
+
+                if step < 4:
+                    _assert_still_foreground(hwnd)
+                    _send_key_press(VK_D)
+                    _new_pos, next_img = _wait_for_slot_change(bbox, cur_pos)
+                    cur_res, cur_lines = _analyze_pil_image_internal(master, next_img, filename=fname)
+                    cur_img = next_img
+        else:
+            # モード B: 能力晶花タブへ Q/E ループで切替後、適応型 2〜3 枚スクロールで 5 枠巡回
+            cur_res, cur_img = init_res, init_img
+            if cur_res.get("activeTab") != "crystal":
+                _assert_still_foreground(hwnd)
+                if cur_res.get("activeTab") == "detail":
+                    _send_key_press(VK_Q)
+                else:
+                    _send_key_press(VK_E)
+                time.sleep(0.25)
+                cur_img = _grab_client_pil(bbox)
+                cur_res, cur_lines = _analyze_pil_image_internal(master, cur_img, filename="tab_check.webp")
+                if cur_res.get("activeTab") != "crystal":
+                    _assert_still_foreground(hwnd)
+                    _send_key_press(VK_E)
+                    time.sleep(0.25)
+                    cur_img = _grab_client_pil(bbox)
+                    cur_res, cur_lines = _analyze_pil_image_internal(master, cur_img, filename="tab_check2.webp")
+                if cur_res.get("activeTab") != "crystal":
+                    if session_dir:
+                        _save_debug_step(session_dir, "aborted_tab_switch", cur_img, cur_lines, cur_res)
+                    raise RuntimeError(
+                        "「能力晶花」タブへの自動切替に失敗しました。手動で能力晶花タブを開いてからお試しください。"
+                    )
+
+            for step in range(5):
+                # 上端へリセットして退避後に撮影
+                _scroll_and_park(+14)
+                img_top = _wait_for_region_stable(bbox)
+                res_top, lines_top = _analyze_pil_image_internal(master, img_top, filename="tour_top.webp")
+                cur_pos = int(((res_top.get("slots") or [{}])[0] or {}).get("position") or (step + 1))
+                fname_top = f"slot{cur_pos}_top.webp"
+                res_top["sourceFilename"] = fname_top
+                for sl in res_top.get("slots") or []:
+                    if sl is not None:
+                        sl["sourceFilename"] = fname_top
+                results.append(res_top)
+                last_img = img_top
+                if session_dir:
+                    _save_debug_step(session_dir, f"slot{cur_pos}_top", img_top, lines_top, res_top)
+
+                # 下端までスクロールして退避後に撮影
+                _scroll_and_park(-16)
+                img_bot = _wait_for_region_stable(bbox)
+                fname_bot = f"slot{cur_pos}_bot.webp"
+                res_bot, lines_bot = _analyze_pil_image_internal(master, img_bot, filename=fname_bot)
+                results.append(res_bot)
+                last_img = img_bot
+                if session_dir:
+                    _save_debug_step(session_dir, f"slot{cur_pos}_bot", img_bot, lines_bot, res_bot)
+
+                # スロット2が上下で見切れた極端なケースのみ中間 3 枚目を追加撮影
+                if _needs_middle_crystal_frame(res_top, res_bot):
+                    _scroll_and_park(+6)
+                    img_mid = _wait_for_region_stable(bbox)
+                    fname_mid = f"slot{cur_pos}_mid.webp"
+                    res_mid, lines_mid = _analyze_pil_image_internal(master, img_mid, filename=fname_mid)
+                    results.append(res_mid)
+                    last_img = img_mid
+                    if session_dir:
+                        _save_debug_step(session_dir, f"slot{cur_pos}_mid", img_mid, lines_mid, res_mid)
+
+                if step < 4:
+                    _assert_still_foreground(hwnd)
+                    _send_key_press(VK_D)
+                    _wait_for_slot_change(bbox, cur_pos)
+    finally:
+        try:
+            win32api.SetCursorPos(orig_cursor)
+        except Exception:
+            pass
+
+    _beep_done()
+    preview = make_preview_data_url(last_img, max_width=480) if last_img is not None else ""
+    rel_dir = _to_repo_rel_posix(session_dir) if session_dir else None
+    return results, preview, rel_dir
 
 
 def decode_base64_image(b64_str: str) -> Image.Image:
@@ -1044,9 +1766,23 @@ def run_worker() -> int:
                         }
                     )
                     continue
+                save_debug = bool(req.get("saveDebugLog"))
                 pil_img = decode_base64_image(req.get("imageBase64", ""))
-                result = analyze_pil_image(master, pil_img, filename=req.get("filename"))
-                _emit_json_line({"id": req_id, "ok": True, "result": result})
+                fname = req.get("filename")
+                result, ocr_lines = _analyze_pil_image_internal(master, pil_img, filename=fname)
+                debug_rel_dir: str | None = None
+                if save_debug:
+                    sdir = _create_debug_session_dir("analyze")
+                    _save_debug_step(sdir, os.path.splitext(os.path.basename(fname or "image"))[0], pil_img, ocr_lines, result)
+                    debug_rel_dir = _to_repo_rel_posix(sdir)
+                _emit_json_line(
+                    {
+                        "id": req_id,
+                        "ok": True,
+                        "result": result,
+                        "debugLogDir": debug_rel_dir,
+                    }
+                )
             elif action == "capture_game":
                 if not screen_ai_ok:
                     _emit_json_line(
@@ -1057,8 +1793,16 @@ def run_worker() -> int:
                         }
                     )
                     continue
+                save_debug = bool(req.get("saveDebugLog"))
                 pil_img = capture_game_window_pil()
-                result = analyze_pil_image(master, pil_img, filename="game_capture.jpg")
+                result, ocr_lines = _analyze_pil_image_internal(
+                    master, pil_img, filename="game_capture.jpg"
+                )
+                debug_rel_dir = None
+                if save_debug:
+                    sdir = _create_debug_session_dir("capture")
+                    _save_debug_step(sdir, "capture", pil_img, ocr_lines, result)
+                    debug_rel_dir = _to_repo_rel_posix(sdir)
                 preview = make_preview_data_url(pil_img, max_width=480)
                 _emit_json_line(
                     {
@@ -1066,6 +1810,34 @@ def run_worker() -> int:
                         "ok": True,
                         "result": result,
                         "previewDataUrl": preview,
+                        "debugLogDir": debug_rel_dir,
+                    }
+                )
+            elif action == "capture_party_tour":
+                if not screen_ai_ok:
+                    _emit_json_line(
+                        {
+                            "id": req_id,
+                            "ok": False,
+                            "error": "ChromeScreenAI (chrome_screen_ai.dll) が見つかりませんでした。",
+                        }
+                    )
+                    continue
+                include_crystals = bool(req.get("includeCrystals"))
+                save_debug = bool(req.get("saveDebugLog"))
+                tour_results, preview, debug_rel_dir = capture_party_tour(
+                    master,
+                    include_crystals=include_crystals,
+                    save_debug_log=save_debug,
+                )
+                _emit_json_line(
+                    {
+                        "id": req_id,
+                        "ok": True,
+                        "results": tour_results,
+                        "capturedFrames": len(tour_results),
+                        "previewDataUrl": preview,
+                        "debugLogDir": debug_rel_dir,
                     }
                 )
             else:

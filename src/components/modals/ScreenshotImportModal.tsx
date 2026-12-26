@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getCrystalTone } from '../../core/crystalMetadata';
 import { getPortraitAbilityTextJa } from '../../core/portraitCategories';
 import {
-  buildCrystalsFromHints,
+  buildCrystalSlotInfos,
   buildPartySlotFromDraft,
   DEFAULT_CRYSTAL_PRESETS,
   isDefaultPartyName,
@@ -58,8 +58,11 @@ function formatSlotSummary(result: ScreenshotAnalyzeResult, db: GameDatabase): s
     const mainName = sl.mainKiokuId
       ? db.charactersById.get(sl.mainKiokuId)?.japaneseName ?? sl.mainKiokuId
       : '不明';
-    const tabNote = result.activeTab === 'crystal' ? '（能力晶花タブ）' : '';
-    return `枠 #${sl.position}（${mainName}）を読み込みました${tabNote}`;
+    if (result.activeTab === 'crystal') {
+      const parsedCount = (sl.parsedCrystals ?? []).filter(Boolean).length;
+      return `枠 #${sl.position}（${mainName}）の晶花 ${parsedCount} 枠を読み込みました`;
+    }
+    return `枠 #${sl.position}（${mainName}）を読み込みました`;
   }
   return result.error ?? '画面を認識できませんでした';
 }
@@ -73,7 +76,6 @@ export function ScreenshotImportModal({
   onClose,
 }: ScreenshotImportModalProps) {
   const [targetSide, setTargetSide] = useState<PartySide>(initialSide);
-  const [userPickedSide, setUserPickedSide] = useState(false);
   const [crystalPreset, setCrystalPreset] = useState<DefaultCrystalPresetId>('enemy_worst');
   const [drafts, setDrafts] = useState<Array<AnalyzedSlotDraft | null>>([
     null,
@@ -93,6 +95,8 @@ export function ScreenshotImportModal({
   const [isDragActive, setIsDragActive] = useState(false);
   const [confirmOverwrite, setConfirmOverwrite] = useState(false);
   const [capturePreviewUrl, setCapturePreviewUrl] = useState<string | null>(null);
+  const [saveDebugLog, setSaveDebugLog] = useState(true);
+  const [lastDebugLogDir, setLastDebugLogDir] = useState<string | null>(null);
   const [importStatus, setImportStatus] = useState<ImportStatus>({
     checked: false,
     ok: false,
@@ -148,7 +152,6 @@ export function ScreenshotImportModal({
   const applyResultsToDrafts = useCallback(
     (results: ScreenshotAnalyzeResult[]) => {
       let nextDrafts = drafts;
-      let nextSuggested: PartySide | null = null;
       let lastOkSummary = '';
       const errors: string[] = [];
       const warns: string[] = [];
@@ -165,7 +168,6 @@ export function ScreenshotImportModal({
           continue;
         }
         nextDrafts = mergeAnalyzeResultIntoDrafts(nextDrafts, res);
-        if (!nextSuggested) nextSuggested = res.suggestedSide;
         if (res.partyName) nextPartyName = res.partyName;
         if (res.warnings?.length) warns.push(...res.warnings);
         lastOkSummary = formatSlotSummary(res, db);
@@ -175,10 +177,6 @@ export function ScreenshotImportModal({
       setDetectedPartyName(nextPartyName);
       setGlobalWarnings(warns);
       setConfirmOverwrite(false);
-
-      if (!userPickedSide && nextSuggested && loadedCount === 0) {
-        setTargetSide(nextSuggested);
-      }
 
       if (errors.length > 0 && !lastOkSummary) {
         setStatusMessage({ kind: 'error', text: errors.join(' / ') });
@@ -197,7 +195,7 @@ export function ScreenshotImportModal({
         });
       }
     },
-    [db, detectedPartyName, drafts, loadedCount, userPickedSide],
+    [db, detectedPartyName, drafts],
   );
 
   const handleAnalyzeFiles = useCallback(
@@ -223,16 +221,18 @@ export function ScreenshotImportModal({
         const res = await fetch('/api/import/analyze', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ images }),
+          body: JSON.stringify({ images, saveDebugLog }),
         });
         const data = (await res.json()) as {
           ok: boolean;
           results?: ScreenshotAnalyzeResult[];
+          debugLogDir?: string | null;
           error?: string;
         };
         if (!res.ok || !data.ok || !Array.isArray(data.results)) {
           throw new Error(data.error ?? '解析 API でエラーが発生しました');
         }
+        setLastDebugLogDir(data.debugLogDir ?? null);
         applyResultsToDrafts(data.results);
       } catch (err) {
         setStatusMessage({
@@ -243,7 +243,7 @@ export function ScreenshotImportModal({
         setIsBusy(false);
       }
     },
-    [applyResultsToDrafts],
+    [applyResultsToDrafts, saveDebugLog],
   );
 
   const handleCaptureGame = useCallback(async () => {
@@ -253,11 +253,16 @@ export function ScreenshotImportModal({
       text: 'ゲームウィンドウを撮影して解析中...',
     });
     try {
-      const res = await fetch('/api/import/capture-game', { method: 'POST' });
+      const res = await fetch('/api/import/capture-game', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ saveDebugLog }),
+      });
       const data = (await res.json()) as {
         ok: boolean;
         result?: ScreenshotAnalyzeResult;
         previewDataUrl?: string | null;
+        debugLogDir?: string | null;
         error?: string;
       };
       if (!data.ok || !data.result) {
@@ -270,6 +275,7 @@ export function ScreenshotImportModal({
       if (data.previewDataUrl) {
         setCapturePreviewUrl(data.previewDataUrl);
       }
+      setLastDebugLogDir(data.debugLogDir ?? null);
       applyResultsToDrafts([data.result]);
     } catch (err) {
       setStatusMessage({
@@ -279,7 +285,61 @@ export function ScreenshotImportModal({
     } finally {
       setIsBusy(false);
     }
-  }, [applyResultsToDrafts]);
+  }, [applyResultsToDrafts, saveDebugLog]);
+
+  const handleCapturePartyTour = useCallback(
+    async (includeCrystals: boolean) => {
+      setIsBusy(true);
+      setCapturePreviewUrl(null);
+      setStatusMessage({
+        kind: 'info',
+        text: includeCrystals
+          ? 'ゲーム画面をクリックして前面にしてください（最大 12 秒待機・前面化後 1 秒待って晶花まで自動巡回します）'
+          : 'ゲーム画面をクリックして前面にしてください（最大 12 秒待機・前面化後 1 秒待って詳細のみ自動巡回します）',
+      });
+      try {
+        const res = await fetch('/api/import/capture-party-tour', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ includeCrystals, saveDebugLog }),
+        });
+        const data = (await res.json()) as {
+          ok: boolean;
+          results?: ScreenshotAnalyzeResult[];
+          capturedFrames?: number;
+          previewDataUrl?: string | null;
+          debugLogDir?: string | null;
+          error?: string;
+        };
+        if (!data.ok || !Array.isArray(data.results)) {
+          setStatusMessage({
+            kind: 'error',
+            text: data.error ?? '自動巡回キャプチャに失敗しました',
+          });
+          return;
+        }
+        if (data.previewDataUrl) {
+          setCapturePreviewUrl(data.previewDataUrl);
+        }
+        setLastDebugLogDir(data.debugLogDir ?? null);
+        applyResultsToDrafts(data.results);
+        setStatusMessage({
+          kind: 'ok',
+          text: includeCrystals
+            ? `5 人の自動巡回（晶花まで完全）が完了しました（撮影 ${data.capturedFrames ?? data.results.length} 枚）`
+            : `5 人の自動巡回（詳細のみ）が完了しました（撮影 ${data.capturedFrames ?? data.results.length} 枚）`,
+        });
+      } catch (err) {
+        setStatusMessage({
+          kind: 'error',
+          text: err instanceof Error ? err.message : '自動巡回キャプチャに失敗しました',
+        });
+      } finally {
+        setIsBusy(false);
+      }
+    },
+    [applyResultsToDrafts, saveDebugLog],
+  );
 
   // Listen to Ctrl+V paste ONLY while this modal is open (no background clipboard polling)
   useEffect(() => {
@@ -378,7 +438,6 @@ export function ScreenshotImportModal({
                 type="button"
                 className={targetSide === 'ally' ? 'active ally' : ''}
                 onClick={() => {
-                  setUserPickedSide(true);
                   setTargetSide('ally');
                   setConfirmOverwrite(false);
                 }}
@@ -389,7 +448,6 @@ export function ScreenshotImportModal({
                 type="button"
                 className={targetSide === 'enemy' ? 'active enemy' : ''}
                 onClick={() => {
-                  setUserPickedSide(true);
                   setTargetSide('enemy');
                   setConfirmOverwrite(false);
                 }}
@@ -463,17 +521,51 @@ export function ScreenshotImportModal({
 
             {importStatus.captureSupported && (
               <div className="import-capture-box">
-                <button
-                  type="button"
-                  className="btn btn-primary import-capture-btn"
-                  disabled={isBusy || !importStatus.screenAiAvailable}
-                  onClick={() => void handleCaptureGame()}
-                >
-                  {isBusy ? '解析中...' : '📷 今のゲーム画面を 1 枚取込'}
-                </button>
+                <div className="import-capture-btn-row">
+                  <button
+                    type="button"
+                    className="btn btn-primary import-capture-btn"
+                    disabled={isBusy || !importStatus.screenAiAvailable}
+                    onClick={() => void handleCaptureGame()}
+                  >
+                    {isBusy ? '処理中...' : '📷 今のゲーム画面を 1 枚取込'}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn import-tour-btn"
+                    disabled={isBusy || !importStatus.screenAiAvailable}
+                    onClick={() => void handleCapturePartyTour(false)}
+                    title="パーティ詳細画面（味方・相手共通）で押すと、Dキーで5枠を高速巡回して取り込みます"
+                  >
+                    ⚡ 5 人一括（詳細のみ）
+                  </button>
+                  <button
+                    type="button"
+                    className="btn import-tour-btn-full"
+                    disabled={isBusy || !importStatus.screenAiAvailable}
+                    onClick={() => void handleCapturePartyTour(true)}
+                    title="パーティ詳細画面（味方・相手共通）で押すと、能力晶花タブへ自動切替し上下スクロールで実晶花・ブーストまで完全取込します"
+                  >
+                    ⚡ 5 人一括（晶花まで完全）
+                  </button>
+                </div>
+                <div className="import-capture-meta">
+                  <label className="import-debug-toggle">
+                    <input
+                      type="checkbox"
+                      checked={saveDebugLog}
+                      onChange={(e) => setSaveDebugLog(e.target.checked)}
+                    />
+                    <span>デバッグログ保存（WebP + OCR JSON）</span>
+                  </label>
+                  {lastDebugLogDir && (
+                    <span className="import-debug-path" title={lastDebugLogDir}>
+                      保存先: <code>{lastDebugLogDir}</code>
+                    </span>
+                  )}
+                </div>
                 <div className="import-capture-guide">
-                  味方「編成」は 1 回で 5 人一括。相手「パーティ詳細」はゲーム側で{' '}
-                  <kbd>D</kbd> キーを押して枠を切り替えながら 1 枚ずつ押してください。
+                  一括ボタンを押した後、ゲーム画面をクリックして前面にすると 1 秒後に自動巡回を開始します（ウィンドウの強制操作は行いません）。
                 </div>
               </div>
             )}
@@ -575,9 +667,16 @@ export function ScreenshotImportModal({
               const support = draft.supportKiokuId
                 ? db.charactersById.get(draft.supportKiokuId) ?? null
                 : null;
-              const equippedCrystals = mainKioku
-                ? buildCrystalsFromHints(mainKioku, draft.crystalSlots, crystalPreset, db)
+              const crystalInfos = mainKioku
+                ? buildCrystalSlotInfos(
+                    mainKioku,
+                    draft.crystalSlots,
+                    crystalPreset,
+                    db,
+                    draft.parsedCrystals,
+                  )
                 : [];
+              const parsedCrystalCount = (draft.parsedCrystals ?? []).filter(Boolean).length;
               const anyWarn =
                 draft.mainNeedsReview ||
                 draft.portraitNeedsReview ||
@@ -816,13 +915,24 @@ export function ScreenshotImportModal({
 
                   {/* Crystals preview */}
                   <div className="import-field-row">
-                    <span className="import-field-label">晶花</span>
+                    <div className="import-crystal-header-row">
+                      <span className="import-field-label">晶花</span>
+                      {parsedCrystalCount === 3 ? (
+                        <span className="badge badge-ok import-parsed-badge">実測 3/3</span>
+                      ) : parsedCrystalCount > 0 ? (
+                        <span className="badge badge-role import-parsed-badge">
+                          実測 {parsedCrystalCount}/3
+                        </span>
+                      ) : null}
+                    </div>
                     <div className="import-crystal-pills">
-                      {equippedCrystals.length === 0 ? (
+                      {crystalInfos.length === 0 ? (
                         <span className="hint-text">なし（{presetInfo.shortLabel}）</span>
                       ) : (
-                        equippedCrystals.map((ec, ci) => {
+                        crystalInfos.map((info, ci) => {
+                          const ec = info.equipped;
                           const isEx = ec.type === 'unique';
+                          const isParsed = info.source === 'parsed';
                           const shared =
                             ec.type === 'shared'
                               ? db.sharedCrystalsById.get(ec.id)
@@ -835,18 +945,32 @@ export function ScreenshotImportModal({
                           const label = isEx
                             ? `EX ${mainKioku?.skills.uniqueCrystalis?.japaneseName ?? '固有'}`
                             : shared?.japaneseName ?? ec.id;
+                          const boostLabels = ec.boosts.map(
+                            (bid) => db.boostsById.get(bid)?.japaneseName ?? bid,
+                          );
                           return (
-                            <span
+                            <div
                               key={`${ec.type}-${ec.id}-${ci}`}
                               className={`import-crystal-pill ${
                                 isEx ? 'badge-ex' : `tone-${tone}`
-                              }`}
+                              } ${isParsed ? 'parsed' : 'preset'}`}
                             >
-                              {label}
-                              {ec.boosts.length > 0 && (
-                                <span className="import-boost-mini"> (+SPD4)</span>
+                              <div className="import-crystal-pill-top">
+                                <span>{label}</span>
+                                {!isParsed && <span className="import-preset-tag">仮</span>}
+                              </div>
+                              {isParsed ? (
+                                <div className="import-boost-detail">
+                                  {boostLabels.length > 0
+                                    ? boostLabels.join(' / ')
+                                    : 'ブーストなし'}
+                                </div>
+                              ) : (
+                                ec.boosts.length > 0 && (
+                                  <span className="import-boost-mini"> (+SPD4)</span>
+                                )
                               )}
-                            </span>
+                            </div>
                           );
                         })
                       )}

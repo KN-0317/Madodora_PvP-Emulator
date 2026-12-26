@@ -175,13 +175,16 @@ function attachMadodoraMiddleware(
           const rawBody = await readRequestBody(req, 30 * 1024 * 1024);
           const parsed = JSON.parse(rawBody) as {
             images?: Array<{ filename?: string; dataUrl?: string }>;
+            saveDebugLog?: boolean;
           };
+          const saveDebugLog = Boolean(parsed.saveDebugLog);
           const images = Array.isArray(parsed.images) ? parsed.images : [];
           if (images.length === 0) {
             sendJson(res, 400, { ok: false, error: '画像データがありません。' });
             return;
           }
           const results: unknown[] = [];
+          let lastDebugLogDir: string | null = null;
           for (const item of images) {
             const dataUrl = typeof item?.dataUrl === 'string' ? item.dataUrl : '';
             if (!dataUrl) {
@@ -199,6 +202,7 @@ function attachMadodoraMiddleware(
               action: 'analyze',
               imageBase64: dataUrl,
               filename: item?.filename ?? undefined,
+              saveDebugLog,
             });
             if (!resp.ok) {
               results.push({
@@ -211,9 +215,10 @@ function attachMadodoraMiddleware(
               });
             } else {
               results.push(resp.result);
+              if (resp.debugLogDir) lastDebugLogDir = resp.debugLogDir;
             }
           }
-          sendJson(res, 200, { ok: true, results });
+          sendJson(res, 200, { ok: true, results, debugLogDir: lastDebugLogDir });
         } catch (err) {
           sendJson(res, 500, {
             ok: false,
@@ -227,7 +232,17 @@ function attachMadodoraMiddleware(
     if (pathname === '/api/import/capture-game' && method === 'POST') {
       void (async () => {
         try {
-          const resp = await screenshotBridge.request({ action: 'capture_game' });
+          let saveDebugLog = false;
+          try {
+            const rawBody = await readRequestBody(req, 1024 * 1024);
+            if (rawBody.trim()) {
+              const parsed = JSON.parse(rawBody) as { saveDebugLog?: boolean };
+              saveDebugLog = Boolean(parsed.saveDebugLog);
+            }
+          } catch {
+            // empty or optional body
+          }
+          const resp = await screenshotBridge.request({ action: 'capture_game', saveDebugLog });
           if (!resp.ok) {
             sendJson(res, 200, {
               ok: false,
@@ -239,11 +254,62 @@ function attachMadodoraMiddleware(
             ok: true,
             result: resp.result,
             previewDataUrl: resp.previewDataUrl ?? null,
+            debugLogDir: resp.debugLogDir ?? null,
           });
         } catch (err) {
           sendJson(res, 200, {
             ok: false,
             error: err instanceof Error ? err.message : 'ゲームウィンドウの撮影に失敗しました。',
+          });
+        }
+      })();
+      return;
+    }
+
+    if (pathname === '/api/import/capture-party-tour' && method === 'POST') {
+      void (async () => {
+        try {
+          let includeCrystals = false;
+          let saveDebugLog = false;
+          try {
+            const rawBody = await readRequestBody(req, 1024 * 1024);
+            if (rawBody.trim()) {
+              const parsed = JSON.parse(rawBody) as {
+                includeCrystals?: boolean;
+                saveDebugLog?: boolean;
+              };
+              includeCrystals = Boolean(parsed.includeCrystals);
+              saveDebugLog = Boolean(parsed.saveDebugLog);
+            }
+          } catch {
+            // ignore optional body parse errors
+          }
+          const resp = await screenshotBridge.request(
+            {
+              action: 'capture_party_tour',
+              includeCrystals,
+              saveDebugLog,
+            },
+            75_000,
+          );
+          if (!resp.ok) {
+            sendJson(res, 200, {
+              ok: false,
+              error: resp.error ?? '自動巡回キャプチャに失敗しました。',
+            });
+            return;
+          }
+          sendJson(res, 200, {
+            ok: true,
+            results: resp.results ?? [],
+            capturedFrames: resp.capturedFrames ?? 0,
+            previewDataUrl: resp.previewDataUrl ?? null,
+            debugLogDir: resp.debugLogDir ?? null,
+          });
+        } catch (err) {
+          sendJson(res, 200, {
+            ok: false,
+            error: err instanceof Error ? err.message : '自動巡回キャプチャに失敗しました。',
           });
         }
       })();

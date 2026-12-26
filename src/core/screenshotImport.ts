@@ -14,6 +14,18 @@ export interface ImportCandidate {
   score: number;
 }
 
+export interface ParsedCrystalSlot {
+  slotIndex: 1 | 2 | 3;
+  type: 'unique' | 'shared';
+  id: string;
+  rarity: 'EX' | 'S' | 'A' | 'B';
+  label: string;
+  boosts: string[];
+  confidence: number;
+  isClippedTop?: boolean;
+  isClippedBottom?: boolean;
+}
+
 export interface AnalyzedSlotDraft {
   position: 1 | 2 | 3 | 4 | 5;
   mainKiokuId: string | null;
@@ -29,6 +41,7 @@ export interface AnalyzedSlotDraft {
   supportConfidence: number;
   supportNeedsReview: boolean;
   crystalSlots: CrystalSlotHint[];
+  parsedCrystals?: Array<ParsedCrystalSlot | null> | null;
   sourceFilename?: string;
   warnings: string[];
 }
@@ -69,38 +82,133 @@ export const DEFAULT_CRYSTAL_PRESETS: Record<
   },
 };
 
-export function buildCrystalsFromHints(
+export function mergeParsedCrystalSlots(
+  prev?: Array<ParsedCrystalSlot | null> | null,
+  incoming?: Array<ParsedCrystalSlot | null> | null,
+): Array<ParsedCrystalSlot | null> | null {
+  if (!prev && !incoming) return null;
+  const out: Array<ParsedCrystalSlot | null> = [null, null, null];
+  for (let i = 0; i < 3; i++) {
+    const a = prev?.[i] ?? null;
+    const b = incoming?.[i] ?? null;
+    if (!a && !b) {
+      out[i] = null;
+      continue;
+    }
+    if (a && !b) {
+      out[i] = a;
+      continue;
+    }
+    if (!a && b) {
+      out[i] = b;
+      continue;
+    }
+    // Both present
+    const prevSlot = a!;
+    const nextSlot = b!;
+    if (prevSlot.type === nextSlot.type && prevSlot.id === nextSlot.id) {
+      if (nextSlot.boosts.length > prevSlot.boosts.length) {
+        out[i] = nextSlot;
+      } else if (prevSlot.boosts.length > nextSlot.boosts.length) {
+        out[i] = prevSlot;
+      } else {
+        const prevClean = !prevSlot.isClippedTop && !prevSlot.isClippedBottom;
+        const nextClean = !nextSlot.isClippedTop && !nextSlot.isClippedBottom;
+        out[i] = prevClean && !nextClean ? prevSlot : nextSlot;
+      }
+    } else {
+      const prevClean = !prevSlot.isClippedTop && !prevSlot.isClippedBottom;
+      if (nextSlot.isClippedTop && prevClean) {
+        out[i] = prevSlot;
+      } else {
+        out[i] = nextSlot;
+      }
+    }
+  }
+  return out;
+}
+
+export interface CrystalBuildSlotInfo {
+  equipped: EquippedCrystal;
+  source: 'parsed' | 'preset';
+  slotIndex: 1 | 2 | 3;
+}
+
+export function buildCrystalSlotInfos(
   kioku: Kioku,
   crystalSlots: CrystalSlotHint[],
   presetId: DefaultCrystalPresetId,
   db: GameDatabase,
-): EquippedCrystal[] {
+  parsedCrystals?: Array<ParsedCrystalSlot | null> | null,
+): CrystalBuildSlotInfo[] {
   const maxSlots = db.crystals.rules.maxEquipSlots || 3;
   const hasUnique = Boolean(kioku.skills.uniqueCrystalis);
   const presetIds = DEFAULT_CRYSTAL_PRESETS[presetId]?.crystalIds ?? [];
   const hasSpeedBoost = db.boostsById.has(DEFAULT_SPEED_BOOST_ID);
   const defaultBoosts = hasSpeedBoost ? [DEFAULT_SPEED_BOOST_ID] : [];
 
-  const result: EquippedCrystal[] = [];
+  const slotsOut: Array<CrystalBuildSlotInfo | null> = [null, null, null];
   let hasEquippedUnique = false;
   const usedSharedIds = new Set<string>();
   const usedFamilies = new Set<string>();
 
-  for (const hint of crystalSlots.slice(0, maxSlots)) {
-    if (result.length >= maxSlots) break;
+  // First pass: apply actually parsed crystals (preserving 0-boosts!)
+  if (parsedCrystals) {
+    for (let i = 0; i < maxSlots; i++) {
+      const pc = parsedCrystals[i];
+      if (!pc) continue;
+      if (pc.type === 'unique' && hasUnique && !hasEquippedUnique) {
+        const validBoosts = pc.boosts.filter((bid) => db.boostsById.has(bid)).slice(0, 3);
+        slotsOut[i] = {
+          equipped: {
+            type: 'unique',
+            id: `unique:${kioku.id}`,
+            boosts: validBoosts,
+          },
+          source: 'parsed',
+          slotIndex: (i + 1) as 1 | 2 | 3,
+        };
+        hasEquippedUnique = true;
+      } else if (pc.type === 'shared') {
+        const shared = db.sharedCrystalsById.get(pc.id);
+        if (!shared || usedFamilies.has(shared.familyId)) continue;
+        const maxB = shared.rarity === 'S' ? 3 : shared.rarity === 'A' ? 2 : 1;
+        const validBoosts = pc.boosts.filter((bid) => db.boostsById.has(bid)).slice(0, maxB);
+        slotsOut[i] = {
+          equipped: {
+            type: 'shared',
+            id: shared.id,
+            boosts: validBoosts,
+          },
+          source: 'parsed',
+          slotIndex: (i + 1) as 1 | 2 | 3,
+        };
+        usedSharedIds.add(shared.id);
+        usedFamilies.add(shared.familyId);
+      }
+    }
+  }
+
+  // Second pass: fill remaining empty slots from hints + preset
+  for (let i = 0; i < Math.min(maxSlots, crystalSlots.length); i++) {
+    if (slotsOut[i] !== null) continue;
+    const hint = crystalSlots[i];
     if (hint === 'empty') continue;
 
     if (hint === 'ex' && hasUnique && !hasEquippedUnique) {
-      result.push({
-        type: 'unique',
-        id: kioku.id,
-        boosts: [...defaultBoosts],
-      });
+      slotsOut[i] = {
+        equipped: {
+          type: 'unique',
+          id: `unique:${kioku.id}`,
+          boosts: [...defaultBoosts],
+        },
+        source: 'preset',
+        slotIndex: (i + 1) as 1 | 2 | 3,
+      };
       hasEquippedUnique = true;
       continue;
     }
 
-    // generic (or fallback when EX is unavailable/duplicated)
     const nextSharedId = presetIds.find((cid) => {
       if (usedSharedIds.has(cid)) return false;
       const shared = db.sharedCrystalsById.get(cid);
@@ -110,17 +218,33 @@ export function buildCrystalsFromHints(
     });
     if (nextSharedId) {
       const shared = db.sharedCrystalsById.get(nextSharedId)!;
-      result.push({
-        type: 'shared',
-        id: nextSharedId,
-        boosts: [...defaultBoosts],
-      });
+      slotsOut[i] = {
+        equipped: {
+          type: 'shared',
+          id: nextSharedId,
+          boosts: [...defaultBoosts],
+        },
+        source: 'preset',
+        slotIndex: (i + 1) as 1 | 2 | 3,
+      };
       usedSharedIds.add(nextSharedId);
       usedFamilies.add(shared.familyId);
     }
   }
 
-  return result;
+  return slotsOut.filter((item): item is CrystalBuildSlotInfo => item !== null);
+}
+
+export function buildCrystalsFromHints(
+  kioku: Kioku,
+  crystalSlots: CrystalSlotHint[],
+  presetId: DefaultCrystalPresetId,
+  db: GameDatabase,
+  parsedCrystals?: Array<ParsedCrystalSlot | null> | null,
+): EquippedCrystal[] {
+  return buildCrystalSlotInfos(kioku, crystalSlots, presetId, db, parsedCrystals).map(
+    (item) => item.equipped,
+  );
 }
 
 export function buildPartySlotFromDraft(
@@ -148,7 +272,13 @@ export function buildPartySlotFromDraft(
     ascension: 5,
     support: validSupport,
     portraitId: validPortraitId,
-    crystals: buildCrystalsFromHints(kioku, draft.crystalSlots, presetId, db),
+    crystals: buildCrystalsFromHints(
+      kioku,
+      draft.crystalSlots,
+      presetId,
+      db,
+      draft.parsedCrystals,
+    ),
   };
 }
 
@@ -173,7 +303,18 @@ export function mergeAnalyzeResultIntoDrafts(
     for (const sl of result.slots) {
       if (!sl) continue;
       const idx = Math.max(0, Math.min(4, sl.position - 1));
-      next[idx] = { ...sl, position: (idx + 1) as 1 | 2 | 3 | 4 | 5 };
+      const existing = next[idx];
+      const sameKioku = Boolean(
+        existing && existing.mainKiokuId && existing.mainKiokuId === sl.mainKiokuId,
+      );
+      const mergedParsedCrystals = sameKioku
+        ? mergeParsedCrystalSlots(existing?.parsedCrystals, sl.parsedCrystals)
+        : sl.parsedCrystals ?? null;
+      next[idx] = {
+        ...sl,
+        position: (idx + 1) as 1 | 2 | 3 | 4 | 5,
+        parsedCrystals: mergedParsedCrystals,
+      };
     }
     return next.slice(0, 5);
   }

@@ -40,6 +40,9 @@ pnpm-debug.log*
 __pycache__/
 *.py[cod]
 
+# --- Local Debug Logs (screenshot importer WebP + OCR JSON) ---
+.local_logs/
+
 # --- OS / Editor ---
 .DS_Store
 Thumbs.db

@@ -55,15 +55,19 @@ export function serializeParty(party: PartyPreset): SerializedPartyPreset {
   };
 }
 
-function normalizeCrystal(raw: unknown): EquippedCrystal | null {
+function normalizeCrystal(raw: unknown, slotKiokuId?: string): EquippedCrystal | null {
   if (!raw || typeof raw !== 'object') return null;
   const obj = raw as Record<string, unknown>;
   const type = obj.type === 'unique' ? 'unique' : obj.type === 'shared' ? 'shared' : null;
   if (!type || typeof obj.id !== 'string' || !obj.id.trim()) return null;
+  const normalizedId =
+    type === 'unique' && slotKiokuId && obj.id === slotKiokuId
+      ? `unique:${slotKiokuId}`
+      : obj.id;
   const boosts = Array.isArray(obj.boosts)
     ? obj.boosts.filter((b): b is string => typeof b === 'string' && b.trim().length > 0)
     : [];
-  return { type, id: obj.id, boosts };
+  return { type, id: normalizedId, boosts };
 }
 
 function normalizeSlot(raw: unknown, fallbackPosition: number): PartySlot | null {
@@ -90,7 +94,7 @@ function normalizeSlot(raw: unknown, fallbackPosition: number): PartySlot | null
 
   const crystals: EquippedCrystal[] = Array.isArray(obj.crystals)
     ? obj.crystals
-        .map(normalizeCrystal)
+        .map((c) => normalizeCrystal(c, obj.kiokuId as string))
         .filter((c): c is EquippedCrystal => c !== null)
         .slice(0, 3)
     : [];
