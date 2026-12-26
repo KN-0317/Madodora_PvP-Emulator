@@ -1011,4 +1011,61 @@ describe('PvP Battle Engine integration tests', () => {
     const mpAfter = etherBlowStep!.units.find((u) => u.uid === 'ally-2')!.mp;
     expect(mpAfter - mpBefore).toBe(10);
   });
+
+  it('reflects barrier damage to ALL living units on the attacking side per hit (TIP-13)', () => {
+    // Give enemy Kirika a big speed boost so she casts Battle Skill barrier + REFLECTION_RATIO first
+    const ally = makeParty('aoe-refl-ally', ['11460101', '10030101']); // Fuka (AoE) + Mami
+    const enemy = makeParty('aoe-refl-enemy', ['11250101', '10030101']); // Kirika + Mami
+    enemy.slots[0]!.portraitId = '129_proof_of_friends_again';
+    enemy.slots[0]!.crystals = [
+      { type: 'shared', id: 'quickstep_s', boosts: ['boost_spd_flat_r4'] },
+      { type: 'shared', id: 'quickstep_a', boosts: ['boost_spd_flat_r4'] },
+      { type: 'shared', id: 'quickstep_b', boosts: ['boost_spd_flat_r4'] },
+    ];
+    // Slow down ally Fuka slightly? Better: pair enemy Kirika with Hazuki (10820101) to pull Kirika first,
+    // wait: even simpler, run battle and find the FIRST AoE attack step after enemy Kirika casts her Battle Skill.
+    const origKirika = db.charactersById.get('11250101')!;
+    const fastKirika = {
+      ...origKirika,
+      stats: { ...origKirika.stats, total: { ...origKirika.stats.total, spd: 200 } },
+    };
+    const byId = new Map(db.charactersById);
+    byId.set('11250101', fastKirika);
+    const testDb = { ...db, charactersById: byId };
+
+    const res = simulateBattle(testDb, ally, enemy, { seed: 1, recordSteps: true });
+    const steps = res.steps ?? [];
+
+    const kirikaBarrierIdx = steps.findIndex(
+      (s) =>
+        s.kind === 'action' &&
+        s.actorUid === 'enemy-1' &&
+        s.events.some((e) => e.type === 'barrier' && e.targetUid === 'enemy-1'),
+    );
+    expect(kirikaBarrierIdx).toBeGreaterThan(1);
+
+    // Find Fuka's AoE Battle Skill step after Kirika applies barrier + REFLECTION_RATIO
+    const fukaAoeStep = steps.find(
+      (s, i) =>
+        i > kirikaBarrierIdx &&
+        s.kind === 'action' &&
+        s.actorUid === 'ally-1' &&
+        s.events.filter((e) => e.type === 'damage' && e.actorUid === 'ally-1').length === 2,
+    );
+    expect(fukaAoeStep).toBeDefined();
+
+    // 2 living defenders with barrier + reflection × 2 living attacking-side allies = 4 reflection hits
+    const reflEvents = fukaAoeStep!.events.filter(
+      (e) => e.type === 'additional_damage' && e.label === 'reflection',
+    );
+    expect(reflEvents).toHaveLength(4);
+    expect(reflEvents.filter((e) => e.targetUid === 'ally-1')).toHaveLength(2);
+    expect(reflEvents.filter((e) => e.targetUid === 'ally-2')).toHaveLength(2);
+    // Neither attacker nor teammate gains hit_mp from reflection
+    expect(
+      fukaAoeStep!.events.some(
+        (e) => e.type === 'mp' && (e.targetUid === 'ally-1' || e.targetUid === 'ally-2') && e.label === 'hit_mp',
+      ),
+    ).toBe(false);
+  });
 });

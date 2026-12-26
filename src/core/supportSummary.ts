@@ -17,6 +17,7 @@ function skillTypeLabel(raw: string): string | null {
   if (raw === 'Battle Skill') return '戦闘スキル';
   if (raw === 'Special Attack') return '必殺技';
   if (raw === 'Follow-up') return '追撃・反撃';
+  if (raw === 'Ether Blow') return 'エーテルブロウ';
   return null;
 }
 
@@ -521,4 +522,17 @@ export function formatSupportAbilitySummary(support: Kioku): string {
     return clauses.join('\n');
   }
   return sa.description.replace(/\n/g, ' ');
+}
+
+export function formatUniqueCrystalSummary(kioku: Kioku): string {
+  const uc = kioku.skills.uniqueCrystalis;
+  if (!uc) return '';
+
+  const effects = uc.logic?.effects ?? [];
+  const clauses = formatConsolidatedEffects(effects);
+
+  if (clauses.length > 0) {
+    return clauses.join(' / ');
+  }
+  return uc.description.replace(/\n/g, ' ');
 }

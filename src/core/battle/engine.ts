@@ -710,32 +710,34 @@ function applyDamageToUnit(
     }
   }
 
-  // Reflection (REFLECTION_RATIO): based on target's remaining barrier durability at hit time
-  // Can be absorbed by attacker's barrier; grants 0 MP (isAdditional); no separate battle step.
+  // Reflection (REFLECTION_RATIO): based on target's remaining barrier durability at hit time.
+  // Hits ALL living units on the attacking side (TIP-13); can be absorbed by barrier; grants 0 MP; non-lethal.
   if (
     !options.bypassBarrierAndShield &&
     !options.isAdditional &&
     barrierBeforeHit > 0 &&
     attacker &&
-    attacker.alive &&
     attacker.side !== target.side
   ) {
     const reflPct = sumMods(state, target, ['REFLECTION_RATIO']);
     if (reflPct > 0) {
-      const reflDmg = calcReflectDamage(
-        barrierBeforeHit,
-        reflPct,
-        getUnitDmgTakenPct(state, attacker, target.kioku.element),
-        state.isPvp,
-        getUnitDmgReductionFactor(state, attacker, target.kioku.element),
-      );
-      if (reflDmg > 0) {
-        applyDamageToUnit(state, target, attacker, reflDmg, {
-          isAdditional: true,
-          isReflection: true,
-          nonLethal: true,
-          label: 'reflection',
-        });
+      const reflTargets = getLivingAllies(state, attacker.side);
+      for (const reflTarget of reflTargets) {
+        const reflDmg = calcReflectDamage(
+          barrierBeforeHit,
+          reflPct,
+          getUnitDmgTakenPct(state, reflTarget, target.kioku.element),
+          state.isPvp,
+          getUnitDmgReductionFactor(state, reflTarget, target.kioku.element),
+        );
+        if (reflDmg > 0) {
+          applyDamageToUnit(state, target, reflTarget, reflDmg, {
+            isAdditional: true,
+            isReflection: true,
+            nonLethal: true,
+            label: 'reflection',
+          });
+        }
       }
     }
   }
