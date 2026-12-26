@@ -29,6 +29,7 @@ import {
 import { HeaderBar, type ViewMode } from './components/HeaderBar';
 import { PartyPanel, type PartySide } from './components/PartyPanel';
 import { CombinedTurnOrderBar } from './components/CombinedTurnOrderBar';
+import { BattleSimulatorView } from './components/BattleSimulatorView';
 import { KiokuPickerModal } from './components/modals/KiokuPickerModal';
 import { SupportPickerModal } from './components/modals/SupportPickerModal';
 import { PortraitPickerModal } from './components/modals/PortraitPickerModal';
@@ -307,6 +308,16 @@ export function App() {
       onDuplicateSlot={(slotIdx) => handleDuplicateSlot(side, slotIdx)}
       onClearSlot={(slotIdx) => updateSlot(side, slotIdx, () => null)}
       onPickMain={(slotIdx) => setModal({ kind: 'main', side, slotIdx })}
+      onChangeSpecialAttackLevel={(slotIdx, level) =>
+        updateSlot(side, slotIdx, (s) =>
+          s
+            ? {
+                ...s,
+                specialAttackLevel: level >= 1 && level <= 9 ? level : undefined,
+              }
+            : null,
+        )
+      }
       onPickSupport={(slotIdx) => setModal({ kind: 'support', side, slotIdx })}
       onClearSupport={(slotIdx) =>
         updateSlot(side, slotIdx, (s) => (s ? { ...s, support: null } : null))
@@ -413,12 +424,17 @@ export function App() {
                   crystals: [],
                 };
               }
-              // When changing main Kioku, drop previous character's unique EX crystal
+              // When changing main Kioku, drop previous character's unique EX crystal & ult level override
               const nextCrystals =
                 prev.kiokuId === kioku.id
                   ? prev.crystals
                   : prev.crystals.filter((c) => c.type !== 'unique');
-              return { ...prev, kiokuId: kioku.id, crystals: nextCrystals };
+              return {
+                ...prev,
+                kiokuId: kioku.id,
+                specialAttackLevel: prev.kiokuId === kioku.id ? prev.specialAttackLevel : undefined,
+                crystals: nextCrystals,
+              };
             });
             setModal(null);
           }}
@@ -552,15 +568,45 @@ export function App() {
       />
 
       <main className="workspace-main">
-        <div className={`workspace-grid ${viewMode === 'split' ? 'split-view' : ''}`}>
-          {(viewMode === 'ally' || viewMode === 'split') && renderPartyPanel('ally')}
-          {(viewMode === 'enemy' || viewMode === 'split') && renderPartyPanel('enemy')}
-        </div>
-        <CombinedTurnOrderBar
-          db={db}
-          allyParty={getActiveParty(workspace, 'ally')}
-          enemyParty={getActiveParty(workspace, 'enemy')}
-        />
+        {viewMode === 'simulate' ? (
+          <BattleSimulatorView
+            db={db}
+            allyPresets={workspace.allies}
+            enemyPresets={workspace.enemies}
+            activeAllyIndex={workspace.activeAllyIndex}
+            activeEnemyIndex={workspace.activeEnemyIndex}
+            onSelectAllyPreset={(index) =>
+              setWorkspace((prev) => ({ ...prev, activeAllyIndex: index }))
+            }
+            onSelectEnemyPreset={(index) =>
+              setWorkspace((prev) => ({ ...prev, activeEnemyIndex: index }))
+            }
+            onChangeSpecialAttackLevel={(side, slotIdx, level) =>
+              updateSlot(side, slotIdx, (s) =>
+                s
+                  ? {
+                      ...s,
+                      specialAttackLevel: level >= 1 && level <= 9 ? level : undefined,
+                    }
+                  : null,
+              )
+            }
+            onBackToEditor={(side) => setViewMode(side)}
+            onShowToast={showToast}
+          />
+        ) : (
+          <>
+            <div className={`workspace-grid ${viewMode === 'split' ? 'split-view' : ''}`}>
+              {(viewMode === 'ally' || viewMode === 'split') && renderPartyPanel('ally')}
+              {(viewMode === 'enemy' || viewMode === 'split') && renderPartyPanel('enemy')}
+            </div>
+            <CombinedTurnOrderBar
+              db={db}
+              allyParty={getActiveParty(workspace, 'ally')}
+              enemyParty={getActiveParty(workspace, 'enemy')}
+            />
+          </>
+        )}
       </main>
 
       {renderModal()}

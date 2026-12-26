@@ -96,3 +96,43 @@ export async function deletePartyFromServer(filename: string): Promise<void> {
     throw new Error(`削除に失敗しました (HTTP ${res.status})`);
   }
 }
+
+export function downloadTextFile(
+  content: string,
+  filename: string,
+  mimeType = 'text/markdown;charset=utf-8',
+): string {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  return filename;
+}
+
+export async function saveBattleLogToServer(
+  filename: string,
+  content: string,
+): Promise<{ filename: string; relativePath: string }> {
+  const res = await fetch('/api/battle-logs', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ filename, content }),
+  });
+  if (!res.ok) {
+    let detail = `HTTP ${res.status}`;
+    try {
+      const err = (await res.json()) as { error?: string };
+      if (err.error) detail = err.error;
+    } catch {
+      // ignore
+    }
+    throw new Error(`模擬戦ログの保存に失敗しました (${detail})`);
+  }
+  const json = (await res.json()) as { filename: string; relativePath: string };
+  return { filename: json.filename, relativePath: json.relativePath };
+}

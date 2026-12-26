@@ -1,4 +1,4 @@
-export type ViewMode = 'ally' | 'enemy' | 'split';
+export type ViewMode = 'ally' | 'enemy' | 'split' | 'simulate';
 
 interface HeaderBarProps {
   viewMode: ViewMode;
@@ -28,7 +28,7 @@ export function HeaderBar({
       <div className="header-left">
         <h1 className="app-title">
           まどドラ PvP 編成ビルダー
-          <span className="app-badge">Phase 3-0</span>
+          <span className="app-badge">Phase 5</span>
         </h1>
         <div className="view-toggle" role="tablist" aria-label="表示切替">
           <button
@@ -57,6 +57,15 @@ export function HeaderBar({
             onClick={() => onChangeViewMode('split')}
           >
             左右2ペイン比較 (10)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={viewMode === 'simulate'}
+            className={viewMode === 'simulate' ? 'active simulate' : ''}
+            onClick={() => onChangeViewMode('simulate')}
+          >
+            ⚔ バトル模擬戦 (1戦)
           </button>
         </div>
         {lastSavedAt && <span className="save-status">自動保存: {lastSavedAt}</span>}

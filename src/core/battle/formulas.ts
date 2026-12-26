@@ -29,6 +29,8 @@ export interface StandardDamageParams {
   critDmgPct: number;
   dmgDealtPct: number;
   dmgTakenPct: number;
+  /** Multiplicative damage reduction product across sources: ∏(1 - r_i). Defaults to 1. */
+  dmgReductionFactor?: number;
   eleResPct: number;
   weakFactor?: number;
   breakBonusPct?: number;
@@ -44,7 +46,7 @@ export function calcStandardDamage(p: StandardDamageParams): number {
   const defFac = calcDefenseFactor(p.totalStat, p.targetTotalDef);
   const critFac = p.isCrit ? 1 + p.critDmgPct / 100 : 1;
   const dealtFac = Math.max(0, 1 + p.dmgDealtPct / 100);
-  const takenFac = Math.max(0, 1 + p.dmgTakenPct / 100);
+  const takenFac = Math.max(0, 1 + p.dmgTakenPct / 100) * Math.max(0, p.dmgReductionFactor ?? 1);
   const resFac = Math.max(0, 1 - p.eleResPct / 100);
   const weakFac = p.isPvp ? 1.0 : (p.weakFactor ?? 1.0);
   const breakFac = (p.breakBonusPct ?? 100) / 100;
@@ -63,6 +65,7 @@ export interface AdditionalDamageParams {
   actorCritDmgPct: number;
   dmgDealtPct: number;
   dmgTakenPct: number;
+  dmgReductionFactor?: number;
   actorEleResPct: number;
   weakFactor?: number;
   breakBonusPct?: number;
@@ -87,6 +90,7 @@ export function calcAdditionalDamage(p: AdditionalDamageParams): number {
     critDmgPct: p.actorCritDmgPct,
     dmgDealtPct: p.dmgDealtPct,
     dmgTakenPct: p.dmgTakenPct,
+    dmgReductionFactor: p.dmgReductionFactor,
     eleResPct: p.actorEleResPct,
     weakFactor: p.weakFactor,
     breakBonusPct: p.breakBonusPct,
@@ -101,6 +105,7 @@ export interface DotDamageParams {
   targetCurrentTotalDef: number;
   slipDmgDealtPct: number;
   dmgTakenPct: number;
+  dmgReductionFactor?: number;
   eleResPct: number;
   isPvp: boolean;
 }
@@ -115,7 +120,7 @@ export function calcDotDamage(p: DotDamageParams): number {
   const base = calcDamageBase(p.casterBaseAtk, p.dotMul);
   const defFac = calcDefenseFactor(p.casterCurrentTotalAtk, p.targetCurrentTotalDef);
   const dealtFac = Math.max(0, 1 + p.slipDmgDealtPct / 100);
-  const takenFac = Math.max(0, 1 + p.dmgTakenPct / 100);
+  const takenFac = Math.max(0, 1 + p.dmgTakenPct / 100) * Math.max(0, p.dmgReductionFactor ?? 1);
   const resFac = Math.max(0, 1 - p.eleResPct / 100);
   const modeFac = p.isPvp ? 0.25 : 1.0;
 
@@ -151,6 +156,29 @@ export function calcBarrierAmount(
   const raw = Math.max(0, casterDef) * mul + flat;
   const modeFac = isPvp ? 0.5 : 1.0;
   return Math.max(0, Math.ceil(raw * modeFac));
+}
+
+/**
+ * Reflect damage (REFLECTION_RATIO, e.g. Kirika):
+ * Remaining barrier durability at hit time × reflect% × (1 + attacker dmgTaken%) × PvP (0.25x).
+ * Returns 0 when barrier remaining <= 0 or reflect% <= 0.
+ * TODO(verify): check via live game test whether attacker DEF also scales reflect damage.
+ */
+export function calcReflectDamage(
+  barrierRemaining: number,
+  reflectPct: number,
+  attackerDmgTakenPct: number,
+  isPvp: boolean,
+  attackerDmgReductionFactor = 1,
+): number {
+  if (barrierRemaining <= 0 || reflectPct <= 0) return 0;
+  const raw =
+    barrierRemaining *
+    (reflectPct / 100) *
+    Math.max(0, 1 + attackerDmgTakenPct / 100) *
+    Math.max(0, attackerDmgReductionFactor) *
+    (isPvp ? 0.25 : 1.0);
+  return Math.max(1, Math.ceil(raw));
 }
 
 /**

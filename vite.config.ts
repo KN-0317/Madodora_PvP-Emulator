@@ -10,6 +10,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const DATA_DIR = path.resolve(__dirname, 'data');
 const PARTIES_DIR = path.resolve(DATA_DIR, 'parties');
+const BATTLE_LOGS_DIR = path.resolve(__dirname, '.local_logs', 'battle_logs');
 const screenshotBridge = new ScreenshotWorkerBridge(__dirname);
 
 const MIME_TYPES: Record<string, string> = {
@@ -40,6 +41,23 @@ function sanitizePartyFilename(rawName: string): string | null {
     .trim();
   if (!cleaned) return null;
   return cleaned.toLowerCase().endsWith('.json') ? cleaned : `${cleaned}.json`;
+}
+
+function sanitizeMarkdownFilename(rawName: string): string | null {
+  let decoded = rawName;
+  try {
+    decoded = decodeURIComponent(rawName);
+  } catch {
+    return null;
+  }
+  const base = path.basename(decoded).trim();
+  if (!base || base === '.' || base === '..') return null;
+  const cleaned = base
+    .replace(/[<>:"/\\|?*\x00-\x1f]/g, '_')
+    .replace(/\.+$/g, '')
+    .trim();
+  if (!cleaned) return null;
+  return cleaned.toLowerCase().endsWith('.md') ? cleaned : `${cleaned}.md`;
 }
 
 function resolveInside(baseDir: string, relPath: string): string | null {
@@ -310,6 +328,46 @@ function attachMadodoraMiddleware(
           sendJson(res, 200, {
             ok: false,
             error: err instanceof Error ? err.message : '自動巡回キャプチャに失敗しました。',
+          });
+        }
+      })();
+      return;
+    }
+
+    // Battle Log Save API (.local_logs/battle_logs/*.md)
+    if (pathname === '/api/battle-logs' && method === 'POST') {
+      void (async () => {
+        try {
+          const rawBody = await readRequestBody(req, 10 * 1024 * 1024);
+          const parsed = JSON.parse(rawBody) as { filename?: string; content?: string };
+          const safeName = sanitizeMarkdownFilename(typeof parsed.filename === 'string' ? parsed.filename : '');
+          if (!safeName) {
+            sendJson(res, 400, { ok: false, error: 'Invalid battle log filename' });
+            return;
+          }
+          const content = typeof parsed.content === 'string' ? parsed.content : '';
+          if (!content) {
+            sendJson(res, 400, { ok: false, error: 'Battle log content is empty' });
+            return;
+          }
+          const target = resolveInside(BATTLE_LOGS_DIR, safeName);
+          if (!target) {
+            sendJson(res, 403, { ok: false, error: 'Forbidden path' });
+            return;
+          }
+          fs.mkdirSync(BATTLE_LOGS_DIR, { recursive: true });
+          fs.writeFileSync(target, content, 'utf8');
+          const stat = fs.statSync(target);
+          sendJson(res, 200, {
+            ok: true,
+            filename: safeName,
+            relativePath: `.local_logs/battle_logs/${safeName}`,
+            size: stat.size,
+          });
+        } catch (err) {
+          sendJson(res, 400, {
+            ok: false,
+            error: err instanceof Error ? err.message : 'Failed to save battle log',
           });
         }
       })();

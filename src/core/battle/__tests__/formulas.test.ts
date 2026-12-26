@@ -8,6 +8,7 @@ import {
   calcHealAmount,
   calcHitMpRaw,
   calcMpGain,
+  calcReflectDamage,
   calcStandardDamage,
   calcStatusHitChance,
   getPhaseForTotalAV,
@@ -341,6 +342,45 @@ describe('battle formulas — 0-error match against all live game measurements',
     // PvP heal & barrier 0.5x
     expect(calcHealAmount(4000, 0.25, 450, 0, true)).toBe(725);
     expect(calcBarrierAmount(4000, 0.64, 405, true)).toBe(1483);
+
+    // Reflect damage (barrier remaining * 50% * (1 + dmgTaken%) * dmgReductionFactor * 0.25 PvP)
+    expect(calcReflectDamage(0, 50, 0, true)).toBe(0);
+    expect(calcReflectDamage(1000, 0, 0, true)).toBe(0);
+    expect(calcReflectDamage(1600, 50, 0, true)).toBe(200); // 1600 * 0.5 * 0.25 = 200
+    expect(calcReflectDamage(1600, 50, 0, true, 0.8)).toBe(160); // 1600 * 0.5 * 0.8 * 0.25 = 160
+    expect(calcReflectDamage(1, 50, 0, true)).toBe(1); // min 1
+    expect(calcReflectDamage(1600, 50, 0, false)).toBe(800);
+
+    // Multiplicative damage reduction never clamps to 1 at 102% additive sum
+    const noRed = calcStandardDamage({
+      baseStat: 4000,
+      totalStat: 4000,
+      skillMul: 2.0,
+      targetTotalDef: 3000,
+      isCrit: false,
+      critDmgPct: 20,
+      dmgDealtPct: 0,
+      dmgTakenPct: 0,
+      dmgReductionFactor: 1,
+      eleResPct: 0,
+      isPvp: true,
+    });
+    const stackedRedFactor = 0.8 * 0.8 * 0.8 * 0.9 * Math.pow(0.92, 4); // ~0.3302 (~67.0% reduction)
+    const withRed = calcStandardDamage({
+      baseStat: 4000,
+      totalStat: 4000,
+      skillMul: 2.0,
+      targetTotalDef: 3000,
+      isCrit: false,
+      critDmgPct: 20,
+      dmgDealtPct: 0,
+      dmgTakenPct: 0,
+      dmgReductionFactor: stackedRedFactor,
+      eleResPct: 0,
+      isPvp: true,
+    });
+    expect(withRed).toBeGreaterThan(10);
+    expect(withRed).toBeCloseTo(noRed * stackedRedFactor, -1);
 
     // Break gauge ceil & break bonus floor
     expect(calcBreakGaugeDepletion(10, 5, 10)).toBe(17); // 15 * 1.1 = 16.5 -> ceil 17

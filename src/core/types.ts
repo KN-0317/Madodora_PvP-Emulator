@@ -248,6 +248,8 @@ export interface PartySlot {
   position: 1 | 2 | 3 | 4 | 5;
   kiokuId: string;
   ascension: AscensionLevel;
+  /** Optional Special Attack level override (1–10). Undefined means MAX (10). */
+  specialAttackLevel?: number;
   support: PartySlotSupport | null;
   portraitId: string | null;
   crystals: EquippedCrystal[];

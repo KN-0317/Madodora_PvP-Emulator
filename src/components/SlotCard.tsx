@@ -1,5 +1,9 @@
 import { getCrystalTone } from '../core/crystalMetadata';
 import { getPortraitAbilityTextJa } from '../core/portraitCategories';
+import {
+  getEffectiveSpecialAttackLevel,
+  getSpecialAttackLevelTable,
+} from '../core/specialAttackLevels';
 import { formatSupportAbilitySummary } from '../core/supportSummary';
 import type { GameDatabase, PartySlot, SlotComputedStats } from '../core/types';
 import { getBoostSlotsForRarity, getCrystalRarity, MAX_CRYSTAL_SLOTS } from '../core/validation';
@@ -28,6 +32,7 @@ interface SlotCardProps {
   onDuplicate: () => void;
   onClearSlot: () => void;
   onPickMain: () => void;
+  onChangeSpecialAttackLevel: (level: number) => void;
   onPickSupport: () => void;
   onClearSupport: () => void;
   onPickPortrait: () => void;
@@ -54,6 +59,7 @@ export function SlotCard({
   onDuplicate,
   onClearSlot,
   onPickMain,
+  onChangeSpecialAttackLevel,
   onPickSupport,
   onClearSupport,
   onPickPortrait,
@@ -174,6 +180,32 @@ export function SlotCard({
                 </div>
               </div>
             </div>
+            {(() => {
+              const ultTable = getSpecialAttackLevelTable(main.id);
+              if (!ultTable) return null;
+              const currentLv = getEffectiveSpecialAttackLevel(slot.specialAttackLevel);
+              return (
+                <div className="slot-ult-level-row">
+                  <span className="slot-ult-level-label">必殺技Lv</span>
+                  <select
+                    className="slot-ult-level-select tabular"
+                    value={currentLv}
+                    onChange={(e) => onChangeSpecialAttackLevel(Number(e.target.value))}
+                    aria-label={`${main.japaneseName} 必殺技レベル`}
+                  >
+                    {ultTable.map((entry) => {
+                      const bgText = entry.breakGaugeDepletion.join('/');
+                      const maxNote = entry.level === 10 ? ' MAX' : '';
+                      return (
+                        <option key={entry.level} value={entry.level}>
+                          Lv.{entry.level}{maxNote}（BG {bgText} / {entry.damagePct}%）
+                        </option>
+                      );
+                    })}
+                  </select>
+                </div>
+              );
+            })()}
           </div>
 
           {/* Realtime Stats */}

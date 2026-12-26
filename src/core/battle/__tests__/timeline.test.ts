@@ -18,6 +18,7 @@ function makeDummyUnit(
     sideSlotOrder: side === 'ally' ? position - 1 : 5 - position,
     kioku: { id: uid, japaneseName: uid, role: 'Buffer', element: 'Void' } as BattleUnit['kioku'],
     ascension: 5,
+    specialAttackLevel: 10,
     support: null,
     portrait: null,
     crystals: [],

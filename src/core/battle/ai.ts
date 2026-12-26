@@ -68,21 +68,27 @@ export function chooseAllyTarget(state: BattleState, actor: BattleUnit): BattleU
 
   const id = actor.kioku.id;
 
-  // サンダー・トレント (葉月): AV > 0 Attacker/Breaker with max AV → else max AV ally
+  // サンダー・トレント (葉月): exclude self when other allies exist;
+  // AV > 0 Attacker/Breaker with max AV → else max AV other ally
   if (id === '10820101') {
-    const nonZeroDps = allies.filter((u) => isDamageDealerRole(u) && u.av > 0);
-    const pool = nonZeroDps.length > 0 ? nonZeroDps : allies;
+    const others = allies.filter((u) => u.uid !== actor.uid);
+    const candidates = others.length > 0 ? others : allies;
+    const nonZeroDps = candidates.filter((u) => isDamageDealerRole(u) && u.av > 0);
+    const pool = nonZeroDps.length > 0 ? nonZeroDps : candidates;
     const maxAv = Math.max(...pool.map((u) => u.av));
     const tied = pool.filter((u) => u.av === maxAv);
     return state.rng.pickOne(tied);
   }
 
-  // ホロウ・ウーマン (まばゆ): Attacker without CUTOUT with max baseAtk → else max baseAtk ally
+  // ホロウ・ウーマン (まばゆ): exclude self when other allies exist;
+  // Attacker without CUTOUT with max baseAtk → else max baseAtk other ally
   if (id === '10070101') {
-    const unbuffedAttackers = allies.filter(
+    const others = allies.filter((u) => u.uid !== actor.uid);
+    const candidates = others.length > 0 ? others : allies;
+    const unbuffedAttackers = candidates.filter(
       (u) => u.kioku.role === 'Attacker' && !u.modifiers.some((m) => m.opcode === 'CUTOUT'),
     );
-    const pool = unbuffedAttackers.length > 0 ? unbuffedAttackers : allies;
+    const pool = unbuffedAttackers.length > 0 ? unbuffedAttackers : candidates;
     const maxAtk = Math.max(...pool.map((u) => u.baseAtk));
     const tied = pool.filter((u) => u.baseAtk === maxAtk);
     return state.rng.pickOne(tied);

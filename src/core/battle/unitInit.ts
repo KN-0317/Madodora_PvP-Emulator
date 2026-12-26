@@ -9,6 +9,7 @@ import type {
   SharedCrystalEffect,
 } from '../types';
 import { computeMainBaseStats } from '../statCalculator';
+import { getEffectiveSpecialAttackLevel } from '../specialAttackLevels';
 import { isPortraitConditionMet, isSupportConditionMet } from '../validation';
 import { calcBaseAV } from '../float32';
 import { SeededRng } from './rng';
@@ -377,6 +378,7 @@ function createBattleUnit(
     sideSlotOrder: side === 'ally' ? slot.position - 1 : 5 - slot.position,
     kioku: main,
     ascension: slot.ascension,
+    specialAttackLevel: getEffectiveSpecialAttackLevel(slot.specialAttackLevel),
     support,
     portrait,
     crystals: slot.crystals ?? [],

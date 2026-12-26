@@ -34,10 +34,18 @@ export function serializeParty(party: PartyPreset): SerializedPartyPreset {
   for (let i = 0; i < 5; i++) {
     const slot = party.slots[i];
     if (!slot) continue;
+    const specialAttackLevel =
+      typeof slot.specialAttackLevel === 'number' &&
+      Number.isInteger(slot.specialAttackLevel) &&
+      slot.specialAttackLevel >= 1 &&
+      slot.specialAttackLevel <= 9
+        ? slot.specialAttackLevel
+        : undefined;
     compactSlots.push({
       position: (i + 1) as 1 | 2 | 3 | 4 | 5,
       kiokuId: slot.kiokuId,
       ascension: slot.ascension,
+      ...(specialAttackLevel !== undefined ? { specialAttackLevel } : {}),
       support: slot.support ? { kiokuId: slot.support.kiokuId, ascension: 5 } : null,
       portraitId: slot.portraitId ?? null,
       crystals: slot.crystals.map((c) => ({
@@ -81,6 +89,12 @@ function normalizeSlot(raw: unknown, fallbackPosition: number): PartySlot | null
   const rawAsc = typeof obj.ascension === 'number' ? Math.round(obj.ascension) : 5;
   const ascension = Math.max(0, Math.min(5, rawAsc)) as AscensionLevel;
 
+  let specialAttackLevel: number | undefined;
+  if (typeof obj.specialAttackLevel === 'number' && Number.isFinite(obj.specialAttackLevel)) {
+    const clamped = Math.max(1, Math.min(10, Math.round(obj.specialAttackLevel)));
+    specialAttackLevel = clamped < 10 ? clamped : undefined;
+  }
+
   let support: { kiokuId: string; ascension: 5 } | null = null;
   if (obj.support && typeof obj.support === 'object') {
     const supObj = obj.support as Record<string, unknown>;
@@ -103,6 +117,7 @@ function normalizeSlot(raw: unknown, fallbackPosition: number): PartySlot | null
     position: rawPos as 1 | 2 | 3 | 4 | 5,
     kiokuId: obj.kiokuId,
     ascension,
+    ...(specialAttackLevel !== undefined ? { specialAttackLevel } : {}),
     support,
     portraitId,
     crystals,
@@ -241,6 +256,7 @@ export function clonePartyPreset(party: PartyPreset, newName?: string): PartyPre
             position: slot.position,
             kiokuId: slot.kiokuId,
             ascension: slot.ascension,
+            ...(slot.specialAttackLevel !== undefined ? { specialAttackLevel: slot.specialAttackLevel } : {}),
             support: slot.support ? { ...slot.support } : null,
             portraitId: slot.portraitId,
             crystals: slot.crystals.map((c) => ({

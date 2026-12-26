@@ -33,6 +33,8 @@ export interface BattleModifier {
   remainingTurns: number | null;
   /** Hit-count limit (e.g. SHIELD). null means not hit-limited. */
   remainingHits: number | null;
+  /** Number of debuffs removed on activation (e.g. CUTOUT). */
+  debuffsRemoved?: number;
   element?: ElementType | null;
   uniqueStateName?: string | null;
   uniqueSkillId?: string | null;
@@ -74,6 +76,7 @@ export interface BattleUnit {
   sideSlotOrder: number;
   kioku: Kioku;
   ascension: AscensionLevel;
+  specialAttackLevel: number;
   support: Kioku | null;
   portrait: Portrait | null;
   crystals: EquippedCrystal[];
@@ -176,6 +179,7 @@ export type BattleEventType =
   | 'status_apply'
   | 'status_resist'
   | 'status_remove'
+  | 'stun_skip'
   | 'battle_end';
 
 export interface BattleEvent {
@@ -186,6 +190,7 @@ export interface BattleEvent {
   targetUid?: string;
   skillType?: ActionSkillType;
   value?: number;
+  barrierAbsorbed?: number;
   isCrit?: boolean;
   label?: string;
   detail?: string;
@@ -197,6 +202,7 @@ export interface BattleOptions {
   maxPhases?: number;
   maxTurns?: number;
   recordLog?: boolean;
+  recordSteps?: boolean;
 }
 
 export interface BattleState {
@@ -235,6 +241,79 @@ export interface BattleUnitSummary {
   isBroken: boolean;
 }
 
+export interface BattleModifierSnapshot {
+  opcode: string;
+  category: ModifierCategory;
+  sourceLabel: string;
+  amount: number;
+  stacks: number;
+  remainingTurns: number | null;
+  remainingHits: number | null;
+  uniqueStateName?: string | null;
+  element?: ElementType | null;
+}
+
+export interface BattleUnitSnapshot {
+  uid: string;
+  side: BattleSide;
+  position: 1 | 2 | 3 | 4 | 5;
+  sideSlotOrder: number;
+  kiokuId: string;
+  japaneseName: string;
+  characterJapaneseName: string;
+  role: RoleType;
+  element: ElementType;
+  specialAttackLevel: number;
+  alive: boolean;
+  hp: number;
+  maxHp: number;
+  mp: number;
+  maxMp: number;
+  isBpUnit: boolean;
+  breakGauge: number;
+  maxBreakGauge: number;
+  isBroken: boolean;
+  breakBonusPct: number;
+  barrier: number;
+  barrierTurns: number;
+  spd: number;
+  av: number;
+  lastHasteSeq: number;
+  magic: number;
+  magicMax: number;
+  countPoint: number;
+  countMax: number;
+  activeModifiers: BattleModifierSnapshot[];
+}
+
+export type BattleStepKind =
+  | 'initial'
+  | 'battle_start'
+  | 'follow_up'
+  | 'dot'
+  | 'stun_skip'
+  | 'ultimate'
+  | 'action'
+  | 'extra_turn'
+  | 'timeout';
+
+export interface BattleStepSnapshot {
+  stepIndex: number;
+  kind: BattleStepKind;
+  phase: number;
+  totalAV: number;
+  deltaAV: number;
+  sp: Record<BattleSide, number>;
+  actorUid: string | null;
+  actorSide: BattleSide | null;
+  actorName: string | null;
+  actionSummary: string;
+  events: BattleEvent[];
+  units: BattleUnitSnapshot[];
+  timelineUids: string[];
+  pendingExtraTurnUids: string[];
+}
+
 export interface BattleResult {
   seed: number;
   winner: BattleSide;
@@ -248,6 +327,7 @@ export interface BattleResult {
   enemySurvivors: number;
   units: BattleUnitSummary[];
   log: BattleEvent[];
+  steps?: BattleStepSnapshot[];
 }
 
 export interface MonteCarloOptions {

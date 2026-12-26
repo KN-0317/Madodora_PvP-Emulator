@@ -24,6 +24,7 @@ interface PartyPanelProps {
   onDuplicateSlot: (fromIdx: number) => void;
   onClearSlot: (slotIdx: number) => void;
   onPickMain: (slotIdx: number) => void;
+  onChangeSpecialAttackLevel: (slotIdx: number, level: number) => void;
   onPickSupport: (slotIdx: number) => void;
   onClearSupport: (slotIdx: number) => void;
   onPickPortrait: (slotIdx: number) => void;
@@ -51,6 +52,7 @@ export function PartyPanel({
   onDuplicateSlot,
   onClearSlot,
   onPickMain,
+  onChangeSpecialAttackLevel,
   onPickSupport,
   onClearSupport,
   onPickPortrait,
@@ -245,6 +247,7 @@ export function PartyPanel({
             onDuplicate={() => onDuplicateSlot(idx)}
             onClearSlot={() => onClearSlot(idx)}
             onPickMain={() => onPickMain(idx)}
+            onChangeSpecialAttackLevel={(level) => onChangeSpecialAttackLevel(idx, level)}
             onPickSupport={() => onPickSupport(idx)}
             onClearSupport={() => onClearSupport(idx)}
             onPickPortrait={() => onPickPortrait(idx)}
