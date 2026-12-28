@@ -3,6 +3,7 @@ import {
   calcAdditionalDamage,
   calcBarrierAmount,
   calcBreakBonusIncrease,
+  calcBreakDamage,
   calcBreakGaugeDepletion,
   calcDotDamage,
   calcHealAmount,
@@ -616,5 +617,61 @@ describe('battle formulas — 0-error match against all live game measurements',
     expect(getPhaseForTotalAV(250)).toBe(2);
     expect(getPhaseForTotalAV(1550)).toBe(15);
     expect(getPhaseForTotalAV(1550.1)).toBe(16);
+  });
+
+  it('matches live PvP Step 1 SHIELD 20% with single Math.ceil (no double-ceil)', () => {
+    // Matchup 01 Step 1 (Fuka Battle Skill 135%, baseAtk=4255, totalAtk=4637.95, dealt=+8%,
+    // dmgRed = 0.37985577926551145 * 0.8 (SHIELD 20%), isPvp=true):
+    const baseRed = 0.37985577926551145;
+    const withShield = baseRed * 0.8;
+    const common = {
+      baseStat: 4255,
+      totalStat: 4637.95,
+      skillMul: 1.35,
+      critDmgPct: 50,
+      dmgDealtPct: 8,
+      dmgTakenPct: 0,
+      dmgReductionFactor: withShield,
+      eleResPct: 0,
+      isPvp: true,
+    };
+    // 敵#3 さな (non-crit): single ceil = 111 (old double-ceil was 112)
+    expect(calcStandardDamage({ ...common, targetTotalDef: 9693.3, isCrit: false })).toBe(111);
+    // 敵#2 キリカ (non-crit): single ceil = 103 (old double-ceil was 104)
+    expect(calcStandardDamage({ ...common, targetTotalDef: 10443, isCrit: false })).toBe(103);
+    // 敵#1 さやか (crit): single ceil = 158
+    expect(calcStandardDamage({ ...common, targetTotalDef: 10220.2, isCrit: true })).toBe(158);
+  });
+
+  it('computes conservative Break Damage aligned with live PvP samples and respects UP_BREAK_EFFECT & PvP 0.25x', () => {
+    const dmgRed = 0.37985577926551145;
+    const fuka = { attackerBaseAtk: 4255, attackerTotalAtk: 6339.95, breakEffectPct: 0, dmgTakenPct: 0, dmgReductionFactor: dmgRed, isPvp: true };
+    const sFuka = calcBreakDamage({ ...fuka, targetTotalDef: 8412.9, targetMaxBreakGauge: 150, eleResPct: 0 });
+    const sHomura = calcBreakDamage({ ...fuka, targetTotalDef: 7774.32, targetMaxBreakGauge: 165, eleResPct: 0 });
+    const sSayaka = calcBreakDamage({ ...fuka, targetTotalDef: 10432.52, targetMaxBreakGauge: 195, eleResPct: -2 });
+    const sKirika = calcBreakDamage({ ...fuka, targetTotalDef: 10649.6, targetMaxBreakGauge: 195, eleResPct: -2 });
+    const sSana = calcBreakDamage({ ...fuka, targetTotalDef: 9895.98, targetMaxBreakGauge: 195, eleResPct: -2 });
+
+    // Conservative calibration around live 5 samples (17, 20, 24, 24, 26) — never excessive
+    expect(sFuka).toBeGreaterThanOrEqual(1);
+    expect(sFuka).toBeLessThanOrEqual(20);
+    expect(sHomura).toBeLessThanOrEqual(25);
+    expect(sSayaka).toBeLessThanOrEqual(30);
+    expect(sKirika).toBeLessThanOrEqual(30);
+    expect(sSana).toBeLessThanOrEqual(30);
+    expect(Math.abs(sFuka - 17)).toBeLessThanOrEqual(5);
+    expect(Math.abs(sHomura - 20)).toBeLessThanOrEqual(5);
+    expect(Math.abs(sSayaka - 24)).toBeLessThanOrEqual(5);
+    expect(Math.abs(sKirika - 24)).toBeLessThanOrEqual(5);
+    expect(Math.abs(sSana - 26)).toBeLessThanOrEqual(5);
+
+    // UP_BREAK_EFFECT scales Break Damage proportionally; PvE removes the 0.25x factor
+    const doubledEff = calcBreakDamage({ ...fuka, breakEffectPct: 100, targetTotalDef: 9895.98, targetMaxBreakGauge: 195, eleResPct: -2 });
+    expect(doubledEff).toBeGreaterThan(sSana);
+    expect(doubledEff).toBeLessThanOrEqual(sSana * 2 + 1);
+
+    const pve = calcBreakDamage({ ...fuka, isPvp: false, targetTotalDef: 9895.98, targetMaxBreakGauge: 195, eleResPct: -2 });
+    expect(pve).toBeGreaterThan(sSana * 3);
+    expect(pve).toBeLessThanOrEqual(sSana * 4 + 3);
   });
 });

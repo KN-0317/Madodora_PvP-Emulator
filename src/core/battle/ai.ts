@@ -148,7 +148,9 @@ export function expandTargets(
 
   const r = (range ?? 'Target').trim();
   if (r === 'All') {
-    return living;
+    // Verified live PvP (Oriko Ult): AoE resolves sequentially left→right (position #1→#5),
+    // independent of timeline tie-break sideSlotOrder.
+    return living.slice().sort((a, b) => a.position - b.position);
   }
   if (r === 'Self') {
     return mainTarget && mainTarget.alive ? [mainTarget] : [];
@@ -164,7 +166,7 @@ export function expandTargets(
     adj.sort((a, b) => {
       if (a.uid === mainTarget.uid) return -1;
       if (b.uid === mainTarget.uid) return 1;
-      return a.sideSlotOrder - b.sideSlotOrder;
+      return a.position - b.position;
     });
     return adj;
   }

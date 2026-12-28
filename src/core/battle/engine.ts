@@ -22,6 +22,7 @@ import {
   calcAdditionalDamage,
   calcBarrierAmount,
   calcBreakBonusIncrease,
+  calcBreakDamage,
   calcBreakGaugeDepletion,
   calcDotDamage,
   calcHealAmount,
@@ -463,18 +464,24 @@ function getUnitDmgTakenPct(
 /**
  * Multiplicative damage reduction across separate DWN_RCV_DMG_RATIO sources:
  * ∏(1 - r_i), matching game behavior (never sums additively to 100%+ immunity).
+ * When `includeShield` is true, active SHIELD modifiers are folded into the same
+ * multiplicative product so damage is rounded only once with Math.ceil (no double-ceil).
  */
 function getUnitDmgReductionFactor(
   state: BattleState,
   target: BattleUnit,
   element: ElementType | null,
+  includeShield = false,
 ): number {
   let factor = 1;
   for (const m of target.modifiers) {
-    if (m.opcode !== 'DWN_RCV_DMG_RATIO') continue;
-    if (m.element && m.element !== element) continue;
-    if (!getModifierActive(state, target, m)) continue;
-    factor *= Math.max(0, 1 - (m.amount * m.stacks) / 100);
+    if (m.opcode === 'DWN_RCV_DMG_RATIO') {
+      if (m.element && m.element !== element) continue;
+      if (!getModifierActive(state, target, m)) continue;
+      factor *= Math.max(0, 1 - (m.amount * m.stacks) / 100);
+    } else if (includeShield && m.opcode === 'SHIELD' && (m.remainingHits ?? 1) > 0) {
+      factor *= Math.max(0, 1 - m.amount / 100);
+    }
   }
   return factor;
 }
@@ -609,6 +616,7 @@ function applyDamageToUnit(
   rawDamage: number,
   options: {
     bypassBarrierAndShield?: boolean;
+    shieldAlreadyApplied?: boolean;
     isCrit?: boolean;
     isDot?: boolean;
     isAdditional?: boolean;
@@ -624,14 +632,18 @@ function applyDamageToUnit(
   const barrierBeforeHit = target.barrier;
 
   if (!options.bypassBarrierAndShield) {
-    // Shield reduces incoming damage and consumes 1 hit
+    // Shield reduces incoming damage and consumes 1 hit.
+    // Callers that already folded SHIELD into dmgReductionFactor pass shieldAlreadyApplied: true
+    // to avoid double Math.ceil rounding (verified live PvP 0-error match).
     const shields = target.modifiers.filter((m) => m.opcode === 'SHIELD' && (m.remainingHits ?? 1) > 0);
     if (shields.length > 0) {
-      let shieldFac = 1;
-      for (const sh of shields) {
-        shieldFac *= Math.max(0, 1 - sh.amount / 100);
+      if (!options.shieldAlreadyApplied) {
+        let shieldFac = 1;
+        for (const sh of shields) {
+          shieldFac *= Math.max(0, 1 - sh.amount / 100);
+        }
+        dmg = Math.max(1, Math.ceil(dmg * shieldFac));
       }
-      dmg = Math.max(1, Math.ceil(dmg * shieldFac));
       for (const sh of shields) {
         if (sh.remainingHits !== null) {
           sh.remainingHits -= 1;
@@ -741,12 +753,13 @@ function applyDamageToUnit(
           targetTotalDef: getUnitTotalDef(state, reflTarget),
           defenderDmgDealtPct,
           targetDmgTakenPct: getUnitDmgTakenPct(state, reflTarget, null),
-          targetDmgReductionFactor: getUnitDmgReductionFactor(state, reflTarget, null),
+          targetDmgReductionFactor: getUnitDmgReductionFactor(state, reflTarget, null, true),
           targetBreakBonusPct: reflTarget.isBroken ? reflTarget.breakBonusPct : 100,
           isPvp: state.isPvp,
         });
         if (reflDmg > 0) {
           applyDamageToUnit(state, target, reflTarget, reflDmg, {
+            shieldAlreadyApplied: true,
             isAdditional: true,
             isReflection: true,
             nonLethal: true,
@@ -813,25 +826,8 @@ function applyBreakGaugeDamage(
   target: BattleUnit,
   baseDepletion: number,
   skillType: ActionSkillType,
-): void {
-  if (!target.alive) return;
-
-  if (target.isBroken) {
-    // Default rule (TIP-12): at most 1 Break Bonus increment per target per action (multi-hit capped)
-    if (target.actionBreakBonusApplied) return;
-    target.actionBreakBonusApplied = true;
-    // Increase Break Bonus BEFORE damage calculation (PVP_SPEC Q2-2)
-    const baseInc = getBaseBreakBonusForRole(actor.kioku.role);
-    const incRatio = getUnitBreakBonusIncreaseRatePct(state, actor);
-    const inc = calcBreakBonusIncrease(baseInc, incRatio);
-    const cap = getUnitBreakBonusCap(state, actor);
-    const before = target.breakBonusPct;
-    target.breakBonusPct = Math.min(cap, target.breakBonusPct + inc);
-    if (before < cap && target.breakBonusPct >= cap) {
-      target.actionBreakBonusMaxed = true;
-    }
-    return;
-  }
+): boolean {
+  if (!target.alive || target.isBroken) return false;
 
   const fixedAdd = getUnitFixedBreakBonus(state, actor, skillType);
   const rcvRatio = sumMods(state, target, ['UP_RCV_BREAK_POINT_DMG_RATIO']);
@@ -845,6 +841,31 @@ function applyBreakGaugeDamage(
     // Delay by 25% of base AV (PVP_SPEC Q2-2)
     applySlowToUnit(target, 25, getUnitSpd(state, target));
     emitEvent(state, { type: 'break', actorUid: actor.uid, targetUid: target.uid });
+    return true;
+  }
+  return false;
+}
+
+/**
+ * Increments Break Bonus AFTER damage calculation (verified live PvP 31/31 hits).
+ * Default rule (TIP-12): at most 1 Break Bonus increment per target per action (multi-hit capped).
+ */
+function applyBreakBonusIncrement(
+  state: BattleState,
+  actor: BattleUnit,
+  target: BattleUnit,
+): void {
+  if (!target.alive || !target.isBroken) return;
+  if (target.actionBreakBonusApplied) return;
+  target.actionBreakBonusApplied = true;
+  const baseInc = getBaseBreakBonusForRole(actor.kioku.role);
+  const incRatio = getUnitBreakBonusIncreaseRatePct(state, actor);
+  const inc = calcBreakBonusIncrease(baseInc, incRatio);
+  const cap = getUnitBreakBonusCap(state, actor);
+  const before = target.breakBonusPct;
+  target.breakBonusPct = Math.min(cap, target.breakBonusPct + inc);
+  if (before < cap && target.breakBonusPct >= cap) {
+    target.actionBreakBonusMaxed = true;
   }
 }
 
@@ -873,12 +894,13 @@ function applyAdditionalDamageProcs(
       actorCritDmgPct: getUnitCritDmg(state, actor),
       dmgDealtPct: getUnitDmgDealtPct(state, actor, skillType, actor.kioku.element),
       dmgTakenPct: getUnitDmgTakenPct(state, target, actor.kioku.element),
-      dmgReductionFactor: getUnitDmgReductionFactor(state, target, actor.kioku.element),
+      dmgReductionFactor: getUnitDmgReductionFactor(state, target, actor.kioku.element, true),
       actorEleResPct: getUnitEleResPct(state, target, actor.kioku.element),
       breakBonusPct: target.isBroken ? target.breakBonusPct : 100,
       isPvp: state.isPvp,
     });
     applyDamageToUnit(state, actor, target, dmg, {
+      shieldAlreadyApplied: true,
       isCrit,
       isAdditional: true,
       label: m.sourceLabel,
@@ -1012,11 +1034,14 @@ function executeSingleEffect(
 
       hitTargets.forEach((t, idx) => {
         if (!t.alive) return;
-        // 1. Break gauge depletion & break bonus increase BEFORE damage (PVP_SPEC Q2-2)
-        const baseDep = getBreakDepletionForTarget(opts.skill, idx, opts.skillType, range, sourceUnit, params);
-        applyBreakGaugeDamage(state, sourceUnit, t, baseDep, opts.skillType);
+        const wasBroken = t.isBroken;
+        const preHitBreakBonusPct = wasBroken ? t.breakBonusPct : 100;
 
-        // 2. Calculate & apply damage (Ether Blow cannot critically hit)
+        // 1. Break gauge depletion (Break Bonus itself increments AFTER damage; PVP_SPEC Q2-2)
+        const baseDep = getBreakDepletionForTarget(opts.skill, idx, opts.skillType, range, sourceUnit, params);
+        const justBroke = !wasBroken && applyBreakGaugeDamage(state, sourceUnit, t, baseDep, opts.skillType);
+
+        // 2. Calculate & apply damage using pre-hit Break Bonus and unified SHIELD reduction (Ether Blow cannot crit)
         const canCrit = opts.skillType !== 'Ether Blow';
         const critRate = canCrit ? getUnitCritRate(state, sourceUnit, t) : 0;
         const isCrit = canCrit && state.rng.chance(critRate / 100);
@@ -1032,16 +1057,41 @@ function executeSingleEffect(
           critDmgPct: getUnitCritDmg(state, sourceUnit),
           dmgDealtPct: getUnitDmgDealtPct(state, sourceUnit, opts.skillType, ele),
           dmgTakenPct: getUnitDmgTakenPct(state, t, ele),
-          dmgReductionFactor: getUnitDmgReductionFactor(state, t, ele),
+          dmgReductionFactor: getUnitDmgReductionFactor(state, t, ele, true),
           eleResPct: getUnitEleResPct(state, t, ele),
-          breakBonusPct: t.isBroken ? t.breakBonusPct : 100,
+          breakBonusPct: preHitBreakBonusPct,
           isPvp: state.isPvp,
         });
-        applyDamageToUnit(state, sourceUnit, t, dmg, { isCrit, label: sourceLabel });
+        applyDamageToUnit(state, sourceUnit, t, dmg, { isCrit, shieldAlreadyApplied: true, label: sourceLabel });
 
-        // 3. Trigger additional damage procs (on last hit of target)
-        if (h === hitCount - 1) {
+        // 3. Tentative Break Damage (bypasses barrier & shield, counts toward OpponentTeam.TotalDamage >= 1)
+        if (justBroke && t.alive) {
+          const breakDmg = calcBreakDamage({
+            attackerBaseAtk: sourceUnit.baseAtk,
+            attackerTotalAtk: getUnitTotalAtk(state, sourceUnit),
+            targetTotalDef: getUnitTotalDef(state, t),
+            targetMaxBreakGauge: t.maxBreakGauge,
+            breakEffectPct: sumMods(state, sourceUnit, ['UP_BREAK_EFFECT']),
+            dmgTakenPct: getUnitDmgTakenPct(state, t, ele),
+            dmgReductionFactor: getUnitDmgReductionFactor(state, t, ele, false),
+            eleResPct: getUnitEleResPct(state, t, ele),
+            isPvp: state.isPvp,
+          });
+          applyDamageToUnit(state, sourceUnit, t, breakDmg, {
+            bypassBarrierAndShield: true,
+            isAdditional: true,
+            label: 'break_damage',
+          });
+        }
+
+        // 4. Trigger additional damage procs (on last hit of target, using pre-hit Break Bonus)
+        if (h === hitCount - 1 && t.alive) {
           applyAdditionalDamageProcs(state, sourceUnit, t, opts.skillType);
+        }
+
+        // 5. Increment Break Bonus AFTER damage calculation (verified live PvP 31/31 hits)
+        if (wasBroken && t.alive) {
+          applyBreakBonusIncrement(state, sourceUnit, t);
         }
       });
     }

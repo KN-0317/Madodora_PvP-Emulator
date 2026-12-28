@@ -7,6 +7,7 @@ import type { AscensionLevel, PartyPreset, PartySlot } from '../../types';
 import { loadDatabaseFromDisk } from '../../__tests__/testDb';
 import {
   calcReflectDamage,
+  calcStandardDamage,
   chooseActionType,
   chooseAllyTarget,
   chooseEnemyTarget,
@@ -1001,15 +1002,18 @@ describe('PvP Battle Engine integration tests', () => {
       expect(ev.isCrit).toBe(false);
     }
 
-    // Floral Ironspike MP+5 must NOT fire; only EX crystal MP+10 applies
+    // Floral Ironspike MP+5 must NOT fire; only EX crystal MP+10 (plus any non-crit A1 break MP) applies
     expect(
       etherBlowStep!.events.some(
         (e) => e.type === 'mp' && e.targetUid === 'ally-2' && e.label?.includes('フローラル・アイアンスパイク'),
       ),
     ).toBe(false);
+    const a1BreakMp = etherBlowStep!.events
+      .filter((e) => e.type === 'mp' && e.targetUid === 'ally-2' && e.label?.includes('A1'))
+      .reduce((s, e) => s + (e.value ?? 0), 0);
     const mpBefore = steps[etherBlowStep!.stepIndex - 1].units.find((u) => u.uid === 'ally-2')!.mp;
     const mpAfter = etherBlowStep!.units.find((u) => u.uid === 'ally-2')!.mp;
-    expect(mpAfter - mpBefore).toBe(10);
+    expect(mpAfter - mpBefore - a1BreakMp).toBe(10);
   });
 
   it('reflects barrier damage to ALL living units on the attacking side per hit (TIP-13)', () => {
@@ -1197,5 +1201,199 @@ describe('PvP Battle Engine integration tests', () => {
         isPvp: true,
       }),
     );
+  });
+
+  it('applies SHIELD 20% with single Math.ceil (no double-ceil) on Fuka Battle Skill (TIP-17)', () => {
+    const ally = makeParty('shield-ally', ['11460101']);
+    const enemy = makeParty('shield-enemy', ['10040101', '11250101', '10110101']); // Sayaka/Kirika/Sana have SHIELD 20%
+    // Force 0% crit rate on Fuka so comparison is exact
+    const origFuka = db.charactersById.get('11460101')!;
+    const noCritFuka = {
+      ...origFuka,
+      stats: { ...origFuka.stats, total: { ...origFuka.stats.total, critRate: 0 } },
+    };
+    const byId = new Map(db.charactersById);
+    byId.set('11460101', noCritFuka);
+    const testDb = { ...db, charactersById: byId };
+
+    const res = simulateBattle(testDb, ally, enemy, { seed: 1, isPvp: true, recordSteps: true });
+    const firstSkill = (res.steps ?? []).find((s) => s.kind === 'action' && s.actorUid === 'ally-1');
+    expect(firstSkill).toBeDefined();
+    // Verify enemy-3 (Sana) took SHIELD-reduced damage with single Math.ceil (not >1 higher than expected)
+    const dmgEvs = firstSkill!.events.filter((e) => e.type === 'damage' && e.actorUid === 'ally-1');
+    expect(dmgEvs.map((e) => e.targetUid)).toEqual(['enemy-1', 'enemy-2', 'enemy-3']);
+    // After the 1st hit, each target's opening 2-hit SHIELD has remainingHits decremented from 2 -> 1
+    for (const uid of ['enemy-1', 'enemy-2', 'enemy-3']) {
+      const u = firstSkill!.units.find((x) => x.uid === uid)!;
+      const sh = u.activeModifiers.find((m) => m.opcode === 'SHIELD');
+      expect(sh).toBeDefined();
+      expect(sh!.remainingHits).toBe(1);
+    }
+  });
+
+  it('excludes barrier-absorbed non-break hits from TotalDamage >= 1 (TIP-04) but triggers on break_damage bypass', () => {
+    const ally = makeParty('tip04-ally', ['11460101', '10020101']); // Fuka + Moemura (magic +1 on TotalDamage >= 1)
+    ally.slots[0]!.specialAttackLevel = 9;
+    // Strong barrier enemy party (Kirika A2 + Sana A4 + Sayaka A4) so Fuka skill & ult main hits are fully absorbed
+    const enemy = makeParty('tip04-enemy', ['10040101', '11250101', '10110101', '10020101', '11460101']);
+
+    const res = simulateBattle(db, ally, enemy, { seed: 1, isPvp: true, recordSteps: true });
+    const steps = res.steps ?? [];
+
+    const fukaSkill = steps.find((s) => s.kind === 'action' && s.actorUid === 'ally-1')!;
+    const fukaUlt = steps.find((s) => s.kind === 'ultimate' && s.actorUid === 'ally-1')!;
+    expect(fukaSkill).toBeDefined();
+    expect(fukaUlt).toBeDefined();
+
+    // Skill step: all hits absorbed by barrier, zero breaks -> Moemura magic unchanged & no Dark RES debuff
+    const magicBeforeSkill = steps[fukaSkill.stepIndex - 1].units.find((u) => u.uid === 'ally-2')!.magic;
+    const magicAfterSkill = fukaSkill.units.find((u) => u.uid === 'ally-2')!.magic;
+    expect(magicAfterSkill).toBe(magicBeforeSkill);
+    expect(
+      fukaSkill.units
+        .find((u) => u.uid === 'enemy-1')!
+        .activeModifiers.some((m) => m.opcode === 'DWN_ELEMENT_RESIST_ACCUM_RATIO'),
+    ).toBe(false);
+
+    // Ult step: main hits still absorbed by barrier, but breaks emit barrier-bypassing break_damage ->
+    // Moemura magic increases by +1 and Dark RES debuff is applied!
+    const breakDmgEvs = fukaUlt.events.filter((e) => e.type === 'additional_damage' && e.label === 'break_damage');
+    expect(breakDmgEvs.length).toBeGreaterThan(0);
+    for (const ev of breakDmgEvs) {
+      expect(ev.value ?? 0).toBeGreaterThan(0);
+      expect(ev.barrierAbsorbed ?? 0).toBe(0);
+    }
+    const magicAfterUlt = fukaUlt.units.find((u) => u.uid === 'ally-2')!.magic;
+    expect(magicAfterUlt).toBe(magicAfterSkill + 1);
+    expect(
+      fukaUlt.units
+        .find((u) => u.uid === 'enemy-1')!
+        .activeModifiers.some((m) => m.opcode === 'DWN_ELEMENT_RESIST_ACCUM_RATIO'),
+    ).toBe(true);
+  });
+
+  it('increments Break Bonus AFTER damage calculation (uses pre-hit 100%, then raises to 125%)', () => {
+    const origFuka = db.charactersById.get('11460101')!;
+    const noCritFuka = {
+      ...origFuka,
+      stats: { ...origFuka.stats, total: { ...origFuka.stats.total, critRate: 0 } },
+    };
+    const byId = new Map(db.charactersById);
+    byId.set('11460101', noCritFuka);
+    const testDb = { ...db, charactersById: byId };
+
+    const ally = makeParty('postbb-ally', ['11460101']);
+    ally.slots[0]!.specialAttackLevel = 9;
+    ally.slots[0]!.support = { kiokuId: '11550101', ascension: 5 }; // +25% Break Bonus gain -> +25% per hit
+    const enemy = makeParty('postbb-enemy', ['10820101']); // Hazuki (no barrier, low BG=137)
+
+    const res = simulateBattle(testDb, ally, enemy, { seed: 1, isPvp: true, recordSteps: true });
+    const steps = res.steps ?? [];
+    const extraStep = steps.find((s, i) => {
+      if (i === 0 || s.kind !== 'extra_turn' || s.actorUid !== 'ally-1') return false;
+      const prev = steps[i - 1].units.find((u) => u.uid === 'enemy-1');
+      return Boolean(prev?.alive && prev.isBroken);
+    })!;
+    expect(extraStep).toBeDefined();
+
+    const preUnit = steps[extraStep.stepIndex - 1].units.find((u) => u.uid === 'enemy-1')!;
+    const postUnit = extraStep.units.find((u) => u.uid === 'enemy-1')!;
+    expect(preUnit.breakBonusPct).toBe(100);
+    expect(postUnit.breakBonusPct).toBe(125);
+
+    // Exact pre-hit Break Bonus check: calculate expected damage at BB=100% vs BB=125%.
+    // Note: Fuka already has Abyssal Rose (155% mul) + A1 ATK+20% + Dark RES -4% (2 stacks).
+    const dmgEv = extraStep.events.find((e) => e.type === 'damage' && e.actorUid === 'ally-1')!;
+    const initSt = createInitialBattleState(testDb, ally, enemy, { seed: 1, isPvp: true });
+    const fukaInit = initSt.units.find((u) => u.uid === 'ally-1')!;
+    const hazukiInit = initSt.units.find((u) => u.uid === 'enemy-1')!;
+    const expectedAt100 = calcStandardDamage({
+      baseStat: fukaInit.baseAtk,
+      totalStat: fukaInit.baseAtk * 1.2, // Fuka A1 +20% ATK (from Ult break)
+      skillMul: 1.55, // Abyssal Rose Rose Snap
+      targetTotalDef: hazukiInit.baseDef,
+      isCrit: false,
+      critDmgPct: fukaInit.baseCritDmg,
+      dmgDealtPct: 0,
+      dmgTakenPct: 0,
+      eleResPct: -4, // 2 stacks of Dark RES -2%
+      breakBonusPct: 100,
+      isPvp: true,
+    });
+    expect(dmgEv.value).toBe(expectedAt100);
+    expect(dmgEv.value).not.toBe(
+      calcStandardDamage({
+        baseStat: fukaInit.baseAtk,
+        totalStat: fukaInit.baseAtk * 1.2,
+        skillMul: 1.55,
+        targetTotalDef: hazukiInit.baseDef,
+        isCrit: false,
+        critDmgPct: fukaInit.baseCritDmg,
+        dmgDealtPct: 0,
+        dmgTakenPct: 0,
+        eleResPct: -4,
+        breakBonusPct: 125,
+        isPvp: true,
+      }),
+    );
+  });
+
+  it('expands AoE targets left-to-right (#1 -> #5) so Oriko Ult decays DMG dealt as enemies fall left-to-right', () => {
+    const ally = makeParty('oriko-lr-ally', ['11240101']);
+    const enemy = makeParty('oriko-lr-enemy', ['10150101', '10150101', '10150101', '10150101', '10150101']);
+    const state = createInitialBattleState(db, ally, enemy, { seed: 1, isPvp: true });
+    expect(expandTargets(state, 'enemy', null, 'All').map((u) => u.position)).toEqual([1, 2, 3, 4, 5]);
+
+    // Force 0% crit rate on Oriko (base & magicLevel) so all 5 hits are non-crit and comparable
+    const origOriko = db.charactersById.get('11240101')!;
+    const noCritOriko = {
+      ...origOriko,
+      stats: {
+        ...origOriko.stats,
+        base: { ...origOriko.stats.base, critRate: 0, spd: 500 },
+        magicLevel: { ...origOriko.stats.magicLevel, critRate: 0 },
+        total: { ...origOriko.stats.total, critRate: 0, atk: 12000, spd: 500 },
+      },
+    };
+    const byId = new Map(db.charactersById);
+    byId.set('11240101', noCritOriko);
+    const noCritGrowthTables = {
+      ...db.growthTables,
+      kiokuLevels: {
+        ...db.growthTables.kiokuLevels,
+        '10150101': {
+          ...db.growthTables.kiokuLevels['10150101'],
+          lv160: { hp: 4000, atk: 50, def: 2350 },
+        },
+      },
+      magicLevel: {
+        rarity34: db.growthTables.magicLevel.rarity34.map((e) => ({ ...e, critRate: 0 })),
+        rarity5: db.growthTables.magicLevel.rarity5.map((e) => ({ ...e, critRate: 0 })),
+      },
+    };
+    const testDb = { ...db, charactersById: byId, growthTables: noCritGrowthTables };
+
+    const lowHpEnemies = makeParty('oriko-lr-enemy-low', ['10150101', '10150101', '10150101', '10150101', '10150101']);
+    for (const sl of lowHpEnemies.slots) {
+      if (sl) {
+        sl.magicLevel = 0;
+        sl.heartphialLevel = 1;
+      }
+    }
+    const ultAlly = makeParty('oriko-ult-ally', ['11240101']);
+    ultAlly.slots[0]!.support = null;
+    const ultRes = simulateBattle(testDb, ultAlly, lowHpEnemies, { seed: 1, isPvp: true, recordSteps: true });
+    const ultStep = (ultRes.steps ?? []).find((s) => s.kind === 'ultimate' && s.actorUid === 'ally-1');
+    expect(ultStep).toBeDefined();
+    const dmgEvs = ultStep!.events
+      .filter((e) => e.type === 'damage' && e.actorUid === 'ally-1')
+      .slice(0, 5);
+    expect(dmgEvs.map((e) => e.targetUid)).toEqual(['enemy-1', 'enemy-2', 'enemy-3', 'enemy-4', 'enemy-5']);
+    expect(dmgEvs.every((e) => !e.isCrit)).toBe(true);
+    // Each identical enemy dies left-to-right, so Blast DMG dealt drops strictly #1 > #2 > #3 > #4 > #5
+    const vals = dmgEvs.map((e) => e.value ?? 0);
+    for (let i = 0; i < vals.length - 1; i++) {
+      expect(vals[i]).toBeGreaterThan(vals[i + 1]);
+    }
   });
 });

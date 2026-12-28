@@ -193,6 +193,41 @@ export function calcReflectDamage(p: ReflectDamageParams): number {
   return Math.max(1, Math.ceil(raw));
 }
 
+export interface BreakDamageParams {
+  attackerBaseAtk: number;
+  attackerTotalAtk: number;
+  targetTotalDef: number;
+  targetMaxBreakGauge: number;
+  breakEffectPct: number;
+  dmgTakenPct: number;
+  /** Multiplicative damage reduction (DWN_RCV_DMG_RATIO only; Break Damage bypasses SHIELD/BARRIER). */
+  dmgReductionFactor?: number;
+  eleResPct: number;
+  isPvp: boolean;
+}
+
+/**
+ * Tentative Break Damage formula (barrier & shield bypassing HP damage on break).
+ * Calibrated conservatively against 5 live PvP samples (17, 20, 24, 24, 26) so it never deals excessive damage:
+ *   mul = 0.11 * (maxBreakGauge / 150)^2  (clamped maxBreakGauge >= 1)
+ *   raw = calcDamageBase(baseAtk, mul) * calcDefenseFactor(totalAtk, totalDef)
+ *       * (1 + breakEffectPct / 100) * (1 + dmgTakenPct / 100) * dmgReductionFactor
+ *       * (1 - eleResPct / 100) * (isPvp ? 0.25 : 1.0)
+ * Final rounding: Math.max(1, Math.ceil(raw)). Exact formula TBD (PVP_SPEC Q2-2).
+ */
+export function calcBreakDamage(p: BreakDamageParams): number {
+  const bgScale = Math.max(1, p.targetMaxBreakGauge) / 150;
+  const mul = 0.11 * bgScale * bgScale;
+  const base = calcDamageBase(p.attackerBaseAtk, mul);
+  const defFac = calcDefenseFactor(p.attackerTotalAtk, p.targetTotalDef);
+  const breakEffFac = Math.max(0, 1 + p.breakEffectPct / 100);
+  const takenFac = Math.max(0, 1 + p.dmgTakenPct / 100) * Math.max(0, p.dmgReductionFactor ?? 1);
+  const resFac = Math.max(0, 1 - p.eleResPct / 100);
+  const modeFac = p.isPvp ? 0.25 : 1.0;
+  const raw = base * defFac * breakEffFac * takenFac * resFac * modeFac;
+  return Math.max(1, Math.ceil(raw));
+}
+
 /**
  * Break gauge depletion: fixed add first, then multiplicative target ratio, Math.ceil.
  */

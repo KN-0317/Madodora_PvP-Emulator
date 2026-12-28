@@ -9,6 +9,8 @@ export {
   calcBarrierAmount,
   calcReflectDamage,
   type ReflectDamageParams,
+  calcBreakDamage,
+  type BreakDamageParams,
   calcBreakGaugeDepletion,
   calcBreakBonusIncrease,
   calcMpGain,

@@ -270,7 +270,9 @@ export function formatBattleEventLine(
           : ev.type === 'additional_damage'
             ? ev.label === 'reflection'
               ? '反射ダメ'
-              : '追加ダメ'
+              : ev.label === 'break_damage'
+                ? 'ブレイクダメ'
+                : '追加ダメ'
             : 'ダメージ';
       const dmgPart =
         absorbed > 0 && dmg > 0
