@@ -338,16 +338,38 @@ function cleanupExpiredTsubameLinks(state: BattleState, owner: BattleUnit): void
   }
 }
 
-function getUnitCritRate(state: BattleState, u: BattleUnit, target?: BattleUnit | null): number {
-  const fixed = sumMods(state, u, ['UP_CTR_FIXED', 'UP_CTR_ACCUM_RATIO']);
-  const ratio = sumMods(state, u, ['UP_CTR_RATIO']);
+function getUnitCritRate(
+  state: BattleState,
+  u: BattleUnit,
+  target?: BattleUnit | null,
+  skillType?: ActionSkillType | null,
+): number {
+  const ctx = {
+    actor: u,
+    actorSkillType: skillType ?? null,
+    eachTarget: target ?? null,
+    mainTarget: target ?? null,
+  };
+  const fixed = sumMods(state, u, ['UP_CTR_FIXED', 'UP_CTR_ACCUM_RATIO'], ctx);
+  const ratio = sumMods(state, u, ['UP_CTR_RATIO'], ctx);
   const targetRcv = target ? sumMods(state, target, ['UP_RCV_CTR_RATIO']) : 0;
   return Math.max(0, Math.min(100, u.baseCritRate * (1 + ratio / 100) + fixed + targetRcv));
 }
 
-function getUnitCritDmg(state: BattleState, u: BattleUnit): number {
-  const fixed = sumMods(state, u, ['UP_CTD_FIXED', 'UP_CTD_ACCUM_RATIO']);
-  const ratio = sumMods(state, u, ['UP_CTD_RATIO']);
+function getUnitCritDmg(
+  state: BattleState,
+  u: BattleUnit,
+  target?: BattleUnit | null,
+  skillType?: ActionSkillType | null,
+): number {
+  const ctx = {
+    actor: u,
+    actorSkillType: skillType ?? null,
+    eachTarget: target ?? null,
+    mainTarget: target ?? null,
+  };
+  const fixed = sumMods(state, u, ['UP_CTD_FIXED', 'UP_CTD_ACCUM_RATIO'], ctx);
+  const ratio = sumMods(state, u, ['UP_CTD_RATIO'], ctx);
   return Math.max(0, u.baseCritDmg * (1 + ratio / 100) + fixed);
 }
 
@@ -363,12 +385,27 @@ function getUnitMpRecoveryRatePct(state: BattleState, u: BattleUnit): number {
   return sumMods(state, u, ['UP_EP_RECOVER_RATE_RATIO']);
 }
 
-function getUnitHealRatePct(state: BattleState, u: BattleUnit): number {
-  return sumMods(state, u, ['UP_HEAL_RATE_RATIO']);
+function getUnitHealRatePct(
+  state: BattleState,
+  u: BattleUnit,
+  target?: BattleUnit | null,
+): number {
+  return sumMods(state, u, ['UP_HEAL_RATE_RATIO'], {
+    actor: u,
+    eachTarget: target ?? null,
+    mainTarget: target ?? null,
+  });
 }
 
-function getUnitBreakBonusIncreaseRatePct(state: BattleState, u: BattleUnit): number {
-  return sumMods(state, u, ['UP_BREAK_DAMAGE_RECEIVE_RATIO']);
+function getUnitBreakBonusIncreaseRatePct(
+  state: BattleState,
+  u: BattleUnit,
+  skillType?: ActionSkillType | null,
+): number {
+  return sumMods(state, u, ['UP_BREAK_DAMAGE_RECEIVE_RATIO'], {
+    actor: u,
+    actorSkillType: skillType ?? null,
+  });
 }
 
 function getUnitBreakBonusCap(state: BattleState, actor: BattleUnit): number {
@@ -426,20 +463,21 @@ function getUnitDmgDealtPct(
   skillType: ActionSkillType,
   element: ElementType,
   isDot = false,
+  eachTarget?: BattleUnit | null,
+  mainTarget?: BattleUnit | null,
 ): number {
+  const ctx = {
+    actor,
+    actorSkillType: skillType,
+    element,
+    eachTarget: eachTarget ?? null,
+    mainTarget: mainTarget ?? eachTarget ?? null,
+  };
   if (isDot) {
-    return sumMods(state, actor, ['UP_GIV_SLIP_DMG_RATIO'], { actor, actorSkillType: skillType, element });
+    return sumMods(state, actor, ['UP_GIV_SLIP_DMG_RATIO'], ctx);
   }
-  const gen = sumMods(state, actor, ['UP_GIV_DMG_RATIO', 'UP_GIV_DMG_ACCUM_RATIO'], {
-    actor,
-    actorSkillType: skillType,
-    element,
-  });
-  const ele = sumMods(state, actor, ['UP_ELEMENT_DMG_RATE_RATIO'], {
-    actor,
-    actorSkillType: skillType,
-    element,
-  });
+  const gen = sumMods(state, actor, ['UP_GIV_DMG_RATIO', 'UP_GIV_DMG_ACCUM_RATIO'], ctx);
+  const ele = sumMods(state, actor, ['UP_ELEMENT_DMG_RATE_RATIO'], ctx);
   return gen + ele;
 }
 
@@ -622,6 +660,8 @@ function applyDamageToUnit(
     isAdditional?: boolean;
     isReflection?: boolean;
     nonLethal?: boolean;
+    nonCritDamage?: number;
+    critDamage?: number;
     label?: string;
   } = {},
 ): number {
@@ -707,6 +747,8 @@ function applyDamageToUnit(
     value: dmg,
     barrierAbsorbed: barrierAbsorbed > 0 ? barrierAbsorbed : undefined,
     isCrit: options.isCrit,
+    nonCritDamage: options.nonCritDamage,
+    critDamage: options.critDamage,
     label: options.label,
   });
 
@@ -854,12 +896,13 @@ function applyBreakBonusIncrement(
   state: BattleState,
   actor: BattleUnit,
   target: BattleUnit,
+  skillType: ActionSkillType,
 ): void {
   if (!target.alive || !target.isBroken) return;
   if (target.actionBreakBonusApplied) return;
   target.actionBreakBonusApplied = true;
   const baseInc = getBaseBreakBonusForRole(actor.kioku.role);
-  const incRatio = getUnitBreakBonusIncreaseRatePct(state, actor);
+  const incRatio = getUnitBreakBonusIncreaseRatePct(state, actor, skillType);
   const inc = calcBreakBonusIncrease(baseInc, incRatio);
   const cap = getUnitBreakBonusCap(state, actor);
   const before = target.breakBonusPct;
@@ -883,26 +926,36 @@ function applyAdditionalDamageProcs(
     }
     const caster = state.units.find((u) => u.uid === m.sourceUnitUid);
     const casterBaseAtk = m.casterBaseAtk ?? caster?.baseAtk ?? actor.baseAtk;
-    const critRate = getUnitCritRate(state, actor, target);
+    const critRate = getUnitCritRate(state, actor, target, skillType);
     const isCrit = state.rng.chance(critRate / 100);
-    const dmg = calcAdditionalDamage({
+    const addParams = {
       casterBaseAtk,
       addMul: m.amount / 100,
       actorTotalAtk: getUnitTotalAtk(state, actor),
       targetTotalDef: getUnitTotalDef(state, target),
       isCrit,
-      actorCritDmgPct: getUnitCritDmg(state, actor),
-      dmgDealtPct: getUnitDmgDealtPct(state, actor, skillType, actor.kioku.element),
+      actorCritDmgPct: getUnitCritDmg(state, actor, target, skillType),
+      dmgDealtPct: getUnitDmgDealtPct(state, actor, skillType, actor.kioku.element, false, target, target),
       dmgTakenPct: getUnitDmgTakenPct(state, target, actor.kioku.element),
       dmgReductionFactor: getUnitDmgReductionFactor(state, target, actor.kioku.element, true),
       actorEleResPct: getUnitEleResPct(state, target, actor.kioku.element),
       breakBonusPct: target.isBroken ? target.breakBonusPct : 100,
       isPvp: state.isPvp,
-    });
+    };
+    const dmg = calcAdditionalDamage(addParams);
+    let nonCritDamage: number | undefined;
+    let critDamage: number | undefined;
+    if (state.recordLog) {
+      const altDmg = calcAdditionalDamage({ ...addParams, isCrit: !isCrit });
+      nonCritDamage = isCrit ? altDmg : dmg;
+      critDamage = isCrit ? dmg : altDmg;
+    }
     applyDamageToUnit(state, actor, target, dmg, {
       shieldAlreadyApplied: true,
       isCrit,
       isAdditional: true,
+      nonCritDamage,
+      critDamage,
       label: m.sourceLabel,
     });
   }
@@ -999,10 +1052,16 @@ function executeSingleEffect(
     ? getUnitDebuffAmpMultiplier(state, sourceUnit)
     : 1;
 
-  const extraBuffTurns = Math.floor(
-    sumMods(state, sourceUnit, opcode === 'ADDITIONAL_TURN_UNIT_ACT' ? [] : ['ADD_BUFF_TURN']),
-  );
-  const extraDebuffTurns = Math.floor(sumMods(state, sourceUnit, ['ADD_DEBUFF_TURN']));
+  // ADD_BUFF_TURN / ADD_DEBUFF_TURN only extend effects from the Kioku's own kit
+  // (skills, ability, ascensions), NOT crystals / supports / portraits.
+  const extraBuffTurns = opts.allowBuffAmp
+    ? Math.floor(
+        sumMods(state, sourceUnit, opcode === 'ADDITIONAL_TURN_UNIT_ACT' ? [] : ['ADD_BUFF_TURN']),
+      )
+    : 0;
+  const extraDebuffTurns = opts.allowDebuffAmp
+    ? Math.floor(sumMods(state, sourceUnit, ['ADD_DEBUFF_TURN']))
+    : 0;
   const rawTurn = params.Turn ? parseIntParam(params.Turn, 1) : null;
 
   // --- Damage opcodes ---
@@ -1043,26 +1102,40 @@ function executeSingleEffect(
 
         // 2. Calculate & apply damage using pre-hit Break Bonus and unified SHIELD reduction (Ether Blow cannot crit)
         const canCrit = opts.skillType !== 'Ether Blow';
-        const critRate = canCrit ? getUnitCritRate(state, sourceUnit, t) : 0;
+        const critRate = canCrit ? getUnitCritRate(state, sourceUnit, t, opts.skillType) : 0;
         const isCrit = canCrit && state.rng.chance(critRate / 100);
         const baseStat = isDefScaling ? sourceUnit.baseDef : sourceUnit.baseAtk;
         const totalStat = isDefScaling ? getUnitTotalDef(state, sourceUnit) : getUnitTotalAtk(state, sourceUnit);
         const skillMul = idx > 0 && proxMul !== null ? proxMul : mul;
-        const dmg = calcStandardDamage({
+        const dmgParams = {
           baseStat,
           totalStat,
           skillMul,
           targetTotalDef: getUnitTotalDef(state, t),
           isCrit,
-          critDmgPct: getUnitCritDmg(state, sourceUnit),
-          dmgDealtPct: getUnitDmgDealtPct(state, sourceUnit, opts.skillType, ele),
+          critDmgPct: getUnitCritDmg(state, sourceUnit, t, opts.skillType),
+          dmgDealtPct: getUnitDmgDealtPct(state, sourceUnit, opts.skillType, ele, false, t, opts.mainTarget ?? t),
           dmgTakenPct: getUnitDmgTakenPct(state, t, ele),
           dmgReductionFactor: getUnitDmgReductionFactor(state, t, ele, true),
           eleResPct: getUnitEleResPct(state, t, ele),
           breakBonusPct: preHitBreakBonusPct,
           isPvp: state.isPvp,
+        };
+        const dmg = calcStandardDamage(dmgParams);
+        let nonCritDamage: number | undefined;
+        let critDamage: number | undefined;
+        if (canCrit && state.recordLog) {
+          const altDmg = calcStandardDamage({ ...dmgParams, isCrit: !isCrit });
+          nonCritDamage = isCrit ? altDmg : dmg;
+          critDamage = isCrit ? dmg : altDmg;
+        }
+        applyDamageToUnit(state, sourceUnit, t, dmg, {
+          isCrit,
+          shieldAlreadyApplied: true,
+          nonCritDamage,
+          critDamage,
+          label: sourceLabel,
         });
-        applyDamageToUnit(state, sourceUnit, t, dmg, { isCrit, shieldAlreadyApplied: true, label: sourceLabel });
 
         // 3. Tentative Break Damage (bypasses barrier & shield, counts toward OpponentTeam.TotalDamage >= 1)
         if (justBroke && t.alive) {
@@ -1091,7 +1164,7 @@ function executeSingleEffect(
 
         // 5. Increment Break Bonus AFTER damage calculation (verified live PvP 31/31 hits)
         if (wasBroken && t.alive) {
-          applyBreakBonusIncrement(state, sourceUnit, t);
+          applyBreakBonusIncrement(state, sourceUnit, t, opts.skillType);
         }
       });
     }
@@ -1103,10 +1176,10 @@ function executeSingleEffect(
     const mul = parsePct(params.Amount) / 100;
     const flat = parsePct(params.Base);
     const stat = opcode === 'RECOVERY_HP_ATK' ? getUnitTotalAtk(state, sourceUnit) : getUnitMaxHp(state, sourceUnit);
-    const healRate = getUnitHealRatePct(state, sourceUnit);
-    const amt = calcHealAmount(stat, mul, flat, healRate, state.isPvp);
     for (const t of targets) {
       if (!t.alive) continue;
+      const healRate = getUnitHealRatePct(state, sourceUnit, t);
+      const amt = calcHealAmount(stat, mul, flat, healRate, state.isPvp);
       const maxHp = getUnitMaxHp(state, t);
       const before = t.hp;
       t.hp = Math.min(maxHp, t.hp + amt);
@@ -2101,7 +2174,7 @@ function processTurnStartDotsAndRegen(state: BattleState, unit: BattleUnit): voi
   const regens = unit.modifiers.filter((m) => m.opcode === 'CONTINUOUS_RECOVERY');
   for (const rg of regens) {
     const maxHp = getUnitMaxHp(state, unit);
-    const heal = calcHealAmount(maxHp, rg.amount / 100, 0, getUnitHealRatePct(state, unit), state.isPvp);
+    const heal = calcHealAmount(maxHp, rg.amount / 100, 0, getUnitHealRatePct(state, unit, unit), state.isPvp);
     if (heal > 0) {
       const before = unit.hp;
       unit.hp = Math.min(maxHp, unit.hp + heal);

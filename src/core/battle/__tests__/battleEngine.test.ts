@@ -541,6 +541,34 @@ describe('PvP Battle Engine integration tests', () => {
     expect(parsed.seed).toBe(4242);
     expect(parsed.ally.slots[0].specialAttackLevel).toBe(9);
     expect(parsed.enemy.slots[0].kiokuId).toBe('11250101');
+
+    // Crit-capable damage events must include nonCritDamage/critDamage matching the actual hit
+    const critCapableEvs = (res.steps ?? [])
+      .flatMap((s) => s.events)
+      .filter((e) => e.type === 'damage');
+    expect(critCapableEvs.length).toBeGreaterThan(0);
+    for (const ev of critCapableEvs) {
+      expect(ev.nonCritDamage).toBeDefined();
+      expect(ev.critDamage).toBeDefined();
+      expect(ev.critDamage!).toBeGreaterThan(ev.nonCritDamage!);
+      const actualTotal = (ev.value ?? 0) + (ev.barrierAbsorbed ?? 0);
+      expect(actualTotal).toBe(ev.isCrit ? ev.critDamage : ev.nonCritDamage);
+    }
+
+    // Exported Markdown (used by both ログ保存 and MD DL) includes alternate crit/non-crit notation
+    expect(md.includes('〔クリ時: ') || md.includes('〔非クリ時: ')).toBe(true);
+
+    // Fixed non-crit events (reflection / break_damage) must NOT attach alternate crit/non-crit values
+    const fixedNonCritEvs = (res.steps ?? [])
+      .flatMap((s) => s.events)
+      .filter(
+        (e) => e.type === 'additional_damage' && (e.label === 'reflection' || e.label === 'break_damage'),
+      );
+    expect(fixedNonCritEvs.length).toBeGreaterThan(0);
+    for (const ev of fixedNonCritEvs) {
+      expect(ev.nonCritDamage).toBeUndefined();
+      expect(ev.critDamage).toBeUndefined();
+    }
   });
 
   it('caps Sayaka counters at 1 per turn targeting the actual attacker, and blocks counters while broken', () => {
@@ -1395,5 +1423,94 @@ describe('PvP Battle Engine integration tests', () => {
     for (let i = 0; i < vals.length - 1; i++) {
       expect(vals[i]).toBeGreaterThan(vals[i + 1]);
     }
+  });
+
+  it('applies EachTarget.BreakBonus >= 200% (+30% DMG dealt) only to enemies already at BB 200% (Oriko Blast)', () => {
+    // Minimal 3v2 check: Fuka (Lv9, Lily + EX) breaks Homura (BG165) earlier than Sayaka (BG195);
+    // give Mami 天恵・迅++ and Mabayu Cutout to Oriko so Oriko hits mixed BB<200% vs BB=200%.
+    const ally = makeParty('oriko-bb200-ally', ['10030101', '11460101', '10020101', '10070101', '11240101']);
+    ally.slots[0]!.crystals = [{ type: 'shared', id: 'heroic_grace_s', boosts: [] }, { type: 'shared', id: 'swift_grace_s', boosts: [] }];
+    ally.slots[1]!.specialAttackLevel = 9;
+    ally.slots[1]!.support = { kiokuId: '11550101', ascension: 0 };
+    ally.slots[1]!.crystals = [{ type: 'shared', id: 'heroic_grace_s', boosts: [] }, { type: 'unique', id: 'unique:11460101', boosts: [] }];
+    const enemy = makeParty('oriko-bb200-enemy', ['10040101', '11250101', '10110101', '10020101', '11460101']);
+
+    const res = simulateBattle(db, ally, enemy, { seed: 452442, isPvp: true, recordSteps: true });
+    const steps = res.steps ?? [];
+    const orikoMixedStep = steps.find((s) => {
+      if (s.actorUid !== 'ally-5' || (s.kind !== 'action' && s.kind !== 'extra_turn')) return false;
+      const prev = steps[s.stepIndex - 1];
+      const e1 = prev.units.find((u) => u.uid === 'enemy-1');
+      const e2 = prev.units.find((u) => u.uid === 'enemy-2');
+      return Boolean(e1?.alive && e2?.alive && e1.isBroken && e2.isBroken && e1.breakBonusPct >= 200 && e2.breakBonusPct < 200);
+    });
+    expect(orikoMixedStep).toBeDefined();
+
+    // Compare (e1 / e2) normalized by BB ratio at Step 10 (both < 200%) vs the mixed step (e1 === 200%, e2 < 200%).
+    // This cancels static DEF/reduction differences and isolates the exact EachTarget.BreakBonus >= 200% bonus.
+    const baselineStep = steps.find((s) => {
+      if (s.actorUid !== 'ally-5' || (s.kind !== 'action' && s.kind !== 'extra_turn')) return false;
+      const prev = steps[s.stepIndex - 1];
+      const e1 = prev.units.find((u) => u.uid === 'enemy-1');
+      const e2 = prev.units.find((u) => u.uid === 'enemy-2');
+      return Boolean(e1?.alive && e2?.alive && e1.isBroken && e2.isBroken && e1.breakBonusPct < 200 && e2.breakBonusPct < 200);
+    })!;
+    expect(baselineStep).toBeDefined();
+
+    const normRatioAt = (step: typeof baselineStep) => {
+      const ev1 = step.events.find((e) => e.type === 'damage' && e.targetUid === 'enemy-1')!;
+      const ev2 = step.events.find((e) => e.type === 'damage' && e.targetUid === 'enemy-2')!;
+      const prev = steps[step.stepIndex - 1];
+      const bb1 = prev.units.find((u) => u.uid === 'enemy-1')!.breakBonusPct;
+      const bb2 = prev.units.find((u) => u.uid === 'enemy-2')!.breakBonusPct;
+      return (ev1.nonCritDamage! / ev2.nonCritDamage!) * (bb2 / bb1);
+    };
+
+    const gainFromBb200 = normRatioAt(orikoMixedStep!) / normRatioAt(baselineStep);
+    // Step 18 has 2 living enemies: e1 gets Blast +15% AND BB>=200% +30% (1.45) then KOs;
+    // e2 then sees 1 living enemy (+0%) and BB<200% (1.00). Theoretical ratio = 1.45 / 1.00 = 1.45
+    // (without the EachTarget.BreakBonus >= 200% fix it would be only 1.15).
+    expect(gainFromBb200).toBeGreaterThan(1.42);
+    expect(gainFromBb200).toBeLessThan(1.48);
+  });
+
+  it('does NOT let ADD_BUFF_TURN (Mami A2) extend crystal buff durations (天恵・迅++ SPD+20% stays 1T)', () => {
+    const ally = makeParty('mami-swift-ally', ['10030101', '11460101']);
+    ally.slots[0]!.crystals = [{ type: 'shared', id: 'swift_grace_s', boosts: [] }]; // 天恵・迅++: SPD+20% (1T), BB+30% (2T)
+    ally.slots[1]!.specialAttackLevel = 9;
+    const enemy = makeParty('mami-swift-enemy', ['10820101']); // Low BG=137 so Fuka breaks quickly
+
+    const res = simulateBattle(db, ally, enemy, { seed: 1, isPvp: true, recordSteps: true });
+    const steps = res.steps ?? [];
+
+    // Find the first break step where 天恵・迅++ grants SPD+20% to Mami
+    const breakStep = steps.find((s) =>
+      s.units.find((u) => u.uid === 'ally-1')?.activeModifiers.some(
+        (m) => m.opcode === 'UP_SPD_RATIO' && m.sourceLabel.includes('天恵・迅'),
+      ),
+    )!;
+    expect(breakStep).toBeDefined();
+    const swiftSpdOnBreak = breakStep.units
+      .find((u) => u.uid === 'ally-1')!
+      .activeModifiers.find((m) => m.opcode === 'UP_SPD_RATIO' && m.sourceLabel.includes('天恵・迅'))!;
+    // Must stay 1T (NOT extended to 2T by Mami's A2 ADD_BUFF_TURN)
+    expect(swiftSpdOnBreak.remainingTurns).toBe(1);
+
+    // Mami's own Battle Skill ATK+30% (base 2T) IS extended to 3T by A2 ADD_BUFF_TURN
+    const mamiSkillStep = steps.find((s) => s.actorUid === 'ally-1' && s.kind === 'action')!;
+    expect(mamiSkillStep).toBeDefined();
+    const mamiAfter = mamiSkillStep.units.find((u) => u.uid === 'ally-1')!;
+    // 天恵・迅++ SPD+20% (1T) must have expired at the end of Mami's turn
+    expect(
+      mamiAfter.activeModifiers.some(
+        (m) => m.opcode === 'UP_SPD_RATIO' && m.sourceLabel.includes('天恵・迅'),
+      ),
+    ).toBe(false);
+    // Mami's own skill ATK+30% must be 3T
+    const mamiSkillAtk = mamiAfter.activeModifiers.find(
+      (m) => m.opcode === 'UP_ATK_RATIO' && m.sourceLabel.includes('Battle Skill'),
+    );
+    expect(mamiSkillAtk).toBeDefined();
+    expect(mamiSkillAtk!.remainingTurns).toBe(3);
   });
 });

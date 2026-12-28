@@ -276,14 +276,20 @@ export function formatBattleEventLine(
             : 'ダメージ';
       const dmgPart =
         absorbed > 0 && dmg > 0
-          ? `${dmg.toLocaleString('ja-JP')}（バリア吸収 ${absorbed.toLocaleString('ja-JP')}）`
+          ? `${dmg.toLocaleString('ja-JP')}（バリア吸収 ${absorbed.toLocaleString('ja-JP')} / 計 ${(dmg + absorbed).toLocaleString('ja-JP')}）`
           : absorbed > 0
             ? `0（バリア吸収 ${absorbed.toLocaleString('ja-JP')}）`
             : `${dmg.toLocaleString('ja-JP')}`;
+      const altCritTag =
+        ev.isCrit && ev.nonCritDamage !== undefined
+          ? `〔非クリ時: ${ev.nonCritDamage.toLocaleString('ja-JP')}〕`
+          : !ev.isCrit && ev.critDamage !== undefined
+            ? `〔クリ時: ${ev.critDamage.toLocaleString('ja-JP')}〕`
+            : '';
       return {
         icon: ev.type === 'dot' ? '🟣' : ev.isCrit ? '💥' : '•',
         tone: 'damage',
-        text: `${target} に ${kindTag} ${dmgPart}${critTag}`,
+        text: `${target} に ${kindTag} ${dmgPart}${critTag}${altCritTag}`,
         isResourceNoise: false,
       };
     }

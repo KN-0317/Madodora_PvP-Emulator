@@ -199,6 +199,10 @@ export interface BattleEvent {
   value?: number;
   barrierAbsorbed?: number;
   isCrit?: boolean;
+  /** Total damage (before barrier absorption) if this hit had NOT been a critical hit (crit-capable hits only). */
+  nonCritDamage?: number;
+  /** Total damage (before barrier absorption) if this hit HAD been a critical hit (crit-capable hits only). */
+  critDamage?: number;
   label?: string;
   detail?: string;
 }
