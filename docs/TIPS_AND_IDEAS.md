@@ -213,6 +213,7 @@
 - **実装概要**:
   - [screenshot_importer.py](file:///c:/Users/Awayuki/00_Repos/madodora-emulator/scripts/screenshot_importer.py):
     - `detail` タブからメイン `Lv`、`限界突破`（HSV 金色蝶アイコンの OpenCV 連結成分判定で `A0〜A5`・味方/相手共通）、`魔力解放`、白数字・青数字 `HP / ATK / DEF`、サポート `Lv`（3 倍 bicubic 拡大クロップ OCR 優先）を自動抽出。
+    - 右ペインのポートレイト／サポート領域は、黄色の `ポートレイト` / `サポートキオク` 見出しをテンプレートマッチング（[detail_header_templates.json](file:///c:/Users/Awayuki/00_Repos/madodora-emulator/data/master/detail_header_templates.json)、OCR フォールバック付き）で動的検出し、長文ポトレ説明やタイトルバーによる縦ズレに追従する。
     - `tourMode = "full"` を追加：`詳細` タブ `D`×5 → `Q` で `能力晶花` タブへ切替 → 適応型 2〜3 枚スクロール＋`D`×5 を 1 回で実行。
   - [kiokuGrowth.ts](file:///c:/Users/Awayuki/00_Repos/madodora-emulator/src/core/kiokuGrowth.ts):
     - `inferSupportGrowthFromBlueDelta`: `Math.floor((total * 16) / 100) === Δ` の範囲枝刈り＋階層探索（Pass 1: `A5 / 心49–50 / 魔140..120` → Pass 2: `A4..A0` → Pass 3: `魔119..0` → Pass 4: 心の器マイルストーン降順）。

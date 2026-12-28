@@ -61,6 +61,9 @@ import screen_ai_ocr  # noqa: E402
 
 REF_W = 1440
 REF_H = 1080
+DETAIL_PORTRAIT_ANCHOR_REF = (759, 105)
+DETAIL_SUPPORT_ANCHOR_REF = (760, 270)
+DETAIL_HEADER_TMPL_THRESHOLD = 0.70
 TARGET_GAME_EXE = "MadokaExedra.exe"
 MIN_WINDOW_CLIENT_W = 640
 MIN_WINDOW_CLIENT_H = 480
@@ -337,10 +340,12 @@ class MasterIndex:
         self.crystal_families: list[tuple[str, str]] = []  # (familyId, baseJapaneseName)
         self.boost_lookup: dict[tuple[str, str, float], dict[str, Any]] = {}
         self.boosts_by_stat_unit: dict[tuple[str, str], list[tuple[float, dict[str, Any]]]] = {}
+        self.detail_header_templates: dict[str, dict[str, Any]] = {}
 
         self._load_characters()
         self._load_portraits()
         self._load_crystals()
+        self._load_detail_header_templates()
 
     def _load_characters(self) -> None:
         path = os.path.join(self.repo_root, "data", "characters", "characters.json")
@@ -456,6 +461,33 @@ class MasterIndex:
             self.boost_lookup[key] = entry
             self.boosts_by_stat_unit.setdefault((stat, unit), []).append((val, entry))
 
+    def _load_detail_header_templates(self) -> None:
+        path = os.path.join(self.repo_root, "data", "master", "detail_header_templates.json")
+        if not os.path.isfile(path):
+            log_err(f"Header template file not found (will use OCR fallback): {path}")
+            return
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                raw = json.load(f)
+            for key, (default_x, default_y) in (
+                ("portrait", DETAIL_PORTRAIT_ANCHOR_REF),
+                ("support", DETAIL_SUPPORT_ANCHOR_REF),
+            ):
+                item = raw.get(key)
+                if not isinstance(item, dict) or not item.get("pngBase64"):
+                    continue
+                buf = np.frombuffer(base64.b64decode(item["pngBase64"]), dtype=np.uint8)
+                tmpl_bgr = cv2.imdecode(buf, cv2.IMREAD_COLOR)
+                if tmpl_bgr is None or tmpl_bgr.size == 0:
+                    continue
+                self.detail_header_templates[key] = {
+                    "bgr": tmpl_bgr,
+                    "refX": int(item.get("refX", default_x)),
+                    "refY": int(item.get("refY", default_y)),
+                }
+        except Exception as exc:
+            log_err(f"Failed to load detail header templates (will use OCR fallback): {exc}")
+
 
 def _line_cx(ln: dict[str, Any]) -> float:
     return float(ln.get("x", 0)) + float(ln.get("width", 0)) * 0.5
@@ -487,7 +519,7 @@ def detect_screen_type(lines: list[dict[str, Any]]) -> tuple[str, str | None, st
     top_left = " ".join(ln["text"] for ln in _lines_in_box(lines, 0, 0, 260, 80))
     top_bar = " ".join(ln["text"] for ln in _lines_in_box(lines, 200, 0, 1440, 85))
     bottom_bar = " ".join(ln["text"] for ln in _lines_in_box(lines, 0, 920, 1440, 1080))
-    right_headers = " ".join(ln["text"] for ln in _lines_in_box(lines, 700, 80, 1100, 320))
+    right_headers = " ".join(ln["text"] for ln in _lines_in_box(lines, 700, 60, 1100, 600))
     lv_mid_count = sum(
         1 for ln in _lines_in_box(lines, 0, 465, 1440, 525) if _LV_RE.search(ln.get("text", ""))
     )
@@ -1085,10 +1117,101 @@ def _detect_detail_ascension_count(bgr: np.ndarray, asc_label_cy: float | None =
     return max(0, min(5, count))
 
 
+def _locate_detail_right_anchors(
+    master: MasterIndex,
+    bgr: np.ndarray,
+    lines: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """パーティ詳細画面の右ペイン見出し『ポートレイト』『サポートキオク』位置を検出."""
+    h, w = bgr.shape[:2]
+
+    # 1. ポートレイト見出し
+    p_tmpl = master.detail_header_templates.get("portrait")
+    ref_px, ref_py = (
+        (p_tmpl["refX"], p_tmpl["refY"]) if p_tmpl else DETAIL_PORTRAIT_ANCHOR_REF
+    )
+    px, py = ref_px, ref_py
+    p_score = 0.0
+    p_method = "default"
+
+    if p_tmpl is not None:
+        tbgr = p_tmpl["bgr"]
+        th, tw = tbgr.shape[:2]
+        x1, x2 = 710, min(w, 960)
+        y1, y2 = 50, min(h, 260)
+        if (x2 - x1) >= tw and (y2 - y1) >= th:
+            roi = bgr[y1:y2, x1:x2]
+            res = cv2.matchTemplate(roi, tbgr, cv2.TM_CCOEFF_NORMED)
+            _, max_val, _, max_loc = cv2.minMaxLoc(res)
+            p_score = round(float(max_val), 4)
+            if float(max_val) >= DETAIL_HEADER_TMPL_THRESHOLD:
+                px = x1 + int(max_loc[0])
+                py = y1 + int(max_loc[1])
+                p_method = "template"
+
+    if p_method == "default":
+        for ln in _lines_in_box(lines, 710, 50, 960, 260):
+            if "ポートレイト" in normalize_text(str(ln.get("text", ""))):
+                px = int(round(float(ln.get("x", ref_px))))
+                py = int(round(float(ln.get("y", ref_py)))) - 4
+                p_method = "ocr"
+                break
+
+    # 2. サポートキオク見出し（必ずポートレイト見出しの下側で探索）
+    s_tmpl = master.detail_header_templates.get("support")
+    ref_sx, ref_sy = (
+        (s_tmpl["refX"], s_tmpl["refY"]) if s_tmpl else DETAIL_SUPPORT_ANCHOR_REF
+    )
+    sx, sy = ref_sx, ref_sy
+    s_score = 0.0
+    s_method = "default"
+    s_search_y1 = max(0, py + 70)
+    s_search_y2 = min(h, 760)
+
+    if s_tmpl is not None:
+        tbgr = s_tmpl["bgr"]
+        th, tw = tbgr.shape[:2]
+        x1, x2 = 710, min(w, 960)
+        if (x2 - x1) >= tw and (s_search_y2 - s_search_y1) >= th:
+            roi = bgr[s_search_y1:s_search_y2, x1:x2]
+            res = cv2.matchTemplate(roi, tbgr, cv2.TM_CCOEFF_NORMED)
+            _, max_val, _, max_loc = cv2.minMaxLoc(res)
+            s_score = round(float(max_val), 4)
+            if float(max_val) >= DETAIL_HEADER_TMPL_THRESHOLD:
+                sx = x1 + int(max_loc[0])
+                sy = s_search_y1 + int(max_loc[1])
+                s_method = "template"
+
+    if s_method == "default":
+        for ln in _lines_in_box(lines, 710, s_search_y1, 960, s_search_y2):
+            if "サポートキオク" in normalize_text(str(ln.get("text", ""))):
+                sx = int(round(float(ln.get("x", ref_sx))))
+                sy = int(round(float(ln.get("y", ref_sy)))) - 2
+                s_method = "ocr"
+                break
+
+    return {
+        "portraitX": px,
+        "portraitY": py,
+        "portraitDx": px - ref_px,
+        "portraitDy": py - ref_py,
+        "portraitScore": p_score,
+        "portraitMethod": p_method,
+        "supportX": sx,
+        "supportY": sy,
+        "supportDx": sx - ref_sx,
+        "supportDy": sy - ref_sy,
+        "supportScore": s_score,
+        "supportMethod": s_method,
+    }
+
+
 def _parse_detail_growth_and_stats(
     bgr: np.ndarray,
     lines: list[dict[str, Any]],
     has_support: bool,
+    support_dx: int = 0,
+    support_dy: int = 0,
 ) -> dict[str, Any]:
     """Extract main Lv / Ascension / Magic Level, white+blue HP/ATK/DEF, and support Lv."""
     asc_label_cy: float | None = None
@@ -1196,8 +1319,8 @@ def _parse_detail_growth_and_stats(
     support_level: int | None = None
     if has_support:
         h, w = bgr.shape[:2]
-        y1, y2 = max(0, 380), min(h, 445)
-        x1, x2 = max(0, 760), min(w, 875)
+        y1, y2 = max(0, 380 + support_dy), min(h, 445 + support_dy)
+        x1, x2 = max(0, 760 + support_dx), min(w, 875 + support_dx)
         if y2 > y1 and x2 > x1:
             sup_crop = bgr[y1:y2, x1:x2]
             sup_up = cv2.resize(sup_crop, None, fx=3.0, fy=3.0, interpolation=cv2.INTER_CUBIC)
@@ -1210,7 +1333,13 @@ def _parse_detail_growth_and_stats(
                         support_level = val
                         break
         if support_level is None:
-            for ln in _lines_in_box(lines, 755, 380, 895, 450):
+            for ln in _lines_in_box(
+                lines,
+                755 + support_dx,
+                380 + support_dy,
+                895 + support_dx,
+                450 + support_dy,
+            ):
                 m = re.search(r"Lv\.?\s*(\d{1,3})", str(ln.get("text", "")), re.IGNORECASE)
                 if m:
                     val = _parse_int_token(m.group(1))
@@ -1237,6 +1366,13 @@ def parse_party_detail(
 ) -> dict[str, Any]:
     position, _widths = detect_detail_focused_slot(bgr)
     slot_warnings: list[str] = []
+    h, w = bgr.shape[:2]
+    anchors = _locate_detail_right_anchors(master, bgr, lines)
+    dx_p = int(anchors["portraitDx"])
+    dy_p = int(anchors["portraitDy"])
+    dx_s = int(anchors["supportDx"])
+    dy_s = int(anchors["supportDy"])
+    sy = int(anchors["supportY"])
 
     # メインキオク (x=20..450, y=145..225)
     main_lines = _lines_in_box(lines, 16, 145, 480, 226)
@@ -1248,12 +1384,17 @@ def parse_party_detail(
     if main_review:
         slot_warnings.append(f"メインキオク名の信頼度が低めです（OCR: {kioku_name}/{char_name}）")
 
-    # ポートレイト（テキスト主＋画像補助）
-    p_name_lines = _lines_in_box(lines, 880, 134, 1380, 180)
+    # ポートレイト（テキスト主＋画像補助、見出し位置ベース）
+    p_name_y1 = 134 + dy_p
+    p_name_y2 = max(p_name_y1 + 11, min(sy - 12, 180 + dy_p))
+    p_name_lines = _lines_in_box(lines, 880 + dx_p, p_name_y1, 1380 + dx_p, p_name_y2)
     raw_p_name = "".join(str(ln.get("text", "")).strip() for ln in p_name_lines).strip()
     clean_p_name = _PORTRAIT_PLUS_RE.sub("", raw_p_name).strip()
 
-    p_crop = bgr[148:212, 770:878]
+    p_crop = bgr[
+        max(0, 148 + dy_p) : min(h, 212 + dy_p),
+        max(0, 770 + dx_p) : min(w, 878 + dx_p),
+    ]
     p_img_ranked = match_portrait_image(master, p_crop, angles=(-6.0, -3.0, 0.0, 3.0))
     p_img_scores = {pid: s for s, pid in p_img_ranked}
 
@@ -1290,9 +1431,9 @@ def parse_party_detail(
         if port_review:
             slot_warnings.append(f"ポートレイト判別要確認（OCR: {raw_p_name}）")
 
-    # サポートキオク（テキスト＋装備条件＋数値一致＋画像補助のハイブリッド）
-    sup_region = _lines_in_box(lines, 760, 320, 1400, 560)
-    sup_name_lines = _lines_in_box(lines, 930, 322, 1360, 368)
+    # サポートキオク（テキスト＋装備条件＋数値一致＋画像補助のハイブリッド、見出し位置ベース）
+    sup_region = _lines_in_box(lines, 760 + dx_s, 320 + dy_s, 1400 + dx_s, min(h, 600 + dy_s))
+    sup_name_lines = _lines_in_box(lines, 930 + dx_s, 322 + dy_s, 1360 + dx_s, 368 + dy_s)
     sup_name = "".join(str(ln.get("text", "")).strip() for ln in sup_name_lines).strip()
     has_sup_lv = any(_LV_RE.search(str(ln.get("text", ""))) for ln in sup_region)
 
@@ -1302,7 +1443,7 @@ def parse_party_detail(
         sup_conf = 1.0
         sup_review = False
     else:
-        desc_lines = _lines_in_box(lines, 780, 418, 1400, 620)
+        desc_lines = _lines_in_box(lines, 780 + dx_s, 418 + dy_s, 1400 + dx_s, min(h, 660 + dy_s))
         desc_text = "".join(str(ln.get("text", "")).strip() for ln in desc_lines).strip()
         cond_match_obj = _EQUIP_HEADER_RE.search(desc_text)
         expected_cond = ""
@@ -1315,7 +1456,10 @@ def parse_party_detail(
                     break
         ocr_nums = extract_number_tokens(_EQUIP_HEADER_RE.sub("", desc_text))
 
-        sup_crop = bgr[332:388, 788:844]
+        sup_crop = bgr[
+            max(0, 332 + dy_s) : min(h, 388 + dy_s),
+            max(0, 788 + dx_s) : min(w, 844 + dx_s),
+        ]
         img_scores = match_support_image(master, sup_crop, sizes=(26, 32, 38, 46, 54, 64))
 
         scored_s: list[tuple[float, dict[str, Any]]] = []
@@ -1371,7 +1515,13 @@ def parse_party_detail(
     if active_tab == "crystal":
         parsed_crystals = parse_crystal_tab(master, lines, main_char, slot_warnings)
     elif active_tab == "detail":
-        growth_info = _parse_detail_growth_and_stats(bgr, lines, has_support=(sup_id is not None))
+        growth_info = _parse_detail_growth_and_stats(
+            bgr,
+            lines,
+            has_support=(sup_id is not None),
+            support_dx=dx_s,
+            support_dy=dy_s,
+        )
 
     slot_obj = {
         "position": position,
