@@ -1,0 +1,321 @@
+{
+  "questId": "crystal_quest_forest_extra",
+  "questName": "能力晶花クエスト[木]RankExtra",
+  "alias": "検証",
+  "stage": 5,
+  "recommendedPower": 64000,
+  "recommendedElements": ["Forest", "Light"],
+  "variantRule": "他属性の能力晶花クエスト RankExtra でも敵3体のステータス・ブレイク・状態異常耐性・行動パターン・アビリティは同一。異なるのは「弱点属性（および耐性0%/80%・攻0%/100%の対応）」「敵スキルの攻撃属性」「敵1・敵3のスキル3（1035005相当）が付与する属性耐性ダウンの対象属性」のみ。",
+  "enemies": [
+    {
+      "slot": 1,
+      "position": "left_top",
+      "id": "41110500",
+      "enemyId": "616010",
+      "name": "象徴の魔女の手下",
+      "isBoss": false,
+      "summonId": 0,
+      "weaknesses": ["Forest", "Light"],
+      "stats": {
+        "hp": 160000,
+        "atk": 3700,
+        "def": 1700,
+        "spd": 150,
+        "critRatePct": 1,
+        "critDmgPct": 10,
+        "healRatePct": 0,
+        "debuffHitPct": 0,
+        "debuffResPct": 0
+      },
+      "break": {
+        "gaugePoints": 200,
+        "gaugeRecoveryPct": 0,
+        "actionOrderOnBreakPct": -60,
+        "bonusMinPct": 150,
+        "bonusMaxPct": 200,
+        "bonusGrowthPct": 100
+      },
+      "statusResistancesPct": {
+        "burn": 0,
+        "weakness": 0,
+        "poison": 0,
+        "stun": 100,
+        "curse": 0,
+        "laceration": 0,
+        "waterBlade": 0
+      },
+      "elementDmgPct": {
+        "fire": 0,
+        "water": 0,
+        "forest": 0,
+        "light": 0,
+        "dark": 0,
+        "void": 0
+      },
+      "elementResPct": {
+        "fire": 80,
+        "water": 80,
+        "forest": 0,
+        "light": 0,
+        "dark": 80,
+        "void": 80
+      },
+      "elementAtkPct": {
+        "fire": 100,
+        "water": 100,
+        "forest": 0,
+        "light": 0,
+        "dark": 100,
+        "void": 100
+      },
+      "skills": [
+        {
+          "id": "1035002",
+          "name": "全体木ダメージ[中]",
+          "weight": 30,
+          "effects": [
+            "敵全体に80%の木属性ダメージ"
+          ]
+        },
+        {
+          "id": "1035004",
+          "name": "全体木ダメージ[中]・与ダメージアップ",
+          "weight": 15,
+          "effects": [
+            "敵全体に60%の木属性ダメージ",
+            "味方全体に2ターンの与ダメージ上昇(+10%)"
+          ]
+        },
+        {
+          "id": "1035005",
+          "name": "隣接木ダメージ[中]・木耐性ダウン",
+          "weight": 15,
+          "effects": [
+            "敵隣接三体に70%・70%の木属性ダメージ",
+            "敵隣接三体に2ターンの木属性属性耐性減少(-10%×0回累積)"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "アビリティI",
+          "trigger": "ACTION_COUNT_1_TO_10",
+          "description": "バトル開始から自分の行動が1〜10回目で、自身にバフ効果上昇(+10%〜+100%、行動回数×10%)",
+          "valuesByActionCount": {
+            "1": 10,
+            "2": 20,
+            "3": 30,
+            "4": 40,
+            "5": 50,
+            "6": 60,
+            "7": 70,
+            "8": 80,
+            "9": 90,
+            "10": 100
+          }
+        }
+      ]
+    },
+    {
+      "slot": 2,
+      "position": "center",
+      "id": "41110501",
+      "enemyId": "616004",
+      "name": "象徴の魔女の手下",
+      "isBoss": false,
+      "summonId": 0,
+      "weaknesses": ["Forest", "Light"],
+      "stats": {
+        "hp": 140000,
+        "atk": 4000,
+        "def": 1700,
+        "spd": 140,
+        "critRatePct": 1,
+        "critDmgPct": 10,
+        "healRatePct": 0,
+        "debuffHitPct": 0,
+        "debuffResPct": 0
+      },
+      "break": {
+        "gaugePoints": 230,
+        "gaugeRecoveryPct": 0,
+        "actionOrderOnBreakPct": -60,
+        "bonusMinPct": 150,
+        "bonusMaxPct": 200,
+        "bonusGrowthPct": 100
+      },
+      "statusResistancesPct": {
+        "burn": 0,
+        "weakness": 0,
+        "poison": 0,
+        "stun": 100,
+        "curse": 0,
+        "laceration": 0,
+        "waterBlade": 0
+      },
+      "elementDmgPct": {
+        "fire": 0,
+        "water": 0,
+        "forest": 0,
+        "light": 0,
+        "dark": 0,
+        "void": 0
+      },
+      "elementResPct": {
+        "fire": 80,
+        "water": 80,
+        "forest": 0,
+        "light": 0,
+        "dark": 80,
+        "void": 80
+      },
+      "elementAtkPct": {
+        "fire": 100,
+        "water": 100,
+        "forest": 0,
+        "light": 0,
+        "dark": 100,
+        "void": 100
+      },
+      "skills": [
+        {
+          "id": "1029001",
+          "name": "隣接木ダメージ[中]",
+          "weight": 30,
+          "effects": [
+            "敵隣接三体に80%・40%の木属性ダメージ"
+          ]
+        },
+        {
+          "id": "1029002",
+          "name": "全体木ダメージ[中]",
+          "weight": 30,
+          "effects": [
+            "敵全体に60%の木属性ダメージ"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "アビリティI",
+          "trigger": "OWN_TURN_START",
+          "description": "自身のターン開始時に、自身に攻撃力上昇(+5%×40回累積)・防御力上昇(+5%×40回累積)・スピード上昇(+5%×40回累積)",
+          "effects": [
+            { "stat": "atk", "pct": 5, "maxStacks": 40 },
+            { "stat": "def", "pct": 5, "maxStacks": 40 },
+            { "stat": "spd", "pct": 5, "maxStacks": 40 }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "position": "right_bottom",
+      "id": "41110502",
+      "enemyId": "616010",
+      "name": "象徴の魔女の手下",
+      "isBoss": false,
+      "summonId": 0,
+      "weaknesses": ["Forest", "Light"],
+      "stats": {
+        "hp": 160000,
+        "atk": 3700,
+        "def": 1700,
+        "spd": 160,
+        "critRatePct": 1,
+        "critDmgPct": 10,
+        "healRatePct": 0,
+        "debuffHitPct": 0,
+        "debuffResPct": 0
+      },
+      "break": {
+        "gaugePoints": 200,
+        "gaugeRecoveryPct": 0,
+        "actionOrderOnBreakPct": -60,
+        "bonusMinPct": 150,
+        "bonusMaxPct": 200,
+        "bonusGrowthPct": 100
+      },
+      "statusResistancesPct": {
+        "burn": 0,
+        "weakness": 0,
+        "poison": 0,
+        "stun": 100,
+        "curse": 0,
+        "laceration": 0,
+        "waterBlade": 0
+      },
+      "elementDmgPct": {
+        "fire": 0,
+        "water": 0,
+        "forest": 0,
+        "light": 0,
+        "dark": 0,
+        "void": 0
+      },
+      "elementResPct": {
+        "fire": 80,
+        "water": 80,
+        "forest": 0,
+        "light": 0,
+        "dark": 80,
+        "void": 80
+      },
+      "elementAtkPct": {
+        "fire": 100,
+        "water": 100,
+        "forest": 0,
+        "light": 0,
+        "dark": 100,
+        "void": 100
+      },
+      "skills": [
+        {
+          "id": "1035002",
+          "name": "全体木ダメージ[中]",
+          "weight": 30,
+          "effects": [
+            "敵全体に80%の木属性ダメージ"
+          ]
+        },
+        {
+          "id": "1035004",
+          "name": "全体木ダメージ[中]・与ダメージアップ",
+          "weight": 15,
+          "effects": [
+            "敵全体に60%の木属性ダメージ",
+            "味方全体に2ターンの与ダメージ上昇(+10%)"
+          ]
+        },
+        {
+          "id": "1035005",
+          "name": "隣接木ダメージ[中]・木耐性ダウン",
+          "weight": 15,
+          "effects": [
+            "敵隣接三体に70%・70%の木属性ダメージ",
+            "敵隣接三体に2ターンの木属性属性耐性減少(-10%×0回累積)"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "アビリティI",
+          "trigger": "ACTION_COUNT_1_TO_10",
+          "description": "バトル開始から自分の行動が1〜10回目で、自身にバフ効果上昇(+10%〜+100%、行動回数×10%)",
+          "valuesByActionCount": {
+            "1": 10,
+            "2": 20,
+            "3": 30,
+            "4": 40,
+            "5": 50,
+            "6": 60,
+            "7": 70,
+            "8": 80,
+            "9": 90,
+            "10": 100
+          }
+        }
+      ]
+    }
+  ]
+}

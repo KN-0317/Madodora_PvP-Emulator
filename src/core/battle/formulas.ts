@@ -158,26 +158,38 @@ export function calcBarrierAmount(
   return Math.max(0, Math.ceil(raw * modeFac));
 }
 
+export interface ReflectDamageParams {
+  barrierBeforeHit: number;
+  reflectPct: number;
+  defenderTotalDef: number;
+  targetTotalDef: number;
+  defenderDmgDealtPct?: number;
+  targetDmgTakenPct?: number;
+  targetDmgReductionFactor?: number;
+  targetBreakBonusPct?: number;
+  isPvp: boolean;
+}
+
 /**
- * Reflect damage (REFLECTION_RATIO, e.g. Kirika):
- * Remaining barrier durability at hit time × reflect% × (1 + attacker dmgTaken%) × PvP (0.25x).
- * Returns 0 when barrier remaining <= 0 or reflect% <= 0.
- * TODO(verify): check via live game test whether attacker DEF also scales reflect damage.
+ * Reflect damage (REFLECTION_RATIO, e.g. Kirika), verified 0-error on 24 live PvE samples + PvP footage:
+ * - baseDmg = calcDamageBase(barrierBeforeHit, reflectPct / 100)
+ * - defFactor = calcDefenseFactor(defenderTotalDef, targetTotalDef) (defender's own fractional total DEF)
+ * - Applies defender's generic DMG dealt UP only (elemental DMG UP / elemental RES / weak / crit do NOT apply)
+ * - Applies target's DMG taken UP, multiplicative DMG reduction, break bonus%, and PvP 0.25x (on top of 0.5x barrier)
+ * - Final rounding: Math.ceil, min 1. Returns 0 when barrierBeforeHit <= 0 or reflectPct <= 0.
  */
-export function calcReflectDamage(
-  barrierRemaining: number,
-  reflectPct: number,
-  attackerDmgTakenPct: number,
-  isPvp: boolean,
-  attackerDmgReductionFactor = 1,
-): number {
-  if (barrierRemaining <= 0 || reflectPct <= 0) return 0;
-  const raw =
-    barrierRemaining *
-    (reflectPct / 100) *
-    Math.max(0, 1 + attackerDmgTakenPct / 100) *
-    Math.max(0, attackerDmgReductionFactor) *
-    (isPvp ? 0.25 : 1.0);
+export function calcReflectDamage(p: ReflectDamageParams): number {
+  if (p.barrierBeforeHit <= 0 || p.reflectPct <= 0) return 0;
+  const base = calcDamageBase(p.barrierBeforeHit, p.reflectPct / 100);
+  const defFac = calcDefenseFactor(p.defenderTotalDef, p.targetTotalDef);
+  const dealtFac = Math.max(0, 1 + (p.defenderDmgDealtPct ?? 0) / 100);
+  const takenFac =
+    Math.max(0, 1 + (p.targetDmgTakenPct ?? 0) / 100) *
+    Math.max(0, p.targetDmgReductionFactor ?? 1);
+  const breakFac = (p.targetBreakBonusPct ?? 100) / 100;
+  const modeFac = p.isPvp ? 0.25 : 1.0;
+
+  const raw = base * defFac * dealtFac * takenFac * breakFac * modeFac;
   return Math.max(1, Math.ceil(raw));
 }
 

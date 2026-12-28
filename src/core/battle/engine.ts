@@ -260,6 +260,7 @@ function sumMods(
   let total = 0;
   for (const m of unit.modifiers) {
     if (!opcodes.includes(m.opcode)) continue;
+    if (m.element && ctx?.element === null) continue;
     if (m.element && ctx?.element && m.element !== ctx.element) continue;
     if (m.element && !ctx?.element && (m.opcode === 'UP_ELEMENT_DMG_RATE_RATIO' || m.opcode === 'UP_AIM_RCV_DMG_RATIO' || m.opcode === 'DWN_ELEMENT_RESIST_ACCUM_RATIO')) {
       continue;
@@ -441,10 +442,18 @@ function getUnitDmgDealtPct(
   return gen + ele;
 }
 
+function getUnitReflectDmgDealtPct(state: BattleState, defender: BattleUnit): number {
+  return sumMods(state, defender, ['UP_GIV_DMG_RATIO', 'UP_GIV_DMG_ACCUM_RATIO'], {
+    actor: defender,
+    actorSkillType: null,
+    element: null,
+  });
+}
+
 function getUnitDmgTakenPct(
   state: BattleState,
   target: BattleUnit,
-  element: ElementType,
+  element: ElementType | null,
 ): number {
   const up = sumMods(state, target, ['UP_RCV_DMG_RATIO'], { element });
   const aim = sumMods(state, target, ['UP_AIM_RCV_DMG_RATIO'], { element });
@@ -458,7 +467,7 @@ function getUnitDmgTakenPct(
 function getUnitDmgReductionFactor(
   state: BattleState,
   target: BattleUnit,
-  element: ElementType,
+  element: ElementType | null,
 ): number {
   let factor = 1;
   for (const m of target.modifiers) {
@@ -721,15 +730,21 @@ function applyDamageToUnit(
   ) {
     const reflPct = sumMods(state, target, ['REFLECTION_RATIO']);
     if (reflPct > 0) {
+      const defenderTotalDef = getUnitTotalDef(state, target);
+      const defenderDmgDealtPct = getUnitReflectDmgDealtPct(state, target);
       const reflTargets = getLivingAllies(state, attacker.side);
       for (const reflTarget of reflTargets) {
-        const reflDmg = calcReflectDamage(
+        const reflDmg = calcReflectDamage({
           barrierBeforeHit,
-          reflPct,
-          getUnitDmgTakenPct(state, reflTarget, target.kioku.element),
-          state.isPvp,
-          getUnitDmgReductionFactor(state, reflTarget, target.kioku.element),
-        );
+          reflectPct: reflPct,
+          defenderTotalDef,
+          targetTotalDef: getUnitTotalDef(state, reflTarget),
+          defenderDmgDealtPct,
+          targetDmgTakenPct: getUnitDmgTakenPct(state, reflTarget, null),
+          targetDmgReductionFactor: getUnitDmgReductionFactor(state, reflTarget, null),
+          targetBreakBonusPct: reflTarget.isBroken ? reflTarget.breakBonusPct : 100,
+          isPvp: state.isPvp,
+        });
         if (reflDmg > 0) {
           applyDamageToUnit(state, target, reflTarget, reflDmg, {
             isAdditional: true,
@@ -1073,9 +1088,17 @@ function executeSingleEffect(
 
   if (opcode === 'BARRIER') {
     const mul = parsePct(params.Amount) / 100;
-    const flat = parsePct(params.Base ?? params.Scaling);
+    const flat = parsePct(params.Base);
     const turns = (rawTurn ?? 2) + extraBuffTurns;
-    const amount = calcBarrierAmount(getUnitTotalDef(state, sourceUnit), mul, flat, state.isPvp);
+    const def = getUnitTotalDef(state, sourceUnit);
+    let amount = calcBarrierAmount(def, mul, flat, state.isPvp);
+    if (params.Scaling !== undefined) {
+      const maxMul = Number.parseFloat(params.Scaling) / 1000;
+      if (Number.isFinite(maxMul) && maxMul > 0) {
+        const maxCap = calcBarrierAmount(def, maxMul, 0, state.isPvp);
+        amount = Math.min(amount, maxCap);
+      }
+    }
     for (const t of targets) {
       if (!t.alive) continue;
       // Overwrite with max(existing, new) (PVP_SPEC Q3-4)

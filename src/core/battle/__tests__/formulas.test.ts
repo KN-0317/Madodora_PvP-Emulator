@@ -343,13 +343,227 @@ describe('battle formulas — 0-error match against all live game measurements',
     expect(calcHealAmount(4000, 0.25, 450, 0, true)).toBe(725);
     expect(calcBarrierAmount(4000, 0.64, 405, true)).toBe(1483);
 
-    // Reflect damage (barrier remaining * 50% * (1 + dmgTaken%) * dmgReductionFactor * 0.25 PvP)
-    expect(calcReflectDamage(0, 50, 0, true)).toBe(0);
-    expect(calcReflectDamage(1000, 0, 0, true)).toBe(0);
-    expect(calcReflectDamage(1600, 50, 0, true)).toBe(200); // 1600 * 0.5 * 0.25 = 200
-    expect(calcReflectDamage(1600, 50, 0, true, 0.8)).toBe(160); // 1600 * 0.5 * 0.8 * 0.25 = 160
-    expect(calcReflectDamage(1, 50, 0, true)).toBe(1); // min 1
-    expect(calcReflectDamage(1600, 50, 0, false)).toBe(800);
+    // Reflect damage (verified 0-error on 24 live PvE samples + PvP footage)
+    expect(
+      calcReflectDamage({
+        barrierBeforeHit: 0,
+        reflectPct: 50,
+        defenderTotalDef: 6000,
+        targetTotalDef: 1700,
+        isPvp: true,
+      }),
+    ).toBe(0);
+    expect(
+      calcReflectDamage({
+        barrierBeforeHit: 1000,
+        reflectPct: 0,
+        defenderTotalDef: 6000,
+        targetTotalDef: 1700,
+        isPvp: true,
+      }),
+    ).toBe(0);
+
+    // Step 2 (Forest Extra, no DMG dealt UP, fractional DEF preserved: 6138.45 -> 3888, floored 6138 -> 3887)
+    const kDef1 = 4447 * 1.35 + 135; // 6138.45
+    const hDef1 = 3633 * 1.35 + 10; // 4914.55
+    expect(
+      calcReflectDamage({ barrierBeforeHit: 4334, reflectPct: 50, defenderTotalDef: kDef1, targetTotalDef: 1700, isPvp: false }),
+    ).toBe(3888);
+    expect(
+      calcReflectDamage({ barrierBeforeHit: 4334, reflectPct: 50, defenderTotalDef: Math.floor(kDef1), targetTotalDef: 1700, isPvp: false }),
+    ).toBe(3887);
+    expect(
+      calcReflectDamage({ barrierBeforeHit: 4334, reflectPct: 50, defenderTotalDef: hDef1, targetTotalDef: 1700, isPvp: false }),
+    ).toBe(3114);
+    expect(
+      calcReflectDamage({ barrierBeforeHit: 3453, reflectPct: 50, defenderTotalDef: kDef1, targetTotalDef: 1700, isPvp: false }),
+    ).toBe(2465);
+    expect(
+      calcReflectDamage({ barrierBeforeHit: 2959, reflectPct: 50, defenderTotalDef: hDef1, targetTotalDef: 1700, isPvp: false }),
+    ).toBe(1458);
+    expect(
+      calcReflectDamage({ barrierBeforeHit: 2572, reflectPct: 50, defenderTotalDef: kDef1, targetTotalDef: 1700, isPvp: false }),
+    ).toBe(1389);
+    expect(
+      calcReflectDamage({ barrierBeforeHit: 1584, reflectPct: 50, defenderTotalDef: hDef1, targetTotalDef: 1700, isPvp: false }),
+    ).toBe(456);
+    expect(
+      calcReflectDamage({ barrierBeforeHit: 2572, reflectPct: 50, defenderTotalDef: kDef1, targetTotalDef: 1785, isPvp: false }),
+    ).toBe(1323);
+    expect(
+      calcReflectDamage({ barrierBeforeHit: 1584, reflectPct: 50, defenderTotalDef: hDef1, targetTotalDef: 1785, isPvp: false }),
+    ).toBe(434);
+
+    // Step 3 (barrier break on hit 244 -> 31/29, remaining 254 -> 40/38)
+    expect(
+      calcReflectDamage({ barrierBeforeHit: 244, reflectPct: 50, defenderTotalDef: hDef1, targetTotalDef: 1700, isPvp: false }),
+    ).toBe(31);
+    expect(
+      calcReflectDamage({ barrierBeforeHit: 244, reflectPct: 50, defenderTotalDef: hDef1, targetTotalDef: 1785, isPvp: false }),
+    ).toBe(29);
+    expect(
+      calcReflectDamage({ barrierBeforeHit: 254, reflectPct: 50, defenderTotalDef: kDef1, targetTotalDef: 1700, isPvp: false }),
+    ).toBe(40);
+    expect(
+      calcReflectDamage({ barrierBeforeHit: 254, reflectPct: 50, defenderTotalDef: kDef1, targetTotalDef: 1785, isPvp: false }),
+    ).toBe(38);
+
+    // Step 4 (Dark Extra, Kirika generic DMG dealt +15%, Homura +0%, weak ignored)
+    const kDef2 = 4622 * 1.35 + 135; // 6374.7
+    expect(
+      calcReflectDamage({ barrierBeforeHit: 4485, reflectPct: 50, defenderTotalDef: kDef2, targetTotalDef: 1700, defenderDmgDealtPct: 15, isPvp: false }),
+    ).toBe(4977);
+    expect(
+      calcReflectDamage({ barrierBeforeHit: 4485, reflectPct: 50, defenderTotalDef: hDef1, targetTotalDef: 1700, isPvp: false }),
+    ).toBe(3338);
+    expect(
+      calcReflectDamage({ barrierBeforeHit: 4060, reflectPct: 50, defenderTotalDef: kDef2, targetTotalDef: 1700, defenderDmgDealtPct: 15, isPvp: false }),
+    ).toBe(4069);
+    expect(
+      calcReflectDamage({ barrierBeforeHit: 3110, reflectPct: 50, defenderTotalDef: hDef1, targetTotalDef: 1700, isPvp: false }),
+    ).toBe(1607);
+    expect(
+      calcReflectDamage({ barrierBeforeHit: 3741, reflectPct: 50, defenderTotalDef: kDef2, targetTotalDef: 1700, defenderDmgDealtPct: 15, isPvp: false }),
+    ).toBe(3452);
+    expect(
+      calcReflectDamage({ barrierBeforeHit: 2079, reflectPct: 50, defenderTotalDef: hDef1, targetTotalDef: 1700, isPvp: false }),
+    ).toBe(745);
+    expect(
+      calcReflectDamage({ barrierBeforeHit: 3741, reflectPct: 50, defenderTotalDef: kDef2, targetTotalDef: 1785, defenderDmgDealtPct: 15, isPvp: false }),
+    ).toBe(3289);
+    expect(
+      calcReflectDamage({ barrierBeforeHit: 2079, reflectPct: 50, defenderTotalDef: hDef1, targetTotalDef: 1785, isPvp: false }),
+    ).toBe(710);
+
+    // Step 6 (Dark Extra, Dark DMG +20% portrait ignored -> defenderDmgDealtPct=0)
+    const kDef3 = 4632 * 1.35 + 135; // 6388.2
+    expect(
+      calcReflectDamage({ barrierBeforeHit: 4494, reflectPct: 50, defenderTotalDef: kDef3, targetTotalDef: 1700, isPvp: false }),
+    ).toBe(4354);
+    expect(
+      calcReflectDamage({ barrierBeforeHit: 4494, reflectPct: 50, defenderTotalDef: hDef1, targetTotalDef: 1700, isPvp: false }),
+    ).toBe(3352);
+
+    // Break bonus, dmgReductionFactor, PvP 0.25x, min 1
+    expect(
+      calcReflectDamage({ barrierBeforeHit: 4494, reflectPct: 50, defenderTotalDef: kDef3, targetTotalDef: 1700, targetBreakBonusPct: 150, isPvp: false }),
+    ).toBe(Math.ceil(4353.9421 * 1.5));
+    expect(
+      calcReflectDamage({ barrierBeforeHit: 4494, reflectPct: 50, defenderTotalDef: kDef3, targetTotalDef: 1700, targetDmgReductionFactor: 0.8, isPvp: true }),
+    ).toBe(Math.ceil(4353.9421 * 0.8 * 0.25));
+    expect(
+      calcReflectDamage({ barrierBeforeHit: 1, reflectPct: 50, defenderTotalDef: 100, targetTotalDef: 5000, isPvp: true }),
+    ).toBe(1);
+
+    // Standard DMG_DEF live matches (2540 / 19681 / 20671)
+    expect(
+      calcStandardDamage({
+        baseStat: 4447,
+        totalStat: kDef1,
+        skillMul: 1.55,
+        targetTotalDef: 1700,
+        isCrit: false,
+        critDmgPct: 20,
+        dmgDealtPct: 0,
+        dmgTakenPct: 0,
+        eleResPct: 80,
+        isPvp: false,
+      }),
+    ).toBe(2540);
+    expect(
+      calcStandardDamage({
+        baseStat: 4622,
+        totalStat: kDef2,
+        skillMul: 1.55,
+        targetTotalDef: 1700,
+        isCrit: false,
+        critDmgPct: 20,
+        dmgDealtPct: 15,
+        dmgTakenPct: 0,
+        eleResPct: 0,
+        weakFactor: 1.2,
+        isPvp: false,
+      }),
+    ).toBe(19681);
+    expect(
+      calcStandardDamage({
+        baseStat: 4632,
+        totalStat: kDef3,
+        skillMul: 1.55,
+        targetTotalDef: 1700,
+        isCrit: false,
+        critDmgPct: 20,
+        dmgDealtPct: 20,
+        dmgTakenPct: 0,
+        eleResPct: 0,
+        weakFactor: 1.2,
+        isPvp: false,
+      }),
+    ).toBe(20671);
+
+    // Sayaka solo live matches (Dark Extra, baseDef=4289, Water weak 1.2x, non-crit)
+    const sBaseDef = 4289;
+    expect(
+      calcStandardDamage({
+        baseStat: sBaseDef,
+        totalStat: sBaseDef * 1.2, // Magic 0, A4 DEF +20%
+        skillMul: 0.5,
+        targetTotalDef: 1700,
+        isCrit: false,
+        critDmgPct: 20,
+        dmgDealtPct: 0,
+        dmgTakenPct: 0,
+        eleResPct: 0,
+        weakFactor: 1.2,
+        isPvp: false,
+      }),
+    ).toBe(3831);
+    expect(
+      calcStandardDamage({
+        baseStat: sBaseDef,
+        totalStat: sBaseDef * 1.24, // Magic 2, DEF +24%
+        skillMul: 0.5,
+        targetTotalDef: 1700,
+        isCrit: false,
+        critDmgPct: 20,
+        dmgDealtPct: 0,
+        dmgTakenPct: 0,
+        eleResPct: 0,
+        weakFactor: 1.2,
+        isPvp: false,
+      }),
+    ).toBe(3958);
+    expect(
+      calcStandardDamage({
+        baseStat: sBaseDef,
+        totalStat: sBaseDef * 1.28, // Magic 4, DEF +28%
+        skillMul: 0.5,
+        targetTotalDef: 1785, // Center enemy DEF +5%
+        isCrit: false,
+        critDmgPct: 20,
+        dmgDealtPct: 0,
+        dmgTakenPct: 0,
+        eleResPct: 0,
+        weakFactor: 1.2,
+        isPvp: false,
+      }),
+    ).toBe(3892);
+    expect(
+      calcStandardDamage({
+        baseStat: sBaseDef,
+        totalStat: sBaseDef * 1.32, // Magic 6, DEF +32%
+        skillMul: 1.75,
+        targetTotalDef: 1785,
+        isCrit: false,
+        critDmgPct: 20,
+        dmgDealtPct: 0,
+        dmgTakenPct: 0,
+        eleResPct: -5, // Counter elemental RES down -5%
+        weakFactor: 1.2,
+        isPvp: false,
+      }),
+    ).toBe(14749);
+    expect(calcBarrierAmount(sBaseDef * 1.32, 0.7, 527, false)).toBe(4491);
 
     // Multiplicative damage reduction never clamps to 1 at 102% additive sum
     const noRed = calcStandardDamage({

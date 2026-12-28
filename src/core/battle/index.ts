@@ -8,6 +8,7 @@ export {
   calcHealAmount,
   calcBarrierAmount,
   calcReflectDamage,
+  type ReflectDamageParams,
   calcBreakGaugeDepletion,
   calcBreakBonusIncrease,
   calcMpGain,

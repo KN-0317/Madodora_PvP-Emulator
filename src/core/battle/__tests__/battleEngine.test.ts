@@ -6,6 +6,7 @@ import { PVP_KIOKU_BY_ID } from '../../kiokuTiers';
 import type { AscensionLevel, PartyPreset, PartySlot } from '../../types';
 import { loadDatabaseFromDisk } from '../../__tests__/testDb';
 import {
+  calcReflectDamage,
   chooseActionType,
   chooseAllyTarget,
   chooseEnemyTarget,
@@ -431,8 +432,8 @@ describe('PvP Battle Engine integration tests', () => {
       ...origAttacker,
       stats: {
         ...origAttacker.stats,
-        level: { ...origAttacker.stats.level, hp: kirikaSkillDmg + 10 },
-        heartphial: { ...origAttacker.stats.heartphial, hp: 0 },
+        level: { ...origAttacker.stats.level, hp: 0 },
+        heartphial: { ...origAttacker.stats.heartphial, hp: kirikaSkillDmg + 10 },
         magicLevel: { ...origAttacker.stats.magicLevel, hp: 0 },
       },
     };
@@ -824,20 +825,19 @@ describe('PvP Battle Engine integration tests', () => {
     ).toBe(false);
   });
 
-  it('includes Kirika A2 flat Scaling barrier, preserves own-turn barrierTurns, and keeps reflection from triggering actionAttacked', () => {
+  it('treats Kirika A2 Scaling as a max multiplier cap on base DEF, preserves own-turn barrierTurns, and keeps reflection from triggering actionAttacked', () => {
     const ally = makeParty('kirika-fix-ally', ['11250101']);
     const enemy = makeParty('mayoi-refl-enemy', ['11500101']); // Mayoi gains Magic when an ally is attacked
 
     const res = simulateBattle(db, ally, enemy, { seed: 3, recordSteps: true });
     const steps = res.steps ?? [];
 
-    // Kirika A2 opening barrier = ceil((def * 0.45 + 750) * 0.5)
+    // Kirika A2 opening barrier uses baseDef (before A4 DEF+20%) and treats Scaling "750" as a 75% cap (not +750 flat)
     const bsKirika = steps[1].units.find((u) => u.uid === 'ally-1')!;
     const st = createInitialBattleState(db, ally, enemy, { seed: 3 });
     const rawDef = st.units.find((u) => u.uid === 'ally-1')!.baseDef;
-    // With Kirika's passive DEF buffs, barrier must exceed the formula with NO +750 flat by at least ~375
-    const withoutFlat = Math.ceil(rawDef * 0.45 * 0.5);
-    expect(bsKirika.barrier).toBeGreaterThanOrEqual(withoutFlat + 375);
+    const expectedA2Barrier = Math.ceil(rawDef * 0.45 * 0.5);
+    expect(bsKirika.barrier).toBe(expectedA2Barrier);
 
     // When Kirika casts her Battle Skill barrier (Turn: 3) on her own turn, barrierTurns stays 3 right after her turn
     const kirikaSkillStep = steps.find(
@@ -1123,5 +1123,79 @@ describe('PvP Battle Engine integration tests', () => {
         expect(hgMods[0].sourceShortName).toBe('天恵・勇');
       }
     }
+  });
+
+  it('applies generic DMG dealt UP portrait (088_unfamiliar_kindness) to reflection but ignores elemental DMG dealt UP (193_because_i_m_not_alone_anymore)', () => {
+    const runFirstRefl = (portraitId: string | null) => {
+      const ally = makeParty('refl-p-ally', ['11250101']);
+      ally.slots[0]!.portraitId = portraitId;
+      const enemy = makeParty('refl-p-enemy', ['10030101']);
+      const origKirika = db.charactersById.get('11250101')!;
+      const fastKirika = {
+        ...origKirika,
+        stats: { ...origKirika.stats, total: { ...origKirika.stats.total, spd: 200 } },
+      };
+      const byId = new Map(db.charactersById);
+      byId.set('11250101', fastKirika);
+      const testDb = { ...db, charactersById: byId };
+
+      const res = simulateBattle(testDb, ally, enemy, { seed: 1, recordSteps: true });
+      const steps = res.steps ?? [];
+      const kirikaBarrierIdx = steps.findIndex(
+        (s) =>
+          s.kind === 'action' &&
+          s.actorUid === 'ally-1' &&
+          s.events.some((e) => e.type === 'barrier' && e.targetUid === 'ally-1'),
+      );
+      expect(kirikaBarrierIdx).toBeGreaterThan(0);
+
+      const reflStep = steps.find(
+        (s, i) =>
+          i > kirikaBarrierIdx &&
+          s.actorUid === 'enemy-1' &&
+          s.events.some((e) => e.type === 'additional_damage' && e.label === 'reflection'),
+      )!;
+      expect(reflStep).toBeDefined();
+      const reflEv = reflStep.events.find((e) => e.type === 'additional_damage' && e.label === 'reflection')!;
+      const kirikaBefore = steps[reflStep.stepIndex - 1].units.find((u) => u.uid === 'ally-1')!;
+      const enemyBefore = steps[reflStep.stepIndex - 1].units.find((u) => u.uid === 'enemy-1')!;
+      const initSt = createInitialBattleState(testDb, ally, enemy, { seed: 1 });
+      const kirikaDef = initSt.units.find((u) => u.uid === 'ally-1')!.baseDef * 1.2; // A4 DEF+20%
+      const enemyDef = initSt.units.find((u) => u.uid === 'enemy-1')!.baseDef;
+      return {
+        obs: (reflEv.value ?? 0) + (reflEv.barrierAbsorbed ?? 0),
+        barrierBefore: kirikaBefore.barrier,
+        enemyBroken: enemyBefore.isBroken,
+        enemyBreakBonus: enemyBefore.breakBonusPct,
+        kirikaDef,
+        enemyDef,
+      };
+    };
+
+    const withGeneric = runFirstRefl('088_unfamiliar_kindness'); // +15% generic DMG dealt UP
+    const withDark = runFirstRefl('193_because_i_m_not_alone_anymore'); // +20% Dark DMG dealt UP
+
+    expect(withGeneric.obs).toBe(
+      calcReflectDamage({
+        barrierBeforeHit: withGeneric.barrierBefore,
+        reflectPct: 50,
+        defenderTotalDef: withGeneric.kirikaDef,
+        targetTotalDef: withGeneric.enemyDef,
+        defenderDmgDealtPct: 15,
+        targetBreakBonusPct: withGeneric.enemyBroken ? withGeneric.enemyBreakBonus : 100,
+        isPvp: true,
+      }),
+    );
+    expect(withDark.obs).toBe(
+      calcReflectDamage({
+        barrierBeforeHit: withDark.barrierBefore,
+        reflectPct: 50,
+        defenderTotalDef: withDark.kirikaDef,
+        targetTotalDef: withDark.enemyDef,
+        defenderDmgDealtPct: 0,
+        targetBreakBonusPct: withDark.enemyBroken ? withDark.enemyBreakBonus : 100,
+        isPvp: true,
+      }),
+    );
   });
 });
