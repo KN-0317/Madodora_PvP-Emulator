@@ -13,6 +13,7 @@ import {
   calcStandardDamage,
   calcStatusHitChance,
   getPhaseForTotalAV,
+  getTimelineDisplayBaseAV,
 } from '../formulas';
 
 describe('battle formulas — 0-error match against all live game measurements', () => {
@@ -617,6 +618,16 @@ describe('battle formulas — 0-error match against all live game measurements',
     expect(getPhaseForTotalAV(250)).toBe(2);
     expect(getPhaseForTotalAV(1550)).toBe(15);
     expect(getPhaseForTotalAV(1550.1)).toBe(16);
+
+    // Simulator timeline display base AV matches live game
+    expect(getTimelineDisplayBaseAV('initial', 11.267)).toBe(11.267);
+    expect(getTimelineDisplayBaseAV('battle_start', 11.267)).toBe(11.267);
+    expect(getTimelineDisplayBaseAV('action', 7.866)).toBe(0);
+    expect(getTimelineDisplayBaseAV('ultimate', 7.866)).toBe(0);
+    expect(getTimelineDisplayBaseAV('extra_turn', 7.866)).toBe(0);
+    expect(getTimelineDisplayBaseAV('follow_up', 7.866)).toBe(0);
+    expect(getTimelineDisplayBaseAV('dot', 7.866)).toBe(0);
+    expect(getTimelineDisplayBaseAV('stun_skip', 7.866)).toBe(0);
   });
 
   it('matches live PvP Step 1 SHIELD 20% with single Math.ceil (no double-ceil)', () => {
@@ -643,16 +654,32 @@ describe('battle formulas — 0-error match against all live game measurements',
     expect(calcStandardDamage({ ...common, targetTotalDef: 10220.2, isCrit: true })).toBe(158);
   });
 
-  it('computes conservative Break Damage aligned with live PvP samples and respects UP_BREAK_EFFECT & PvP 0.25x', () => {
-    const dmgRed = 0.37985577926551145;
-    const fuka = { attackerBaseAtk: 4255, attackerTotalAtk: 6339.95, breakEffectPct: 0, dmgTakenPct: 0, dmgReductionFactor: dmgRed, isPvp: true };
-    const sFuka = calcBreakDamage({ ...fuka, targetTotalDef: 8412.9, targetMaxBreakGauge: 150, eleResPct: 0 });
-    const sHomura = calcBreakDamage({ ...fuka, targetTotalDef: 7774.32, targetMaxBreakGauge: 165, eleResPct: 0 });
-    const sSayaka = calcBreakDamage({ ...fuka, targetTotalDef: 10432.52, targetMaxBreakGauge: 195, eleResPct: -2 });
-    const sKirika = calcBreakDamage({ ...fuka, targetTotalDef: 10649.6, targetMaxBreakGauge: 195, eleResPct: -2 });
-    const sSana = calcBreakDamage({ ...fuka, targetTotalDef: 9895.98, targetMaxBreakGauge: 195, eleResPct: -2 });
+  it('matches all 4 new live Break Damage samples and stays conservative on Matchup 01 (mul = 0.125 * BG/150)', () => {
+    // 2026-12-29 live Fuka Lv.9 Ult samples (BG 150, baseAtk 4644, totalAtk 4644*1.34, eleRes -2%, isPvp true)
+    const m02 = {
+      attackerBaseAtk: 4644,
+      attackerTotalAtk: 4644 * 1.34,
+      targetMaxBreakGauge: 150,
+      breakEffectPct: 0,
+      dmgTakenPct: 0,
+      eleResPct: -2,
+      isPvp: true,
+    };
+    expect(calcBreakDamage({ ...m02, targetTotalDef: 3730, dmgReductionFactor: 0.9 })).toBe(119);
+    expect(calcBreakDamage({ ...m02, targetTotalDef: 4448, dmgReductionFactor: 1.0 })).toBe(111);
+    expect(calcBreakDamage({ ...m02, targetTotalDef: 4450, dmgReductionFactor: 1.0 })).toBe(111);
+    expect(calcBreakDamage({ ...m02, targetTotalDef: 4448, dmgReductionFactor: 1.0 })).toBe(111);
 
-    // Conservative calibration around live 5 samples (17, 20, 24, 24, 26) — never excessive
+    // Matchup 01 5 samples (17, 20, 24, 24, 26) — conservative within 5 using actual Step 4 / Step 5 totalAtk
+    const dmgRed = 0.37985577926551145;
+    const fukaStep4 = { attackerBaseAtk: 4255, attackerTotalAtk: 4637.95, breakEffectPct: 0, dmgTakenPct: 0, dmgReductionFactor: dmgRed, isPvp: true };
+    const fukaStep5 = { attackerBaseAtk: 4255, attackerTotalAtk: 6339.95, breakEffectPct: 0, dmgTakenPct: 0, dmgReductionFactor: dmgRed, isPvp: true };
+    const sFuka = calcBreakDamage({ ...fukaStep4, targetTotalDef: 8412.9, targetMaxBreakGauge: 150, eleResPct: 0 });
+    const sHomura = calcBreakDamage({ ...fukaStep4, targetTotalDef: 7774.32, targetMaxBreakGauge: 165, eleResPct: 0 });
+    const sSayaka = calcBreakDamage({ ...fukaStep5, targetTotalDef: 10432.52, targetMaxBreakGauge: 195, eleResPct: -2 });
+    const sKirika = calcBreakDamage({ ...fukaStep5, targetTotalDef: 10649.6, targetMaxBreakGauge: 195, eleResPct: -2 });
+    const sSana = calcBreakDamage({ ...fukaStep5, targetTotalDef: 9895.98, targetMaxBreakGauge: 195, eleResPct: -2 });
+
     expect(sFuka).toBeGreaterThanOrEqual(1);
     expect(sFuka).toBeLessThanOrEqual(20);
     expect(sHomura).toBeLessThanOrEqual(25);
@@ -666,11 +693,11 @@ describe('battle formulas — 0-error match against all live game measurements',
     expect(Math.abs(sSana - 26)).toBeLessThanOrEqual(5);
 
     // UP_BREAK_EFFECT scales Break Damage proportionally; PvE removes the 0.25x factor
-    const doubledEff = calcBreakDamage({ ...fuka, breakEffectPct: 100, targetTotalDef: 9895.98, targetMaxBreakGauge: 195, eleResPct: -2 });
+    const doubledEff = calcBreakDamage({ ...fukaStep5, breakEffectPct: 100, targetTotalDef: 9895.98, targetMaxBreakGauge: 195, eleResPct: -2 });
     expect(doubledEff).toBeGreaterThan(sSana);
     expect(doubledEff).toBeLessThanOrEqual(sSana * 2 + 1);
 
-    const pve = calcBreakDamage({ ...fuka, isPvp: false, targetTotalDef: 9895.98, targetMaxBreakGauge: 195, eleResPct: -2 });
+    const pve = calcBreakDamage({ ...fukaStep5, isPvp: false, targetTotalDef: 9895.98, targetMaxBreakGauge: 195, eleResPct: -2 });
     expect(pve).toBeGreaterThan(sSana * 3);
     expect(pve).toBeLessThanOrEqual(sSana * 4 + 3);
   });

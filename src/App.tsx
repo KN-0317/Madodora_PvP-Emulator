@@ -4,6 +4,7 @@ import {
   normalizeKiokuLevel,
   normalizeMagicLevel,
 } from './core/kiokuGrowth';
+import { getDefaultSpecialAttackLevel } from './core/specialAttackLevels';
 import type {
   AscensionLevel,
   GameDatabase,
@@ -337,14 +338,15 @@ export function App() {
         })
       }
       onChangeSpecialAttackLevel={(slotIdx, level) =>
-        updateSlot(side, slotIdx, (s) =>
-          s
-            ? {
-                ...s,
-                specialAttackLevel: level >= 1 && level <= 9 ? level : undefined,
-              }
-            : null,
-        )
+        updateSlot(side, slotIdx, (s) => {
+          if (!s) return null;
+          const clamped = Math.max(1, Math.min(10, Math.round(level)));
+          const defaultLv = getDefaultSpecialAttackLevel(s.kiokuId, side);
+          return {
+            ...s,
+            specialAttackLevel: clamped === defaultLv ? undefined : clamped,
+          };
+        })
       }
       onPickSupport={(slotIdx) => setModal({ kind: 'support', side, slotIdx })}
       onChangeSupportGrowth={(slotIdx, patch: KiokuGrowthConfig & { ascension?: AscensionLevel }) =>
@@ -641,14 +643,15 @@ export function App() {
               setWorkspace((prev) => ({ ...prev, activeEnemyIndex: index }))
             }
             onChangeSpecialAttackLevel={(side, slotIdx, level) =>
-              updateSlot(side, slotIdx, (s) =>
-                s
-                  ? {
-                      ...s,
-                      specialAttackLevel: level >= 1 && level <= 9 ? level : undefined,
-                    }
-                  : null,
-              )
+              updateSlot(side, slotIdx, (s) => {
+                if (!s) return null;
+                const clamped = Math.max(1, Math.min(10, Math.round(level)));
+                const defaultLv = getDefaultSpecialAttackLevel(s.kiokuId, side);
+                return {
+                  ...s,
+                  specialAttackLevel: clamped === defaultLv ? undefined : clamped,
+                };
+              })
             }
             onBackToEditor={(side) => setViewMode(side)}
             onShowToast={showToast}

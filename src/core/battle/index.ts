@@ -17,6 +17,7 @@ export {
   calcHitMpRaw,
   calcStatusHitChance,
   getPhaseForTotalAV,
+  getTimelineDisplayBaseAV,
   compareTimelineUnits,
   scaleAvOnSpdChange,
   applyHasteToUnits,

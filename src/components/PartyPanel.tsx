@@ -227,6 +227,7 @@ export function PartyPanel({
           <SlotCard
             key={idx}
             db={db}
+            side={side}
             position={(idx + 1) as 1 | 2 | 3 | 4 | 5}
             slot={slot}
             computed={computedStats[idx]}

@@ -151,7 +151,7 @@
   - [x] ブレイクした時点から **25% 行動順ダウン**（`AV_new = f32Add(AV_cur, f32Mul(baseAV, 0.25))`）。
 - **ブレイク時ダメージ（ブレイク特効）**:
   - [x] **バリア・軽減シールドを貫通して HP へ直接ダメージ** を与え、**`OpponentTeam.TotalDamage >= 1` を満たす**（被弾 MP 増・反射誘発なし）。
-  - [x] 暫定実装（`calcBreakDamage`）: `mul = 0.11 × (maxBG / 150)^2` ベースで過大なダメージにならない保守設定を反映済み（`UP_BREAK_EFFECT` 割合加算・PvP `0.25x`・最低 `1`・`Math.ceil`）。厳密式は実機 5 サンプル（`17 / 20 / 24 / 24 / 26`）より後日確定（[VERIFICATION_NOTES_PVP_MATCHUP_01.md](VERIFICATION_NOTES_PVP_MATCHUP_01.md) §3 宿題②）。
+  - [x] 暫定実装（`calcBreakDamage`）: `mul = 0.125 × (maxBG / 150)` ベース（`UP_BREAK_EFFECT` 割合加算・PvP `0.25x`・最低 `1`・`Math.ceil`）。2026-12-29 の追加 4 サンプル（BG `150`：`119 / 111 / 111 / 111`）で誤差 `0` 一致、Matchup 01 の 5 サンプル（`17 / 20 / 24 / 24 / 26`）では保守的（`-3〜-4`）。厳密式は後日確定（[VERIFICATION_NOTES_PVP_MATCHUP_01.md](VERIFICATION_NOTES_PVP_MATCHUP_01.md) §3 宿題②）。
 - **ブレイクボーナス倍率**:
   - [x] ブレイク直後の初期値 = **`100%`**、プレマでの上限 = **`200%`**（※`OVER_BREAK_DAMAGE_RECEIVE_RATE_DRIVE` 等のスキル効果で上限引き上げあり）。
   - [x] **ダメージ計算の“後”に上昇**（2026-12-29 実機 31 ヒット 0 誤差一致で旧仮定を訂正）: 着弾前のブレイクボーナス倍率（例：`100%`）でその攻撃のダメージを計算し、**ヒット後に** アタッカーなら `+5%` → `105%` へ加算する。

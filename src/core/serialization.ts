@@ -3,6 +3,7 @@ import {
   normalizeKiokuLevel,
   normalizeMagicLevel,
 } from './kiokuGrowth';
+import { FUKA_KIOKU_ID } from './specialAttackLevels';
 import type {
   AllPresetsBundle,
   AscensionLevel,
@@ -63,11 +64,12 @@ export function serializeParty(party: PartyPreset): SerializedPartyPreset {
   for (let i = 0; i < 5; i++) {
     const slot = party.slots[i];
     if (!slot) continue;
+    const maxStoredUltLv = slot.kiokuId === FUKA_KIOKU_ID ? 10 : 9;
     const specialAttackLevel =
       typeof slot.specialAttackLevel === 'number' &&
       Number.isInteger(slot.specialAttackLevel) &&
       slot.specialAttackLevel >= 1 &&
-      slot.specialAttackLevel <= 9
+      slot.specialAttackLevel <= maxStoredUltLv
         ? slot.specialAttackLevel
         : undefined;
     compactSlots.push({
@@ -128,7 +130,7 @@ function normalizeSlot(raw: unknown, fallbackPosition: number): PartySlot | null
   let specialAttackLevel: number | undefined;
   if (typeof obj.specialAttackLevel === 'number' && Number.isFinite(obj.specialAttackLevel)) {
     const clamped = Math.max(1, Math.min(10, Math.round(obj.specialAttackLevel)));
-    specialAttackLevel = clamped < 10 ? clamped : undefined;
+    specialAttackLevel = obj.kiokuId === FUKA_KIOKU_ID || clamped < 10 ? clamped : undefined;
   }
 
   let support: PartySlotSupport | null = null;

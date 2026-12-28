@@ -413,7 +413,7 @@ function createBattleUnit(
     sideSlotOrder: side === 'ally' ? slot.position - 1 : 5 - slot.position,
     kioku: main,
     ascension: slot.ascension,
-    specialAttackLevel: getEffectiveSpecialAttackLevel(slot.specialAttackLevel),
+    specialAttackLevel: getEffectiveSpecialAttackLevel(slot.specialAttackLevel, main.id, side),
     support,
     portrait,
     crystals: slot.crystals ?? [],

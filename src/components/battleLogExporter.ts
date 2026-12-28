@@ -6,6 +6,7 @@ import {
   isMaxGrowth,
 } from '../core/kiokuGrowth';
 import { serializeParty } from '../core/serialization';
+import { getEffectiveSpecialAttackLevel } from '../core/specialAttackLevels';
 import type {
   BattleResult,
   BattleStepKind,
@@ -80,7 +81,12 @@ export function buildBattleLogFilename(
   return `${ts}_${sanitizePart(allyName)}_vs_${sanitizePart(enemyName)}_seed${seed}.md`;
 }
 
-function formatPartyTable(title: string, party: PartyPreset, db: GameDatabase): string[] {
+function formatPartyTable(
+  title: string,
+  party: PartyPreset,
+  db: GameDatabase,
+  side: 'ally' | 'enemy',
+): string[] {
   const lines = [
     `### ${title}: ${party.name}`,
     '',
@@ -107,10 +113,12 @@ function formatPartyTable(title: string, party: PartyPreset, db: GameDatabase): 
       if (hf < 50) growthParts.push(`心${hf}`);
     }
     const growthText = growthParts.length > 0 ? ` / ${growthParts.join(' ')}` : '';
-    const lvText =
-      slot.specialAttackLevel !== undefined && slot.specialAttackLevel < 10
-        ? ` / 必殺Lv.${slot.specialAttackLevel}`
-        : '';
+    const effectiveUltLv = getEffectiveSpecialAttackLevel(
+      slot.specialAttackLevel,
+      slot.kiokuId,
+      side,
+    );
+    const lvText = effectiveUltLv < 10 ? ` / 必殺Lv.${effectiveUltLv}` : '';
     const mainCell = main
       ? `${main.japaneseName}（${charName} / ${roleName} / A${slot.ascension}${growthText}${lvText}）`
       : slot.kiokuId;
@@ -202,8 +210,8 @@ export function buildBattleLogMarkdown(params: {
     '',
     '## 2. 対戦パーティ',
     '',
-    ...formatPartyTable('味方（攻撃側）', allyParty, db),
-    ...formatPartyTable('相手（防衛側）', enemyParty, db),
+    ...formatPartyTable('味方（攻撃側）', allyParty, db, 'ally'),
+    ...formatPartyTable('相手（防衛側）', enemyParty, db, 'enemy'),
     `## 3. 全ステップ手順（Step 0 〜 Step ${lastStepIndex}）`,
     '',
   ];
@@ -349,8 +357,8 @@ export function buildLossSearchLogMarkdown(params: {
   lines.push('');
   lines.push('## 3. 対戦パーティ');
   lines.push('');
-  lines.push(...formatPartyTable('味方（攻撃側）', allyParty, db));
-  lines.push(...formatPartyTable('相手（防衛側）', enemyParty, db));
+  lines.push(...formatPartyTable('味方（攻撃側）', allyParty, db, 'ally'));
+  lines.push(...formatPartyTable('相手（防衛側）', enemyParty, db, 'enemy'));
 
   return lines.join('\n');
 }

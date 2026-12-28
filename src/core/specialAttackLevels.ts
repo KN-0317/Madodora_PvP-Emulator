@@ -105,8 +105,24 @@ const SPECIAL_ATTACK_LEVEL_TABLES: Record<string, SpecialAttackLevelEntry[]> = {
   ],
 };
 
-export function getEffectiveSpecialAttackLevel(level?: number): number {
-  if (typeof level !== 'number' || !Number.isFinite(level)) return 10;
+export const FUKA_KIOKU_ID = '11460101';
+
+export function getDefaultSpecialAttackLevel(
+  kiokuId?: string,
+  side?: 'ally' | 'enemy',
+): number {
+  if (side === 'ally' && kiokuId === FUKA_KIOKU_ID) return 9;
+  return 10;
+}
+
+export function getEffectiveSpecialAttackLevel(
+  level?: number,
+  kiokuId?: string,
+  side?: 'ally' | 'enemy',
+): number {
+  if (typeof level !== 'number' || !Number.isFinite(level)) {
+    return getDefaultSpecialAttackLevel(kiokuId, side);
+  }
   return Math.max(1, Math.min(10, Math.round(level)));
 }
 
@@ -121,9 +137,10 @@ export function getSpecialAttackLevelTable(kiokuId: string): SpecialAttackLevelE
 export function getSpecialAttackLevelEntry(
   kiokuId: string,
   level?: number,
+  side?: 'ally' | 'enemy',
 ): SpecialAttackLevelEntry | null {
   const table = SPECIAL_ATTACK_LEVEL_TABLES[kiokuId];
   if (!table) return null;
-  const eff = getEffectiveSpecialAttackLevel(level);
+  const eff = getEffectiveSpecialAttackLevel(level, kiokuId, side);
   return table.find((e) => e.level === eff) ?? null;
 }

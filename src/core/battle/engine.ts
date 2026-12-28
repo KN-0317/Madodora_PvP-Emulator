@@ -723,8 +723,13 @@ function applyDamageToUnit(
     }
   }
 
+  let prevSpdsBeforeDmg: Map<string, number> | null = null;
   if (dmg > 0) {
+    prevSpdsBeforeDmg = snapshotLivingSpds(state);
     target.hp = Math.max(options.nonLethal ? 1 : 0, target.hp - dmg);
+    if (target.hp > 0) {
+      syncSpdAvChanges(state, prevSpdsBeforeDmg);
+    }
     if (!options.isReflection) {
       target.actionDamageTaken += dmg;
       if (options.isDot) {
@@ -766,7 +771,7 @@ function applyDamageToUnit(
   } else {
     target.alive = false;
     target.actionKilled = true;
-    const prevSpds = snapshotLivingSpds(state);
+    const prevSpds = prevSpdsBeforeDmg ?? snapshotLivingSpds(state);
     cleanupExpiredTsubameLinks(state, target);
     syncSpdAvChanges(state, prevSpds);
     emitEvent(state, { type: 'ko', actorUid: attacker?.uid, targetUid: target.uid });
@@ -1184,7 +1189,9 @@ function executeSingleEffect(
       const amt = calcHealAmount(stat, mul, flat, healRate, state.isPvp);
       const maxHp = getUnitMaxHp(state, t);
       const before = t.hp;
+      const prevSpds = snapshotLivingSpds(state);
       t.hp = Math.min(maxHp, t.hp + amt);
+      syncSpdAvChanges(state, prevSpds);
       t.actionRecovered = true;
       emitEvent(state, { type: 'heal', actorUid: sourceUnit.uid, targetUid: t.uid, value: t.hp - before, label: sourceLabel });
     }
@@ -1261,7 +1268,9 @@ function executeSingleEffect(
   if (opcode === 'CONSUME_SELF_HP') {
     const pct = parsePct(params['HP Cost (% of max HP)'] ?? params.Amount);
     const cost = Math.floor(getUnitMaxHp(state, sourceUnit) * (pct / 100));
+    const prevSpds = snapshotLivingSpds(state);
     sourceUnit.hp = Math.max(1, sourceUnit.hp - cost);
+    syncSpdAvChanges(state, prevSpds);
     sourceUnit.actionConsumedHp = true;
     return;
   }
@@ -2179,7 +2188,9 @@ function processTurnStartDotsAndRegen(state: BattleState, unit: BattleUnit): voi
     const heal = calcHealAmount(maxHp, rg.amount / 100, 0, getUnitHealRatePct(state, unit, unit), state.isPvp);
     if (heal > 0) {
       const before = unit.hp;
+      const prevSpds = snapshotLivingSpds(state);
       unit.hp = Math.min(maxHp, unit.hp + heal);
+      syncSpdAvChanges(state, prevSpds);
       unit.actionRecovered = true;
       emitEvent(state, { type: 'heal', actorUid: unit.uid, targetUid: unit.uid, value: unit.hp - before, label: 'regen' });
     }

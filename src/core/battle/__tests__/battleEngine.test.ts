@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEmptyParty, deserializeParty, serializeParty } from '../../serialization';
+import { f32Div, f32Mul } from '../../float32';
 import { getSpecialAttackLevelEntry } from '../../specialAttackLevels';
 import { buildBattleLogFilename, buildBattleLogMarkdown } from '../../../components/battleLogExporter';
 import { PVP_KIOKU_BY_ID } from '../../kiokuTiers';
@@ -211,6 +212,8 @@ describe('PvP Battle Engine integration tests', () => {
 
   it('handles Fuka magic/extra-turn separation and specialAttackLevel BG scaling', () => {
     const fukaAlly10 = makeParty('fuka-lv10', ['11460101', '10030101']);
+    fukaAlly10.slots[0]!.specialAttackLevel = 10;
+    const fukaAllyDefault = makeParty('fuka-ally-default', ['11460101', '10030101']);
     const fukaAlly9 = makeParty('fuka-lv9', ['11460101', '10030101']);
     fukaAlly9.slots[0]!.specialAttackLevel = 9;
 
@@ -218,7 +221,26 @@ describe('PvP Battle Engine integration tests', () => {
     const enemy = makeParty('dummy-enemy', ['11250101']);
 
     const r10 = simulateBattle(db, fukaAlly10, enemy, { seed: 77, recordSteps: true });
+    const rDefault = simulateBattle(db, fukaAllyDefault, enemy, { seed: 77, recordSteps: true });
     const r9 = simulateBattle(db, fukaAlly9, enemy, { seed: 77, recordSteps: true });
+
+    // Ally Fuka with omitted specialAttackLevel defaults to Lv.9; Enemy Fuka defaults to Lv.10
+    const stCheck = createInitialBattleState(db, fukaAllyDefault, makeParty('fuka-enemy-default', ['11460101']), {
+      seed: 1,
+    });
+    expect(stCheck.units.find((u) => u.uid === 'ally-1')!.specialAttackLevel).toBe(9);
+    expect(stCheck.units.find((u) => u.uid === 'enemy-1')!.specialAttackLevel).toBe(10);
+
+    const rDefaultSteps = rDefault.steps ?? [];
+    const ultDefault = rDefaultSteps.find((s) => s.kind === 'ultimate' && s.actorUid === 'ally-1')!;
+    const bgBeforeDefault = rDefaultSteps[rDefaultSteps.indexOf(ultDefault) - 1].units.find((u) => u.uid === 'enemy-1')!.breakGauge;
+    const bgAfterDefault = ultDefault.units.find((u) => u.uid === 'enemy-1')!.breakGauge;
+    expect(bgBeforeDefault - bgAfterDefault).toBe(113);
+    expect(
+      ultDefault.units
+        .find((u) => u.uid === 'enemy-1')!
+        .activeModifiers.find((m) => m.opcode === 'UP_RCV_CTR_RATIO')?.amount,
+    ).toBe(9);
 
     const steps10 = r10.steps ?? [];
     expect(steps10[0].kind).toBe('initial');
@@ -273,18 +295,24 @@ describe('PvP Battle Engine integration tests', () => {
     expect(critDebuff9?.amount).toBe(9);
   });
 
-  it('round-trips specialAttackLevel in party serialization (omits default 10)', () => {
+  it('round-trips specialAttackLevel in party serialization (preserves 10 for Fuka, omits 10 for others)', () => {
     const p = makeParty('ult-lv-test', ['11460101', '10020101']);
-    p.slots[0]!.specialAttackLevel = 9;
+    p.slots[0]!.specialAttackLevel = 10;
     p.slots[1]!.specialAttackLevel = 10;
 
     const serialized = serializeParty(p);
-    expect(serialized.slots[0].specialAttackLevel).toBe(9);
+    expect(serialized.slots[0].specialAttackLevel).toBe(10);
     expect(serialized.slots[1].specialAttackLevel).toBeUndefined();
 
     const restored = deserializeParty(serialized);
-    expect(restored.slots[0]?.specialAttackLevel).toBe(9);
+    expect(restored.slots[0]?.specialAttackLevel).toBe(10);
     expect(restored.slots[1]?.specialAttackLevel).toBeUndefined();
+
+    p.slots[0]!.specialAttackLevel = 9;
+    const serialized9 = serializeParty(p);
+    expect(serialized9.slots[0].specialAttackLevel).toBe(9);
+    const restored9 = deserializeParty(serialized9);
+    expect(restored9.slots[0]?.specialAttackLevel).toBe(9);
   });
 
   it('stacks BATTLE_START SPD passives with self buff-amp and makes Hazuki pull Kirika (slowest)', () => {
@@ -1575,5 +1603,72 @@ describe('PvP Battle Engine integration tests', () => {
     const uncapped = calcBarrierAmount(kBaseDef * 1.8, 0.45, 0, false);
     expect(uncapped).toBeGreaterThan(baseCap);
     expect(kirika.barrier).toBe(baseCap);
+  });
+
+  it('immediately rescales AV when Mami drops below 50% HP and loses her +30% SPD passive, and when healed back >= 50%', () => {
+    // Ally: Oriko (11240101) deals heavy AoE damage; Enemy: Mami (10030101, HP>=50% -> SPD+30%) + Doppel Iroha (10080102, heals)
+    const ally = makeParty('mami-hp-ally', ['11460101', '10030101', '10020101']);
+    const enemy = makeParty('mami-hp-enemy', ['10030101', '10080102']);
+    // Make enemy Mami slow enough that she hasn't acted when hit, and remove enemy Mami A2 party SPD? No, keep default A5.
+    const res = simulateBattle(db, ally, enemy, { seed: 1, isPvp: true, recordSteps: true });
+    const steps = res.steps ?? [];
+
+    // Find the first step where enemy Mami drops from >=50% HP to <50% HP while staying alive
+    const dropStep = steps.find((s, i) => {
+      if (i === 0) return false;
+      const prev = steps[i - 1].units.find((u) => u.uid === 'enemy-1')!;
+      const cur = s.units.find((u) => u.uid === 'enemy-1')!;
+      return prev.alive && cur.alive && prev.hp / prev.maxHp >= 0.5 && cur.hp / cur.maxHp < 0.5 && !cur.isBroken;
+    });
+    // Also test a pure deterministic scenario where Mami takes one exact hit below 50% with no break delay or HASTE on her
+    const oneHitAlly = makeParty('mami-onehit-ally', ['10020101']);
+    const oneHitEnemy = makeParty('mami-onehit-enemy', ['10030101', '10080102']);
+    const r2 = simulateBattle(db, oneHitAlly, oneHitEnemy, { seed: 1, isPvp: false, recordSteps: true });
+    const s2 = r2.steps ?? [];
+    const cleanDrop = s2.find((s, i) => {
+      if (i === 0) return false;
+      const prev = s2[i - 1].units.find((u) => u.uid === 'enemy-1')!;
+      const cur = s.units.find((u) => u.uid === 'enemy-1')!;
+      return (
+        prev.alive &&
+        cur.alive &&
+        s.actorUid !== 'enemy-1' &&
+        prev.hp / prev.maxHp >= 0.5 &&
+        cur.hp / cur.maxHp < 0.5 &&
+        !s.events.some((e) => (e.type === 'break' || e.type === 'slow' || e.type === 'haste') && e.targetUid === 'enemy-1')
+      );
+    });
+    const chosen = cleanDrop ? { steps: s2, step: cleanDrop } : dropStep ? { steps, step: dropStep } : null;
+    expect(chosen).not.toBeNull();
+    const prevMami = chosen!.steps[chosen!.step.stepIndex - 1].units.find((u) => u.uid === 'enemy-1')!;
+    const curMami = chosen!.step.units.find((u) => u.uid === 'enemy-1')!;
+    expect(curMami.spd).toBeLessThan(prevMami.spd);
+    // AV must rescale using remaining AV after subtracting step deltaAV
+    const remAvBefore = Math.max(0, prevMami.av - chosen!.step.deltaAV);
+    const expectedAv = f32Div(f32Mul(remAvBefore, prevMami.spd), curMami.spd);
+    expect(curMami.av).toBeCloseTo(expectedAv, 3);
+    expect(curMami.av).toBeGreaterThan(remAvBefore);
+
+    // Check heal back >= 50% rescales AV back down if Doppel Iroha heals enemy Mami after drop
+    const healBack = chosen!.steps.find((s, i) => {
+      if (i <= chosen!.step.stepIndex) return false;
+      const prev = chosen!.steps[i - 1].units.find((u) => u.uid === 'enemy-1')!;
+      const cur = s.units.find((u) => u.uid === 'enemy-1')!;
+      return (
+        prev.alive &&
+        cur.alive &&
+        s.actorUid !== 'enemy-1' &&
+        prev.hp / prev.maxHp < 0.5 &&
+        cur.hp / cur.maxHp >= 0.5 &&
+        !s.events.some((e) => (e.type === 'break' || e.type === 'slow' || e.type === 'haste') && e.targetUid === 'enemy-1')
+      );
+    });
+    if (healBack) {
+      const prevH = chosen!.steps[healBack.stepIndex - 1].units.find((u) => u.uid === 'enemy-1')!;
+      const curH = healBack.units.find((u) => u.uid === 'enemy-1')!;
+      expect(curH.spd).toBeGreaterThan(prevH.spd);
+      const remAvH = Math.max(0, prevH.av - healBack.deltaAV);
+      expect(curH.av).toBeCloseTo(f32Div(f32Mul(remAvH, prevH.spd), curH.spd), 3);
+    }
   });
 });

@@ -2,12 +2,16 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { GameDatabase, PartyPreset, PartySlot, SlotComputedStats } from '../core/types';
 import { formatSharedCrystalEffectJa, getCrystalTone } from '../core/crystalMetadata';
 import { getPortraitAbilityTextJa } from '../core/portraitCategories';
-import { getSpecialAttackLevelTable } from '../core/specialAttackLevels';
+import {
+  getEffectiveSpecialAttackLevel,
+  getSpecialAttackLevelTable,
+} from '../core/specialAttackLevels';
 import { calculateMatchupStats } from '../core/statCalculator';
 import { formatSupportAbilitySummary, formatUniqueCrystalSummary } from '../core/supportSummary';
 import { getCrystalRarity } from '../core/validation';
 import {
   calcAllyHpRatioPct,
+  getTimelineDisplayBaseAV,
   simulateBattle,
   startParallelLossSearch,
   type BattleSide,
@@ -361,7 +365,12 @@ function LoadoutSlotCard({
   const supImg = support ? getImageUrl(support.image.webpPath, support.image.localPath) : '';
   const portrait = slot.portraitId ? db.portraitsById.get(slot.portraitId) : null;
   const potImg = portrait ? getImageUrl(portrait.image.webpPath, portrait.image.localPath) : '';
-  const hasCustomUltLv = slot.specialAttackLevel !== undefined && slot.specialAttackLevel < 10;
+  const effectiveUltLv = getEffectiveSpecialAttackLevel(
+    slot.specialAttackLevel,
+    slot.kiokuId,
+    side,
+  );
+  const hasCustomUltLv = effectiveUltLv < 10;
 
   const statsTooltip = computed
     ? [
@@ -407,7 +416,7 @@ function LoadoutSlotCard({
             )}
             <span className="sim-loadout-asc">A{slot.ascension}</span>
             {hasCustomUltLv && (
-              <span className="sim-loadout-ult-lv tabular">Lv.{slot.specialAttackLevel}</span>
+              <span className="sim-loadout-ult-lv tabular">Lv.{effectiveUltLv}</span>
             )}
           </div>
         </div>
@@ -944,6 +953,7 @@ export function BattleSimulatorView({
   const firstTimelineUnit =
     currentStep.timelineUids.length > 0 ? unitByUid.get(currentStep.timelineUids[0]) : undefined;
   const firstAv = firstTimelineUnit?.av ?? 0;
+  const displayBaseAv = getTimelineDisplayBaseAV(currentStep.kind, firstAv);
 
   const formattedEvents = currentStep.events
     .map((ev) => formatBattleEventLine(ev, unitByUid))
@@ -1335,14 +1345,19 @@ export function BattleSimulatorView({
                 const u = unitByUid.get(uid);
                 if (!u) return null;
                 const kioku = db.charactersById.get(u.kiokuId);
-                const diff = Math.max(0, u.av - firstAv);
-                const intDiff = Math.floor(diff);
+                const displayAv = Math.max(0, u.av - displayBaseAv);
+                const intDiff = Math.floor(displayAv);
+                const diffFromNext = Math.max(0, u.av - firstAv);
                 const isNext = idx === 0 && currentStep.pendingExtraTurnUids.length === 0;
+                const tlTitle =
+                  displayBaseAv > 0
+                    ? `${u.side === 'ally' ? '味方' : '相手'}#${u.position} ${u.japaneseName}\n残AV: ${u.av.toFixed(6)}\n先頭との差: +${displayAv.toFixed(6)}（ゲーム内表示: ${intDiff}）`
+                    : `${u.side === 'ally' ? '味方' : '相手'}#${u.position} ${u.japaneseName}\n残AV: ${u.av.toFixed(6)}（ゲーム内表示: ${intDiff}）\n次行動者との差: +${diffFromNext.toFixed(6)}`;
                 return (
                   <div
                     key={uid}
                     className={`sim-tl-card ${u.side} ${isNext ? 'is-next' : ''}`}
-                    title={`${u.side === 'ally' ? '味方' : '相手'}#${u.position} ${u.japaneseName}\n残AV: ${u.av.toFixed(6)}\n先頭との差: +${diff.toFixed(6)}`}
+                    title={tlTitle}
                   >
                     <div className="sim-tl-row">
                       {kioku && (

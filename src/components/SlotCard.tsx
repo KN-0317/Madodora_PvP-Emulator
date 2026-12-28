@@ -139,6 +139,7 @@ function GrowthSliderRow({
 
 interface SlotCardProps {
   db: GameDatabase;
+  side: 'ally' | 'enemy';
   position: 1 | 2 | 3 | 4 | 5;
   slot: PartySlot | null;
   computed: SlotComputedStats | null;
@@ -168,6 +169,7 @@ interface SlotCardProps {
 
 export function SlotCard({
   db,
+  side,
   position,
   slot,
   computed,
@@ -400,7 +402,11 @@ export function SlotCard({
             {(() => {
               const ultTable = getSpecialAttackLevelTable(main.id);
               if (!ultTable) return null;
-              const currentLv = getEffectiveSpecialAttackLevel(slot.specialAttackLevel);
+              const currentLv = getEffectiveSpecialAttackLevel(
+                slot.specialAttackLevel,
+                main.id,
+                side,
+              );
               return (
                 <div className="slot-ult-level-row">
                   <span className="slot-ult-level-label">必殺技Lv</span>

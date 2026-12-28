@@ -1,5 +1,5 @@
 import { applyHasteSequential, calcBaseAV, f32, f32Add, f32Div, f32Mul } from '../float32';
-import type { BattleState, BattleUnit } from './types';
+import type { BattleState, BattleStepKind, BattleUnit } from './types';
 
 /**
  * Standard ability damage base formula (Exedra Damage Calculator, verified 0-error on 22 live samples):
@@ -208,8 +208,10 @@ export interface BreakDamageParams {
 
 /**
  * Tentative Break Damage formula (barrier & shield bypassing HP damage on break).
- * Calibrated conservatively against 5 live PvP samples (17, 20, 24, 24, 26) so it never deals excessive damage:
- *   mul = 0.11 * (maxBreakGauge / 150)^2  (clamped maxBreakGauge >= 1)
+ * Calibrated against 9 live PvP samples:
+ *   - 4 new samples at BG 150 (119, 111, 111, 111): 0-error match
+ *   - 5 Matchup 01 samples (17, 20, 24, 24, 26): conservative within 3–4
+ *   mul = 0.125 * (maxBreakGauge / 150)  (clamped maxBreakGauge >= 1)
  *   raw = calcDamageBase(baseAtk, mul) * calcDefenseFactor(totalAtk, totalDef)
  *       * (1 + breakEffectPct / 100) * (1 + dmgTakenPct / 100) * dmgReductionFactor
  *       * (1 - eleResPct / 100) * (isPvp ? 0.25 : 1.0)
@@ -217,7 +219,7 @@ export interface BreakDamageParams {
  */
 export function calcBreakDamage(p: BreakDamageParams): number {
   const bgScale = Math.max(1, p.targetMaxBreakGauge) / 150;
-  const mul = 0.11 * bgScale * bgScale;
+  const mul = 0.125 * bgScale;
   const base = calcDamageBase(p.attackerBaseAtk, mul);
   const defFac = calcDefenseFactor(p.attackerTotalAtk, p.targetTotalDef);
   const breakEffFac = Math.max(0, 1 + p.breakEffectPct / 100);
@@ -285,6 +287,15 @@ export function calcStatusHitChance(
 export function getPhaseForTotalAV(totalAV: number): number {
   if (totalAV <= 150) return 1;
   return 1 + Math.ceil((totalAV - 150) / 100);
+}
+
+/**
+ * Base AV subtracted when rendering integer AV differences on the simulator timeline.
+ * Live game shows offset from the first actor before battle starts (`initial` / `battle_start`),
+ * and raw remaining AV (base 0) during active/mid-turn steps (`action`, `ultimate`, `extra_turn`, etc.).
+ */
+export function getTimelineDisplayBaseAV(stepKind: BattleStepKind, firstAv: number): number {
+  return stepKind === 'initial' || stepKind === 'battle_start' ? firstAv : 0;
 }
 
 /**
