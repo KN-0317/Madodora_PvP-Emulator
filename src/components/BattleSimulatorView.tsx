@@ -16,7 +16,14 @@ import {
 import { getImageUrl } from '../data/loader';
 import { downloadTextFile, saveBattleLogToServer } from '../data/storage';
 import { formatBattleEventLine, formatModifierChip } from './battleLogFormatter';
-import { buildBattleLogFilename, buildBattleLogMarkdown } from './battleLogExporter';
+import {
+  buildBattleLogFilename,
+  buildBattleLogMarkdown,
+  buildLossSearchLogFilename,
+  buildLossSearchLogMarkdown,
+  type LossSearchRunInfo,
+  type LossSearchSummary,
+} from './battleLogExporter';
 import { ELEMENT_JP, ROLE_JP, formatNumber } from './labels';
 
 interface BattleSimulatorViewProps {
@@ -58,6 +65,19 @@ function getStepKindBadge(step: BattleStepSnapshot): { label: string; cls: strin
         : { label: '通常', cls: 'basic' };
     }
   }
+}
+
+const MAX_LOSS_SEARCH_RUNS = 2000;
+
+function calcAllyHpRatioPct(units: Array<{ side: BattleSide; hp: number; maxHp: number }>): number {
+  let totalHp = 0;
+  let totalMaxHp = 0;
+  for (const u of units) {
+    if (u.side !== 'ally') continue;
+    totalHp += Math.max(0, u.hp);
+    totalMaxHp += Math.max(0, u.maxHp);
+  }
+  return totalMaxHp > 0 ? (totalHp / totalMaxHp) * 100 : 0;
 }
 
 const END_REASON_JP: Record<'elimination' | 'timeout' | 'turn_limit', string> = {
@@ -279,16 +299,17 @@ function BattleUnitCard({
       {/* Active Modifiers */}
       {unit.activeModifiers.length > 0 && (
         <div className="sim-mod-list">
-          {unit.activeModifiers.slice(0, 8).map((mod, i) => {
+          {unit.activeModifiers.slice(0, 12).map((mod, i) => {
             const chip = formatModifierChip(mod);
             return (
               <span key={`${mod.opcode}-${i}`} className={`sim-mod-chip ${chip.tone}`} title={chip.tooltip}>
-                {chip.label}
+                <span>{chip.label}</span>
+                {chip.sourceShort && <span className="sim-mod-src">{chip.sourceShort}</span>}
               </span>
             );
           })}
-          {unit.activeModifiers.length > 8 && (
-            <span className="sim-mod-chip more">+{unit.activeModifiers.length - 8}</span>
+          {unit.activeModifiers.length > 12 && (
+            <span className="sim-mod-chip more">+{unit.activeModifiers.length - 12}</span>
           )}
         </div>
       )}
@@ -691,6 +712,28 @@ export function BattleSimulatorView({
   const [showLoadout, setShowLoadout] = useState(true);
   const [savingLog, setSavingLog] = useState(false);
   const [lastSavedLogPath, setLastSavedLogPath] = useState<string | null>(null);
+  const [lossSearchProgress, setLossSearchProgress] = useState<{
+    tried: number;
+    max: number;
+  } | null>(null);
+  const [lossSearchSummary, setLossSearchSummary] = useState<LossSearchSummary | null>(null);
+  const lossSearchCancelRef = useRef<number>(0);
+  const lossSearchStatsRef = useRef<{
+    startTime: number;
+    tried: number;
+    sumTurns: number;
+    sumPhase: number;
+    minPhase: number;
+    maxPhase: number;
+    phaseCounts: Record<number, number>;
+    winCount: number;
+    sumWinHpPct: number;
+    minWinHpPct: number | null;
+    maxWinHpPct: number | null;
+    longestRun: LossSearchRunInfo | null;
+    maxPhaseRun: LossSearchRunInfo | null;
+    lowestHpWinRun: LossSearchRunInfo | null;
+  } | null>(null);
   const activeStepItemRef = useRef<HTMLButtonElement | null>(null);
 
   const allyParty = allyPresets[activeAllyIndex];
@@ -722,6 +765,285 @@ export function BattleSimulatorView({
   useEffect(() => {
     setStepIndex(0);
   }, [activeAllyIndex, activeEnemyIndex, seed, allyParty.updatedAt, enemyParty.updatedAt]);
+
+  // Cancel any active loss-seed search when matchup changes or view unmounts
+  useEffect(() => {
+    lossSearchCancelRef.current += 1;
+    lossSearchStatsRef.current = null;
+    setLossSearchProgress(null);
+    setLossSearchSummary(null);
+    return () => {
+      lossSearchCancelRef.current += 1;
+    };
+  }, [activeAllyIndex, activeEnemyIndex, allyParty.updatedAt, enemyParty.updatedAt]);
+
+  const autoSaveLossSearchSummary = async (summary: LossSearchSummary) => {
+    try {
+      const now = new Date();
+      const filename = buildLossSearchLogFilename(
+        allyParty.name,
+        enemyParty.name,
+        summary.tried,
+        summary.status,
+        now,
+      );
+      const md = buildLossSearchLogMarkdown({
+        db,
+        allyParty,
+        enemyParty,
+        summary,
+        savedAt: now,
+      });
+      const saved = await saveBattleLogToServer(filename, md);
+      setLastSavedLogPath(saved.relativePath);
+    } catch {
+      // Ignore server auto-save errors so search completion UX is not disrupted
+    }
+  };
+
+  const handleDownloadLossSearchLog = () => {
+    if (!lossSearchSummary) return;
+    const now = new Date();
+    const filename = buildLossSearchLogFilename(
+      allyParty.name,
+      enemyParty.name,
+      lossSearchSummary.tried,
+      lossSearchSummary.status,
+      now,
+    );
+    const md = buildLossSearchLogMarkdown({
+      db,
+      allyParty,
+      enemyParty,
+      summary: lossSearchSummary,
+      savedAt: now,
+    });
+    downloadTextFile(md, filename);
+    onShowToast?.('ok', `${filename} をダウンロードしました`);
+  };
+
+  const handleStartLossSearch = () => {
+    if (!canSimulate) return;
+    lossSearchCancelRef.current += 1;
+    const runToken = lossSearchCancelRef.current;
+    const baseSeed = Math.floor(Math.random() * 899999) + 100000;
+    const initialSeed = seed;
+    const startTime = performance.now();
+    let sumTurns = 0;
+    let sumPhase = 0;
+    let minPhase = Number.POSITIVE_INFINITY;
+    let maxPhase = 0;
+    const phaseCounts: Record<number, number> = {};
+    let winCount = 0;
+    let sumWinHpPct = 0;
+    let minWinHpPct: number | null = null;
+    let maxWinHpPct: number | null = null;
+    let longestRun: LossSearchRunInfo | null = null;
+    let maxPhaseRun: LossSearchRunInfo | null = null;
+    let lowestHpWinRun: LossSearchRunInfo | null = null;
+
+    lossSearchStatsRef.current = {
+      startTime,
+      tried: 0,
+      sumTurns: 0,
+      sumPhase: 0,
+      minPhase: Number.POSITIVE_INFINITY,
+      maxPhase: 0,
+      phaseCounts: {},
+      winCount: 0,
+      sumWinHpPct: 0,
+      minWinHpPct: null,
+      maxWinHpPct: null,
+      longestRun: null,
+      maxPhaseRun: null,
+      lowestHpWinRun: null,
+    };
+    setLossSearchProgress({ tried: 0, max: MAX_LOSS_SEARCH_RUNS });
+    setLossSearchSummary(null);
+
+    const stepChunk = (startIdx: number) => {
+      if (lossSearchCancelRef.current !== runToken) return;
+      const t0 = performance.now();
+      let i = startIdx;
+      while (i < MAX_LOSS_SEARCH_RUNS) {
+        const candidateSeed = baseSeed + i === initialSeed ? baseSeed + MAX_LOSS_SEARCH_RUNS + i : baseSeed + i;
+        const r = simulateBattle(db, allyParty, enemyParty, {
+          seed: candidateSeed,
+          isPvp: true,
+          recordLog: false,
+          recordSteps: false,
+        });
+        const allyHpRatioPct = calcAllyHpRatioPct(r.units);
+        const runInfo: LossSearchRunInfo = {
+          seed: candidateSeed,
+          turnsExecuted: r.turnsExecuted,
+          phase: r.phase,
+          totalAV: r.totalAV,
+          allySurvivors: r.allySurvivors,
+          allyHpRatioPct,
+          winner: r.winner,
+          endReason: r.endReason,
+        };
+        sumTurns += r.turnsExecuted;
+        sumPhase += r.phase;
+        if (r.phase < minPhase) minPhase = r.phase;
+        if (r.phase > maxPhase) maxPhase = r.phase;
+        phaseCounts[r.phase] = (phaseCounts[r.phase] ?? 0) + 1;
+        if (
+          !longestRun ||
+          runInfo.turnsExecuted > longestRun.turnsExecuted ||
+          (runInfo.turnsExecuted === longestRun.turnsExecuted && runInfo.totalAV > longestRun.totalAV)
+        ) {
+          longestRun = runInfo;
+        }
+        if (
+          !maxPhaseRun ||
+          runInfo.phase > maxPhaseRun.phase ||
+          (runInfo.phase === maxPhaseRun.phase && runInfo.turnsExecuted > maxPhaseRun.turnsExecuted) ||
+          (runInfo.phase === maxPhaseRun.phase &&
+            runInfo.turnsExecuted === maxPhaseRun.turnsExecuted &&
+            runInfo.totalAV > maxPhaseRun.totalAV)
+        ) {
+          maxPhaseRun = runInfo;
+        }
+        if (r.winner === 'ally') {
+          winCount += 1;
+          sumWinHpPct += allyHpRatioPct;
+          if (minWinHpPct === null || allyHpRatioPct < minWinHpPct) minWinHpPct = allyHpRatioPct;
+          if (maxWinHpPct === null || allyHpRatioPct > maxWinHpPct) maxWinHpPct = allyHpRatioPct;
+          if (
+            !lowestHpWinRun ||
+            runInfo.allyHpRatioPct < lowestHpWinRun.allyHpRatioPct ||
+            (runInfo.allyHpRatioPct === lowestHpWinRun.allyHpRatioPct &&
+              runInfo.allySurvivors < lowestHpWinRun.allySurvivors) ||
+            (runInfo.allyHpRatioPct === lowestHpWinRun.allyHpRatioPct &&
+              runInfo.allySurvivors === lowestHpWinRun.allySurvivors &&
+              runInfo.turnsExecuted > lowestHpWinRun.turnsExecuted)
+          ) {
+            lowestHpWinRun = runInfo;
+          }
+        }
+
+        i += 1;
+        if (r.winner !== 'ally') {
+          const elapsedMs = performance.now() - startTime;
+          const summary: LossSearchSummary = {
+            status: 'found_loss',
+            tried: i,
+            winCount,
+            elapsedMs,
+            avgTurns: sumTurns / i,
+            avgPhase: sumPhase / i,
+            minPhase: Number.isFinite(minPhase) ? minPhase : r.phase,
+            maxPhase,
+            phaseCounts: { ...phaseCounts },
+            avgWinHpPct: winCount > 0 ? sumWinHpPct / winCount : null,
+            minWinHpPct,
+            maxWinHpPct,
+            lossRun: runInfo,
+            longestRun,
+            maxPhaseRun,
+            lowestHpWinRun,
+          };
+          lossSearchStatsRef.current = null;
+          setLossSearchProgress(null);
+          setLossSearchSummary(summary);
+          setSeed(candidateSeed);
+          onShowToast?.(
+            'ok',
+            `敗北Seedを発見しました（${i}戦目 / Seed: ${candidateSeed} / ${END_REASON_JP[r.endReason]}・Phase ${r.phase}・残HP ${allyHpRatioPct.toFixed(1)}%）`,
+          );
+          void autoSaveLossSearchSummary(summary);
+          return;
+        }
+        if (performance.now() - t0 >= 20) break;
+      }
+
+      lossSearchStatsRef.current = {
+        startTime,
+        tried: i,
+        sumTurns,
+        sumPhase,
+        minPhase,
+        maxPhase,
+        phaseCounts: { ...phaseCounts },
+        winCount,
+        sumWinHpPct,
+        minWinHpPct,
+        maxWinHpPct,
+        longestRun,
+        maxPhaseRun,
+        lowestHpWinRun,
+      };
+
+      if (i >= MAX_LOSS_SEARCH_RUNS) {
+        const elapsedMs = performance.now() - startTime;
+        const summary: LossSearchSummary = {
+          status: 'all_wins',
+          tried: i,
+          winCount,
+          elapsedMs,
+          avgTurns: i > 0 ? sumTurns / i : 0,
+          avgPhase: i > 0 ? sumPhase / i : 0,
+          minPhase: Number.isFinite(minPhase) ? minPhase : 0,
+          maxPhase,
+          phaseCounts: { ...phaseCounts },
+          avgWinHpPct: winCount > 0 ? sumWinHpPct / winCount : null,
+          minWinHpPct,
+          maxWinHpPct,
+          lossRun: null,
+          longestRun,
+          maxPhaseRun,
+          lowestHpWinRun,
+        };
+        lossSearchStatsRef.current = null;
+        setLossSearchProgress(null);
+        setLossSearchSummary(summary);
+        onShowToast?.(
+          'ok',
+          `${MAX_LOSS_SEARCH_RUNS.toLocaleString('ja-JP')}戦連続で味方勝利（敗北Seedなし）`,
+        );
+        void autoSaveLossSearchSummary(summary);
+        return;
+      }
+
+      setLossSearchProgress({ tried: i, max: MAX_LOSS_SEARCH_RUNS });
+      window.setTimeout(() => stepChunk(i), 0);
+    };
+
+    window.setTimeout(() => stepChunk(0), 0);
+  };
+
+  const handleCancelLossSearch = () => {
+    const partial = lossSearchStatsRef.current;
+    const tried = partial?.tried ?? lossSearchProgress?.tried ?? 0;
+    lossSearchCancelRef.current += 1;
+    lossSearchStatsRef.current = null;
+    setLossSearchProgress(null);
+    if (partial && tried > 0) {
+      const summary: LossSearchSummary = {
+        status: 'cancelled',
+        tried,
+        winCount: partial.winCount,
+        elapsedMs: performance.now() - partial.startTime,
+        avgTurns: partial.sumTurns / tried,
+        avgPhase: partial.sumPhase / tried,
+        minPhase: Number.isFinite(partial.minPhase) ? partial.minPhase : 0,
+        maxPhase: partial.maxPhase,
+        phaseCounts: { ...partial.phaseCounts },
+        avgWinHpPct: partial.winCount > 0 ? partial.sumWinHpPct / partial.winCount : null,
+        minWinHpPct: partial.minWinHpPct,
+        maxWinHpPct: partial.maxWinHpPct,
+        lossRun: null,
+        longestRun: partial.longestRun,
+        maxPhaseRun: partial.maxPhaseRun,
+        lowestHpWinRun: partial.lowestHpWinRun,
+      };
+      setLossSearchSummary(summary);
+      void autoSaveLossSearchSummary(summary);
+    }
+    onShowToast?.('ok', `敗北Seed探索を中止しました（${tried}戦まで全勝）`);
+  };
 
   // Keyboard navigation (← / → / Home / End)
   useEffect(() => {
@@ -814,6 +1136,7 @@ export function BattleSimulatorView({
     .filter((line) => showResourceLogs || !line.isResourceNoise);
 
   const isFinalStep = clampedStepIndex === lastStepIndex;
+  const allyFinalHpPct = calcAllyHpRatioPct(result.units);
 
   const handleSaveBattleLog = async () => {
     setSavingLog(true);
@@ -895,6 +1218,7 @@ export function BattleSimulatorView({
                 className="sim-seed-input tabular"
                 value={seed}
                 min={1}
+                disabled={lossSearchProgress !== null}
                 onChange={(e) => {
                   const val = Number.parseInt(e.target.value, 10);
                   setSeed(Number.isFinite(val) && val > 0 ? val : 1);
@@ -904,10 +1228,30 @@ export function BattleSimulatorView({
             <button
               type="button"
               className="btn btn-sm"
+              disabled={lossSearchProgress !== null}
               onClick={() => setSeed(Math.floor(Math.random() * 999999) + 1)}
             >
               🎲 ランダム再戦
             </button>
+            {lossSearchProgress === null ? (
+              <button
+                type="button"
+                className="btn btn-sm"
+                title="味方が敗北するSeedが見つかるまで最大2,000回ランダム再戦し、見つかったSeedを自動表示します"
+                onClick={handleStartLossSearch}
+              >
+                🔍 負けるまで再戦 (最大2,000回)
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="btn btn-sm btn-danger tabular"
+                title="クリックして探索を中止"
+                onClick={handleCancelLossSearch}
+              >
+                ⏹ 探索中止 ({formatNumber(lossSearchProgress.tried)}/{formatNumber(lossSearchProgress.max)})
+              </button>
+            )}
             <button
               type="button"
               className="btn btn-sm"
@@ -931,11 +1275,83 @@ export function BattleSimulatorView({
             <strong>
               結果: {result.winner === 'ally' ? '味方勝利' : '相手勝利'}
             </strong>
-            <span>
-              {END_REASON_JP[result.endReason]}・全{lastStepIndex}手・Phase {result.phase}
+            <span className="tabular">
+              {END_REASON_JP[result.endReason]}・全{lastStepIndex}手・Phase {result.phase}・残HP {allyFinalHpPct.toFixed(1)}%
             </span>
           </div>
         </div>
+
+        {lossSearchSummary && (
+          <div className={`sim-loss-summary-bar ${lossSearchSummary.status} tabular`}>
+            <span className="sim-loss-status">
+              {lossSearchSummary.status === 'found_loss' &&
+                `⚠ 敗北発見（${formatNumber(lossSearchSummary.tried)}戦目・${(lossSearchSummary.elapsedMs / 1000).toFixed(1)}s・平均${lossSearchSummary.avgTurns.toFixed(1)}T・平均${lossSearchSummary.avgPhase.toFixed(2)}P/最大${lossSearchSummary.maxPhase}P${lossSearchSummary.avgWinHpPct !== null ? `・勝利平均残HP ${lossSearchSummary.avgWinHpPct.toFixed(1)}%` : ''}）`}
+              {lossSearchSummary.status === 'all_wins' &&
+                `✅ ${formatNumber(lossSearchSummary.tried)}戦全勝（${(lossSearchSummary.elapsedMs / 1000).toFixed(1)}s・平均${lossSearchSummary.avgTurns.toFixed(1)}T・平均${lossSearchSummary.avgPhase.toFixed(2)}P/最大${lossSearchSummary.maxPhase}P${lossSearchSummary.avgWinHpPct !== null ? `・平均残HP ${lossSearchSummary.avgWinHpPct.toFixed(1)}%` : ''}）`}
+              {lossSearchSummary.status === 'cancelled' &&
+                `⏹ 中止（${formatNumber(lossSearchSummary.tried)}戦まで全勝・${(lossSearchSummary.elapsedMs / 1000).toFixed(1)}s・平均${lossSearchSummary.avgTurns.toFixed(1)}T・平均${lossSearchSummary.avgPhase.toFixed(2)}P/最大${lossSearchSummary.maxPhase}P${lossSearchSummary.avgWinHpPct !== null ? `・平均残HP ${lossSearchSummary.avgWinHpPct.toFixed(1)}%` : ''}）`}
+            </span>
+            <div className="sim-loss-jumps">
+              {lossSearchSummary.lossRun && (
+                <button
+                  type="button"
+                  className={`sim-loss-jump-btn loss ${seed === lossSearchSummary.lossRun.seed ? 'active' : ''}`}
+                  title={`敗北Seed\n経過AV: ${lossSearchSummary.lossRun.totalAV.toFixed(3)} / 残HP: ${lossSearchSummary.lossRun.allyHpRatioPct.toFixed(2)}%`}
+                  onClick={() => setSeed(lossSearchSummary.lossRun!.seed)}
+                >
+                  敗北 Seed:{lossSearchSummary.lossRun.seed} ({lossSearchSummary.lossRun.turnsExecuted}T / P{lossSearchSummary.lossRun.phase} / 残HP {lossSearchSummary.lossRun.allyHpRatioPct.toFixed(1)}%)
+                </button>
+              )}
+              {lossSearchSummary.longestRun && (
+                <button
+                  type="button"
+                  className={`sim-loss-jump-btn ${seed === lossSearchSummary.longestRun.seed ? 'active' : ''}`}
+                  title={`最も手順（ターン数）が多かった乱数\n経過AV: ${lossSearchSummary.longestRun.totalAV.toFixed(3)} / 味方生存: ${lossSearchSummary.longestRun.allySurvivors}体 / 残HP: ${lossSearchSummary.longestRun.allyHpRatioPct.toFixed(2)}%`}
+                  onClick={() => setSeed(lossSearchSummary.longestRun!.seed)}
+                >
+                  最長 Seed:{lossSearchSummary.longestRun.seed} ({lossSearchSummary.longestRun.turnsExecuted}T / P{lossSearchSummary.longestRun.phase} / 残HP {lossSearchSummary.longestRun.allyHpRatioPct.toFixed(1)}%)
+                </button>
+              )}
+              {lossSearchSummary.maxPhaseRun &&
+                lossSearchSummary.maxPhaseRun.seed !== lossSearchSummary.longestRun?.seed && (
+                  <button
+                    type="button"
+                    className={`sim-loss-jump-btn ${seed === lossSearchSummary.maxPhaseRun.seed ? 'active' : ''}`}
+                    title={`最もフェイズ数がかかった乱数\n経過AV: ${lossSearchSummary.maxPhaseRun.totalAV.toFixed(3)} / 味方生存: ${lossSearchSummary.maxPhaseRun.allySurvivors}体 / 残HP: ${lossSearchSummary.maxPhaseRun.allyHpRatioPct.toFixed(2)}%`}
+                    onClick={() => setSeed(lossSearchSummary.maxPhaseRun!.seed)}
+                  >
+                    最大P Seed:{lossSearchSummary.maxPhaseRun.seed} (P{lossSearchSummary.maxPhaseRun.phase} / {lossSearchSummary.maxPhaseRun.turnsExecuted}T / 残HP {lossSearchSummary.maxPhaseRun.allyHpRatioPct.toFixed(1)}%)
+                  </button>
+                )}
+              {lossSearchSummary.lowestHpWinRun && (
+                <button
+                  type="button"
+                  className={`sim-loss-jump-btn ${seed === lossSearchSummary.lowestHpWinRun.seed ? 'active' : ''}`}
+                  title={`勝利時の味方残HP率が最も低かった乱数\n経過AV: ${lossSearchSummary.lowestHpWinRun.totalAV.toFixed(3)} / 味方生存: ${lossSearchSummary.lowestHpWinRun.allySurvivors}体 / 残HP: ${lossSearchSummary.lowestHpWinRun.allyHpRatioPct.toFixed(2)}%`}
+                  onClick={() => setSeed(lossSearchSummary.lowestHpWinRun!.seed)}
+                >
+                  最低残HP Seed:{lossSearchSummary.lowestHpWinRun.seed} (残HP {lossSearchSummary.lowestHpWinRun.allyHpRatioPct.toFixed(1)}% / 残{lossSearchSummary.lowestHpWinRun.allySurvivors}体 / P{lossSearchSummary.lowestHpWinRun.phase})
+                </button>
+              )}
+            </div>
+            <button
+              type="button"
+              className="btn btn-xs"
+              title="探索サマリーログ (.md) をダウンロード"
+              onClick={handleDownloadLossSearchLog}
+            >
+              ⬇ MD
+            </button>
+            <button
+              type="button"
+              className="btn btn-xs sim-loss-close"
+              title="探索ログを閉じる"
+              onClick={() => setLossSearchSummary(null)}
+            >
+              ✕
+            </button>
+          </div>
+        )}
 
         {lastSavedLogPath && (
           <div className="sim-saved-log-bar">
@@ -1033,9 +1449,9 @@ export function BattleSimulatorView({
             <strong>
               {result.winner === 'ally' ? '🏆 味方（攻撃側）勝利' : '🛡 相手（防衛側）勝利'}
             </strong>
-            <span>
+            <span className="tabular">
               {END_REASON_JP[result.endReason]} ／ 生存: 味方 {result.allySurvivors}・相手{' '}
-              {result.enemySurvivors} ／ 決着 Phase {result.phase}（経過AV{' '}
+              {result.enemySurvivors} ／ 味方残HP {allyFinalHpPct.toFixed(1)}% ／ 決着 Phase {result.phase}（経過AV{' '}
               {formatNumber(result.totalAV, 3)}）
             </span>
           </div>

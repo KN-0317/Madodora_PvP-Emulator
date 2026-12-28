@@ -252,7 +252,9 @@ export interface BattleUnitSummary {
 export interface BattleModifierSnapshot {
   opcode: string;
   category: ModifierCategory;
+  sourceUnitUid: string;
   sourceLabel: string;
+  sourceShortName: string;
   amount: number;
   stacks: number;
   remainingTurns: number | null;

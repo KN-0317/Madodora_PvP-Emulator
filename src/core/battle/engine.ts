@@ -2148,6 +2148,71 @@ function triggerCutoutAtTurnEnd(state: BattleState, unit: BattleUnit): void {
   });
 }
 
+const SHORT_CHAR_NAMES: Record<string, string> = {
+  '巴マミ': 'マミ',
+  '暁美ほむら': 'ほむら',
+  '悪魔ほむら': '悪ほむ',
+  '愛生まばゆ': 'まばゆ',
+  '日暮ふうか': 'ふうか',
+  '遊佐葉月': '葉月',
+  '天音月咲': '月咲',
+  '呉キリカ': 'キリカ',
+  '美樹さやか': 'さやか',
+  '二葉さな': 'さな',
+  '鹿目まどか': 'まどか',
+  'アルティメットまどか': 'アルまど',
+  '佐倉杏子': '杏子',
+  '八雲みたま': 'みたま',
+  '八九寺真宵': '真宵',
+  '水波レナ': 'レナ',
+  '秋野かえで': 'かえで',
+  '深月フェリシア': 'フェリシア',
+  '五十鈴れん': 'れん',
+  '環いろは': 'いろは',
+  '環うい': 'うい',
+  '綾野梨花': '梨花',
+  '浅古小糸': '小糸',
+  '美国織莉子': '織莉子',
+  '木崎衣美里': '衣美里',
+  'アリナ・グレイ': 'アリナ',
+  '万年桜のウワサ': '万年桜',
+  'リリー・キャンディー': 'リリー',
+  'タルト': 'タルト',
+  'コルボー': 'コルボー',
+  'アキナ・アビオラ・アジューニカ': 'アキナ',
+  '粟根こころ': 'こころ',
+  '百江なぎさ': 'なぎさ',
+};
+
+function buildModifierShortSource(state: BattleState, mod: BattleModifier): string {
+  const lbl = mod.sourceLabel ?? '';
+  if (!lbl.includes('（') && !lbl.startsWith('EX ')) {
+    return lbl.replace(/\++$/, '');
+  }
+
+  const srcUnit = state.units.find((u) => u.uid === mod.sourceUnitUid);
+  const charName = srcUnit
+    ? (srcUnit.kioku.characterJapaneseName ?? srcUnit.kioku.japaneseName)
+    : '';
+  const shortChar = SHORT_CHAR_NAMES[charName] ?? charName;
+
+  if (lbl.startsWith('EX ')) return `${shortChar}EX`;
+
+  let tag = '';
+  if (lbl.includes('（Battle Skill）')) tag = 'S';
+  else if (lbl.includes('（Special Attack）')) tag = '必';
+  else if (lbl.includes('（Basic Attack）')) tag = '通';
+  else if (lbl.includes('（追撃）')) tag = '追';
+  else if (lbl.includes('（アビリティ）')) tag = 'アビ';
+  else if (lbl.includes('（サポ）')) tag = 'サポ';
+  else {
+    const ascMatch = /（A([1-5])）/.exec(lbl);
+    if (ascMatch) tag = `A${ascMatch[1]}`;
+  }
+
+  return `${shortChar}${tag}`;
+}
+
 function snapshotUnit(state: BattleState, u: BattleUnit): BattleUnitSnapshot {
   const activeModifiers: BattleModifierSnapshot[] = u.modifiers
     .filter(
@@ -2165,7 +2230,9 @@ function snapshotUnit(state: BattleState, u: BattleUnit): BattleUnitSnapshot {
     .map((m) => ({
       opcode: m.opcode,
       category: m.category,
+      sourceUnitUid: m.sourceUnitUid,
       sourceLabel: m.sourceLabel,
+      sourceShortName: buildModifierShortSource(state, m),
       amount: m.amount,
       stacks: m.stacks,
       remainingTurns: m.remainingTurns,

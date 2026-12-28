@@ -1068,4 +1068,60 @@ describe('PvP Battle Engine integration tests', () => {
       ),
     ).toBe(false);
   });
+
+  it('refreshes same-source buffs without stacking (Mami Cutout 2x Skill stays 30%, Heroic Grace stays 20%) and sets sourceShortName', () => {
+    // Mami (#1) + Mabayu (#2, gives Mami Cutout) + Fuka (#3, breaks twice with heroic_grace_s)
+    const ally = makeParty('refresh-ally', ['10030101', '10070101', '11460101']);
+    ally.slots[2]!.crystals = [{ type: 'shared', id: 'heroic_grace_s', boosts: [] }];
+    const enemy = makeParty('refresh-enemy', ['10820101', '11250101']);
+
+    // Force Mabayu faster so she puts CUTOUT on Mami (ally-1, highest baseAtk? add speed crystal to Mabayu)
+    ally.slots[1]!.portraitId = '129_proof_of_friends_again';
+    ally.slots[1]!.crystals = [
+      { type: 'shared', id: 'quickstep_s', boosts: ['boost_spd_flat_r4'] },
+      { type: 'shared', id: 'quickstep_a', boosts: ['boost_spd_flat_r4'] },
+      { type: 'shared', id: 'quickstep_b', boosts: ['boost_spd_flat_r4'] },
+    ];
+    // Test Mami 2x Skill directly via Cutout scenario: use Mami + Mabayu (only 2 allies, so Mabayu MUST pick Mami)
+    const mamiAlly = makeParty('mami-cutout-ally', ['10030101', '10070101']);
+    mamiAlly.slots[1]!.portraitId = '129_proof_of_friends_again';
+    mamiAlly.slots[1]!.crystals = [
+      { type: 'shared', id: 'quickstep_s', boosts: ['boost_spd_flat_r4'] },
+      { type: 'shared', id: 'quickstep_a', boosts: ['boost_spd_flat_r4'] },
+      { type: 'shared', id: 'quickstep_b', boosts: ['boost_spd_flat_r4'] },
+    ];
+    const mamiEnemy = makeParty('mami-cutout-enemy', ['11250101']);
+    const rMami = simulateBattle(db, mamiAlly, mamiEnemy, { seed: 1, recordSteps: true });
+    const mSteps = rMami.steps ?? [];
+    const mamiSkills = mSteps.filter(
+      (s) =>
+        s.kind === 'action' &&
+        s.actorUid === 'ally-1' &&
+        s.events.some((e) => e.type === 'action' && e.skillType === 'Battle Skill'),
+    );
+    expect(mamiSkills.length).toBeGreaterThanOrEqual(2);
+    const after2ndMami = mamiSkills[1].units.find((u) => u.uid === 'ally-1')!;
+    const mamiAtkMods = after2ndMami.activeModifiers.filter(
+      (m) => m.opcode === 'UP_ATK_RATIO' && m.sourceLabel === 'ティロ・フィナーレ（Battle Skill）',
+    );
+    expect(mamiAtkMods).toHaveLength(1);
+    expect(mamiAtkMods[0].amount).toBe(30);
+    expect(mamiAtkMods[0].remainingTurns).toBe(3);
+    expect(mamiAtkMods[0].sourceShortName).toBe('マミS');
+
+    // Verify heroic_grace_s (天恵・勇++) does not double-stack across Fuka's 2 break actions
+    const rFuka = simulateBattle(db, ally, enemy, { seed: 2, recordSteps: true });
+    for (const s of rFuka.steps ?? []) {
+      const fuka = s.units.find((u) => u.uid === 'ally-3');
+      if (!fuka) continue;
+      const hgMods = fuka.activeModifiers.filter(
+        (m) => m.opcode === 'UP_ATK_RATIO' && m.sourceLabel === '天恵・勇++',
+      );
+      expect(hgMods.length).toBeLessThanOrEqual(1);
+      if (hgMods.length === 1) {
+        expect(hgMods[0].amount).toBe(20);
+        expect(hgMods[0].sourceShortName).toBe('天恵・勇');
+      }
+    }
+  });
 });

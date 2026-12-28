@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { f32Div, f32Mul } from '../../float32';
-import { applyHasteToUnits, compareTimelineUnits } from '../formulas';
+import { calcBaseAV, f32, f32Add, f32Div, f32Mul } from '../../float32';
+import { applyHasteToUnits, compareTimelineUnits, scaleAvOnSpdChange } from '../formulas';
 import { SeededRng } from '../rng';
 import type { BattleState, BattleUnit } from '../types';
 
@@ -200,5 +200,30 @@ describe('timeline 4-key tie-break & HASTE ordering (PVP_SPEC Q1-1)', () => {
     const avA = applyOrder([26, 30, 10]); // Homura -> Mami -> Hazuki
     const avB = applyOrder([10, 30, 26]); // Hazuki -> Mami -> Homura
     expect(avA).not.toBe(avB);
+  });
+
+  it('keeps Fuka (227.46→250.26→273.06 + 20%×5) at exact AV=0 ahead of Hazuki (310.6 + 20%×5)', () => {
+    const hazuki = makeDummyUnit('hazuki', 'ally', 4, 0, 20);
+    const fuka = makeDummyUnit('fuka', 'ally', 5, 0, 20);
+    const hazukiSpd = f32(310.6);
+    const fukaSpd0 = f32Add(f32Mul(114, f32Add(1, f32Div(89, 100))), 12); // 227.46
+    const fukaSpd1 = f32Add(f32Mul(114, f32Add(1, f32Div(109, 100))), 12); // 250.26
+    const fukaSpd2 = f32Add(f32Mul(114, f32Add(1, f32Div(129, 100))), 12); // 273.06
+
+    hazuki.av = calcBaseAV(hazukiSpd);
+    fuka.av = calcBaseAV(fukaSpd0);
+    scaleAvOnSpdChange(fuka, fukaSpd0, fukaSpd1);
+    scaleAvOnSpdChange(fuka, fukaSpd1, fukaSpd2);
+
+    const state = makeDummyState([hazuki, fuka]);
+    for (let i = 0; i < 5; i++) {
+      applyHasteToUnits(state, [hazuki, fuka], 20, (u) => (u.uid === 'hazuki' ? hazukiSpd : fukaSpd2));
+    }
+
+    expect(fuka.av).toBe(0);
+    expect(hazuki.av).toBeGreaterThan(0);
+
+    const sorted = [hazuki, fuka].sort(compareTimelineUnits);
+    expect(sorted.map((u) => u.uid)).toEqual(['fuka', 'hazuki']);
   });
 });

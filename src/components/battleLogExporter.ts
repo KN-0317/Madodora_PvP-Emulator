@@ -1,8 +1,50 @@
 import type { GameDatabase, PartyPreset } from '../core/types';
 import { serializeParty } from '../core/serialization';
-import type { BattleResult, BattleStepKind, BattleUnitSnapshot } from '../core/battle';
+import type { BattleResult, BattleSide, BattleStepKind, BattleUnitSnapshot } from '../core/battle';
 import { formatBattleEventLine, formatModifierChip } from './battleLogFormatter';
 import { ROLE_JP } from './labels';
+
+export interface LossSearchRunInfo {
+  seed: number;
+  turnsExecuted: number;
+  phase: number;
+  totalAV: number;
+  allySurvivors: number;
+  allyHpRatioPct: number;
+  winner: BattleSide;
+  endReason: BattleResult['endReason'];
+}
+
+export interface LossSearchSummary {
+  status: 'found_loss' | 'all_wins' | 'cancelled';
+  tried: number;
+  winCount: number;
+  elapsedMs: number;
+  avgTurns: number;
+  avgPhase: number;
+  minPhase: number;
+  maxPhase: number;
+  phaseCounts: Record<number, number>;
+  avgWinHpPct: number | null;
+  minWinHpPct: number | null;
+  maxWinHpPct: number | null;
+  lossRun: LossSearchRunInfo | null;
+  longestRun: LossSearchRunInfo | null;
+  maxPhaseRun: LossSearchRunInfo | null;
+  lowestHpWinRun: LossSearchRunInfo | null;
+}
+
+const LOSS_SEARCH_STATUS_JP: Record<LossSearchSummary['status'], string> = {
+  found_loss: '敗北Seed発見',
+  all_wins: '全勝（敗北Seedなし）',
+  cancelled: '途中中止（探索分まで全勝）',
+};
+
+const LOSS_SEARCH_STATUS_FILE_TAG: Record<LossSearchSummary['status'], string> = {
+  found_loss: 'loss',
+  all_wins: 'allwin',
+  cancelled: 'cancel',
+};
 
 const END_REASON_JP: Record<BattleResult['endReason'], string> = {
   elimination: '全滅',
@@ -117,7 +159,8 @@ function formatUnitStateCell(u: BattleUnitSnapshot): string {
   if (u.magicMax > 0) tags.push(`魔力${u.magic}/${u.magicMax}`);
   if (u.countMax > 0) tags.push(`カウント${u.countPoint}/${u.countMax}`);
   for (const mod of u.activeModifiers) {
-    tags.push(formatModifierChip(mod).label);
+    const chip = formatModifierChip(mod);
+    tags.push(chip.sourceShort ? `${chip.label}[${chip.sourceShort}]` : chip.label);
   }
   return tags.length > 0 ? tags.join(' / ') : '-';
 }
@@ -132,6 +175,10 @@ export function buildBattleLogMarkdown(params: {
   const { db, allyParty, enemyParty, result, savedAt = new Date() } = params;
   const steps = result.steps ?? [];
   const lastStepIndex = Math.max(0, steps.length - 1);
+  const allyUnits = result.units.filter((u) => u.side === 'ally');
+  const allyMaxHpTotal = allyUnits.reduce((sum, u) => sum + u.maxHp, 0);
+  const allyHpTotal = allyUnits.reduce((sum, u) => sum + Math.max(0, u.hp), 0);
+  const allyHpRatioPct = allyMaxHpTotal > 0 ? (allyHpTotal / allyMaxHpTotal) * 100 : 0;
 
   const lines: string[] = [
     `# 模擬戦ログ: ${allyParty.name} vs ${enemyParty.name}`,
@@ -146,6 +193,7 @@ export function buildBattleLogMarkdown(params: {
     `- **経過 AV**: ${result.totalAV.toFixed(3)}`,
     `- **総ステップ数**: ${lastStepIndex}`,
     `- **生存数**: 味方 ${result.allySurvivors} / 相手 ${result.enemySurvivors}`,
+    `- **味方残HP率**: ${allyHpRatioPct.toFixed(1)}% (${allyHpTotal} / ${allyMaxHpTotal})`,
     '',
     '## 2. 対戦パーティ',
     '',
@@ -220,6 +268,84 @@ export function buildBattleLogMarkdown(params: {
   lines.push('');
   lines.push('</details>');
   lines.push('');
+
+  return lines.join('\n');
+}
+
+export function buildLossSearchLogFilename(
+  allyName: string,
+  enemyName: string,
+  tried: number,
+  status: LossSearchSummary['status'],
+  now: Date = new Date(),
+): string {
+  const ts =
+    [now.getFullYear(), pad2(now.getMonth() + 1), pad2(now.getDate())].join('') +
+    '_' +
+    [pad2(now.getHours()), pad2(now.getMinutes()), pad2(now.getSeconds())].join('');
+  return `${ts}_${sanitizePart(allyName)}_vs_${sanitizePart(enemyName)}_search${tried}_${LOSS_SEARCH_STATUS_FILE_TAG[status]}.md`;
+}
+
+export function buildLossSearchLogMarkdown(params: {
+  db: GameDatabase;
+  allyParty: PartyPreset;
+  enemyParty: PartyPreset;
+  summary: LossSearchSummary;
+  savedAt?: Date;
+}): string {
+  const { db, allyParty, enemyParty, summary, savedAt = new Date() } = params;
+  const lossCount = Math.max(0, summary.tried - summary.winCount);
+  const winRatePct = summary.tried > 0 ? (summary.winCount / summary.tried) * 100 : 0;
+
+  const phaseBreakdown = Object.entries(summary.phaseCounts)
+    .map(([p, count]) => ({ phase: Number(p), count }))
+    .sort((a, b) => a.phase - b.phase)
+    .map(({ phase, count }) => `P${phase}: ${count}回`)
+    .join(', ');
+
+  const hpStatsText =
+    summary.avgWinHpPct !== null && summary.minWinHpPct !== null && summary.maxWinHpPct !== null
+      ? `平均 ${summary.avgWinHpPct.toFixed(2)}% / 最小 ${summary.minWinHpPct.toFixed(2)}% / 最大 ${summary.maxWinHpPct.toFixed(2)}%`
+      : '-';
+
+  const representativeRows: Array<{ label: string; run: LossSearchRunInfo }> = [];
+  if (summary.lossRun) representativeRows.push({ label: '敗北', run: summary.lossRun });
+  if (summary.longestRun) representativeRows.push({ label: '最長ターン', run: summary.longestRun });
+  if (summary.maxPhaseRun) representativeRows.push({ label: '最大Phase', run: summary.maxPhaseRun });
+  if (summary.lowestHpWinRun) representativeRows.push({ label: '勝利時最低残HP', run: summary.lowestHpWinRun });
+
+  const lines: string[] = [
+    `# 敗北探索サマリーログ: ${allyParty.name} vs ${enemyParty.name}`,
+    '',
+    '## 1. 探索サマリー',
+    '',
+    `- **保存日時**: ${savedAt.toISOString()}`,
+    `- **結果ステータス**: ${LOSS_SEARCH_STATUS_JP[summary.status]}`,
+    `- **試行数 / 勝敗 / 勝率**: ${summary.tried}戦（${summary.winCount}勝 ${lossCount}敗 / 勝率 ${winRatePct.toFixed(2)}%）`,
+    `- **所要時間**: ${(summary.elapsedMs / 1000).toFixed(2)}s`,
+    `- **平均ターン数**: ${summary.avgTurns.toFixed(2)}T`,
+    `- **Phase統計**: 平均 ${summary.avgPhase.toFixed(2)}P / 最小 P${summary.minPhase} / 最大 P${summary.maxPhase}`,
+    `- **Phase別件数**: ${phaseBreakdown || '-'}`,
+    `- **勝利時味方残HP率**: ${hpStatsText}`,
+    '',
+    '## 2. 代表Seed一覧',
+    '',
+    '| 区分 | Seed | 結果 | ターン数 | Phase | 経過AV | 味方生存 | 残HP率 |',
+    '|---|---|---|---|---|---|---|---|',
+  ];
+
+  for (const { label, run } of representativeRows) {
+    const resultLabel = `${run.winner === 'ally' ? '味方勝' : '相手勝'} (${END_REASON_JP[run.endReason]})`;
+    lines.push(
+      `| ${label} | \`${run.seed}\` | ${resultLabel} | ${run.turnsExecuted}T | P${run.phase} | ${run.totalAV.toFixed(3)} | ${run.allySurvivors}体 | ${run.allyHpRatioPct.toFixed(2)}% |`,
+    );
+  }
+
+  lines.push('');
+  lines.push('## 3. 対戦パーティ');
+  lines.push('');
+  lines.push(...formatPartyTable('味方（攻撃側）', allyParty, db));
+  lines.push(...formatPartyTable('相手（防衛側）', enemyParty, db));
 
   return lines.join('\n');
 }

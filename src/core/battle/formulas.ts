@@ -264,7 +264,9 @@ export function scaleAvOnSpdChange(unit: BattleUnit, oldSpd: number, newSpd: num
   const o = f32(oldSpd);
   const n = f32(newSpd);
   if (o > 0 && n > 0 && unit.av > 0) {
-    unit.av = f32Mul(unit.av, f32Div(o, n));
+    // Distance-preserving 32-bit float scaling: av * oldSpd / newSpd
+    // Prevents +1 ULP drift across chained SPD buffs (e.g. Fuka 227.46 -> 250.26 -> 273.06).
+    unit.av = f32Div(f32Mul(unit.av, o), n);
   }
 }
 

@@ -104,6 +104,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .sim-seed-label {
@@ -166,6 +167,74 @@
   font-family: var(--font-mono);
   font-size: 11.5px;
   color: #ecfdf5;
+}
+
+.sim-loss-summary-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  background: rgba(56, 189, 248, 0.08);
+  color: #e0f2fe;
+}
+
+.sim-loss-summary-bar.found_loss {
+  border-color: rgba(248, 113, 113, 0.55);
+  background: rgba(248, 113, 113, 0.1);
+  color: #fee2e2;
+}
+
+.sim-loss-summary-bar.all_wins {
+  border-color: rgba(52, 211, 153, 0.48);
+  background: rgba(52, 211, 153, 0.09);
+  color: #d1fae5;
+}
+
+.sim-loss-status {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sim-loss-jumps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sim-loss-jump-btn {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: rgba(15, 23, 42, 0.55);
+  color: var(--text-primary);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sim-loss-jump-btn:hover {
+  border-color: var(--accent-ally);
+  background: rgba(56, 189, 248, 0.18);
+}
+
+.sim-loss-jump-btn.loss {
+  border-color: rgba(248, 113, 113, 0.65);
+  color: #fecaca;
+}
+
+.sim-loss-jump-btn.active {
+  border-color: var(--accent-gold);
+  background: rgba(251, 191, 36, 0.22);
+  color: #fef3c7;
+}
+
+.sim-loss-close {
+  margin-left: auto;
 }
 
 /* Playback Row */
@@ -852,12 +921,25 @@
 }
 
 .sim-mod-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
   font-size: 11.5px;
   font-weight: 700;
   padding: 2px 6px;
   border-radius: 3px;
   border: 1px solid transparent;
   line-height: 1.3;
+}
+
+.sim-mod-src {
+  font-size: 9.5px;
+  font-weight: 700;
+  opacity: 0.82;
+  padding: 0 3px;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.28);
+  white-space: nowrap;
 }
 
 .sim-mod-chip.buff {

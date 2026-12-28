@@ -6,9 +6,19 @@ import type {
 
 export interface FormattedModifierChip {
   label: string;
+  sourceShort?: string;
   tooltip: string;
   tone: 'buff' | 'debuff' | 'ailment' | 'unique';
 }
+
+const ELEMENT_SHORT_JP: Record<string, string> = {
+  Flame: '火',
+  Aqua: '水',
+  Forest: '木',
+  Light: '光',
+  Dark: '闇',
+  Void: '無',
+};
 
 export interface FormattedEventLine {
   icon: string;
@@ -153,12 +163,22 @@ export function formatModifierChip(mod: BattleModifierSnapshot): FormattedModifi
     const info = OPCODE_LABELS[mod.opcode];
     if (info) {
       const totalAmt = mod.amount * mod.stacks;
+      let prefix = info.short;
+      if (
+        mod.element &&
+        (mod.opcode === 'UP_AIM_RCV_DMG_RATIO' ||
+          mod.opcode === 'DWN_ELEMENT_RESIST_ACCUM_RATIO' ||
+          mod.opcode === 'UP_ELEMENT_DMG_RATE_RATIO')
+      ) {
+        const elJp = ELEMENT_SHORT_JP[mod.element] ?? mod.element;
+        prefix = `${elJp}${info.short.replace(/^属性/, '')}`;
+      }
       if (mod.opcode === 'STUN' || mod.opcode === 'WEAKNESS') {
-        baseLabel = info.short;
+        baseLabel = prefix;
       } else if (totalAmt > 0) {
-        baseLabel = `${info.short}${formatCompactNumber(totalAmt)}${info.isPct ? '%' : ''}`;
+        baseLabel = `${prefix}${formatCompactNumber(totalAmt)}${info.isPct ? '%' : ''}`;
       } else {
-        baseLabel = info.short;
+        baseLabel = prefix;
       }
     } else {
       baseLabel = mod.opcode;
@@ -185,7 +205,12 @@ export function formatModifierChip(mod: BattleModifierSnapshot): FormattedModifi
   if (mod.remainingTurns !== null) tooltipParts.push(`残りターン: ${mod.remainingTurns}`);
   if (mod.remainingHits !== null) tooltipParts.push(`残り回数: ${mod.remainingHits}`);
 
-  return { label, tooltip: tooltipParts.join('\n'), tone };
+  return {
+    label,
+    sourceShort: mod.sourceShortName || undefined,
+    tooltip: tooltipParts.join('\n'),
+    tone,
+  };
 }
 
 export function formatBattleEventLine(
