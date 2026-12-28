@@ -126,6 +126,28 @@
   font-size: 13px;
 }
 
+.sim-loss-search-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sim-loss-runs-select {
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sim-loss-runs-select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .sim-result-pill {
   display: inline-flex;
   align-items: center;

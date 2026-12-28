@@ -70,7 +70,7 @@ function getStepKindBadge(step: BattleStepSnapshot): { label: string; cls: strin
   }
 }
 
-const MAX_LOSS_SEARCH_RUNS = 2000;
+const LOSS_SEARCH_RUN_PRESETS = [2000, 5000, 10000, 20000] as const;
 
 function formatElapsedSec(elapsedMs: number): string {
   const sec = elapsedMs / 1000;
@@ -709,6 +709,7 @@ export function BattleSimulatorView({
   const [showLoadout, setShowLoadout] = useState(true);
   const [savingLog, setSavingLog] = useState(false);
   const [lastSavedLogPath, setLastSavedLogPath] = useState<string | null>(null);
+  const [lossSearchMaxRuns, setLossSearchMaxRuns] = useState<number>(20000);
   const [lossSearchProgress, setLossSearchProgress] = useState<LossSearchProgressInfo | null>(null);
   const [lossSearchSummary, setLossSearchSummary] = useState<LossSearchSummary | null>(null);
   const lossSearchHandleRef = useRef<LossSearchHandle | null>(null);
@@ -807,6 +808,7 @@ export function BattleSimulatorView({
     lossSearchHandleRef.current = null;
     const baseSeed = Math.floor(Math.random() * 899999) + 100000;
     const initialSeed = seed;
+    const maxRuns = lossSearchMaxRuns;
 
     setLossSearchSummary(null);
 
@@ -816,7 +818,7 @@ export function BattleSimulatorView({
       enemyParty,
       baseSeed,
       initialSeed,
-      maxRuns: MAX_LOSS_SEARCH_RUNS,
+      maxRuns,
       onProgress: (info) => {
         setLossSearchProgress(info);
       },
@@ -833,7 +835,7 @@ export function BattleSimulatorView({
         } else if (summary.status === 'all_wins') {
           onShowToast?.(
             'ok',
-            `${MAX_LOSS_SEARCH_RUNS.toLocaleString('ja-JP')}戦連続で味方勝利（敗北Seedなし）`,
+            `${maxRuns.toLocaleString('ja-JP')}戦連続で味方勝利（敗北Seedなし）`,
           );
         }
         void autoSaveLossSearchSummary(summary);
@@ -1045,25 +1047,41 @@ export function BattleSimulatorView({
             >
               🎲 ランダム再戦
             </button>
-            {lossSearchProgress === null ? (
-              <button
-                type="button"
-                className="btn btn-sm"
-                title="味方が敗北するSeedが見つかるまで最大2,000回ランダム再戦し、見つかったSeedを自動表示します"
-                onClick={handleStartLossSearch}
+            <div className="sim-loss-search-ctrl">
+              {lossSearchProgress === null ? (
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  title={`味方が敗北するSeedが見つかるまで最大${formatNumber(lossSearchMaxRuns)}回ランダム再戦し、見つかったSeedを自動表示します`}
+                  onClick={handleStartLossSearch}
+                >
+                  🔍 負けるまで再戦
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="btn btn-sm btn-danger tabular"
+                  title="クリックして探索を中止"
+                  onClick={handleCancelLossSearch}
+                >
+                  ⏹ 探索中止 ({formatNumber(lossSearchProgress.tried)}/{formatNumber(lossSearchProgress.max)}{lossSearchProgress.workers > 1 ? `・${lossSearchProgress.workers}並列` : ''})
+                </button>
+              )}
+              <select
+                className="sim-loss-runs-select tabular"
+                aria-label="負けるまで再戦の最大回数"
+                title="探索する最大試合数"
+                value={lossSearchMaxRuns}
+                disabled={lossSearchProgress !== null}
+                onChange={(e) => setLossSearchMaxRuns(Number(e.target.value))}
               >
-                🔍 負けるまで再戦 (最大2,000回)
-              </button>
-            ) : (
-              <button
-                type="button"
-                className="btn btn-sm btn-danger tabular"
-                title="クリックして探索を中止"
-                onClick={handleCancelLossSearch}
-              >
-                ⏹ 探索中止 ({formatNumber(lossSearchProgress.tried)}/{formatNumber(lossSearchProgress.max)}{lossSearchProgress.workers > 1 ? `・${lossSearchProgress.workers}並列` : ''})
-              </button>
-            )}
+                {LOSS_SEARCH_RUN_PRESETS.map((n) => (
+                  <option key={n} value={n}>
+                    最大{formatNumber(n)}回
+                  </option>
+                ))}
+              </select>
+            </div>
             <button
               type="button"
               className="btn btn-sm"
