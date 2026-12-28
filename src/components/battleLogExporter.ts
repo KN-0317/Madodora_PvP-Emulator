@@ -6,39 +6,17 @@ import {
   isMaxGrowth,
 } from '../core/kiokuGrowth';
 import { serializeParty } from '../core/serialization';
-import type { BattleResult, BattleSide, BattleStepKind, BattleUnitSnapshot } from '../core/battle';
+import type {
+  BattleResult,
+  BattleStepKind,
+  BattleUnitSnapshot,
+  LossSearchRunInfo,
+  LossSearchSummary,
+} from '../core/battle';
 import { formatBattleEventLine, formatModifierChip } from './battleLogFormatter';
 import { ROLE_JP } from './labels';
 
-export interface LossSearchRunInfo {
-  seed: number;
-  turnsExecuted: number;
-  phase: number;
-  totalAV: number;
-  allySurvivors: number;
-  allyHpRatioPct: number;
-  winner: BattleSide;
-  endReason: BattleResult['endReason'];
-}
-
-export interface LossSearchSummary {
-  status: 'found_loss' | 'all_wins' | 'cancelled';
-  tried: number;
-  winCount: number;
-  elapsedMs: number;
-  avgTurns: number;
-  avgPhase: number;
-  minPhase: number;
-  maxPhase: number;
-  phaseCounts: Record<number, number>;
-  avgWinHpPct: number | null;
-  minWinHpPct: number | null;
-  maxWinHpPct: number | null;
-  lossRun: LossSearchRunInfo | null;
-  longestRun: LossSearchRunInfo | null;
-  maxPhaseRun: LossSearchRunInfo | null;
-  lowestHpWinRun: LossSearchRunInfo | null;
-}
+export type { LossSearchRunInfo, LossSearchSummary };
 
 const LOSS_SEARCH_STATUS_JP: Record<LossSearchSummary['status'], string> = {
   found_loss: '敗北Seed発見',

@@ -39,6 +39,26 @@ export {
   getUnitTotalDef,
   getUnitSpd,
 } from './engine';
+export {
+  calcAllyHpRatioPct,
+  createEmptyLossSearchStats,
+  getLossSearchCandidateSeed,
+  runLossSearchBatch,
+  mergeLossSearchStats,
+  finalizeLossSearchSummary,
+  sliceDatabaseForMatchup,
+  type LossSearchRunInfo,
+  type LossSearchSummary,
+  type LossSearchChunkStats,
+} from './lossSearch';
+export {
+  getDefaultLossSearchWorkerCount,
+  startParallelLossSearch,
+  terminateLossSearchPool,
+  type LossSearchProgressInfo,
+  type StartLossSearchOptions,
+  type LossSearchHandle,
+} from './lossSearchPool';
 export type {
   BattleSide,
   ActionSkillType,
