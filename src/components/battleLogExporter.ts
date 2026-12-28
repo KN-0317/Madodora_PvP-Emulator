@@ -7,12 +7,21 @@ import {
 } from '../core/kiokuGrowth';
 import { serializeParty } from '../core/serialization';
 import { getEffectiveSpecialAttackLevel } from '../core/specialAttackLevels';
-import type {
-  BattleResult,
-  BattleStepKind,
-  BattleUnitSnapshot,
-  LossSearchRunInfo,
-  LossSearchSummary,
+import {
+  calcPvpMatchScore,
+  calcPvpPointsFromBonus,
+  getPvpStreakMultiplier,
+  getPvpStreakShortLabel,
+  PVP_MAX_BONUS_POINTS,
+  PVP_MAX_HP_POINTS,
+  PVP_MAX_PHASE_POINTS,
+  PVP_MAX_STREAK,
+  summarizeLossSearchPvpScores,
+  type BattleResult,
+  type BattleStepKind,
+  type BattleUnitSnapshot,
+  type LossSearchRunInfo,
+  type LossSearchSummary,
 } from '../core/battle';
 import { formatBattleEventLine, formatModifierChip } from './battleLogFormatter';
 import { ROLE_JP } from './labels';
@@ -178,20 +187,59 @@ function formatUnitStateCell(u: BattleUnitSnapshot): string {
   return tags.length > 0 ? tags.join(' / ') : '-';
 }
 
+function formatDiffText(diff: number): string {
+  return diff === 0 ? '理論値' : `理論値比 ${diff}pt`;
+}
+
+function formatRunPointsCell(run: LossSearchRunInfo, streak: number): string {
+  if (run.winner !== 'ally') return '-30';
+  const p45 = calcPvpPointsFromBonus(45, run.bonusPoints, streak);
+  const p90 = calcPvpPointsFromBonus(90, run.bonusPoints, streak);
+  const p135 = calcPvpPointsFromBonus(135, run.bonusPoints, streak);
+  return `${p45} / ${p90} / ${p135}`;
+}
+
 export function buildBattleLogMarkdown(params: {
   db: GameDatabase;
   allyParty: PartyPreset;
   enemyParty: PartyPreset;
   result: BattleResult;
+  streak?: number;
   savedAt?: Date;
 }): string {
-  const { db, allyParty, enemyParty, result, savedAt = new Date() } = params;
+  const {
+    db,
+    allyParty,
+    enemyParty,
+    result,
+    streak = PVP_MAX_STREAK,
+    savedAt = new Date(),
+  } = params;
   const steps = result.steps ?? [];
   const lastStepIndex = Math.max(0, steps.length - 1);
   const allyUnits = result.units.filter((u) => u.side === 'ally');
   const allyMaxHpTotal = allyUnits.reduce((sum, u) => sum + u.maxHp, 0);
   const allyHpTotal = allyUnits.reduce((sum, u) => sum + Math.max(0, u.hp), 0);
   const allyHpRatioPct = allyMaxHpTotal > 0 ? (allyHpTotal / allyMaxHpTotal) * 100 : 0;
+  const pvpScore = calcPvpMatchScore({
+    winner: result.winner,
+    phase: result.phase,
+    allyHpRatioPct,
+    streak,
+  });
+  const e45 = pvpScore.entries[45];
+  const e90 = pvpScore.entries[90];
+  const e135 = pvpScore.entries[135];
+  const streakLabel = getPvpStreakShortLabel(pvpScore.streak);
+  const scoreLines =
+    result.winner === 'ally'
+      ? [
+          `- **獲得ポイント（PvP概算・${streakLabel} ×${pvpScore.multiplier.toFixed(2)}）**: 45素点 **${e45.points}pt** (${formatDiffText(e45.diffFromMax)}) / 90素点 **${e90.points}pt** (${formatDiffText(e90.diffFromMax)}) / 135素点 **${e135.points}pt** (${formatDiffText(e135.diffFromMax)})`,
+          `- **ポイント内訳**: Phase ${pvpScore.phasePoints}/${PVP_MAX_PHASE_POINTS} + 残HP ${pvpScore.hpPoints}/${PVP_MAX_HP_POINTS}（${pvpScore.isPerfect ? '理論値達成' : `理論値比 基礎-${PVP_MAX_BONUS_POINTS - pvpScore.bonusPoints}`}）`,
+        ]
+      : [
+          `- **獲得ポイント（PvP概算・${streakLabel}）**: **-30pt**（連勝リセット／満点比単戦差 45:${e45.defeatSingleSwing} / 90:${e90.defeatSingleSwing} / 135:${e135.defeatSingleSwing}pt、連勝再蓄積ロス込み 45:${e45.defeatEffectiveLoss} / 90:${e90.defeatEffectiveLoss} / 135:${e135.defeatEffectiveLoss}pt）`,
+        ];
 
   const lines: string[] = [
     `# 模擬戦ログ: ${allyParty.name} vs ${enemyParty.name}`,
@@ -207,6 +255,7 @@ export function buildBattleLogMarkdown(params: {
     `- **総ステップ数**: ${lastStepIndex}`,
     `- **生存数**: 味方 ${result.allySurvivors} / 相手 ${result.enemySurvivors}`,
     `- **味方残HP率**: ${allyHpRatioPct.toFixed(1)}% (${allyHpTotal} / ${allyMaxHpTotal})`,
+    ...scoreLines,
     '',
     '## 2. 対戦パーティ',
     '',
@@ -304,11 +353,32 @@ export function buildLossSearchLogMarkdown(params: {
   allyParty: PartyPreset;
   enemyParty: PartyPreset;
   summary: LossSearchSummary;
+  streak?: number;
   savedAt?: Date;
 }): string {
-  const { db, allyParty, enemyParty, summary, savedAt = new Date() } = params;
+  const {
+    db,
+    allyParty,
+    enemyParty,
+    summary,
+    streak = PVP_MAX_STREAK,
+    savedAt = new Date(),
+  } = params;
   const lossCount = Math.max(0, summary.tried - summary.winCount);
   const winRatePct = summary.tried > 0 ? (summary.winCount / summary.tried) * 100 : 0;
+  const scoreSummary = summarizeLossSearchPvpScores(
+    summary.winBaseBonusCounts,
+    summary.winCount,
+    streak,
+  );
+  const streakLabel = getPvpStreakShortLabel(streak);
+  const streakMult = getPvpStreakMultiplier(streak);
+  const defeatScoreRef = calcPvpMatchScore({
+    winner: 'enemy',
+    phase: summary.lossRun?.phase ?? 1,
+    allyHpRatioPct: 0,
+    streak,
+  });
 
   const phaseBreakdown = Object.entries(summary.phaseCounts)
     .map(([p, count]) => ({ phase: Number(p), count }))
@@ -326,6 +396,12 @@ export function buildLossSearchLogMarkdown(params: {
   if (summary.longestRun) representativeRows.push({ label: '最長ターン', run: summary.longestRun });
   if (summary.maxPhaseRun) representativeRows.push({ label: '最大Phase', run: summary.maxPhaseRun });
   if (summary.lowestHpWinRun) representativeRows.push({ label: '勝利時最低残HP', run: summary.lowestHpWinRun });
+  if (
+    summary.lowestScoreWinRun &&
+    summary.lowestScoreWinRun.seed !== summary.lowestHpWinRun?.seed
+  ) {
+    representativeRows.push({ label: '勝利時最低ポイント', run: summary.lowestScoreWinRun });
+  }
 
   const lines: string[] = [
     `# 敗北探索サマリーログ: ${allyParty.name} vs ${enemyParty.name}`,
@@ -340,17 +416,40 @@ export function buildLossSearchLogMarkdown(params: {
     `- **Phase統計**: 平均 ${summary.avgPhase.toFixed(2)}P / 最小 P${summary.minPhase} / 最大 P${summary.maxPhase}`,
     `- **Phase別件数**: ${phaseBreakdown || '-'}`,
     `- **勝利時味方残HP率**: ${hpStatsText}`,
+  ];
+
+  if (scoreSummary) {
+    const s45 = scoreSummary.entries[45];
+    const s90 = scoreSummary.entries[90];
+    const s135 = scoreSummary.entries[135];
+    lines.push(
+      `- **理論値達成 / 理論値落ち（勝利時）**: ${scoreSummary.perfectWinCount}/${scoreSummary.winCount}戦 (${scoreSummary.perfectRatePct.toFixed(2)}%) / 理論値落ち **${scoreSummary.droppedPerfectWinCount}回**`,
+    );
+    lines.push(
+      `- **勝利時平均獲得ポイント（${streakLabel} ×${streakMult.toFixed(2)}）**: 45素点 ${s45.avgPoints.toFixed(2)}pt (最小${s45.minPoints}) / 90素点 ${s90.avgPoints.toFixed(2)}pt (最小${s90.minPoints}) / 135素点 ${s135.avgPoints.toFixed(2)}pt (最小${s135.minPoints})`,
+    );
+  }
+  if (summary.lossRun) {
+    const d45 = defeatScoreRef.entries[45];
+    const d90 = defeatScoreRef.entries[90];
+    const d135 = defeatScoreRef.entries[135];
+    lines.push(
+      `- **敗北時ポイント（${streakLabel}）**: **-30pt**（連勝リセット／満点比単戦差 45:${d45.defeatSingleSwing} / 90:${d90.defeatSingleSwing} / 135:${d135.defeatSingleSwing}pt、連勝再蓄積ロス込み 45:${d45.defeatEffectiveLoss} / 90:${d90.defeatEffectiveLoss} / 135:${d135.defeatEffectiveLoss}pt）`,
+    );
+  }
+
+  lines.push(
     '',
     '## 2. 代表Seed一覧',
     '',
-    '| 区分 | Seed | 結果 | ターン数 | Phase | 経過AV | 味方生存 | 残HP率 |',
-    '|---|---|---|---|---|---|---|---|',
-  ];
+    '| 区分 | Seed | 結果 | ターン数 | Phase | 経過AV | 味方生存 | 残HP率 | 獲得Pt(45/90/135) |',
+    '|---|---|---|---|---|---|---|---|---|',
+  );
 
   for (const { label, run } of representativeRows) {
     const resultLabel = `${run.winner === 'ally' ? '味方勝' : '相手勝'} (${END_REASON_JP[run.endReason]})`;
     lines.push(
-      `| ${label} | \`${run.seed}\` | ${resultLabel} | ${run.turnsExecuted}T | P${run.phase} | ${run.totalAV.toFixed(3)} | ${run.allySurvivors}体 | ${run.allyHpRatioPct.toFixed(2)}% |`,
+      `| ${label} | \`${run.seed}\` | ${resultLabel} | ${run.turnsExecuted}T | P${run.phase} | ${run.totalAV.toFixed(3)} | ${run.allySurvivors}体 | ${run.allyHpRatioPct.toFixed(2)}% | ${formatRunPointsCell(run, streak)} |`,
     );
   }
 

@@ -8,6 +8,11 @@ import type {
   SharedCrystal,
 } from '../types';
 import { simulateBattle } from './engine';
+import {
+  calcPvpPhasePoints,
+  calcPvpRemainingHpPoints,
+  PVP_MAX_BONUS_POINTS,
+} from './pvpScoring';
 import type { BattleResult, BattleSide } from './types';
 
 export interface LossSearchRunInfo {
@@ -17,6 +22,9 @@ export interface LossSearchRunInfo {
   totalAV: number;
   allySurvivors: number;
   allyHpRatioPct: number;
+  phasePoints: number;
+  hpPoints: number;
+  bonusPoints: number;
   winner: BattleSide;
   endReason: BattleResult['endReason'];
 }
@@ -25,6 +33,9 @@ export interface LossSearchSummary {
   status: 'found_loss' | 'all_wins' | 'cancelled';
   tried: number;
   winCount: number;
+  perfectWinCount: number;
+  droppedPerfectWinCount: number;
+  winBaseBonusCounts: Record<number, number>;
   elapsedMs: number;
   avgTurns: number;
   avgPhase: number;
@@ -38,11 +49,14 @@ export interface LossSearchSummary {
   longestRun: LossSearchRunInfo | null;
   maxPhaseRun: LossSearchRunInfo | null;
   lowestHpWinRun: LossSearchRunInfo | null;
+  lowestScoreWinRun: LossSearchRunInfo | null;
 }
 
 export interface LossSearchChunkStats {
   tried: number;
   winCount: number;
+  perfectWinCount: number;
+  winBaseBonusCounts: Record<number, number>;
   sumTurns: number;
   sumPhase: number;
   minPhase: number;
@@ -55,6 +69,7 @@ export interface LossSearchChunkStats {
   longestRun: LossSearchRunInfo | null;
   maxPhaseRun: LossSearchRunInfo | null;
   lowestHpWinRun: LossSearchRunInfo | null;
+  lowestScoreWinRun: LossSearchRunInfo | null;
 }
 
 export function calcAllyHpRatioPct(
@@ -74,6 +89,8 @@ export function createEmptyLossSearchStats(): LossSearchChunkStats {
   return {
     tried: 0,
     winCount: 0,
+    perfectWinCount: 0,
+    winBaseBonusCounts: {},
     sumTurns: 0,
     sumPhase: 0,
     minPhase: Number.POSITIVE_INFINITY,
@@ -86,6 +103,7 @@ export function createEmptyLossSearchStats(): LossSearchChunkStats {
     longestRun: null,
     maxPhaseRun: null,
     lowestHpWinRun: null,
+    lowestScoreWinRun: null,
   };
 }
 
@@ -130,6 +148,26 @@ function isBetterLowestHpWinRun(candidate: LossSearchRunInfo, current: LossSearc
   );
 }
 
+export function isBetterLowestScoreWinRun(
+  candidate: LossSearchRunInfo,
+  current: LossSearchRunInfo | null,
+): boolean {
+  if (!current) return true;
+  if (candidate.bonusPoints !== current.bonusPoints) {
+    return candidate.bonusPoints < current.bonusPoints;
+  }
+  if (candidate.allyHpRatioPct !== current.allyHpRatioPct) {
+    return candidate.allyHpRatioPct < current.allyHpRatioPct;
+  }
+  if (candidate.phase !== current.phase) {
+    return candidate.phase > current.phase;
+  }
+  if (candidate.allySurvivors !== current.allySurvivors) {
+    return candidate.allySurvivors < current.allySurvivors;
+  }
+  return candidate.turnsExecuted > current.turnsExecuted;
+}
+
 /**
  * Runs a batch of loss-search simulations starting at `startIdx` for up to `count` runs.
  * Stops immediately upon encountering the first ally loss in this batch.
@@ -156,6 +194,10 @@ export function runLossSearchBatch(
       recordSteps: false,
     });
     const allyHpRatioPct = calcAllyHpRatioPct(r.units);
+    const isWin = r.winner === 'ally';
+    const phasePoints = isWin ? calcPvpPhasePoints(r.phase) : 0;
+    const hpPoints = isWin ? calcPvpRemainingHpPoints(allyHpRatioPct) : 0;
+    const bonusPoints = phasePoints + hpPoints;
     const runInfo: LossSearchRunInfo = {
       seed: candidateSeed,
       turnsExecuted: r.turnsExecuted,
@@ -163,6 +205,9 @@ export function runLossSearchBatch(
       totalAV: r.totalAV,
       allySurvivors: r.allySurvivors,
       allyHpRatioPct,
+      phasePoints,
+      hpPoints,
+      bonusPoints,
       winner: r.winner,
       endReason: r.endReason,
     };
@@ -181,8 +226,13 @@ export function runLossSearchBatch(
       stats.maxPhaseRun = runInfo;
     }
 
-    if (r.winner === 'ally') {
+    if (isWin) {
       stats.winCount += 1;
+      if (bonusPoints >= PVP_MAX_BONUS_POINTS) {
+        stats.perfectWinCount += 1;
+      }
+      stats.winBaseBonusCounts[bonusPoints] =
+        (stats.winBaseBonusCounts[bonusPoints] ?? 0) + 1;
       stats.sumWinHpPct += allyHpRatioPct;
       if (stats.minWinHpPct === null || allyHpRatioPct < stats.minWinHpPct) {
         stats.minWinHpPct = allyHpRatioPct;
@@ -192,6 +242,9 @@ export function runLossSearchBatch(
       }
       if (isBetterLowestHpWinRun(runInfo, stats.lowestHpWinRun)) {
         stats.lowestHpWinRun = runInfo;
+      }
+      if (isBetterLowestScoreWinRun(runInfo, stats.lowestScoreWinRun)) {
+        stats.lowestScoreWinRun = runInfo;
       }
     } else {
       stats.lossRun = runInfo;
@@ -209,6 +262,11 @@ export function mergeLossSearchStats(
   if (chunk.tried === 0) return;
   acc.tried += chunk.tried;
   acc.winCount += chunk.winCount;
+  acc.perfectWinCount += chunk.perfectWinCount;
+  for (const [bonusKey, count] of Object.entries(chunk.winBaseBonusCounts)) {
+    const b = Number(bonusKey);
+    acc.winBaseBonusCounts[b] = (acc.winBaseBonusCounts[b] ?? 0) + count;
+  }
   acc.sumTurns += chunk.sumTurns;
   acc.sumPhase += chunk.sumPhase;
   if (chunk.minPhase < acc.minPhase) acc.minPhase = chunk.minPhase;
@@ -242,6 +300,12 @@ export function mergeLossSearchStats(
   if (chunk.lowestHpWinRun && isBetterLowestHpWinRun(chunk.lowestHpWinRun, acc.lowestHpWinRun)) {
     acc.lowestHpWinRun = chunk.lowestHpWinRun;
   }
+  if (
+    chunk.lowestScoreWinRun &&
+    isBetterLowestScoreWinRun(chunk.lowestScoreWinRun, acc.lowestScoreWinRun)
+  ) {
+    acc.lowestScoreWinRun = chunk.lowestScoreWinRun;
+  }
   if (chunk.lossRun && !acc.lossRun) {
     acc.lossRun = chunk.lossRun;
   }
@@ -253,10 +317,14 @@ export function finalizeLossSearchSummary(
   elapsedMs: number,
 ): LossSearchSummary {
   const tried = acc.tried;
+  const safePerfect = Math.min(acc.winCount, acc.perfectWinCount);
   return {
     status,
     tried,
     winCount: acc.winCount,
+    perfectWinCount: safePerfect,
+    droppedPerfectWinCount: Math.max(0, acc.winCount - safePerfect),
+    winBaseBonusCounts: { ...acc.winBaseBonusCounts },
     elapsedMs,
     avgTurns: tried > 0 ? acc.sumTurns / tried : 0,
     avgPhase: tried > 0 ? acc.sumPhase / tried : 0,
@@ -270,6 +338,7 @@ export function finalizeLossSearchSummary(
     longestRun: acc.longestRun,
     maxPhaseRun: acc.maxPhaseRun,
     lowestHpWinRun: acc.lowestHpWinRun,
+    lowestScoreWinRun: acc.lowestScoreWinRun,
   };
 }
 

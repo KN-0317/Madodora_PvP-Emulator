@@ -11,9 +11,19 @@ import { formatSupportAbilitySummary, formatUniqueCrystalSummary } from '../core
 import { getCrystalRarity } from '../core/validation';
 import {
   calcAllyHpRatioPct,
+  calcPvpMatchScore,
+  calcPvpPointsFromBonus,
+  clampPvpStreak,
+  getPvpStreakShortLabel,
   getTimelineDisplayBaseAV,
+  PVP_CHALLENGE_POINTS,
+  PVP_MAX_HP_POINTS,
+  PVP_MAX_PHASE_POINTS,
+  PVP_MAX_STREAK,
+  PVP_STREAK_OPTIONS,
   simulateBattle,
   startParallelLossSearch,
+  summarizeLossSearchPvpScores,
   type BattleSide,
   type BattleStepKind,
   type BattleStepSnapshot,
@@ -75,6 +85,18 @@ function getStepKindBadge(step: BattleStepSnapshot): { label: string; cls: strin
 }
 
 const LOSS_SEARCH_RUN_PRESETS = [2000, 5000, 10000, 20000] as const;
+const PVP_STREAK_STORAGE_KEY = 'madodora_pvp_streak_v1';
+
+function readStoredPvpStreak(): number {
+  try {
+    const raw = window.localStorage.getItem(PVP_STREAK_STORAGE_KEY);
+    if (!raw) return PVP_MAX_STREAK;
+    const parsed = Number.parseInt(raw, 10);
+    return Number.isFinite(parsed) ? clampPvpStreak(parsed) : PVP_MAX_STREAK;
+  } catch {
+    return PVP_MAX_STREAK;
+  }
+}
 
 function formatElapsedSec(elapsedMs: number): string {
   const sec = elapsedMs / 1000;
@@ -719,10 +741,19 @@ export function BattleSimulatorView({
   const [savingLog, setSavingLog] = useState(false);
   const [lastSavedLogPath, setLastSavedLogPath] = useState<string | null>(null);
   const [lossSearchMaxRuns, setLossSearchMaxRuns] = useState<number>(20000);
+  const [pvpStreak, setPvpStreak] = useState<number>(readStoredPvpStreak);
   const [lossSearchProgress, setLossSearchProgress] = useState<LossSearchProgressInfo | null>(null);
   const [lossSearchSummary, setLossSearchSummary] = useState<LossSearchSummary | null>(null);
   const lossSearchHandleRef = useRef<LossSearchHandle | null>(null);
   const activeStepItemRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(PVP_STREAK_STORAGE_KEY, String(pvpStreak));
+    } catch {
+      // Ignore storage errors (private mode / unavailable)
+    }
+  }, [pvpStreak]);
 
   const allyParty = allyPresets[activeAllyIndex];
   const enemyParty = enemyPresets[activeEnemyIndex];
@@ -748,6 +779,34 @@ export function BattleSimulatorView({
   const steps: BattleStepSnapshot[] = result?.steps ?? [];
   const lastStepIndex = Math.max(0, steps.length - 1);
   const clampedStepIndex = Math.min(stepIndex, lastStepIndex);
+
+  const allyFinalHpPct = useMemo(
+    () => (result ? calcAllyHpRatioPct(result.units) : 0),
+    [result],
+  );
+  const matchScore = useMemo(
+    () =>
+      result
+        ? calcPvpMatchScore({
+            winner: result.winner,
+            phase: result.phase,
+            allyHpRatioPct: allyFinalHpPct,
+            streak: pvpStreak,
+          })
+        : null,
+    [result, allyFinalHpPct, pvpStreak],
+  );
+  const lossSearchScoreSummary = useMemo(
+    () =>
+      lossSearchSummary
+        ? summarizeLossSearchPvpScores(
+            lossSearchSummary.winBaseBonusCounts,
+            lossSearchSummary.winCount,
+            pvpStreak,
+          )
+        : null,
+    [lossSearchSummary, pvpStreak],
+  );
 
   // Reset to opening step when matchup or seed changes
   useEffect(() => {
@@ -781,6 +840,7 @@ export function BattleSimulatorView({
         allyParty,
         enemyParty,
         summary,
+        streak: pvpStreak,
         savedAt: now,
       });
       const saved = await saveBattleLogToServer(filename, md);
@@ -805,6 +865,7 @@ export function BattleSimulatorView({
       allyParty,
       enemyParty,
       summary: lossSearchSummary,
+      streak: pvpStreak,
       savedAt: now,
     });
     downloadTextFile(md, filename);
@@ -960,14 +1021,35 @@ export function BattleSimulatorView({
     .filter((line) => showResourceLogs || !line.isResourceNoise);
 
   const isFinalStep = clampedStepIndex === lastStepIndex;
-  const allyFinalHpPct = calcAllyHpRatioPct(result.units);
+  const streakShortLabel = getPvpStreakShortLabel(pvpStreak);
+  const scoreTooltip = matchScore
+    ? matchScore.winner === 'ally'
+      ? `計算式: (素点 + Phase点 ${matchScore.phasePoints}/${PVP_MAX_PHASE_POINTS} + 残HP点 ${matchScore.hpPoints}/${PVP_MAX_HP_POINTS}) × ${matchScore.multiplier.toFixed(2)}（切り捨て）\n※PvP Guide Season 6 docu v3.1.0 基準（残HP点は暫定近似・Phase 8以降は-3/Phase）`
+      : `敗北時は一律 -30pt（連勝リセット）\n${streakShortLabel} からの満点比単戦差: 45:${matchScore.entries[45].defeatSingleSwing} / 90:${matchScore.entries[90].defeatSingleSwing} / 135:${matchScore.entries[135].defeatSingleSwing}pt\n連勝再蓄積ロス込み実質差: 45:${matchScore.entries[45].defeatEffectiveLoss} / 90:${matchScore.entries[90].defeatEffectiveLoss} / 135:${matchScore.entries[135].defeatEffectiveLoss}pt`
+    : '';
+  const bannerScoreText = matchScore
+    ? matchScore.winner === 'ally'
+      ? `獲得Pt(${streakShortLabel}): ` +
+        PVP_CHALLENGE_POINTS.map((cp) => {
+          const e = matchScore.entries[cp];
+          return `${cp}→${e.points}${e.diffFromMax < 0 ? `(${e.diffFromMax})` : ''}`;
+        }).join(' / ')
+      : `獲得Pt: -30pt（連勝リセット）`
+    : '';
 
   const handleSaveBattleLog = async () => {
     setSavingLog(true);
     try {
       const now = new Date();
       const filename = buildBattleLogFilename(allyParty.name, enemyParty.name, result.seed, now);
-      const md = buildBattleLogMarkdown({ db, allyParty, enemyParty, result, savedAt: now });
+      const md = buildBattleLogMarkdown({
+        db,
+        allyParty,
+        enemyParty,
+        result,
+        streak: pvpStreak,
+        savedAt: now,
+      });
       const saved = await saveBattleLogToServer(filename, md);
       setLastSavedLogPath(saved.relativePath);
       onShowToast?.('ok', `模擬戦ログを保存しました: ${saved.relativePath}`);
@@ -984,7 +1066,14 @@ export function BattleSimulatorView({
   const handleDownloadBattleLog = () => {
     const now = new Date();
     const filename = buildBattleLogFilename(allyParty.name, enemyParty.name, result.seed, now);
-    const md = buildBattleLogMarkdown({ db, allyParty, enemyParty, result, savedAt: now });
+    const md = buildBattleLogMarkdown({
+      db,
+      allyParty,
+      enemyParty,
+      result,
+      streak: pvpStreak,
+      savedAt: now,
+    });
     downloadTextFile(md, filename);
     onShowToast?.('ok', `${filename} をダウンロードしました`);
   };
@@ -1121,6 +1210,70 @@ export function BattleSimulatorView({
           </div>
         </div>
 
+        {/* PvP Point Score Strip */}
+        {matchScore && (
+          <div className={`sim-score-strip ${matchScore.winner} tabular`}>
+            <label className="sim-streak-picker" title="連勝ボーナス倍率を選択（設定はブラウザに保存されます）">
+              <span>連勝</span>
+              <select
+                className="sim-streak-select tabular"
+                aria-label="連勝ボーナス選択"
+                value={pvpStreak}
+                onChange={(e) => setPvpStreak(clampPvpStreak(Number(e.target.value)))}
+              >
+                {PVP_STREAK_OPTIONS.map((opt) => (
+                  <option key={opt.streak} value={opt.streak}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            {matchScore.winner === 'ally' ? (
+              <>
+                <div className="sim-score-chips" title={scoreTooltip}>
+                  {PVP_CHALLENGE_POINTS.map((cp) => {
+                    const entry = matchScore.entries[cp];
+                    const cls = entry.diffFromMax === 0 ? 'perfect' : 'dropped';
+                    return (
+                      <span key={cp} className={`sim-score-chip ${cls}`}>
+                        <span className="sim-score-base">{cp}:</span>{' '}
+                        <strong>{entry.points}</strong>
+                        {entry.diffFromMax < 0 && (
+                          <span className="sim-score-diff">({entry.diffFromMax})</span>
+                        )}
+                      </span>
+                    );
+                  })}
+                  {matchScore.isPerfect && (
+                    <span className="sim-score-perfect-tag">理論値</span>
+                  )}
+                </div>
+                <span className="sim-score-breakdown" title={scoreTooltip}>
+                  Phase {matchScore.phasePoints}/{PVP_MAX_PHASE_POINTS}・残HP{' '}
+                  {matchScore.hpPoints}/{PVP_MAX_HP_POINTS}
+                </span>
+              </>
+            ) : (
+              <>
+                <div className="sim-score-chips" title={scoreTooltip}>
+                  <span className="sim-score-chip loss">
+                    敗北: <strong>-30pt</strong>（連勝リセット）
+                  </span>
+                </div>
+                <span className="sim-score-breakdown loss" title={scoreTooltip}>
+                  満点比単戦差 45:{matchScore.entries[45].defeatSingleSwing} / 90:
+                  {matchScore.entries[90].defeatSingleSwing} / 135:
+                  {matchScore.entries[135].defeatSingleSwing}pt（再蓄積ロス込み 45:
+                  {matchScore.entries[45].defeatEffectiveLoss} / 90:
+                  {matchScore.entries[90].defeatEffectiveLoss} / 135:
+                  {matchScore.entries[135].defeatEffectiveLoss}pt）
+                </span>
+              </>
+            )}
+          </div>
+        )}
+
         {lossSearchSummary && (
           <div className={`sim-loss-summary-bar ${lossSearchSummary.status} tabular`}>
             <span className="sim-loss-status">
@@ -1132,16 +1285,24 @@ export function BattleSimulatorView({
                 `⏹ 中止（${formatNumber(lossSearchSummary.tried)}戦まで全勝・${formatElapsedSec(lossSearchSummary.elapsedMs)}・平均${lossSearchSummary.avgTurns.toFixed(1)}T・平均${lossSearchSummary.avgPhase.toFixed(2)}P/最大${lossSearchSummary.maxPhase}P${lossSearchSummary.avgWinHpPct !== null ? `・平均残HP ${lossSearchSummary.avgWinHpPct.toFixed(1)}%` : ''}）`}
             </span>
             <div className="sim-loss-jumps">
-              {lossSearchSummary.lossRun && (
-                <button
-                  type="button"
-                  className={`sim-loss-jump-btn loss ${seed === lossSearchSummary.lossRun.seed ? 'active' : ''}`}
-                  title={`敗北Seed\n経過AV: ${lossSearchSummary.lossRun.totalAV.toFixed(3)} / 残HP: ${lossSearchSummary.lossRun.allyHpRatioPct.toFixed(2)}%`}
-                  onClick={() => setSeed(lossSearchSummary.lossRun!.seed)}
-                >
-                  敗北 Seed:{lossSearchSummary.lossRun.seed} ({lossSearchSummary.lossRun.turnsExecuted}T / P{lossSearchSummary.lossRun.phase} / 残HP {lossSearchSummary.lossRun.allyHpRatioPct.toFixed(1)}%)
-                </button>
-              )}
+              {lossSearchSummary.lossRun && (() => {
+                const defeatRef = calcPvpMatchScore({
+                  winner: 'enemy',
+                  phase: lossSearchSummary.lossRun.phase,
+                  allyHpRatioPct: 0,
+                  streak: pvpStreak,
+                });
+                return (
+                  <button
+                    type="button"
+                    className={`sim-loss-jump-btn loss ${seed === lossSearchSummary.lossRun.seed ? 'active' : ''}`}
+                    title={`敗北Seed (-30pt・連勝リセット)\n経過AV: ${lossSearchSummary.lossRun.totalAV.toFixed(3)} / 残HP: ${lossSearchSummary.lossRun.allyHpRatioPct.toFixed(2)}%\n満点比単戦差: 45:${defeatRef.entries[45].defeatSingleSwing} / 90:${defeatRef.entries[90].defeatSingleSwing} / 135:${defeatRef.entries[135].defeatSingleSwing}pt\n連勝再蓄積ロス込み: 45:${defeatRef.entries[45].defeatEffectiveLoss} / 90:${defeatRef.entries[90].defeatEffectiveLoss} / 135:${defeatRef.entries[135].defeatEffectiveLoss}pt`}
+                    onClick={() => setSeed(lossSearchSummary.lossRun!.seed)}
+                  >
+                    敗北 Seed:{lossSearchSummary.lossRun.seed} ({lossSearchSummary.lossRun.turnsExecuted}T / P{lossSearchSummary.lossRun.phase} / 残HP {lossSearchSummary.lossRun.allyHpRatioPct.toFixed(1)}% / -30pt)
+                  </button>
+                );
+              })()}
               {lossSearchSummary.longestRun && (
                 <button
                   type="button"
@@ -1170,9 +1331,20 @@ export function BattleSimulatorView({
                   title={`勝利時の味方残HP率が最も低かった乱数\n経過AV: ${lossSearchSummary.lowestHpWinRun.totalAV.toFixed(3)} / 味方生存: ${lossSearchSummary.lowestHpWinRun.allySurvivors}体 / 残HP: ${lossSearchSummary.lowestHpWinRun.allyHpRatioPct.toFixed(2)}%`}
                   onClick={() => setSeed(lossSearchSummary.lowestHpWinRun!.seed)}
                 >
-                  最低残HP Seed:{lossSearchSummary.lowestHpWinRun.seed} (残HP {lossSearchSummary.lowestHpWinRun.allyHpRatioPct.toFixed(1)}% / 残{lossSearchSummary.lowestHpWinRun.allySurvivors}体 / P{lossSearchSummary.lowestHpWinRun.phase})
+                  最低残HP Seed:{lossSearchSummary.lowestHpWinRun.seed} (残HP {lossSearchSummary.lowestHpWinRun.allyHpRatioPct.toFixed(1)}% / 残{lossSearchSummary.lowestHpWinRun.allySurvivors}体 / P{lossSearchSummary.lowestHpWinRun.phase} / 135→{calcPvpPointsFromBonus(135, lossSearchSummary.lowestHpWinRun.bonusPoints, pvpStreak)}pt)
                 </button>
               )}
+              {lossSearchSummary.lowestScoreWinRun &&
+                lossSearchSummary.lowestScoreWinRun.seed !== lossSearchSummary.lowestHpWinRun?.seed && (
+                  <button
+                    type="button"
+                    className={`sim-loss-jump-btn ${seed === lossSearchSummary.lowestScoreWinRun.seed ? 'active' : ''}`}
+                    title={`勝利時の獲得ポイントが最も低かった乱数\n経過AV: ${lossSearchSummary.lowestScoreWinRun.totalAV.toFixed(3)} / 味方生存: ${lossSearchSummary.lowestScoreWinRun.allySurvivors}体 / 残HP: ${lossSearchSummary.lowestScoreWinRun.allyHpRatioPct.toFixed(2)}%`}
+                    onClick={() => setSeed(lossSearchSummary.lowestScoreWinRun!.seed)}
+                  >
+                    最低Pt Seed:{lossSearchSummary.lowestScoreWinRun.seed} (135→{calcPvpPointsFromBonus(135, lossSearchSummary.lowestScoreWinRun.bonusPoints, pvpStreak)}pt / P{lossSearchSummary.lowestScoreWinRun.phase} / 残HP {lossSearchSummary.lowestScoreWinRun.allyHpRatioPct.toFixed(1)}%)
+                  </button>
+                )}
             </div>
             <button
               type="button"
@@ -1190,6 +1362,26 @@ export function BattleSimulatorView({
             >
               ✕
             </button>
+            {lossSearchScoreSummary && (
+              <div className="sim-loss-score-row">
+                <span>
+                  理論値: <strong>{formatNumber(lossSearchScoreSummary.perfectWinCount)}</strong>/
+                  {formatNumber(lossSearchScoreSummary.winCount)} (
+                  {lossSearchScoreSummary.perfectRatePct.toFixed(1)}%)
+                </span>
+                <span
+                  className={`sim-loss-drop-badge ${lossSearchScoreSummary.droppedPerfectWinCount === 0 ? 'zero' : 'nonzero'}`}
+                >
+                  理論値落ち: {formatNumber(lossSearchScoreSummary.droppedPerfectWinCount)}回
+                </span>
+                <span>
+                  勝利平均Pt({streakShortLabel}): 45→
+                  <strong>{lossSearchScoreSummary.entries[45].avgPoints.toFixed(2)}</strong> / 90→
+                  <strong>{lossSearchScoreSummary.entries[90].avgPoints.toFixed(2)}</strong> / 135→
+                  <strong>{lossSearchScoreSummary.entries[135].avgPoints.toFixed(2)}</strong>
+                </span>
+              </div>
+            )}
           </div>
         )}
 
@@ -1293,6 +1485,7 @@ export function BattleSimulatorView({
               {END_REASON_JP[result.endReason]} ／ 生存: 味方 {result.allySurvivors}・相手{' '}
               {result.enemySurvivors} ／ 味方残HP {allyFinalHpPct.toFixed(1)}% ／ 決着 Phase {result.phase}（経過AV{' '}
               {formatNumber(result.totalAV, 3)}）
+              {bannerScoreText && ` ／ ${bannerScoreText}`}
             </span>
           </div>
         )}

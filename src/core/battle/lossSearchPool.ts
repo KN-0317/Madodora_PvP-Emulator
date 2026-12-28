@@ -2,6 +2,7 @@ import type { GameDatabase, PartyPreset } from '../types';
 import {
   createEmptyLossSearchStats,
   finalizeLossSearchSummary,
+  isBetterLowestScoreWinRun,
   mergeLossSearchStats,
   runLossSearchBatch,
   sliceDatabaseForMatchup,
@@ -288,6 +289,8 @@ export function startParallelLossSearch(
             ...acc,
             tried: acc.tried + subSummary.tried,
             winCount: acc.winCount + subSummary.winCount,
+            perfectWinCount: acc.perfectWinCount + subSummary.perfectWinCount,
+            winBaseBonusCounts: { ...acc.winBaseBonusCounts },
             sumTurns: acc.sumTurns + subSummary.avgTurns * subSummary.tried,
             sumPhase: acc.sumPhase + subSummary.avgPhase * subSummary.tried,
             minPhase:
@@ -312,7 +315,16 @@ export function startParallelLossSearch(
             longestRun: subSummary.longestRun ?? acc.longestRun,
             maxPhaseRun: subSummary.maxPhaseRun ?? acc.maxPhaseRun,
             lowestHpWinRun: subSummary.lowestHpWinRun ?? acc.lowestHpWinRun,
+            lowestScoreWinRun:
+              subSummary.lowestScoreWinRun &&
+              isBetterLowestScoreWinRun(subSummary.lowestScoreWinRun, acc.lowestScoreWinRun)
+                ? subSummary.lowestScoreWinRun
+                : acc.lowestScoreWinRun,
           };
+          for (const [k, v] of Object.entries(subSummary.winBaseBonusCounts)) {
+            const b = Number(k);
+            merged.winBaseBonusCounts[b] = (merged.winBaseBonusCounts[b] ?? 0) + v;
+          }
           for (const [k, v] of Object.entries(subSummary.phaseCounts)) {
             const p = Number(k);
             merged.phaseCounts[p] = (merged.phaseCounts[p] ?? 0) + v;

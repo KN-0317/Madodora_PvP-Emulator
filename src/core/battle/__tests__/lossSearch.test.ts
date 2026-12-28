@@ -90,6 +90,12 @@ describe('lossSearch core and parallel pool', () => {
     const mergedSummary = finalizeLossSearchSummary(acc, acc.lossRun ? 'found_loss' : 'all_wins', 10);
 
     expect(mergedSummary).toEqual(singleSummary);
+    expect(mergedSummary.perfectWinCount + mergedSummary.droppedPerfectWinCount).toBe(
+      mergedSummary.winCount,
+    );
+    const histTotal = Object.values(mergedSummary.winBaseBonusCounts).reduce((a, b) => a + b, 0);
+    expect(histTotal).toBe(mergedSummary.winCount);
+    expect(mergedSummary.lowestScoreWinRun).not.toBeNull();
     // Verify candidate seed skips initialSeed properly
     expect(getLossSearchCandidateSeed(baseSeed, initialSeed, 2, maxRuns)).toBe(baseSeed + maxRuns + 2);
   });
