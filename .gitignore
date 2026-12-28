@@ -23,6 +23,7 @@ data/raw_wiki/portraits/*.html
 node_modules/
 dist/
 build/
+release/
 .vite/
 coverage/
 *.tsbuildinfo

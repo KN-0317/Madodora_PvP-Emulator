@@ -12,7 +12,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "package:zip": "node scripts/create_release_zip.mjs"
   },
   "dependencies": {
     "react": "^19.1.0",
