@@ -1,10 +1,18 @@
-import type { CrystalsData, GameDatabase, Kioku, MasterData, Portrait } from '../core/types';
+import type {
+  CrystalsData,
+  GameDatabase,
+  GrowthTablesData,
+  Kioku,
+  MasterData,
+  Portrait,
+} from '../core/types';
 
 export function buildGameDatabase(
   characters: Kioku[],
   portraits: Portrait[],
   crystals: CrystalsData,
   master: MasterData,
+  growthTables: GrowthTablesData,
 ): GameDatabase {
   const charactersById = new Map<string, Kioku>();
   for (const c of characters) charactersById.set(c.id, c);
@@ -48,6 +56,7 @@ export function buildGameDatabase(
     boostsById,
     boostsByStat,
     master,
+    growthTables,
   };
 }
 
@@ -60,11 +69,12 @@ async function fetchJson<T>(url: string): Promise<T> {
 }
 
 export async function loadGameDatabase(): Promise<GameDatabase> {
-  const [charsData, portraitsData, crystalsData, masterData] = await Promise.all([
+  const [charsData, portraitsData, crystalsData, masterData, growthTablesData] = await Promise.all([
     fetchJson<{ characters: Kioku[] }>('/data/characters/characters.json'),
     fetchJson<{ portraits: Portrait[] }>('/data/portraits/portraits.json'),
     fetchJson<CrystalsData>('/data/crystals/crystals.json'),
     fetchJson<MasterData>('/data/master/master.json'),
+    fetchJson<GrowthTablesData>('/data/master/growth_tables.json'),
   ]);
 
   return buildGameDatabase(
@@ -72,6 +82,7 @@ export async function loadGameDatabase(): Promise<GameDatabase> {
     portraitsData.portraits,
     crystalsData,
     masterData,
+    growthTablesData,
   );
 }
 

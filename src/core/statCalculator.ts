@@ -1,7 +1,9 @@
 import type {
   DslEffect,
   GameDatabase,
+  GrowthTablesData,
   Kioku,
+  KiokuGrowthConfig,
   MpGainDetail,
   PartyPreset,
   PartySlot,
@@ -11,6 +13,7 @@ import type {
   StatSourceDetail,
 } from './types';
 import { applyHasteSequential, calcBaseAV, f32Add, f32Div, f32Mul, f32Sub } from './float32';
+import { computeKiokuBaseStats } from './kiokuGrowth';
 import { isPortraitEffectConditionMet } from './portraitCategories';
 import { isPortraitConditionMet, isSupportConditionMet } from './validation';
 
@@ -169,11 +172,16 @@ function evaluateBattleStartCondition(
 }
 
 /**
- * Computes main Kioku base stats for ascension level A0..A5.
- * Formula (Q6-2): Lvl. + floor(Lvl. * 0.02 * ascension) + Heartphial + Magic Lvl.
- * At A5 this matches data/characters/*.json stats.total with 0 error across all 125 Kioku.
+ * Computes main Kioku base stats for ascension level A0..A5 and optional growth settings.
+ * Formula (Q6-2 / TIP-15): Lvl.(1–160) + floor(Lvl. * 0.02 * ascension) + Heartphial(1–50) + Magic Lvl.(0–140).
+ * At MAX (Lv.160 / Magic 140 / Heartphial 50 / A5) this matches data/characters/*.json stats.total with 0 error across all 125 Kioku.
  */
-export function computeMainBaseStats(kioku: Kioku, ascension: number): {
+export function computeMainBaseStats(
+  kioku: Kioku,
+  ascension: number,
+  growth?: KiokuGrowthConfig,
+  growthTables?: GrowthTablesData,
+): {
   hp: number;
   atk: number;
   def: number;
@@ -181,22 +189,16 @@ export function computeMainBaseStats(kioku: Kioku, ascension: number): {
   critRate: number;
   critDmg: number;
 } {
-  const asc = Math.max(0, Math.min(5, Math.floor(ascension)));
-  const calc = (key: 'hp' | 'atk' | 'def'): number => {
-    const lvl = kioku.stats.level[key] ?? 0;
-    const ascBonus = Math.floor(lvl * 0.02 * asc);
-    const hp = kioku.stats.heartphial[key] ?? 0;
-    const magic = kioku.stats.magicLevel[key] ?? 0;
-    return lvl + ascBonus + hp + magic;
-  };
-  return {
-    hp: calc('hp'),
-    atk: calc('atk'),
-    def: calc('def'),
-    spd: kioku.stats.total.spd,
-    critRate: kioku.stats.total.critRate,
-    critDmg: kioku.stats.total.critDmg,
-  };
+  return computeKiokuBaseStats(
+    kioku,
+    {
+      ascension,
+      level: growth?.level,
+      magicLevel: growth?.magicLevel,
+      heartphialLevel: growth?.heartphialLevel,
+    },
+    growthTables,
+  );
 }
 
 interface ActiveSlotInfo {
@@ -1039,13 +1041,22 @@ function finalizeTeamStats(
   // Pass 5: Finalize base + ratio + flat stats, debuffed SPD, and initial AV
   for (const info of activeInfos) {
     const acc = accumulators.get(info.slotIndex)!;
-    const mainBase = computeMainBaseStats(info.main, info.slot.ascension);
+    const mainBase = computeMainBaseStats(
+      info.main,
+      info.slot.ascension,
+      info.slot,
+      db.growthTables,
+    );
     const portrait = info.slot.portraitId ? db.portraitsById.get(info.slot.portraitId) ?? null : null;
 
+    const supportStats =
+      info.support && info.slot.support
+        ? computeKiokuBaseStats(info.support, info.slot.support, db.growthTables)
+        : null;
     const supportBase = {
-      hp: info.support ? Math.floor(info.support.stats.total.hp * 0.16) : 0,
-      atk: info.support ? Math.floor(info.support.stats.total.atk * 0.16) : 0,
-      def: info.support ? Math.floor(info.support.stats.total.def * 0.16) : 0,
+      hp: supportStats ? Math.floor(supportStats.hp * 0.16) : 0,
+      atk: supportStats ? Math.floor(supportStats.atk * 0.16) : 0,
+      def: supportStats ? Math.floor(supportStats.def * 0.16) : 0,
     };
     const portraitBase = {
       hp: portrait ? portrait.statsMax.hp : 0,
@@ -1135,6 +1146,8 @@ function finalizeTeamStats(
       spd,
       critRate,
       critDmg,
+      baseCritRate: mainBase.critRate,
+      baseCritDmg: mainBase.critDmg,
       breakGaugePvp: info.main.breakGaugePvp,
       targetingWeight: info.main.targetingWeight,
       partyTargetingWeightTotal,

@@ -1,13 +1,42 @@
+import {
+  normalizeHeartphialLevel,
+  normalizeKiokuLevel,
+  normalizeMagicLevel,
+} from './kiokuGrowth';
 import type {
   AllPresetsBundle,
   AscensionLevel,
   EquippedCrystal,
+  KiokuGrowthConfig,
   MatchupExport,
   PartyPreset,
   PartySlot,
+  PartySlotSupport,
   PresetsWorkspaceState,
   SerializedPartyPreset,
 } from './types';
+
+function pickGrowthFields(cfg: KiokuGrowthConfig): KiokuGrowthConfig {
+  const level = normalizeKiokuLevel(cfg.level);
+  const magicLevel = normalizeMagicLevel(cfg.magicLevel);
+  const heartphialLevel = normalizeHeartphialLevel(cfg.heartphialLevel);
+  return {
+    ...(level !== undefined ? { level } : {}),
+    ...(magicLevel !== undefined ? { magicLevel } : {}),
+    ...(heartphialLevel !== undefined ? { heartphialLevel } : {}),
+  };
+}
+
+function normalizeGrowthFields(obj: Record<string, unknown>): KiokuGrowthConfig {
+  const rawLv = typeof obj.level === 'number' ? obj.level : undefined;
+  const rawMl = typeof obj.magicLevel === 'number' ? obj.magicLevel : undefined;
+  const rawHf = typeof obj.heartphialLevel === 'number' ? obj.heartphialLevel : undefined;
+  return pickGrowthFields({
+    level: rawLv,
+    magicLevel: rawMl,
+    heartphialLevel: rawHf,
+  });
+}
 
 export const PRESET_SLOT_COUNT = 10;
 
@@ -45,8 +74,15 @@ export function serializeParty(party: PartyPreset): SerializedPartyPreset {
       position: (i + 1) as 1 | 2 | 3 | 4 | 5,
       kiokuId: slot.kiokuId,
       ascension: slot.ascension,
+      ...pickGrowthFields(slot),
       ...(specialAttackLevel !== undefined ? { specialAttackLevel } : {}),
-      support: slot.support ? { kiokuId: slot.support.kiokuId, ascension: 5 } : null,
+      support: slot.support
+        ? {
+            kiokuId: slot.support.kiokuId,
+            ascension: slot.support.ascension,
+            ...pickGrowthFields(slot.support),
+          }
+        : null,
       portraitId: slot.portraitId ?? null,
       crystals: slot.crystals.map((c) => ({
         type: c.type,
@@ -95,11 +131,17 @@ function normalizeSlot(raw: unknown, fallbackPosition: number): PartySlot | null
     specialAttackLevel = clamped < 10 ? clamped : undefined;
   }
 
-  let support: { kiokuId: string; ascension: 5 } | null = null;
+  let support: PartySlotSupport | null = null;
   if (obj.support && typeof obj.support === 'object') {
     const supObj = obj.support as Record<string, unknown>;
     if (typeof supObj.kiokuId === 'string' && supObj.kiokuId.trim()) {
-      support = { kiokuId: supObj.kiokuId, ascension: 5 };
+      const supRawAsc = typeof supObj.ascension === 'number' ? Math.round(supObj.ascension) : 5;
+      const supAsc = Math.max(0, Math.min(5, supRawAsc)) as AscensionLevel;
+      support = {
+        kiokuId: supObj.kiokuId,
+        ascension: supAsc,
+        ...normalizeGrowthFields(supObj),
+      };
     }
   }
 
@@ -117,6 +159,7 @@ function normalizeSlot(raw: unknown, fallbackPosition: number): PartySlot | null
     position: rawPos as 1 | 2 | 3 | 4 | 5,
     kiokuId: obj.kiokuId,
     ascension,
+    ...normalizeGrowthFields(obj),
     ...(specialAttackLevel !== undefined ? { specialAttackLevel } : {}),
     support,
     portraitId,
@@ -256,8 +299,15 @@ export function clonePartyPreset(party: PartyPreset, newName?: string): PartyPre
             position: slot.position,
             kiokuId: slot.kiokuId,
             ascension: slot.ascension,
+            ...pickGrowthFields(slot),
             ...(slot.specialAttackLevel !== undefined ? { specialAttackLevel: slot.specialAttackLevel } : {}),
-            support: slot.support ? { ...slot.support } : null,
+            support: slot.support
+              ? {
+                  kiokuId: slot.support.kiokuId,
+                  ascension: slot.support.ascension,
+                  ...pickGrowthFields(slot.support),
+                }
+              : null,
             portraitId: slot.portraitId,
             crystals: slot.crystals.map((c) => ({
               type: c.type,

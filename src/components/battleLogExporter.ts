@@ -1,4 +1,10 @@
 import type { GameDatabase, PartyPreset } from '../core/types';
+import {
+  getEffectiveHeartphialLevel,
+  getEffectiveKiokuLevel,
+  getEffectiveMagicLevel,
+  isMaxGrowth,
+} from '../core/kiokuGrowth';
 import { serializeParty } from '../core/serialization';
 import type { BattleResult, BattleSide, BattleStepKind, BattleUnitSnapshot } from '../core/battle';
 import { formatBattleEventLine, formatModifierChip } from './battleLogFormatter';
@@ -113,20 +119,41 @@ function formatPartyTable(title: string, party: PartyPreset, db: GameDatabase): 
     const main = db.charactersById.get(slot.kiokuId);
     const charName = main?.characterJapaneseName ?? main?.character ?? '';
     const roleName = main ? ROLE_JP[main.role] : '';
+    const growthParts: string[] = [];
+    if (!isMaxGrowth(slot)) {
+      const lv = getEffectiveKiokuLevel(slot.level);
+      const ml = getEffectiveMagicLevel(slot.magicLevel);
+      const hf = getEffectiveHeartphialLevel(slot.heartphialLevel);
+      if (lv < 160) growthParts.push(`Lv.${lv}`);
+      if (ml < 140) growthParts.push(`魔${ml}`);
+      if (hf < 50) growthParts.push(`心${hf}`);
+    }
+    const growthText = growthParts.length > 0 ? ` / ${growthParts.join(' ')}` : '';
     const lvText =
       slot.specialAttackLevel !== undefined && slot.specialAttackLevel < 10
         ? ` / 必殺Lv.${slot.specialAttackLevel}`
         : '';
     const mainCell = main
-      ? `${main.japaneseName}（${charName} / ${roleName} / A${slot.ascension}${lvText}）`
+      ? `${main.japaneseName}（${charName} / ${roleName} / A${slot.ascension}${growthText}${lvText}）`
       : slot.kiokuId;
 
     const portrait = slot.portraitId ? db.portraitsById.get(slot.portraitId) : null;
     const portraitCell = portrait ? (portrait.japaneseName ?? portrait.name) : '-';
 
     const support = slot.support ? db.charactersById.get(slot.support.kiokuId) : null;
+    const supGrowthParts: string[] = [];
+    if (slot.support && !isMaxGrowth(slot.support, true)) {
+      const slv = getEffectiveKiokuLevel(slot.support.level);
+      const sml = getEffectiveMagicLevel(slot.support.magicLevel);
+      const shf = getEffectiveHeartphialLevel(slot.support.heartphialLevel);
+      if (slv < 160) supGrowthParts.push(`Lv.${slv}`);
+      if (sml < 140) supGrowthParts.push(`魔${sml}`);
+      if (shf < 50) supGrowthParts.push(`心${shf}`);
+      if (slot.support.ascension < 5) supGrowthParts.push(`A${slot.support.ascension}`);
+    }
+    const supGrowthText = supGrowthParts.length > 0 ? ` / ${supGrowthParts.join(' ')}` : '';
     const supportCell = support
-      ? `${support.japaneseName}（${support.characterJapaneseName ?? support.character}）`
+      ? `${support.japaneseName}（${support.characterJapaneseName ?? support.character}${supGrowthText}）`
       : '-';
 
     const crystalCell =

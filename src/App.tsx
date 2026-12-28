@@ -1,6 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
+import {
+  normalizeHeartphialLevel,
+  normalizeKiokuLevel,
+  normalizeMagicLevel,
+} from './core/kiokuGrowth';
 import type {
+  AscensionLevel,
   GameDatabase,
+  KiokuGrowthConfig,
   PartyPreset,
   PartySlot,
   PresetsWorkspaceState,
@@ -308,6 +315,27 @@ export function App() {
       onDuplicateSlot={(slotIdx) => handleDuplicateSlot(side, slotIdx)}
       onClearSlot={(slotIdx) => updateSlot(side, slotIdx, () => null)}
       onPickMain={(slotIdx) => setModal({ kind: 'main', side, slotIdx })}
+      onChangeMainGrowth={(slotIdx, patch) =>
+        updateSlot(side, slotIdx, (s) => {
+          if (!s) return null;
+          const nextLv =
+            'level' in patch ? normalizeKiokuLevel(patch.level) : s.level;
+          const nextMl =
+            'magicLevel' in patch ? normalizeMagicLevel(patch.magicLevel) : s.magicLevel;
+          const nextHf =
+            'heartphialLevel' in patch
+              ? normalizeHeartphialLevel(patch.heartphialLevel)
+              : s.heartphialLevel;
+          const next: PartySlot = { ...s };
+          if (nextLv !== undefined) next.level = nextLv;
+          else delete next.level;
+          if (nextMl !== undefined) next.magicLevel = nextMl;
+          else delete next.magicLevel;
+          if (nextHf !== undefined) next.heartphialLevel = nextHf;
+          else delete next.heartphialLevel;
+          return next;
+        })
+      }
       onChangeSpecialAttackLevel={(slotIdx, level) =>
         updateSlot(side, slotIdx, (s) =>
           s
@@ -319,6 +347,31 @@ export function App() {
         )
       }
       onPickSupport={(slotIdx) => setModal({ kind: 'support', side, slotIdx })}
+      onChangeSupportGrowth={(slotIdx, patch: KiokuGrowthConfig & { ascension?: AscensionLevel }) =>
+        updateSlot(side, slotIdx, (s) => {
+          if (!s || !s.support) return s;
+          const nextSup = { ...s.support };
+          if ('level' in patch) {
+            const v = normalizeKiokuLevel(patch.level);
+            if (v !== undefined) nextSup.level = v;
+            else delete nextSup.level;
+          }
+          if ('magicLevel' in patch) {
+            const v = normalizeMagicLevel(patch.magicLevel);
+            if (v !== undefined) nextSup.magicLevel = v;
+            else delete nextSup.magicLevel;
+          }
+          if ('heartphialLevel' in patch) {
+            const v = normalizeHeartphialLevel(patch.heartphialLevel);
+            if (v !== undefined) nextSup.heartphialLevel = v;
+            else delete nextSup.heartphialLevel;
+          }
+          if ('ascension' in patch && patch.ascension !== undefined) {
+            nextSup.ascension = patch.ascension;
+          }
+          return { ...s, support: nextSup };
+        })
+      }
       onClearSupport={(slotIdx) =>
         updateSlot(side, slotIdx, (s) => (s ? { ...s, support: null } : null))
       }
@@ -424,17 +477,23 @@ export function App() {
                   crystals: [],
                 };
               }
-              // When changing main Kioku, drop previous character's unique EX crystal & ult level override
-              const nextCrystals =
-                prev.kiokuId === kioku.id
-                  ? prev.crystals
-                  : prev.crystals.filter((c) => c.type !== 'unique');
-              return {
+              // When changing main Kioku, drop previous character's unique EX crystal, ult level override, and growth settings
+              const sameKioku = prev.kiokuId === kioku.id;
+              const nextCrystals = sameKioku
+                ? prev.crystals
+                : prev.crystals.filter((c) => c.type !== 'unique');
+              const nextSlot: PartySlot = {
                 ...prev,
                 kiokuId: kioku.id,
-                specialAttackLevel: prev.kiokuId === kioku.id ? prev.specialAttackLevel : undefined,
+                specialAttackLevel: sameKioku ? prev.specialAttackLevel : undefined,
                 crystals: nextCrystals,
               };
+              if (!sameKioku) {
+                delete nextSlot.level;
+                delete nextSlot.magicLevel;
+                delete nextSlot.heartphialLevel;
+              }
+              return nextSlot;
             });
             setModal(null);
           }}

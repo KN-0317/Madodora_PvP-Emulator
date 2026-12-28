@@ -1,11 +1,30 @@
+import { useState } from 'react';
 import { getCrystalTone } from '../core/crystalMetadata';
+import {
+  getEffectiveHeartphialLevel,
+  getEffectiveKiokuLevel,
+  getEffectiveMagicLevel,
+  isMaxGrowth,
+  MAX_HEARTPHIAL_LEVEL,
+  MAX_KIOKU_LEVEL,
+  MAX_MAGIC_LEVEL,
+  MIN_HEARTPHIAL_LEVEL,
+  MIN_KIOKU_LEVEL,
+  MIN_MAGIC_LEVEL,
+} from '../core/kiokuGrowth';
 import { getPortraitAbilityTextJa } from '../core/portraitCategories';
 import {
   getEffectiveSpecialAttackLevel,
   getSpecialAttackLevelTable,
 } from '../core/specialAttackLevels';
 import { formatSupportAbilitySummary } from '../core/supportSummary';
-import type { GameDatabase, PartySlot, SlotComputedStats } from '../core/types';
+import type {
+  AscensionLevel,
+  GameDatabase,
+  KiokuGrowthConfig,
+  PartySlot,
+  SlotComputedStats,
+} from '../core/types';
 import { getBoostSlotsForRarity, getCrystalRarity, MAX_CRYSTAL_SLOTS } from '../core/validation';
 import { getImageUrl } from '../data/loader';
 import {
@@ -32,8 +51,10 @@ interface SlotCardProps {
   onDuplicate: () => void;
   onClearSlot: () => void;
   onPickMain: () => void;
+  onChangeMainGrowth: (patch: KiokuGrowthConfig) => void;
   onChangeSpecialAttackLevel: (level: number) => void;
   onPickSupport: () => void;
+  onChangeSupportGrowth: (patch: KiokuGrowthConfig & { ascension?: AscensionLevel }) => void;
   onClearSupport: () => void;
   onPickPortrait: () => void;
   onClearPortrait: () => void;
@@ -59,8 +80,10 @@ export function SlotCard({
   onDuplicate,
   onClearSlot,
   onPickMain,
+  onChangeMainGrowth,
   onChangeSpecialAttackLevel,
   onPickSupport,
+  onChangeSupportGrowth,
   onClearSupport,
   onPickPortrait,
   onClearPortrait,
@@ -69,9 +92,39 @@ export function SlotCard({
   onRemoveCrystal,
   onOpenBoostPicker,
 }: SlotCardProps) {
+  const [mainHfOpen, setMainHfOpen] = useState(false);
+  const [supportGrowthOpen, setSupportGrowthOpen] = useState(false);
+
   const main = slot ? db.charactersById.get(slot.kiokuId) ?? null : null;
   const support = slot?.support ? db.charactersById.get(slot.support.kiokuId) ?? null : null;
   const portrait = slot?.portraitId ? db.portraitsById.get(slot.portraitId) ?? null : null;
+
+  const mainLv = getEffectiveKiokuLevel(slot?.level);
+  const mainMl = getEffectiveMagicLevel(slot?.magicLevel);
+  const mainHf = getEffectiveHeartphialLevel(slot?.heartphialLevel);
+  const mainIsMax = isMaxGrowth(slot ?? undefined);
+
+  const supLv = getEffectiveKiokuLevel(slot?.support?.level);
+  const supMl = getEffectiveMagicLevel(slot?.support?.magicLevel);
+  const supHf = getEffectiveHeartphialLevel(slot?.support?.heartphialLevel);
+  const supAsc: AscensionLevel = slot?.support?.ascension ?? 5;
+  const supIsMax = isMaxGrowth(slot?.support ?? undefined, true);
+
+  const clampNum = (raw: string, min: number, max: number): number | null => {
+    if (raw === '') return null;
+    const n = Number(raw);
+    if (!Number.isFinite(n)) return null;
+    return Math.max(min, Math.min(max, Math.round(n)));
+  };
+
+  const stopDragPropagation = {
+    draggable: false as const,
+    onMouseDown: (e: React.MouseEvent) => e.stopPropagation(),
+    onDragStart: (e: React.DragEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+    },
+  };
 
   const cardClass = [
     'slot-card',
@@ -86,7 +139,14 @@ export function SlotCard({
     <div
       className={cardClass}
       draggable
-      onDragStart={onDragStart}
+      onDragStart={(e) => {
+        const target = e.target as HTMLElement | null;
+        if (target?.closest('.growth-controls, input, select, button')) {
+          e.preventDefault();
+          return;
+        }
+        onDragStart();
+      }}
       onDragEnd={onDragEnd}
       onDragOver={onDragOver}
       onDrop={(e) => {
@@ -179,6 +239,115 @@ export function SlotCard({
                   <span className="badge badge-role">{ROLE_JP[main.role]}</span>
                 </div>
               </div>
+            </div>
+            <div className="growth-controls" {...stopDragPropagation}>
+              <div className={`growth-slider-row ${mainLv < MAX_KIOKU_LEVEL ? 'is-modified' : ''}`}>
+                <span className="growth-label">Lv</span>
+                <input
+                  type="range"
+                  className="growth-range"
+                  min={MIN_KIOKU_LEVEL}
+                  max={MAX_KIOKU_LEVEL}
+                  value={mainLv}
+                  aria-label={`${main.japaneseName} キオクレベル`}
+                  onChange={(e) => onChangeMainGrowth({ level: Number(e.target.value) })}
+                />
+                <input
+                  type="number"
+                  className="growth-num tabular"
+                  min={MIN_KIOKU_LEVEL}
+                  max={MAX_KIOKU_LEVEL}
+                  value={mainLv}
+                  aria-label={`${main.japaneseName} キオクレベル数値`}
+                  onChange={(e) => {
+                    const v = clampNum(e.target.value, MIN_KIOKU_LEVEL, MAX_KIOKU_LEVEL);
+                    if (v !== null) onChangeMainGrowth({ level: v });
+                  }}
+                />
+              </div>
+              <div className={`growth-slider-row ${mainMl < MAX_MAGIC_LEVEL ? 'is-modified' : ''}`}>
+                <span className="growth-label">魔力</span>
+                <input
+                  type="range"
+                  className="growth-range"
+                  min={MIN_MAGIC_LEVEL}
+                  max={MAX_MAGIC_LEVEL}
+                  value={mainMl}
+                  aria-label={`${main.japaneseName} 魔力解放レベル`}
+                  onChange={(e) => onChangeMainGrowth({ magicLevel: Number(e.target.value) })}
+                />
+                <input
+                  type="number"
+                  className="growth-num tabular"
+                  min={MIN_MAGIC_LEVEL}
+                  max={MAX_MAGIC_LEVEL}
+                  value={mainMl}
+                  aria-label={`${main.japaneseName} 魔力解放レベル数値`}
+                  onChange={(e) => {
+                    const v = clampNum(e.target.value, MIN_MAGIC_LEVEL, MAX_MAGIC_LEVEL);
+                    if (v !== null) onChangeMainGrowth({ magicLevel: v });
+                  }}
+                />
+              </div>
+              <div className="growth-toggle-row">
+                <button
+                  type="button"
+                  className={`growth-toggle-btn ${mainHf < MAX_HEARTPHIAL_LEVEL ? 'is-modified' : ''}`}
+                  aria-expanded={mainHfOpen}
+                  onClick={() => setMainHfOpen((prev) => !prev)}
+                >
+                  <span>{mainHfOpen ? '▾' : '▸'} 心の器</span>
+                  <span className="tabular">Lv.{mainHf}</span>
+                </button>
+                {!mainIsMax && (
+                  <button
+                    type="button"
+                    className="growth-max-btn"
+                    title="Lv / 魔力 / 心の器をすべて MAX に戻す"
+                    onClick={() =>
+                      onChangeMainGrowth({
+                        level: MAX_KIOKU_LEVEL,
+                        magicLevel: MAX_MAGIC_LEVEL,
+                        heartphialLevel: MAX_HEARTPHIAL_LEVEL,
+                      })
+                    }
+                  >
+                    MAX
+                  </button>
+                )}
+              </div>
+              {mainHfOpen && (
+                <div className={`growth-slider-row ${mainHf < MAX_HEARTPHIAL_LEVEL ? 'is-modified' : ''}`}>
+                  <span className="growth-label">心</span>
+                  <input
+                    type="range"
+                    className="growth-range"
+                    min={MIN_HEARTPHIAL_LEVEL}
+                    max={MAX_HEARTPHIAL_LEVEL}
+                    value={mainHf}
+                    aria-label={`${main.japaneseName} 心の器レベル`}
+                    onChange={(e) =>
+                      onChangeMainGrowth({ heartphialLevel: Number(e.target.value) })
+                    }
+                  />
+                  <input
+                    type="number"
+                    className="growth-num tabular"
+                    min={MIN_HEARTPHIAL_LEVEL}
+                    max={MAX_HEARTPHIAL_LEVEL}
+                    value={mainHf}
+                    aria-label={`${main.japaneseName} 心の器レベル数値`}
+                    onChange={(e) => {
+                      const v = clampNum(
+                        e.target.value,
+                        MIN_HEARTPHIAL_LEVEL,
+                        MAX_HEARTPHIAL_LEVEL,
+                      );
+                      if (v !== null) onChangeMainGrowth({ heartphialLevel: v });
+                    }}
+                  />
+                </div>
+              )}
             </div>
             {(() => {
               const ultTable = getSpecialAttackLevelTable(main.id);
@@ -315,11 +484,11 @@ export function SlotCard({
               </div>
 
               <div className="stats-secondary-pair">
-                <div className="stat-row has-tooltip" title="基礎 10% + 効果分">
+                <div className="stat-row has-tooltip" title={`基礎 ${computed.baseCritRate}% + 効果分`}>
                   <span className="stat-k">Crit率</span>
                   <span className="stat-v tabular">{formatNumber(computed.critRate, 1)}%</span>
                 </div>
-                <div className="stat-row has-tooltip" title="基礎 20% + 効果分">
+                <div className="stat-row has-tooltip" title={`基礎 ${computed.baseCritDmg}% + 効果分`}>
                   <span className="stat-k">Critダメ</span>
                   <span className="stat-v tabular">{formatNumber(computed.critDmg, 1)}%</span>
                 </div>
@@ -400,39 +569,173 @@ export function SlotCard({
                 <span>サポート</span>
               </div>
               {support ? (
-                <div
-                  className={`equip-box ${computed?.supportConditionMet === false ? 'mismatch' : ''}`}
-                  onClick={onPickSupport}
-                  title={`${support.japaneseName}（${support.characterJapaneseName ?? support.character}）\n${support.skills.supportAbility?.japaneseName ?? ''}\n${formatSupportAbilitySummary(support)}\n\n${support.skills.supportAbility?.description ?? ''}`}
-                >
-                  <img
-                    className="equip-thumb kioku"
-                    src={getImageUrl(support.image.webpPath, support.image.localPath)}
-                    alt={support.japaneseName}
-                  />
-                  <div className="equip-text">
-                    <div className="equip-name">{support.japaneseName}</div>
-                    <div className="equip-sub support-eff">
-                      {computed?.supportConditionMet === false ? (
-                        <span style={{ color: '#fbbf24' }}>⚠ 条件不一致・無効</span>
-                      ) : (
-                        <span>{formatSupportAbilitySummary(support)}</span>
+                <>
+                  <div
+                    className={`equip-box ${computed?.supportConditionMet === false ? 'mismatch' : ''}`}
+                    onClick={onPickSupport}
+                    title={`${support.japaneseName}（${support.characterJapaneseName ?? support.character}）\n${support.skills.supportAbility?.japaneseName ?? ''}\n${formatSupportAbilitySummary(support)}\n\n${support.skills.supportAbility?.description ?? ''}`}
+                  >
+                    <img
+                      className="equip-thumb kioku"
+                      src={getImageUrl(support.image.webpPath, support.image.localPath)}
+                      alt={support.japaneseName}
+                    />
+                    <div className="equip-text">
+                      <div className="equip-name">{support.japaneseName}</div>
+                      <div className="equip-sub support-eff">
+                        {computed?.supportConditionMet === false ? (
+                          <span style={{ color: '#fbbf24' }}>⚠ 条件不一致・無効</span>
+                        ) : (
+                          <span>{formatSupportAbilitySummary(support)}</span>
+                        )}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      className="equip-clear-btn"
+                      title="サポートを外す"
+                      aria-label="サポートを外す"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onClearSupport();
+                      }}
+                    >
+                      ✕
+                    </button>
+                  </div>
+                  <div className="growth-controls support-growth-controls" {...stopDragPropagation}>
+                    <div className="growth-toggle-row">
+                      <button
+                        type="button"
+                        className={`growth-toggle-btn ${!supIsMax ? 'is-modified' : ''}`}
+                        aria-expanded={supportGrowthOpen}
+                        onClick={() => setSupportGrowthOpen((prev) => !prev)}
+                      >
+                        <span>
+                          {supportGrowthOpen ? '▾' : '▸'} 育成
+                        </span>
+                        <span className="tabular">
+                          Lv.{supLv} 魔{supMl} 心{supHf} A{supAsc}
+                        </span>
+                      </button>
+                      {!supIsMax && (
+                        <button
+                          type="button"
+                          className="growth-max-btn"
+                          title="サポートの育成をすべて MAX に戻す"
+                          onClick={() =>
+                            onChangeSupportGrowth({
+                              level: MAX_KIOKU_LEVEL,
+                              magicLevel: MAX_MAGIC_LEVEL,
+                              heartphialLevel: MAX_HEARTPHIAL_LEVEL,
+                              ascension: 5,
+                            })
+                          }
+                        >
+                          MAX
+                        </button>
                       )}
                     </div>
+                    {supportGrowthOpen && (
+                      <div className="support-growth-body">
+                        <div className={`growth-slider-row ${supLv < MAX_KIOKU_LEVEL ? 'is-modified' : ''}`}>
+                          <span className="growth-label">Lv</span>
+                          <input
+                            type="range"
+                            className="growth-range"
+                            min={MIN_KIOKU_LEVEL}
+                            max={MAX_KIOKU_LEVEL}
+                            value={supLv}
+                            aria-label={`${support.japaneseName} サポートレベル`}
+                            onChange={(e) =>
+                              onChangeSupportGrowth({ level: Number(e.target.value) })
+                            }
+                          />
+                          <input
+                            type="number"
+                            className="growth-num tabular"
+                            min={MIN_KIOKU_LEVEL}
+                            max={MAX_KIOKU_LEVEL}
+                            value={supLv}
+                            aria-label={`${support.japaneseName} サポートレベル数値`}
+                            onChange={(e) => {
+                              const v = clampNum(e.target.value, MIN_KIOKU_LEVEL, MAX_KIOKU_LEVEL);
+                              if (v !== null) onChangeSupportGrowth({ level: v });
+                            }}
+                          />
+                        </div>
+                        <div className={`growth-slider-row ${supMl < MAX_MAGIC_LEVEL ? 'is-modified' : ''}`}>
+                          <span className="growth-label">魔力</span>
+                          <input
+                            type="range"
+                            className="growth-range"
+                            min={MIN_MAGIC_LEVEL}
+                            max={MAX_MAGIC_LEVEL}
+                            value={supMl}
+                            aria-label={`${support.japaneseName} サポート魔力解放レベル`}
+                            onChange={(e) =>
+                              onChangeSupportGrowth({ magicLevel: Number(e.target.value) })
+                            }
+                          />
+                          <input
+                            type="number"
+                            className="growth-num tabular"
+                            min={MIN_MAGIC_LEVEL}
+                            max={MAX_MAGIC_LEVEL}
+                            value={supMl}
+                            aria-label={`${support.japaneseName} サポート魔力解放レベル数値`}
+                            onChange={(e) => {
+                              const v = clampNum(e.target.value, MIN_MAGIC_LEVEL, MAX_MAGIC_LEVEL);
+                              if (v !== null) onChangeSupportGrowth({ magicLevel: v });
+                            }}
+                          />
+                        </div>
+                        <div className={`growth-slider-row ${supHf < MAX_HEARTPHIAL_LEVEL ? 'is-modified' : ''}`}>
+                          <span className="growth-label">心</span>
+                          <input
+                            type="range"
+                            className="growth-range"
+                            min={MIN_HEARTPHIAL_LEVEL}
+                            max={MAX_HEARTPHIAL_LEVEL}
+                            value={supHf}
+                            aria-label={`${support.japaneseName} サポート心の器レベル`}
+                            onChange={(e) =>
+                              onChangeSupportGrowth({ heartphialLevel: Number(e.target.value) })
+                            }
+                          />
+                          <input
+                            type="number"
+                            className="growth-num tabular"
+                            min={MIN_HEARTPHIAL_LEVEL}
+                            max={MAX_HEARTPHIAL_LEVEL}
+                            value={supHf}
+                            aria-label={`${support.japaneseName} サポート心の器レベル数値`}
+                            onChange={(e) => {
+                              const v = clampNum(
+                                e.target.value,
+                                MIN_HEARTPHIAL_LEVEL,
+                                MAX_HEARTPHIAL_LEVEL,
+                              );
+                              if (v !== null) onChangeSupportGrowth({ heartphialLevel: v });
+                            }}
+                          />
+                        </div>
+                        <div className="asc-row support-asc-row">
+                          {([0, 1, 2, 3, 4, 5] as AscensionLevel[]).map((a) => (
+                            <button
+                              key={a}
+                              type="button"
+                              className={`asc-btn ${supAsc === a ? 'active' : ''}`}
+                              onClick={() => onChangeSupportGrowth({ ascension: a })}
+                            >
+                              A{a}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
-                  <button
-                    type="button"
-                    className="equip-clear-btn"
-                    title="サポートを外す"
-                    aria-label="サポートを外す"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onClearSupport();
-                    }}
-                  >
-                    ✕
-                  </button>
-                </div>
+                </>
               ) : (
                 <div className="equip-box empty" onClick={onPickSupport}>
                   + サポート選択

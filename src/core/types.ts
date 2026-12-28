@@ -226,6 +226,51 @@ export interface MasterData {
   uniqueStates?: Record<string, MasterUniqueState>;
 }
 
+export interface GrowthStatTriple {
+  hp: number;
+  atk: number;
+  def: number;
+}
+
+export interface MagicLevelStatEntry {
+  hp: number;
+  atk: number;
+  def: number;
+  critRate: number;
+  critDmg: number;
+}
+
+export interface KiokuLevelBreakpoints {
+  lv1: GrowthStatTriple;
+  lv120: GrowthStatTriple;
+  lv140: GrowthStatTriple;
+  lv160: GrowthStatTriple;
+  source120?: string;
+  source140?: string;
+}
+
+export interface GrowthTablesData {
+  generatedAt: string;
+  heartphial: {
+    standard: GrowthStatTriple[];
+    noPortrait: GrowthStatTriple[];
+  };
+  magicLevel: {
+    rarity34: MagicLevelStatEntry[];
+    rarity5: MagicLevelStatEntry[];
+  };
+  kiokuLevels: Record<string, KiokuLevelBreakpoints>;
+}
+
+export interface KiokuGrowthConfig {
+  /** Kioku level (1–160). Undefined means MAX (160). */
+  level?: number;
+  /** Magic level (0–140). Undefined means MAX (140). */
+  magicLevel?: number;
+  /** Heartphial level (1–50). Undefined means MAX (50). */
+  heartphialLevel?: number;
+}
+
 export interface GameDatabase {
   characters: Kioku[];
   charactersById: Map<string, Kioku>;
@@ -237,6 +282,7 @@ export interface GameDatabase {
   boostsById: Map<string, CrystalBoost>;
   boostsByStat: Map<string, CrystalBoost[]>;
   master: MasterData;
+  growthTables: GrowthTablesData;
 }
 
 // --- Party Builder JSON Schema (PARTY_BUILDER_SPEC.md Q3-3 / Q6-4) ---
@@ -247,12 +293,12 @@ export interface EquippedCrystal {
   boosts: string[];
 }
 
-export interface PartySlotSupport {
+export interface PartySlotSupport extends KiokuGrowthConfig {
   kiokuId: string;
-  ascension: 5;
+  ascension: AscensionLevel;
 }
 
-export interface PartySlot {
+export interface PartySlot extends KiokuGrowthConfig {
   position: 1 | 2 | 3 | 4 | 5;
   kiokuId: string;
   ascension: AscensionLevel;
@@ -350,6 +396,8 @@ export interface SlotComputedStats {
   spd: StatBreakdown;
   critRate: number;
   critDmg: number;
+  baseCritRate: number;
+  baseCritDmg: number;
   breakGaugePvp: number;
   targetingWeight: number;
   partyTargetingWeightTotal: number;

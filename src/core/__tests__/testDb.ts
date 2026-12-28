@@ -1,12 +1,20 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type { CrystalsData, GameDatabase, Kioku, MasterData, Portrait } from '../types';
+import type {
+  CrystalsData,
+  GameDatabase,
+  GrowthTablesData,
+  Kioku,
+  MasterData,
+  Portrait,
+} from '../types';
 
 export function buildGameDatabase(
   characters: Kioku[],
   portraits: Portrait[],
   crystals: CrystalsData,
   master: MasterData,
+  growthTables: GrowthTablesData,
 ): GameDatabase {
   const charactersById = new Map<string, Kioku>();
   for (const c of characters) {
@@ -54,6 +62,7 @@ export function buildGameDatabase(
     boostsById,
     boostsByStat,
     master,
+    growthTables,
   };
 }
 
@@ -71,6 +80,15 @@ export function loadDatabaseFromDisk(): GameDatabase {
   const masterJson = JSON.parse(
     fs.readFileSync(path.join(root, 'master/master.json'), 'utf8'),
   ) as MasterData;
+  const growthTablesJson = JSON.parse(
+    fs.readFileSync(path.join(root, 'master/growth_tables.json'), 'utf8'),
+  ) as GrowthTablesData;
 
-  return buildGameDatabase(charsJson.characters, portraitsJson.portraits, crystalsJson, masterJson);
+  return buildGameDatabase(
+    charsJson.characters,
+    portraitsJson.portraits,
+    crystalsJson,
+    masterJson,
+    growthTablesJson,
+  );
 }

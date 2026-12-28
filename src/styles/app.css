@@ -3063,3 +3063,170 @@
   border-color: rgba(148, 163, 184, 0.4);
   color: var(--text-secondary);
 }
+
+/* TIP-15: Kioku Growth Controls (Level / Magic Level / Heartphial / Support) */
+.growth-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 2px;
+  user-select: none;
+}
+
+.growth-slider-row {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.growth-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.growth-slider-row.is-modified .growth-label {
+  color: var(--accent-ally);
+}
+
+.growth-range {
+  width: 100%;
+  min-width: 0;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  accent-color: var(--accent-ally);
+  cursor: pointer;
+}
+
+.growth-slider-row.is-modified .growth-range {
+  accent-color: var(--accent-gold);
+}
+
+.growth-num {
+  width: 100%;
+  min-width: 0;
+  padding: 1px 3px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  text-align: right;
+  line-height: 1.3;
+}
+
+.growth-slider-row.is-modified .growth-num {
+  border-color: rgba(251, 191, 36, 0.55);
+  color: var(--accent-gold);
+}
+
+.growth-num:focus {
+  outline: none;
+  border-color: var(--accent-ally);
+}
+
+.growth-num::-webkit-inner-spin-button,
+.growth-num::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.growth-num[type='number'] {
+  -moz-appearance: textfield;
+}
+
+.growth-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.growth-toggle-btn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 2px 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  background: rgba(13, 16, 23, 0.5);
+  color: var(--text-secondary);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: border-color 0.12s, background 0.12s, color 0.12s;
+}
+
+.growth-toggle-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+}
+
+.growth-toggle-btn.is-modified {
+  border-color: rgba(251, 191, 36, 0.5);
+  background: rgba(251, 191, 36, 0.1);
+  color: var(--accent-gold);
+}
+
+.growth-max-btn {
+  flex-shrink: 0;
+  padding: 2px 6px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-radius: 4px;
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--accent-ally);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+
+.growth-max-btn:hover {
+  background: rgba(56, 189, 248, 0.24);
+  color: #e0f2fe;
+}
+
+.support-growth-controls {
+  margin-top: 3px;
+}
+
+.support-growth-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 5px 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  background: rgba(11, 14, 21, 0.55);
+}
+
+.support-asc-row {
+  margin-top: 2px;
+}
+
+@container (max-width: 245px) {
+  .growth-slider-row {
+    grid-template-columns: 26px minmax(0, 1fr) 38px;
+    gap: 3px;
+  }
+  .growth-label {
+    font-size: 10px;
+  }
+  .growth-num {
+    font-size: 10.5px;
+    padding: 1px 2px;
+  }
+}

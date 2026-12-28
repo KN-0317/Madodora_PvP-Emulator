@@ -1,5 +1,10 @@
 import { useMemo, useState } from 'react';
-import type { GameDatabase, PartyPreset } from '../core/types';
+import type {
+  AscensionLevel,
+  GameDatabase,
+  KiokuGrowthConfig,
+  PartyPreset,
+} from '../core/types';
 import { calculatePartyStats, getPartyWideSpeedAuraPct } from '../core/statCalculator';
 import { validateParty } from '../core/validation';
 import { formatNumber } from './labels';
@@ -24,8 +29,13 @@ interface PartyPanelProps {
   onDuplicateSlot: (fromIdx: number) => void;
   onClearSlot: (slotIdx: number) => void;
   onPickMain: (slotIdx: number) => void;
+  onChangeMainGrowth: (slotIdx: number, patch: KiokuGrowthConfig) => void;
   onChangeSpecialAttackLevel: (slotIdx: number, level: number) => void;
   onPickSupport: (slotIdx: number) => void;
+  onChangeSupportGrowth: (
+    slotIdx: number,
+    patch: KiokuGrowthConfig & { ascension?: AscensionLevel },
+  ) => void;
   onClearSupport: (slotIdx: number) => void;
   onPickPortrait: (slotIdx: number) => void;
   onClearPortrait: (slotIdx: number) => void;
@@ -52,8 +62,10 @@ export function PartyPanel({
   onDuplicateSlot,
   onClearSlot,
   onPickMain,
+  onChangeMainGrowth,
   onChangeSpecialAttackLevel,
   onPickSupport,
+  onChangeSupportGrowth,
   onClearSupport,
   onPickPortrait,
   onClearPortrait,
@@ -247,8 +259,10 @@ export function PartyPanel({
             onDuplicate={() => onDuplicateSlot(idx)}
             onClearSlot={() => onClearSlot(idx)}
             onPickMain={() => onPickMain(idx)}
+            onChangeMainGrowth={(patch) => onChangeMainGrowth(idx, patch)}
             onChangeSpecialAttackLevel={(level) => onChangeSpecialAttackLevel(idx, level)}
             onPickSupport={() => onPickSupport(idx)}
+            onChangeSupportGrowth={(patch) => onChangeSupportGrowth(idx, patch)}
             onClearSupport={() => onClearSupport(idx)}
             onPickPortrait={() => onPickPortrait(idx)}
             onClearPortrait={() => onClearPortrait(idx)}

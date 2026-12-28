@@ -18,6 +18,7 @@ import {
 import type {
   CrystalsData,
   GameDatabase,
+  GrowthTablesData,
   Kioku,
   MasterData,
   PartyPreset,
@@ -43,6 +44,10 @@ function loadDbFromDisk(): GameDatabase {
   const master = JSON.parse(
     fs.readFileSync(path.join(root, 'master', 'master.json'), 'utf8'),
   ) as MasterData;
+
+  const growthTables = JSON.parse(
+    fs.readFileSync(path.join(root, 'master', 'growth_tables.json'), 'utf8'),
+  ) as GrowthTablesData;
 
   const charactersById = new Map(characters.map((c) => [c.id, c]));
   const portraitsById = new Map(portraits.map((p) => [p.id, p]));
@@ -72,6 +77,7 @@ function loadDbFromDisk(): GameDatabase {
     boostsById,
     boostsByStat,
     master,
+    growthTables,
   };
 }
 

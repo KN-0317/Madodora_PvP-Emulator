@@ -8,6 +8,7 @@ import type {
   PortraitEffect,
   SharedCrystalEffect,
 } from '../types';
+import { computeKiokuBaseStats } from '../kiokuGrowth';
 import { computeMainBaseStats } from '../statCalculator';
 import { getEffectiveSpecialAttackLevel } from '../specialAttackLevels';
 import { isPortraitConditionMet, isSupportConditionMet } from '../validation';
@@ -382,10 +383,14 @@ function createBattleUnit(
   const support = slot.support ? db.charactersById.get(slot.support.kiokuId) ?? null : null;
   const portrait = slot.portraitId ? db.portraitsById.get(slot.portraitId) ?? null : null;
 
-  const mainBase = computeMainBaseStats(main, slot.ascension);
-  const supHp = support ? Math.floor(support.stats.total.hp * 0.16) : 0;
-  const supAtk = support ? Math.floor(support.stats.total.atk * 0.16) : 0;
-  const supDef = support ? Math.floor(support.stats.total.def * 0.16) : 0;
+  const mainBase = computeMainBaseStats(main, slot.ascension, slot, db.growthTables);
+  const supStats =
+    support && slot.support
+      ? computeKiokuBaseStats(support, slot.support, db.growthTables)
+      : null;
+  const supHp = supStats ? Math.floor(supStats.hp * 0.16) : 0;
+  const supAtk = supStats ? Math.floor(supStats.atk * 0.16) : 0;
+  const supDef = supStats ? Math.floor(supStats.def * 0.16) : 0;
   const potHp = portrait ? portrait.statsMax.hp : 0;
   const potAtk = portrait ? portrait.statsMax.atk : 0;
   const potDef = portrait ? portrait.statsMax.def : 0;
