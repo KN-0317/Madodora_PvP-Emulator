@@ -159,7 +159,7 @@ export function expandTargets(
     return [state.rng.pickOne(living)];
   }
   if (r === 'Proximity') {
-    if (!mainTarget || !mainTarget.alive) return [];
+    if (!mainTarget) return [];
     // Adjacent based on formation position (|pos - mainPos| <= 1)
     const adj = living.filter((u) => Math.abs(u.position - mainTarget.position) <= 1);
     // Keep main target first for break gauge sequencing (values[0] = main, values[1] = adjacent)
@@ -170,7 +170,10 @@ export function expandTargets(
     });
     return adj;
   }
-  // 'Target'
-  if (mainTarget && mainTarget.alive) return [mainTarget];
+  // 'Target': if an explicit mainTarget was KO'd by an earlier sibling effect (e.g. Corbeau Skill
+  // DMG_ATK -> DWN_DEF_RATIO / UP_AIM_RCV_DMG_RATIO), do NOT leak follow-up effects onto another unit.
+  if (mainTarget) {
+    return mainTarget.alive ? [mainTarget] : [];
+  }
   return [living[0]];
 }

@@ -1671,4 +1671,39 @@ describe('PvP Battle Engine integration tests', () => {
       expect(curH.av).toBeCloseTo(f32Div(f32Mul(remAvH, prevH.spd), curH.spd), 3);
     }
   });
+
+  it('does not leak Target sibling debuffs onto another living enemy after KO (Corbeau Skill)', () => {
+    const ally = makeParty('corbeau-leak-ally', ['11200101']);
+    const enemy = makeParty('corbeau-leak-enemy', ['10010701', '11240101']);
+    const state = createInitialBattleState(db, ally, enemy, { seed: 1, isPvp: true });
+
+    // Direct expandTargets check
+    const e1 = state.units.find((u) => u.uid === 'enemy-1')!;
+    e1.alive = false;
+    expect(expandTargets(state, 'enemy', e1, 'Target')).toEqual([]);
+    expect(expandTargets(state, 'enemy', null, 'Target')).toHaveLength(1);
+    expect(expandTargets(state, 'enemy', null, 'Target')[0].uid).toBe('enemy-2');
+
+    // Live battle: slow, fragile enemy-1 (10010701) gets one-shot by Corbeau's Battle Skill, enemy-2 (11240101) survives.
+    const byId = new Map(db.charactersById);
+    byId.set('10010701', { ...db.charactersById.get('10010701')!, targetingWeight: 1000 });
+    byId.set('11240101', { ...db.charactersById.get('11240101')!, targetingWeight: 0 });
+    const testDb = { ...db, charactersById: byId };
+    enemy.slots[0]!.level = 1;
+    enemy.slots[0]!.magicLevel = 0;
+    enemy.slots[0]!.heartphialLevel = 1;
+
+    const res = simulateBattle(testDb, ally, enemy, { seed: 1, isPvp: true, recordSteps: true });
+    const corbeauKoStep = (res.steps ?? []).find(
+      (s) =>
+        s.kind === 'action' &&
+        s.actorUid === 'ally-1' &&
+        s.events.some((e) => e.type === 'ko' && e.targetUid === 'enemy-1'),
+    )!;
+    expect(corbeauKoStep).toBeDefined();
+    const survivorAfter = corbeauKoStep.units.find((u) => u.uid === 'enemy-2')!;
+    expect(survivorAfter.alive).toBe(true);
+    expect(survivorAfter.activeModifiers.some((m) => m.opcode === 'DWN_DEF_RATIO')).toBe(false);
+    expect(survivorAfter.activeModifiers.some((m) => m.opcode === 'UP_AIM_RCV_DMG_RATIO')).toBe(false);
+  });
 });
