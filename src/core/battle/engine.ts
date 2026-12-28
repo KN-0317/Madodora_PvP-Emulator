@@ -208,12 +208,14 @@ function getLivingOpponents(state: BattleState, side: BattleSide): BattleUnit[] 
 }
 
 function getAllUnitsInActivationOrder(state: BattleState): BattleUnit[] {
+  // Passive activation order is left-to-right (position ASC #1→#5) for BOTH ally and enemy,
+  // independent of timeline tie-break sideSlotOrder (enemy #5→#1).
   const allies = state.units
     .filter((u) => u.side === 'ally' && u.alive)
-    .sort((a, b) => a.sideSlotOrder - b.sideSlotOrder);
+    .sort((a, b) => a.position - b.position);
   const enemies = state.units
     .filter((u) => u.side === 'enemy' && u.alive)
-    .sort((a, b) => a.sideSlotOrder - b.sideSlotOrder);
+    .sort((a, b) => a.position - b.position);
   return [...allies, ...enemies];
 }
 
@@ -1218,7 +1220,7 @@ function executeSingleEffect(
     if (params.Scaling !== undefined) {
       const maxMul = Number.parseFloat(params.Scaling) / 1000;
       if (Number.isFinite(maxMul) && maxMul > 0) {
-        const maxCap = calcBarrierAmount(def, maxMul, 0, state.isPvp);
+        const maxCap = calcBarrierAmount(sourceUnit.baseDef, maxMul, 0, state.isPvp);
         amount = Math.min(amount, maxCap);
       }
     }
@@ -2601,7 +2603,7 @@ export function simulateBattle(
 
   emitEvent(state, { type: 'battle_start', label: 'BATTLE_START' });
 
-  // 1. BATTLE_START initialization (ally #1→#5 → enemy #5→#1)
+  // 1. BATTLE_START initialization (ally #1→#5 → enemy #1→#5)
   // Pre-register buff/debuff amplifiers & turn extenders so ability/A2 BATTLE_START buffs
   // receive self amplification (matching statCalculator.ts / Q6-3).
   const initMeta: PendingActionMeta = {

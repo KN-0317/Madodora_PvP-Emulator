@@ -6,6 +6,7 @@ import { PVP_KIOKU_BY_ID } from '../../kiokuTiers';
 import type { AscensionLevel, PartyPreset, PartySlot } from '../../types';
 import { loadDatabaseFromDisk } from '../../__tests__/testDb';
 import {
+  calcBarrierAmount,
   calcReflectDamage,
   calcStandardDamage,
   chooseActionType,
@@ -1512,5 +1513,67 @@ describe('PvP Battle Engine integration tests', () => {
     );
     expect(mamiSkillAtk).toBeDefined();
     expect(mamiSkillAtk!.remainingTurns).toBe(3);
+  });
+
+  it('activates enemy BATTLE_START passives left-to-right (#1->#5), matching Kirika A2 barrier order', () => {
+    const dummyAlly = makeParty('korder-ally', ['10820101']);
+
+    // Case 1: enemy [#1 Sayaka(A4 +20%), #2 Kirika(A2 45%, portrait DEF+20%), #3 Sana(A4 +20% + EX +10%)]
+    // Under enemy #1->#5 activation, Kirika A2 sees ONLY Sayaka's +20% (NOT Sana's +30% and NOT her own A4/portrait).
+    const e1 = makeParty('korder-e1', ['10040101', '11250101', '10110101']);
+    e1.slots[1]!.portraitId = '108_best_friend_required'; // DEF +20%
+    e1.slots[2]!.crystals = [{ type: 'unique', id: 'unique:10110101', boosts: [] }]; // EX DEF +10%
+    const k1BaseDef = createInitialBattleState(db, dummyAlly, e1, { seed: 1, isPvp: true }).units.find(
+      (u) => u.uid === 'enemy-2',
+    )!.baseDef;
+    const r1 = simulateBattle(db, dummyAlly, e1, { seed: 1, isPvp: true, recordSteps: true });
+    const bs1 = r1.steps!.find((s) => s.kind === 'battle_start')!;
+    const expected1 = calcBarrierAmount(k1BaseDef * 1.2, 0.45, 0, true);
+    for (const uid of ['enemy-1', 'enemy-2', 'enemy-3']) {
+      expect(bs1.units.find((u) => u.uid === uid)!.barrier).toBe(expected1);
+    }
+
+    // Case 2: swapped [#1 Sana(A4+EX +30%), #2 Kirika(A2 45%, portrait DEF+20%), #3 Sayaka(A4 +20%)]
+    // Kirika A2 sees Sana's +30% (both A4 and EX applied in slot #1 before slot #2).
+    const e2 = makeParty('korder-e2', ['10110101', '11250101', '10040101']);
+    e2.slots[0]!.crystals = [{ type: 'unique', id: 'unique:10110101', boosts: [] }];
+    e2.slots[1]!.portraitId = '108_best_friend_required';
+    const r2 = simulateBattle(db, dummyAlly, e2, { seed: 1, isPvp: true, recordSteps: true });
+    const bs2 = r2.steps!.find((s) => s.kind === 'battle_start')!;
+    expect(bs2.units.find((u) => u.uid === 'enemy-2')!.barrier).toBe(
+      calcBarrierAmount(k1BaseDef * 1.3, 0.45, 0, true),
+    );
+
+    // Case 3: [#1 Kirika(A2 45%, portrait DEF+20%), #2 Sana(A4+EX +30%)]
+    // Kirika A2 runs first, so +0% (neither her own A4/portrait nor Sana's A4/EX apply).
+    const e3 = makeParty('korder-e3', ['11250101', '10110101']);
+    e3.slots[0]!.portraitId = '108_best_friend_required';
+    e3.slots[1]!.crystals = [{ type: 'unique', id: 'unique:10110101', boosts: [] }];
+    const r3 = simulateBattle(db, dummyAlly, e3, { seed: 1, isPvp: true, recordSteps: true });
+    const bs3 = r3.steps!.find((s) => s.kind === 'battle_start')!;
+    expect(bs3.units.find((u) => u.uid === 'enemy-1')!.barrier).toBe(
+      calcBarrierAmount(k1BaseDef, 0.45, 0, true),
+    );
+  });
+
+  it('clamps BARRIER Scaling cap (Kirika A2 750 = 75%) against sourceUnit.baseDef, not buffed DEF', () => {
+    // Ally [#1 Sana(A4+EX +30%), #2 Sana(A4+EX +30%), #3 Sayaka(A4 +20%), #4 Kirika(A2 45%, Scaling 750)]
+    // Buffed DEF multiplier = 1.80 -> raw barrier = 1.80 * 0.45 = 0.81 > 0.75 cap.
+    // Must clamp to ceil(baseDef * 0.75), NOT ceil(baseDef * 1.80 * 0.45).
+    const ally = makeParty('kcap-ally', ['10110101', '10110101', '10040101', '11250101']);
+    ally.slots[0]!.crystals = [{ type: 'unique', id: 'unique:10110101', boosts: [] }];
+    ally.slots[1]!.crystals = [{ type: 'unique', id: 'unique:10110101', boosts: [] }];
+    const enemy = makeParty('kcap-enemy', ['10820101']);
+
+    const kBaseDef = createInitialBattleState(db, ally, enemy, { seed: 1, isPvp: false }).units.find(
+      (u) => u.uid === 'ally-4',
+    )!.baseDef;
+    const res = simulateBattle(db, ally, enemy, { seed: 1, isPvp: false, recordSteps: true });
+    const bs = res.steps!.find((s) => s.kind === 'battle_start')!;
+    const kirika = bs.units.find((u) => u.uid === 'ally-4')!;
+    const baseCap = calcBarrierAmount(kBaseDef, 0.75, 0, false);
+    const uncapped = calcBarrierAmount(kBaseDef * 1.8, 0.45, 0, false);
+    expect(uncapped).toBeGreaterThan(baseCap);
+    expect(kirika.barrier).toBe(baseCap);
   });
 });
