@@ -110,6 +110,29 @@ function detectFileKind(parsed: unknown): 'party' | 'matchup' | 'all_presets' | 
   return 'unknown';
 }
 
+const PLACEHOLDER_CHARACTER_SVG = Buffer.from(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <rect width="160" height="160" rx="12" fill="#1e2433"/>
+  <rect x="4" y="4" width="152" height="152" rx="9" fill="none" stroke="#3b455e" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="80" cy="64" r="24" fill="#2b344a"/>
+  <path d="M40 124c0-20 18-32 40-32s40 12 40 32" fill="#2b344a"/>
+  <text x="80" y="146" text-anchor="middle" fill="#8b97b3" font-family="sans-serif" font-size="11" letter-spacing="1">NO IMAGE</text>
+</svg>`,
+  'utf8',
+);
+
+const PLACEHOLDER_PORTRAIT_SVG = Buffer.from(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 112" width="200" height="112">
+  <rect width="200" height="112" rx="10" fill="#1e2433"/>
+  <rect x="4" y="4" width="192" height="104" rx="7" fill="none" stroke="#3b455e" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="58" y="24" width="84" height="50" rx="4" fill="#2b344a"/>
+  <circle cx="76" cy="40" r="6" fill="#465373"/>
+  <path d="M64 68l20-20 14 14 12-10 26 16H64z" fill="#465373"/>
+  <text x="100" y="96" text-anchor="middle" fill="#8b97b3" font-family="sans-serif" font-size="11" letter-spacing="1">NO IMAGE</text>
+</svg>`,
+  'utf8',
+);
+
 function attachMadodoraMiddleware(
   middlewares: {
     use: (
@@ -137,13 +160,47 @@ function attachMadodoraMiddleware(
         sendJson(res, 403, { error: 'Forbidden path' });
         return;
       }
-      if (!fs.existsSync(target) || !fs.statSync(target).isFile()) {
+
+      const normRel = relPath.replace(/\\/g, '/').replace(/^\/+/, '');
+      const isCharImg = normRel.startsWith('characters/images/');
+      const isPortraitImg = normRel.startsWith('portraits/images/');
+      const isManagedImage = isCharImg || isPortraitImg;
+      const reqExt = path.extname(target).toLowerCase();
+
+      let serveTarget = target;
+      if (!fs.existsSync(serveTarget) || !fs.statSync(serveTarget).isFile()) {
+        // Fallback: if a .webp image is missing, serve the same-named .png when present
+        if (isManagedImage && reqExt === '.webp') {
+          const pngRel = normRel.replace(/\.webp$/i, '.png');
+          const pngTarget = resolveInside(DATA_DIR, pngRel);
+          if (pngTarget && fs.existsSync(pngTarget) && fs.statSync(pngTarget).isFile()) {
+            serveTarget = pngTarget;
+          }
+        }
+      }
+
+      if (!fs.existsSync(serveTarget) || !fs.statSync(serveTarget).isFile()) {
+        // Fallback: return a lightweight placeholder SVG for missing character/portrait images
+        if (isManagedImage && ['.webp', '.png', '.jpg', '.jpeg'].includes(reqExt)) {
+          const svg = isPortraitImg ? PLACEHOLDER_PORTRAIT_SVG : PLACEHOLDER_CHARACTER_SVG;
+          res.statusCode = 200;
+          res.setHeader('Content-Type', 'image/svg+xml; charset=utf-8');
+          res.setHeader('Content-Length', svg.length);
+          res.setHeader('Cache-Control', 'no-store');
+          if (method === 'HEAD') {
+            res.end();
+            return;
+          }
+          res.end(svg);
+          return;
+        }
         sendJson(res, 404, { error: 'Data file not found' });
         return;
       }
-      const ext = path.extname(target).toLowerCase();
+
+      const ext = path.extname(serveTarget).toLowerCase();
       const mime = MIME_TYPES[ext] ?? 'application/octet-stream';
-      const stat = fs.statSync(target);
+      const stat = fs.statSync(serveTarget);
       res.statusCode = 200;
       res.setHeader('Content-Type', mime);
       res.setHeader('Content-Length', stat.size);
@@ -152,7 +209,7 @@ function attachMadodoraMiddleware(
         res.end();
         return;
       }
-      fs.createReadStream(target).pipe(res);
+      fs.createReadStream(serveTarget).pipe(res);
       return;
     }
 

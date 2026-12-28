@@ -1,0 +1,410 @@
+{
+  "schemaVersion": 1,
+  "kind": "matchup",
+  "name": "サンプル対戦_バランス型_vs_ブレイク速攻型",
+  "updatedAt": "2026-12-29T00:00:00.000Z",
+  "ally": {
+    "schemaVersion": 1,
+    "name": "サンプル味方（バランス型）",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "slots": [
+      {
+        "position": 1,
+        "kiokuId": "10030101",
+        "ascension": 5,
+        "support": {
+          "kiokuId": "10010301",
+          "ascension": 5
+        },
+        "portraitId": "126_new_specs_to_a_new_perspective",
+        "crystals": [
+          {
+            "type": "shared",
+            "id": "indomitable_guard_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_max_hp_flat_r10",
+              "boost_debuff_res_percent_r10"
+            ]
+          },
+          {
+            "type": "shared",
+            "id": "towering_bulwark_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_max_hp_flat_r10",
+              "boost_debuff_res_percent_r10"
+            ]
+          },
+          {
+            "type": "shared",
+            "id": "heroic_grace_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_max_hp_flat_r10",
+              "boost_debuff_res_percent_r10"
+            ]
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "kiokuId": "11460101",
+        "ascension": 5,
+        "support": {
+          "kiokuId": "11550101",
+          "ascension": 5
+        },
+        "portraitId": "014_orbit_of_sora",
+        "crystals": [
+          {
+            "type": "shared",
+            "id": "mana_infusion_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_crit_rate_percent_r10",
+              "boost_crit_dmg_percent_r10"
+            ]
+          },
+          {
+            "type": "shared",
+            "id": "quickstep_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_crit_rate_percent_r10",
+              "boost_crit_dmg_percent_r10"
+            ]
+          },
+          {
+            "type": "shared",
+            "id": "heroic_grace_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_crit_rate_percent_r10",
+              "boost_crit_dmg_percent_r10"
+            ]
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "kiokuId": "10020101",
+        "ascension": 5,
+        "support": {
+          "kiokuId": "10100101",
+          "ascension": 5
+        },
+        "portraitId": "118_for_hope_that_lies_ahead",
+        "crystals": [
+          {
+            "type": "shared",
+            "id": "towering_bulwark_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_max_hp_flat_r10",
+              "boost_debuff_res_percent_r10"
+            ]
+          },
+          {
+            "type": "shared",
+            "id": "indomitable_guard_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_max_hp_flat_r10",
+              "boost_debuff_res_percent_r10"
+            ]
+          },
+          {
+            "type": "shared",
+            "id": "heroic_grace_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_max_hp_flat_r10",
+              "boost_debuff_res_percent_r10"
+            ]
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "kiokuId": "10820101",
+        "ascension": 5,
+        "support": {
+          "kiokuId": "10050201",
+          "ascension": 5
+        },
+        "portraitId": "129_proof_of_friends_again",
+        "crystals": [
+          {
+            "type": "shared",
+            "id": "quickstep_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_max_hp_flat_r10",
+              "boost_debuff_res_percent_r10"
+            ]
+          },
+          {
+            "type": "shared",
+            "id": "indomitable_guard_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_max_hp_flat_r10",
+              "boost_debuff_res_percent_r10"
+            ]
+          },
+          {
+            "type": "shared",
+            "id": "heroic_grace_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_max_hp_flat_r10",
+              "boost_debuff_res_percent_r10"
+            ]
+          }
+        ]
+      },
+      {
+        "position": 5,
+        "kiokuId": "11250101",
+        "ascension": 5,
+        "support": {
+          "kiokuId": "11500101",
+          "ascension": 5
+        },
+        "portraitId": "045_rebellion_kv_part_3",
+        "crystals": [
+          {
+            "type": "shared",
+            "id": "towering_bulwark_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_max_hp_flat_r10",
+              "boost_debuff_res_percent_r10"
+            ]
+          },
+          {
+            "type": "shared",
+            "id": "indomitable_guard_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_max_hp_flat_r10",
+              "boost_debuff_res_percent_r10"
+            ]
+          },
+          {
+            "type": "shared",
+            "id": "heroic_grace_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_max_hp_flat_r10",
+              "boost_debuff_res_percent_r10"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "enemy": {
+    "schemaVersion": 1,
+    "name": "サンプル相手（ブレイク速攻型）",
+    "updatedAt": "2026-12-29T00:00:00.000Z",
+    "slots": [
+      {
+        "position": 1,
+        "kiokuId": "10020101",
+        "ascension": 5,
+        "support": {
+          "kiokuId": "10100101",
+          "ascension": 5
+        },
+        "portraitId": "118_for_hope_that_lies_ahead",
+        "crystals": [
+          {
+            "type": "shared",
+            "id": "towering_bulwark_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_max_hp_flat_r10",
+              "boost_debuff_res_percent_r10"
+            ]
+          },
+          {
+            "type": "shared",
+            "id": "indomitable_guard_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_max_hp_flat_r10",
+              "boost_debuff_res_percent_r10"
+            ]
+          },
+          {
+            "type": "shared",
+            "id": "heroic_grace_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_max_hp_flat_r10",
+              "boost_debuff_res_percent_r10"
+            ]
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "kiokuId": "10030101",
+        "ascension": 5,
+        "support": {
+          "kiokuId": "10050201",
+          "ascension": 5
+        },
+        "portraitId": "126_new_specs_to_a_new_perspective",
+        "crystals": [
+          {
+            "type": "shared",
+            "id": "indomitable_guard_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_max_hp_flat_r10",
+              "boost_debuff_res_percent_r10"
+            ]
+          },
+          {
+            "type": "shared",
+            "id": "towering_bulwark_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_max_hp_flat_r10",
+              "boost_debuff_res_percent_r10"
+            ]
+          },
+          {
+            "type": "shared",
+            "id": "heroic_grace_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_max_hp_flat_r10",
+              "boost_debuff_res_percent_r10"
+            ]
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "kiokuId": "11460101",
+        "ascension": 5,
+        "support": {
+          "kiokuId": "11550101",
+          "ascension": 5
+        },
+        "portraitId": "014_orbit_of_sora",
+        "crystals": [
+          {
+            "type": "shared",
+            "id": "mana_infusion_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_crit_rate_percent_r10",
+              "boost_crit_dmg_percent_r10"
+            ]
+          },
+          {
+            "type": "shared",
+            "id": "quickstep_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_crit_rate_percent_r10",
+              "boost_crit_dmg_percent_r10"
+            ]
+          },
+          {
+            "type": "shared",
+            "id": "heroic_grace_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_crit_rate_percent_r10",
+              "boost_crit_dmg_percent_r10"
+            ]
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "kiokuId": "10010701",
+        "ascension": 5,
+        "support": {
+          "kiokuId": "10160201",
+          "ascension": 5
+        },
+        "portraitId": "130_under_a_cherry_blossom_tree",
+        "crystals": [
+          {
+            "type": "shared",
+            "id": "mana_infusion_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_crit_rate_percent_r10",
+              "boost_crit_dmg_percent_r10"
+            ]
+          },
+          {
+            "type": "shared",
+            "id": "quickstep_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_crit_rate_percent_r10",
+              "boost_crit_dmg_percent_r10"
+            ]
+          },
+          {
+            "type": "shared",
+            "id": "heroic_grace_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_crit_rate_percent_r10",
+              "boost_crit_dmg_percent_r10"
+            ]
+          }
+        ]
+      },
+      {
+        "position": 5,
+        "kiokuId": "10150101",
+        "ascension": 5,
+        "support": {
+          "kiokuId": "10040101",
+          "ascension": 5
+        },
+        "portraitId": "060_fame_ready_photo",
+        "crystals": [
+          {
+            "type": "shared",
+            "id": "mana_infusion_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_crit_rate_percent_r10",
+              "boost_crit_dmg_percent_r10"
+            ]
+          },
+          {
+            "type": "shared",
+            "id": "quickstep_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_crit_rate_percent_r10",
+              "boost_crit_dmg_percent_r10"
+            ]
+          },
+          {
+            "type": "shared",
+            "id": "heroic_grace_s",
+            "boosts": [
+              "boost_spd_flat_r4",
+              "boost_crit_rate_percent_r10",
+              "boost_crit_dmg_percent_r10"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

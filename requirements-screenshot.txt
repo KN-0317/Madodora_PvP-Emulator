@@ -1,0 +1,13 @@
+# スクショ取込機能（任意）を使用する場合のみ必要な Python パッケージ
+# 編成ビルダー・バトル模擬戦・モンテカルロ試行は Python なしでそのまま動作します。
+#
+# インストール例（Windows PowerShell / コマンドプロンプト）:
+#   py -3 -m venv .venv
+#   .venv\Scripts\pip install -r requirements-screenshot.txt
+
+opencv-python
+numpy
+Pillow
+rapidfuzz
+mss
+pywin32

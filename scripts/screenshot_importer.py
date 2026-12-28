@@ -322,6 +322,17 @@ def normalize_screenshot_frame(bgr: np.ndarray) -> tuple[np.ndarray, list[str]]:
     return cv2.resize(bgr, (REF_W, REF_H), interpolation=cv2.INTER_CUBIC), warnings
 
 
+def _read_image_bgr(img_path: str) -> np.ndarray | None:
+    """Windows の日本語・非 ASCII パスでも安全に画像を読み込む."""
+    try:
+        buf = np.fromfile(img_path, dtype=np.uint8)
+        if buf.size == 0:
+            return None
+        return cv2.imdecode(buf, cv2.IMREAD_COLOR)
+    except Exception:
+        return None
+
+
 class MasterIndex:
     """起動時に一度だけロードするキオク・ポートレイト辞書および画像テンプレート."""
 
@@ -364,6 +375,11 @@ class MasterIndex:
                 if amt is not None:
                     sa_nums |= extract_number_tokens(str(amt))
 
+            img_info = c.get("image") or {}
+            fname = str(img_info.get("filename") or "")
+            webp_fname = str(img_info.get("webpFilename") or "")
+            local_rel = str(img_info.get("localPath") or "")
+            webp_rel = str(img_info.get("webpPath") or "")
             entry = {
                 "id": str(c["id"]),
                 "characterId": str(c.get("characterId") or ""),
@@ -377,14 +393,26 @@ class MasterIndex:
                 "supportAbilityName": str(sa.get("japaneseName") or ""),
                 "supportCondition": str(sa.get("supportCondition") or ""),
                 "supportNumbers": sa_nums,
-                "imageFilename": str((c.get("image") or {}).get("filename") or ""),
+                "imageFilename": fname,
             }
             self.characters.append(entry)
             self.char_by_id[entry["id"]] = entry
 
-            img_path = os.path.join(img_dir, entry["imageFilename"])
-            if entry["imageFilename"] and os.path.isfile(img_path):
-                im = cv2.imread(img_path)
+            stem_webp = (
+                os.path.splitext(fname)[0] + ".webp"
+                if fname
+                else ""
+            )
+            candidates = [
+                os.path.join(img_dir, fname) if fname else "",
+                os.path.join(img_dir, webp_fname) if webp_fname else "",
+                os.path.join(img_dir, stem_webp) if stem_webp else "",
+                os.path.join(self.repo_root, local_rel) if local_rel else "",
+                os.path.join(self.repo_root, webp_rel) if webp_rel else "",
+            ]
+            img_path = next((cp for cp in candidates if cp and os.path.isfile(cp)), "")
+            if img_path:
+                im = _read_image_bgr(img_path)
                 if im is not None:
                     small = cv2.resize(im, (150, 92), interpolation=cv2.INTER_AREA)
                     self.char_templates.append((entry["id"], small))
@@ -400,7 +428,9 @@ class MasterIndex:
         for p in items:
             img_info = p.get("image") or {}
             fname = str(img_info.get("filename") or "")
+            webp_fname = str(img_info.get("webpFilename") or "")
             local_rel = str(img_info.get("localPath") or "")
+            webp_rel = str(img_info.get("webpPath") or "")
             entry = {
                 "id": str(p["id"]),
                 "japaneseName": str(p.get("japaneseName") or p.get("name") or ""),
@@ -410,13 +440,19 @@ class MasterIndex:
             self.portraits.append(entry)
             self.portrait_by_id[entry["id"]] = entry
 
+            stem_webp = os.path.splitext(fname)[0] + ".webp" if fname else ""
             candidates = [
+                os.path.join(self.repo_root, local_rel) if local_rel else "",
+                os.path.join(self.repo_root, webp_rel) if webp_rel else "",
                 os.path.join(img_base, local_rel) if local_rel else "",
+                os.path.join(img_base, webp_rel) if webp_rel else "",
                 os.path.join(img_dir, fname) if fname else "",
+                os.path.join(img_dir, webp_fname) if webp_fname else "",
+                os.path.join(img_dir, stem_webp) if stem_webp else "",
             ]
             img_path = next((cp for cp in candidates if cp and os.path.isfile(cp)), "")
             if img_path:
-                im = cv2.imread(img_path)
+                im = _read_image_bgr(img_path)
                 if im is not None:
                     sm = cv2.resize(im, (64, 36), interpolation=cv2.INTER_AREA).astype(np.float32)
                     sm = (sm - float(sm.mean())) / (float(sm.std()) + 1e-6)
@@ -2114,6 +2150,7 @@ def run_worker() -> int:
     cap_ok = is_capture_supported()
     log_err(
         f"worker ready: chars={len(master.characters)}, portraits={len(master.portraits)}, "
+        f"charTmpl={len(master.char_templates)}, portraitTmpl={len(master.portrait_templates)}, "
         f"screenAI={screen_ai_ok}, capture={cap_ok}"
     )
 

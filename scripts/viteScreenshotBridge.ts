@@ -23,6 +23,7 @@ export interface WorkerResponse {
 }
 
 export class ScreenshotWorkerBridge {
+  private readonly repoRoot: string;
   private readonly scriptPath: string;
   private child: ChildProcessWithoutNullStreams | null = null;
   private rl: readline.Interface | null = null;
@@ -30,11 +31,48 @@ export class ScreenshotWorkerBridge {
   private pending = new Map<string, PendingRequest>();
   private reqSeq = 0;
   private hasCompletedFirstRequest = false;
+  private stderrBuffer = '';
   private exitHookInstalled = false;
   private queue: Promise<void> = Promise.resolve();
 
   constructor(repoRoot: string) {
+    this.repoRoot = repoRoot;
     this.scriptPath = path.resolve(repoRoot, 'scripts', 'screenshot_importer.py');
+  }
+
+  private resolvePythonBin(): string {
+    if (process.env.PYTHON_BIN && process.env.PYTHON_BIN.trim()) {
+      return process.env.PYTHON_BIN.trim();
+    }
+    const venvPython =
+      process.platform === 'win32'
+        ? path.join(this.repoRoot, '.venv', 'Scripts', 'python.exe')
+        : path.join(this.repoRoot, '.venv', 'bin', 'python');
+    if (fs.existsSync(venvPython)) {
+      return venvPython;
+    }
+    return 'python';
+  }
+
+  private formatExitMessage(reason: string): string {
+    const stderr = this.stderrBuffer.trim();
+    if (!this.hasCompletedFirstRequest) {
+      if (
+        /ENOENT|code=9009|Microsoft Store|was not found/i.test(reason) ||
+        /Microsoft Store|Python was not found|コマンドが見つかりません/i.test(stderr)
+      ) {
+        return 'Python が見つかりませんでした。スクショ取込を使うには README.md の手順で Python 環境をセットアップしてください（手動編成・バトル模擬戦は Python なしでそのまま使えます）。';
+      }
+      const modMatch = stderr.match(/ModuleNotFoundError:\s*No module named ['"]([^'"]+)['"]/i);
+      if (modMatch) {
+        return `スクショ取込に必要な Python ライブラリ（${modMatch[1]}）が不足しています。pip install -r requirements-screenshot.txt を実行してください（手動編成・バトル模擬戦は Python なしでそのまま使えます）。`;
+      }
+    }
+    if (stderr) {
+      const compact = stderr.replace(/\s+/g, ' ').slice(-240);
+      return `スクショ解析ワーカーが終了しました (${reason}: ${compact})`;
+    }
+    return `スクショ解析ワーカーが終了しました (${reason})`;
   }
 
   private ensureStarted(): void {
@@ -60,7 +98,7 @@ export class ScreenshotWorkerBridge {
 
     this.scriptMtimeMs = currentMtimeMs;
 
-    const pythonBin = process.env.PYTHON_BIN || 'python';
+    const pythonBin = this.resolvePythonBin();
     const child = spawn(pythonBin, [this.scriptPath, '--worker'], {
       stdio: ['pipe', 'pipe', 'pipe'],
       env: {
@@ -73,6 +111,7 @@ export class ScreenshotWorkerBridge {
 
     this.child = child;
     this.hasCompletedFirstRequest = false;
+    this.stderrBuffer = '';
 
     const rl = readline.createInterface({
       input: child.stdout,
@@ -103,6 +142,7 @@ export class ScreenshotWorkerBridge {
     child.stderr.on('data', (chunk: Buffer) => {
       const text = chunk.toString('utf8');
       if (text.trim()) {
+        this.stderrBuffer = (this.stderrBuffer + text).slice(-2000);
         process.stderr.write(text);
       }
     });
@@ -115,9 +155,10 @@ export class ScreenshotWorkerBridge {
         rl.close();
         this.rl = null;
       }
+      const message = this.formatExitMessage(reason);
       for (const [id, entry] of this.pending.entries()) {
         clearTimeout(entry.timer);
-        entry.reject(new Error(`スクショ解析ワーカーが終了しました (${reason})`));
+        entry.reject(new Error(message));
         this.pending.delete(id);
       }
     };
