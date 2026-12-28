@@ -2,10 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { GameDatabase, PartyPreset, PartySlot, SlotComputedStats } from '../core/types';
 import { formatSharedCrystalEffectJa, getCrystalTone } from '../core/crystalMetadata';
 import { getPortraitAbilityTextJa } from '../core/portraitCategories';
-import {
-  getEffectiveSpecialAttackLevel,
-  getSpecialAttackLevelTable,
-} from '../core/specialAttackLevels';
+import { getSpecialAttackLevelTable } from '../core/specialAttackLevels';
 import { calculateMatchupStats } from '../core/statCalculator';
 import { formatSupportAbilitySummary, formatUniqueCrystalSummary } from '../core/supportSummary';
 import { getCrystalRarity } from '../core/validation';
@@ -129,10 +126,29 @@ function DeltaBadge({
   );
 }
 
+function formatCompactBoost(name: string): string {
+  return name
+    .replace('クリティカルダメージ', 'Critダメ')
+    .replace('クリティカル率', 'Crit率')
+    .replace('スピード', 'SPD')
+    .replace('デバフ耐性', 'デバフ耐')
+    .replace('デバフ命中率', 'デバフ命中')
+    .replace('状態異常耐性', '異常耐')
+    .replace('状態異常命中率', '異常命中')
+    .replace('防御力', 'DEF')
+    .replace('攻撃力', 'ATK')
+    .replace('最大HP', 'HP')
+    .replace('HP回復量', '回復量')
+    .replace('ブレイク効率', 'BR効率');
+}
+
 function BattleUnitCard({
   db,
   unit,
   prevUnit,
+  slot,
+  computed,
+  showLoadout,
   isActor,
   wasHit,
   isPendingExtra,
@@ -141,6 +157,9 @@ function BattleUnitCard({
   db: GameDatabase;
   unit: BattleUnitSnapshot;
   prevUnit?: BattleUnitSnapshot;
+  slot: PartySlot | null;
+  computed: SlotComputedStats | null;
+  showLoadout: boolean;
   isActor: boolean;
   wasHit: boolean;
   isPendingExtra: boolean;
@@ -148,7 +167,26 @@ function BattleUnitCard({
 }) {
   const kioku = db.charactersById.get(unit.kiokuId);
   const imgUrl = kioku ? getImageUrl(kioku.image.webpPath, kioku.image.localPath) : '';
+  const support = slot?.support ? db.charactersById.get(slot.support.kiokuId) : null;
+  const supImg = support ? getImageUrl(support.image.webpPath, support.image.localPath) : '';
+  const portrait = slot?.portraitId ? db.portraitsById.get(slot.portraitId) : null;
+  const potImg = portrait ? getImageUrl(portrait.image.webpPath, portrait.image.localPath) : '';
   const ultTable = getSpecialAttackLevelTable(unit.kiokuId);
+
+  const statsTooltip = computed
+    ? [
+        `[開幕ステータス]`,
+        `初期AV: ${computed.initialAV.toFixed(6)}${computed.hastePct > 0 ? ` (行動順+${computed.hastePct}%)` : ''}`,
+        `開幕SPD: ${computed.finalSpdAfterDebuff.toFixed(2)}${computed.spd.ratioPct > 0 ? ` (バフ+${computed.spd.ratioPct.toFixed(1).replace(/\.0$/, '')}%)` : ''}${computed.spdDebuffRatioPct > 0 ? ` (デバフ-${computed.spdDebuffRatioPct.toFixed(1).replace(/\.0$/, '')}%)` : ''}`,
+        `HP: ${formatNumber(Math.floor(computed.hp.finalValue))} / ATK: ${formatNumber(Math.floor(computed.atk.finalValue))} / DEF: ${formatNumber(Math.floor(computed.def.finalValue))}`,
+        computed.isBpUnit
+          ? `MP: BP制`
+          : `初期MP: ${computed.initialMp}/${computed.maxMp} (効率+${computed.mpRecoveryRatePct.toFixed(1).replace(/\.0$/, '')}%)`,
+        `Crit率: ${formatNumber(computed.critRate, 1)}% / Critダメ: ${formatNumber(computed.critDmg, 1)}%`,
+        `狙われ率: ${computed.targetingProbabilityPct.toFixed(1)}% (重み ${computed.targetingWeight}) / BG耐久: ${computed.breakGaugePvp}`,
+        ...(computed.effectTags.length > 0 ? [`効果: ${computed.effectTags.join(' / ')}`] : []),
+      ].join('\n')
+    : '';
 
   const hpPct = unit.maxHp > 0 ? Math.max(0, Math.min(100, (unit.hp / unit.maxHp) * 100)) : 0;
   const mpPct = unit.maxMp > 0 ? Math.max(0, Math.min(100, (unit.mp / unit.maxMp) * 100)) : 0;
@@ -184,8 +222,9 @@ function BattleUnitCard({
         <div className="sim-unit-meta">
           <div className="sim-unit-badges">
             <span className={`sim-pos-pill ${unit.side}`}>#{unit.position}</span>
-            <span className="sim-mini-tag">{ELEMENT_JP[unit.element]}</span>
-            <span className="sim-mini-tag">{ROLE_JP[unit.role]}</span>
+            <span className={`badge badge-el-${unit.element}`}>{ELEMENT_JP[unit.element]}</span>
+            <span className="badge badge-role">{ROLE_JP[unit.role]}</span>
+            {slot && <span className="sim-loadout-asc">A{slot.ascension}</span>}
           </div>
           <div className="sim-unit-char" title={unit.characterJapaneseName}>
             {unit.characterJapaneseName}
@@ -194,6 +233,22 @@ function BattleUnitCard({
             {unit.japaneseName}
           </div>
         </div>
+        {computed && (
+          <div className="sim-loadout-av-inline tabular" title={statsTooltip}>
+            <span className="sim-loadout-av-pill av">
+              <span className="k">開幕AV</span>
+              <span className="v">{formatNumber(computed.initialAV, 3)}</span>
+              {computed.hastePct > 0 && <span className="tag">-{computed.hastePct}%</span>}
+            </span>
+            <span className="sim-loadout-av-pill spd">
+              <span className="k">開幕SPD</span>
+              <span className="v">{formatNumber(computed.finalSpdAfterDebuff, 1)}</span>
+              {computed.spdDebuffRatioPct > 0 && (
+                <span className="tag debuff">-{computed.spdDebuffRatioPct.toFixed(0)}%</span>
+              )}
+            </span>
+          </div>
+        )}
       </div>
 
       {(isActor || ultReady || isPendingExtra || wasHit) && (
@@ -296,7 +351,7 @@ function BattleUnitCard({
       </div>
 
       {/* AV & SPD & Special Stacks */}
-      <div className="sim-unit-nums tabular">
+      <div className="sim-unit-nums tabular" title={statsTooltip || undefined}>
         <span>
           <strong>AV</strong> {formatNumber(unit.av, 3)}
         </span>
@@ -336,375 +391,162 @@ function BattleUnitCard({
           )}
         </div>
       )}
-    </div>
-  );
-}
 
-function formatCompactBoost(name: string): string {
-  return name
-    .replace('クリティカルダメージ', 'Critダメ')
-    .replace('クリティカル率', 'Crit率')
-    .replace('スピード', 'SPD')
-    .replace('デバフ耐性', 'デバフ耐')
-    .replace('デバフ命中率', 'デバフ命中')
-    .replace('状態異常耐性', '異常耐')
-    .replace('状態異常命中率', '異常命中')
-    .replace('防御力', 'DEF')
-    .replace('攻撃力', 'ATK')
-    .replace('最大HP', 'HP')
-    .replace('HP回復量', '回復量')
-    .replace('ブレイク効率', 'BR効率');
-}
-
-function LoadoutSlotCard({
-  db,
-  side,
-  position,
-  slot,
-  computed,
-}: {
-  db: GameDatabase;
-  side: BattleSide;
-  position: number;
-  slot: PartySlot | null;
-  computed: SlotComputedStats | null;
-}) {
-  if (!slot) {
-    return (
-      <div className={`sim-loadout-card ${side} empty`}>
-        <div className="sim-loadout-main">
-          <span className={`sim-pos-pill ${side}`}>#{position}</span>
-          <span className="sim-loadout-empty-label">（空枠）</span>
-        </div>
-      </div>
-    );
-  }
-
-  const main = db.charactersById.get(slot.kiokuId);
-  const mainImg = main ? getImageUrl(main.image.webpPath, main.image.localPath) : '';
-  const mainCharName = main?.characterJapaneseName ?? main?.character ?? '';
-  const support = slot.support ? db.charactersById.get(slot.support.kiokuId) : null;
-  const supImg = support ? getImageUrl(support.image.webpPath, support.image.localPath) : '';
-  const portrait = slot.portraitId ? db.portraitsById.get(slot.portraitId) : null;
-  const potImg = portrait ? getImageUrl(portrait.image.webpPath, portrait.image.localPath) : '';
-  const effectiveUltLv = getEffectiveSpecialAttackLevel(
-    slot.specialAttackLevel,
-    slot.kiokuId,
-    side,
-  );
-  const hasCustomUltLv = effectiveUltLv < 10;
-
-  const statsTooltip = computed
-    ? [
-        `[開幕ステータス]`,
-        `初期AV: ${computed.initialAV.toFixed(6)}${computed.hastePct > 0 ? ` (行動順+${computed.hastePct}%)` : ''}`,
-        `開幕SPD: ${computed.finalSpdAfterDebuff.toFixed(2)}${computed.spd.ratioPct > 0 ? ` (バフ+${computed.spd.ratioPct.toFixed(1).replace(/\.0$/, '')}%)` : ''}${computed.spdDebuffRatioPct > 0 ? ` (デバフ-${computed.spdDebuffRatioPct.toFixed(1).replace(/\.0$/, '')}%)` : ''}`,
-        `HP: ${formatNumber(Math.floor(computed.hp.finalValue))} / ATK: ${formatNumber(Math.floor(computed.atk.finalValue))} / DEF: ${formatNumber(Math.floor(computed.def.finalValue))}`,
-        computed.isBpUnit
-          ? `MP: BP制`
-          : `初期MP: ${computed.initialMp}/${computed.maxMp} (効率+${computed.mpRecoveryRatePct.toFixed(1).replace(/\.0$/, '')}%)`,
-        `Crit率: ${formatNumber(computed.critRate, 1)}% / Critダメ: ${formatNumber(computed.critDmg, 1)}%`,
-        `狙われ率: ${computed.targetingProbabilityPct.toFixed(1)}% (重み ${computed.targetingWeight}) / BG耐久: ${computed.breakGaugePvp}`,
-        ...(computed.effectTags.length > 0 ? [`効果: ${computed.effectTags.join(' / ')}`] : []),
-      ].join('\n')
-    : '';
-
-  return (
-    <div className={`sim-loadout-card ${side}`}>
-      {/* Row 1: Main Kioku + Inline Opening AV/SPD */}
-      <div className="sim-loadout-main">
-        {mainImg && (
-          <div className="sim-loadout-main-thumb">
-            <img src={mainImg} alt={main?.japaneseName ?? ''} />
-            <span className={`sim-loadout-pos-pip ${side}`}>#{slot.position}</span>
-          </div>
-        )}
-        <div className="sim-loadout-main-text">
-          <div
-            className="sim-loadout-kioku"
-            title={main ? `${main.japaneseName}（${mainCharName}）` : slot.kiokuId}
-          >
-            {main?.japaneseName ?? slot.kiokuId}
-          </div>
-          <div className="sim-loadout-sub-row">
-            <span className="sim-loadout-char">{mainCharName}</span>
-            {main && (
-              <>
-                <span className={`badge badge-el-${main.element}`}>
-                  {ELEMENT_JP[main.element]}
-                </span>
-                <span className="badge badge-role">{ROLE_JP[main.role]}</span>
-              </>
-            )}
-            <span className="sim-loadout-asc">A{slot.ascension}</span>
-            {hasCustomUltLv && (
-              <span className="sim-loadout-ult-lv tabular">Lv.{effectiveUltLv}</span>
-            )}
-          </div>
-        </div>
-        {computed && (
-          <div className="sim-loadout-av-inline tabular" title={statsTooltip}>
-            <span className="sim-loadout-av-pill av">
-              <span className="k">AV</span>
-              <span className="v">{formatNumber(computed.initialAV, 3)}</span>
-              {computed.hastePct > 0 && <span className="tag">-{computed.hastePct}%</span>}
-            </span>
-            <span className="sim-loadout-av-pill spd">
-              <span className="k">SPD</span>
-              <span className="v">{formatNumber(computed.finalSpdAfterDebuff, 1)}</span>
-              {computed.spdDebuffRatioPct > 0 && (
-                <span className="tag debuff">-{computed.spdDebuffRatioPct.toFixed(0)}%</span>
-              )}
-            </span>
-          </div>
-        )}
-      </div>
-
-      {/* Row 2: 2-Column Portrait & Support */}
-      <div className="sim-loadout-equip-pair">
-        <div
-          className={`sim-loadout-equip-box ${computed?.portraitConditionMet === false ? 'mismatch' : ''}`}
-          title={
-            portrait
-              ? `[ポートレイト] ${portrait.japaneseName ?? portrait.name}\n${getPortraitAbilityTextJa(portrait)}`
-              : 'ポートレイト未装備'
-          }
-        >
-          {portrait ? (
-            <>
-              {potImg && (
-                <img
-                  className="sim-loadout-avatar equip portrait"
-                  src={potImg}
-                  alt={portrait.japaneseName ?? portrait.name}
-                />
-              )}
-              <div className="sim-loadout-eq-text">
-                <div className="sim-loadout-eq-name">
-                  <span className="sim-loadout-eq-tag">ポトレ</span>
-                  {portrait.japaneseName ?? portrait.name}
-                </div>
-                <div className="sim-loadout-eq-desc portrait">
-                  {computed?.portraitConditionMet === false ? (
-                    <span className="warn">⚠ 条件不一致</span>
-                  ) : (
-                    getPortraitAbilityTextJa(portrait)
+      {/* Absorbed Loadout Details: Portrait / Support / Crystals / Opening Effect Tags */}
+      {showLoadout && slot && (
+        <div className="sim-unit-loadout">
+          <div className="sim-loadout-equip-pair">
+            <div
+              className={`sim-loadout-equip-box ${computed?.portraitConditionMet === false ? 'mismatch' : ''}`}
+              title={
+                portrait
+                  ? `[ポートレイト] ${portrait.japaneseName ?? portrait.name}\n${getPortraitAbilityTextJa(portrait)}`
+                  : 'ポートレイト未装備'
+              }
+            >
+              {portrait ? (
+                <>
+                  {potImg && (
+                    <img
+                      className="sim-loadout-avatar equip portrait"
+                      src={potImg}
+                      alt={portrait.japaneseName ?? portrait.name}
+                    />
                   )}
-                </div>
-              </div>
-            </>
-          ) : (
-            <div className="sim-loadout-none">ポトレ: なし</div>
-          )}
-        </div>
-
-        <div
-          className={`sim-loadout-equip-box ${computed?.supportConditionMet === false ? 'mismatch' : ''}`}
-          title={
-            support
-              ? `[サポート] ${support.japaneseName}（${support.characterJapaneseName ?? support.character}）\n${formatSupportAbilitySummary(support)}`
-              : 'サポート未装備'
-          }
-        >
-          {support ? (
-            <>
-              {supImg && (
-                <img
-                  className="sim-loadout-avatar equip"
-                  src={supImg}
-                  alt={support.japaneseName}
-                />
-              )}
-              <div className="sim-loadout-eq-text">
-                <div className="sim-loadout-eq-name">
-                  <span className="sim-loadout-eq-tag sup">サポ</span>
-                  {support.japaneseName}
-                </div>
-                <div className="sim-loadout-eq-desc support">
-                  {computed?.supportConditionMet === false ? (
-                    <span className="warn">⚠ 条件不一致</span>
-                  ) : (
-                    formatSupportAbilitySummary(support)
-                  )}
-                </div>
-              </div>
-            </>
-          ) : (
-            <div className="sim-loadout-none">サポ: なし</div>
-          )}
-        </div>
-      </div>
-
-      {/* Rows 3–5: Single-line Crystals */}
-      <div className="sim-loadout-crystals">
-        {slot.crystals.length === 0 ? (
-          <div className="sim-loadout-none">晶花: なし</div>
-        ) : (
-          slot.crystals.slice(0, 3).map((c, idx) => {
-            const rarity = getCrystalRarity(c, db);
-            const shared = c.type === 'shared' ? db.sharedCrystalsById.get(c.id) : null;
-            const tone = c.type === 'unique' ? 'ex' : getCrystalTone(shared?.familyId ?? '');
-            const fullName =
-              c.type === 'unique'
-                ? main?.skills.uniqueCrystalis?.japaneseName ?? '固有EX'
-                : shared?.japaneseName ?? c.id;
-            const desc =
-              c.type === 'unique'
-                ? main?.skills.uniqueCrystalis?.description
-                : shared?.description;
-            const effectJa =
-              c.type === 'unique'
-                ? main
-                  ? formatUniqueCrystalSummary(main)
-                  : ''
-                : shared
-                  ? formatSharedCrystalEffectJa(shared)
-                  : '';
-            return (
-              <div
-                key={`${c.id}-${idx}`}
-                className={`sim-loadout-crystal-item tone-${tone}`}
-                title={
-                  effectJa
-                    ? `${fullName}\n${effectJa}${desc ? `\n\n${desc}` : ''}`
-                    : desc
-                      ? `${fullName}\n${desc}`
-                      : fullName
-                }
-              >
-                <div className="sim-loadout-cry-top">
-                  <div className="sim-loadout-cry-head">
-                    <span className={`badge badge-${rarity}`}>{rarity}</span>
-                    <span className="sim-loadout-cry-name">{fullName}</span>
-                  </div>
-                  {c.boosts.length > 0 && (
-                    <div className="sim-loadout-boost-chips">
-                      {c.boosts.map((bid, bIdx) => {
-                        const boost = db.boostsById.get(bid);
-                        const fullBoost = boost?.japaneseName ?? bid;
-                        return (
-                          <span
-                            key={`${bid}-${bIdx}`}
-                            className={`sim-loadout-boost-chip ${boost?.stat === 'spd' ? 'spd' : ''}`}
-                            title={fullBoost}
-                          >
-                            {formatCompactBoost(fullBoost)}
-                          </span>
-                        );
-                      })}
+                  <div className="sim-loadout-eq-text">
+                    <div className="sim-loadout-eq-name">
+                      <span className="sim-loadout-eq-tag">ポトレ</span>
+                      {portrait.japaneseName ?? portrait.name}
                     </div>
-                  )}
-                </div>
-                {effectJa && <div className="sim-loadout-cry-effect">{effectJa}</div>}
-              </div>
-            );
-          })
-        )}
-      </div>
+                    <div className="sim-loadout-eq-desc portrait">
+                      {computed?.portraitConditionMet === false ? (
+                        <span className="warn">⚠ 条件不一致</span>
+                      ) : (
+                        getPortraitAbilityTextJa(portrait)
+                      )}
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <div className="sim-loadout-none">ポトレ: なし</div>
+              )}
+            </div>
 
-      {/* Opening Effect Tags */}
-      {computed && computed.effectTags.length > 0 && (
-        <div className="sim-loadout-tags">
-          {computed.effectTags.slice(0, 6).map((tag, idx) => (
-            <span key={`${tag}-${idx}`} className="sim-loadout-effect-tag">
-              {tag}
-            </span>
-          ))}
+            <div
+              className={`sim-loadout-equip-box ${computed?.supportConditionMet === false ? 'mismatch' : ''}`}
+              title={
+                support
+                  ? `[サポート] ${support.japaneseName}（${support.characterJapaneseName ?? support.character}）\n${formatSupportAbilitySummary(support)}`
+                  : 'サポート未装備'
+              }
+            >
+              {support ? (
+                <>
+                  {supImg && (
+                    <img
+                      className="sim-loadout-avatar equip"
+                      src={supImg}
+                      alt={support.japaneseName}
+                    />
+                  )}
+                  <div className="sim-loadout-eq-text">
+                    <div className="sim-loadout-eq-name">
+                      <span className="sim-loadout-eq-tag sup">サポ</span>
+                      {support.japaneseName}
+                    </div>
+                    <div className="sim-loadout-eq-desc support">
+                      {computed?.supportConditionMet === false ? (
+                        <span className="warn">⚠ 条件不一致</span>
+                      ) : (
+                        formatSupportAbilitySummary(support)
+                      )}
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <div className="sim-loadout-none">サポ: なし</div>
+              )}
+            </div>
+          </div>
+
+          <div className="sim-loadout-crystals">
+            {slot.crystals.length === 0 ? (
+              <div className="sim-loadout-none">晶花: なし</div>
+            ) : (
+              slot.crystals.slice(0, 3).map((c, idx) => {
+                const rarity = getCrystalRarity(c, db);
+                const shared = c.type === 'shared' ? db.sharedCrystalsById.get(c.id) : null;
+                const tone = c.type === 'unique' ? 'ex' : getCrystalTone(shared?.familyId ?? '');
+                const fullName =
+                  c.type === 'unique'
+                    ? kioku?.skills.uniqueCrystalis?.japaneseName ?? '固有EX'
+                    : shared?.japaneseName ?? c.id;
+                const desc =
+                  c.type === 'unique'
+                    ? kioku?.skills.uniqueCrystalis?.description
+                    : shared?.description;
+                const effectJa =
+                  c.type === 'unique'
+                    ? kioku
+                      ? formatUniqueCrystalSummary(kioku)
+                      : ''
+                    : shared
+                      ? formatSharedCrystalEffectJa(shared)
+                      : '';
+                return (
+                  <div
+                    key={`${c.id}-${idx}`}
+                    className={`sim-loadout-crystal-item tone-${tone}`}
+                    title={
+                      effectJa
+                        ? `${fullName}\n${effectJa}${desc ? `\n\n${desc}` : ''}`
+                        : desc
+                          ? `${fullName}\n${desc}`
+                          : fullName
+                    }
+                  >
+                    <div className="sim-loadout-cry-top">
+                      <div className="sim-loadout-cry-head">
+                        <span className={`badge badge-${rarity}`}>{rarity}</span>
+                        <span className="sim-loadout-cry-name">{fullName}</span>
+                      </div>
+                      {c.boosts.length > 0 && (
+                        <div className="sim-loadout-boost-chips">
+                          {c.boosts.map((bid, bIdx) => {
+                            const boost = db.boostsById.get(bid);
+                            const fullBoost = boost?.japaneseName ?? bid;
+                            return (
+                              <span
+                                key={`${bid}-${bIdx}`}
+                                className={`sim-loadout-boost-chip ${boost?.stat === 'spd' ? 'spd' : ''}`}
+                                title={fullBoost}
+                              >
+                                {formatCompactBoost(fullBoost)}
+                              </span>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                    {effectJa && <div className="sim-loadout-cry-effect">{effectJa}</div>}
+                  </div>
+                );
+              })
+            )}
+          </div>
+
+          {computed && computed.effectTags.length > 0 && (
+            <div className="sim-loadout-tags">
+              {computed.effectTags.slice(0, 6).map((tag, idx) => (
+                <span key={`${tag}-${idx}`} className="sim-loadout-effect-tag">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       )}
     </div>
-  );
-}
-
-function PartyLoadoutSection({
-  db,
-  allyParty,
-  enemyParty,
-  allyComputed,
-  enemyComputed,
-  showLoadout,
-  onToggle,
-  onEditSide,
-}: {
-  db: GameDatabase;
-  allyParty: PartyPreset;
-  enemyParty: PartyPreset;
-  allyComputed: Array<SlotComputedStats | null>;
-  enemyComputed: Array<SlotComputedStats | null>;
-  showLoadout: boolean;
-  onToggle: () => void;
-  onEditSide: (side: BattleSide) => void;
-}) {
-  return (
-    <section className="sim-loadout-panel">
-      <div className="sim-loadout-header">
-        <div className="sim-loadout-title">
-          <strong>編成確認</strong>
-          <span className="hint-text">（ポトレ・サポ・晶花 / AV・SPDホバーで開幕ステ詳細）</span>
-        </div>
-        <div className="sim-loadout-actions">
-          <button
-            type="button"
-            className="btn btn-xs"
-            onClick={() => onEditSide('ally')}
-          >
-            味方編成を編集
-          </button>
-          <button
-            type="button"
-            className="btn btn-xs"
-            onClick={() => onEditSide('enemy')}
-          >
-            相手編成を編集
-          </button>
-          <button type="button" className="btn btn-xs" onClick={onToggle}>
-            {showLoadout ? '折りたたむ ▲' : '展開 ▼'}
-          </button>
-        </div>
-      </div>
-
-      {showLoadout && (
-        <div className="sim-loadout-body">
-          <div className="sim-loadout-side enemy">
-            <div className="sim-loadout-side-label">
-              <span>相手（防衛側）</span>
-              <span className="sim-side-sub">{enemyParty.name}</span>
-            </div>
-            <div className="sim-loadout-grid">
-              {[0, 1, 2, 3, 4].map((idx) => (
-                <LoadoutSlotCard
-                  key={`enemy-loadout-${idx}`}
-                  db={db}
-                  side="enemy"
-                  position={idx + 1}
-                  slot={enemyParty.slots[idx] ?? null}
-                  computed={enemyComputed[idx] ?? null}
-                />
-              ))}
-            </div>
-          </div>
-
-          <div className="sim-loadout-side ally">
-            <div className="sim-loadout-side-label">
-              <span>味方（攻撃側）</span>
-              <span className="sim-side-sub">{allyParty.name}</span>
-            </div>
-            <div className="sim-loadout-grid">
-              {[0, 1, 2, 3, 4].map((idx) => (
-                <LoadoutSlotCard
-                  key={`ally-loadout-${idx}`}
-                  db={db}
-                  side="ally"
-                  position={idx + 1}
-                  slot={allyParty.slots[idx] ?? null}
-                  computed={allyComputed[idx] ?? null}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-    </section>
   );
 }
 
@@ -1583,10 +1425,29 @@ export function BattleSimulatorView({
           {/* Enemy Row */}
           <section className="sim-side-section enemy">
             <div className="sim-side-header">
-              <span>相手（防衛側）</span>
-              <span className="sim-side-sub">
-                {enemyParty.name}（生存 {enemyUnits.filter((u) => u.alive).length}/{enemyUnits.length}）
-              </span>
+              <div className="sim-side-header-left">
+                <span className="sim-side-title">相手（防衛側）</span>
+                <span className="sim-side-sub">
+                  {enemyParty.name}（生存 {enemyUnits.filter((u) => u.alive).length}/{enemyUnits.length}）
+                </span>
+              </div>
+              <div className="sim-side-header-actions">
+                <button
+                  type="button"
+                  className="btn btn-xs"
+                  onClick={() => onBackToEditor('enemy')}
+                >
+                  相手編成を編集
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-xs"
+                  title="ポトレ・サポ・晶花・開幕効果タグの表示を切り替え（開幕AV/SPDは常時表示）"
+                  onClick={() => setShowLoadout((v) => !v)}
+                >
+                  {showLoadout ? '装備・晶花を隠す ▲' : '装備・晶花を表示 ▼'}
+                </button>
+              </div>
             </div>
             <div className="sim-unit-grid">
               {enemyUnits.map((u) => (
@@ -1595,6 +1456,9 @@ export function BattleSimulatorView({
                   db={db}
                   unit={u}
                   prevUnit={prevUnitByUid.get(u.uid)}
+                  slot={enemyParty.slots[u.position - 1] ?? null}
+                  computed={matchupStats?.enemy[u.position - 1] ?? null}
+                  showLoadout={showLoadout}
                   isActor={currentStep.actorUid === u.uid}
                   wasHit={hitUids.has(u.uid)}
                   isPendingExtra={pendingExtraSet.has(u.uid)}
@@ -1609,10 +1473,21 @@ export function BattleSimulatorView({
           {/* Ally Row */}
           <section className="sim-side-section ally">
             <div className="sim-side-header">
-              <span>味方（攻撃側）</span>
-              <span className="sim-side-sub">
-                {allyParty.name}（生存 {allyUnits.filter((u) => u.alive).length}/{allyUnits.length}）
-              </span>
+              <div className="sim-side-header-left">
+                <span className="sim-side-title">味方（攻撃側）</span>
+                <span className="sim-side-sub">
+                  {allyParty.name}（生存 {allyUnits.filter((u) => u.alive).length}/{allyUnits.length}）
+                </span>
+              </div>
+              <div className="sim-side-header-actions">
+                <button
+                  type="button"
+                  className="btn btn-xs"
+                  onClick={() => onBackToEditor('ally')}
+                >
+                  味方編成を編集
+                </button>
+              </div>
             </div>
             <div className="sim-unit-grid">
               {allyUnits.map((u) => (
@@ -1621,6 +1496,9 @@ export function BattleSimulatorView({
                   db={db}
                   unit={u}
                   prevUnit={prevUnitByUid.get(u.uid)}
+                  slot={allyParty.slots[u.position - 1] ?? null}
+                  computed={matchupStats?.ally[u.position - 1] ?? null}
+                  showLoadout={showLoadout}
                   isActor={currentStep.actorUid === u.uid}
                   wasHit={hitUids.has(u.uid)}
                   isPendingExtra={pendingExtraSet.has(u.uid)}
@@ -1631,18 +1509,6 @@ export function BattleSimulatorView({
               ))}
             </div>
           </section>
-
-          {/* Compact Dual-Party Loadout Summary */}
-          <PartyLoadoutSection
-            db={db}
-            allyParty={allyParty}
-            enemyParty={enemyParty}
-            allyComputed={matchupStats?.ally ?? []}
-            enemyComputed={matchupStats?.enemy ?? []}
-            showLoadout={showLoadout}
-            onToggle={() => setShowLoadout((v) => !v)}
-            onEditSide={onBackToEditor}
-          />
         </div>
 
         {/* Right: Event Log & Step List */}
