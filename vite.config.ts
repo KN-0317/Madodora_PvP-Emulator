@@ -288,27 +288,38 @@ function attachMadodoraMiddleware(
       void (async () => {
         try {
           let includeCrystals = false;
+          let tourMode: 'detail' | 'crystal' | 'full' | undefined;
           let saveDebugLog = false;
           try {
             const rawBody = await readRequestBody(req, 1024 * 1024);
             if (rawBody.trim()) {
               const parsed = JSON.parse(rawBody) as {
                 includeCrystals?: boolean;
+                tourMode?: string;
                 saveDebugLog?: boolean;
               };
               includeCrystals = Boolean(parsed.includeCrystals);
+              if (
+                parsed.tourMode === 'detail' ||
+                parsed.tourMode === 'crystal' ||
+                parsed.tourMode === 'full'
+              ) {
+                tourMode = parsed.tourMode;
+              }
               saveDebugLog = Boolean(parsed.saveDebugLog);
             }
           } catch {
             // ignore optional body parse errors
           }
+          const resolvedTourMode = tourMode ?? (includeCrystals ? 'crystal' : 'detail');
           const resp = await screenshotBridge.request(
             {
               action: 'capture_party_tour',
-              includeCrystals,
+              includeCrystals: resolvedTourMode !== 'detail',
+              tourMode: resolvedTourMode,
               saveDebugLog,
             },
-            75_000,
+            resolvedTourMode === 'full' ? 120_000 : 75_000,
           );
           if (!resp.ok) {
             sendJson(res, 200, {

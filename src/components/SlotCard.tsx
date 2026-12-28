@@ -35,6 +35,108 @@ import {
   ROLE_JP,
 } from './labels';
 
+interface GrowthSliderRowProps {
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  ticks?: number[];
+  datalistId?: string;
+  modified: boolean;
+  ariaLabel: string;
+  onChange: (next: number) => void;
+}
+
+function GrowthSliderRow({
+  label,
+  value,
+  min,
+  max,
+  ticks,
+  datalistId,
+  modified,
+  ariaLabel,
+  onChange,
+}: GrowthSliderRowProps) {
+  const clampNum = (raw: string): number | null => {
+    if (raw === '') return null;
+    const n = Number(raw);
+    if (!Number.isFinite(n)) return null;
+    return Math.max(min, Math.min(max, Math.round(n)));
+  };
+
+  return (
+    <div className={`growth-slider-row ${modified ? 'is-modified' : ''}`}>
+      <span className="growth-label">{label}</span>
+      <button
+        type="button"
+        className="growth-step-btn"
+        disabled={value <= min}
+        aria-label={`${ariaLabel} を1下げる`}
+        onClick={() => onChange(Math.max(min, value - 1))}
+      >
+        −
+      </button>
+      <div className="growth-range-wrap">
+        <input
+          type="range"
+          className="growth-range"
+          min={min}
+          max={max}
+          value={value}
+          list={datalistId}
+          aria-label={ariaLabel}
+          onChange={(e) => onChange(Number(e.target.value))}
+        />
+        {ticks && ticks.length > 0 && (
+          <>
+            <div className="growth-ticks" aria-hidden="true">
+              {ticks.map((t) => {
+                const pct = ((t - min) / (max - min)) * 100;
+                return (
+                  <span
+                    key={t}
+                    className="growth-tick"
+                    style={{ left: `calc(${pct}% + ${6 - 12 * (pct / 100)}px)` }}
+                  />
+                );
+              })}
+            </div>
+            {datalistId && (
+              <datalist id={datalistId}>
+                {ticks.map((t) => (
+                  <option key={t} value={t} />
+                ))}
+              </datalist>
+            )}
+          </>
+        )}
+      </div>
+      <button
+        type="button"
+        className="growth-step-btn"
+        disabled={value >= max}
+        aria-label={`${ariaLabel} を1上げる`}
+        onClick={() => onChange(Math.min(max, value + 1))}
+      >
+        +
+      </button>
+      <input
+        type="number"
+        className="growth-num tabular"
+        min={min}
+        max={max}
+        value={value}
+        aria-label={`${ariaLabel}数値`}
+        onChange={(e) => {
+          const v = clampNum(e.target.value);
+          if (v !== null) onChange(v);
+        }}
+      />
+    </div>
+  );
+}
+
 interface SlotCardProps {
   db: GameDatabase;
   position: 1 | 2 | 3 | 4 | 5;
@@ -109,13 +211,6 @@ export function SlotCard({
   const supHf = getEffectiveHeartphialLevel(slot?.support?.heartphialLevel);
   const supAsc: AscensionLevel = slot?.support?.ascension ?? 5;
   const supIsMax = isMaxGrowth(slot?.support ?? undefined, true);
-
-  const clampNum = (raw: string, min: number, max: number): number | null => {
-    if (raw === '') return null;
-    const n = Number(raw);
-    if (!Number.isFinite(n)) return null;
-    return Math.max(min, Math.min(max, Math.round(n)));
-  };
 
   const stopDragPropagation = {
     draggable: false as const,
@@ -241,54 +336,28 @@ export function SlotCard({
               </div>
             </div>
             <div className="growth-controls" {...stopDragPropagation}>
-              <div className={`growth-slider-row ${mainLv < MAX_KIOKU_LEVEL ? 'is-modified' : ''}`}>
-                <span className="growth-label">Lv</span>
-                <input
-                  type="range"
-                  className="growth-range"
-                  min={MIN_KIOKU_LEVEL}
-                  max={MAX_KIOKU_LEVEL}
-                  value={mainLv}
-                  aria-label={`${main.japaneseName} キオクレベル`}
-                  onChange={(e) => onChangeMainGrowth({ level: Number(e.target.value) })}
-                />
-                <input
-                  type="number"
-                  className="growth-num tabular"
-                  min={MIN_KIOKU_LEVEL}
-                  max={MAX_KIOKU_LEVEL}
-                  value={mainLv}
-                  aria-label={`${main.japaneseName} キオクレベル数値`}
-                  onChange={(e) => {
-                    const v = clampNum(e.target.value, MIN_KIOKU_LEVEL, MAX_KIOKU_LEVEL);
-                    if (v !== null) onChangeMainGrowth({ level: v });
-                  }}
-                />
-              </div>
-              <div className={`growth-slider-row ${mainMl < MAX_MAGIC_LEVEL ? 'is-modified' : ''}`}>
-                <span className="growth-label">魔力</span>
-                <input
-                  type="range"
-                  className="growth-range"
-                  min={MIN_MAGIC_LEVEL}
-                  max={MAX_MAGIC_LEVEL}
-                  value={mainMl}
-                  aria-label={`${main.japaneseName} 魔力解放レベル`}
-                  onChange={(e) => onChangeMainGrowth({ magicLevel: Number(e.target.value) })}
-                />
-                <input
-                  type="number"
-                  className="growth-num tabular"
-                  min={MIN_MAGIC_LEVEL}
-                  max={MAX_MAGIC_LEVEL}
-                  value={mainMl}
-                  aria-label={`${main.japaneseName} 魔力解放レベル数値`}
-                  onChange={(e) => {
-                    const v = clampNum(e.target.value, MIN_MAGIC_LEVEL, MAX_MAGIC_LEVEL);
-                    if (v !== null) onChangeMainGrowth({ magicLevel: v });
-                  }}
-                />
-              </div>
+              <GrowthSliderRow
+                label="Lv"
+                value={mainLv}
+                min={MIN_KIOKU_LEVEL}
+                max={MAX_KIOKU_LEVEL}
+                ticks={[100, 120, 140]}
+                datalistId={`lv-ticks-main-${position}`}
+                modified={mainLv < MAX_KIOKU_LEVEL}
+                ariaLabel={`${main.japaneseName} キオクレベル`}
+                onChange={(v) => onChangeMainGrowth({ level: v })}
+              />
+              <GrowthSliderRow
+                label="魔力"
+                value={mainMl}
+                min={MIN_MAGIC_LEVEL}
+                max={MAX_MAGIC_LEVEL}
+                ticks={[120]}
+                datalistId={`ml-ticks-main-${position}`}
+                modified={mainMl < MAX_MAGIC_LEVEL}
+                ariaLabel={`${main.japaneseName} 魔力解放レベル`}
+                onChange={(v) => onChangeMainGrowth({ magicLevel: v })}
+              />
               <div className="growth-toggle-row">
                 <button
                   type="button"
@@ -317,36 +386,15 @@ export function SlotCard({
                 )}
               </div>
               {mainHfOpen && (
-                <div className={`growth-slider-row ${mainHf < MAX_HEARTPHIAL_LEVEL ? 'is-modified' : ''}`}>
-                  <span className="growth-label">心</span>
-                  <input
-                    type="range"
-                    className="growth-range"
-                    min={MIN_HEARTPHIAL_LEVEL}
-                    max={MAX_HEARTPHIAL_LEVEL}
-                    value={mainHf}
-                    aria-label={`${main.japaneseName} 心の器レベル`}
-                    onChange={(e) =>
-                      onChangeMainGrowth({ heartphialLevel: Number(e.target.value) })
-                    }
-                  />
-                  <input
-                    type="number"
-                    className="growth-num tabular"
-                    min={MIN_HEARTPHIAL_LEVEL}
-                    max={MAX_HEARTPHIAL_LEVEL}
-                    value={mainHf}
-                    aria-label={`${main.japaneseName} 心の器レベル数値`}
-                    onChange={(e) => {
-                      const v = clampNum(
-                        e.target.value,
-                        MIN_HEARTPHIAL_LEVEL,
-                        MAX_HEARTPHIAL_LEVEL,
-                      );
-                      if (v !== null) onChangeMainGrowth({ heartphialLevel: v });
-                    }}
-                  />
-                </div>
+                <GrowthSliderRow
+                  label="心"
+                  value={mainHf}
+                  min={MIN_HEARTPHIAL_LEVEL}
+                  max={MAX_HEARTPHIAL_LEVEL}
+                  modified={mainHf < MAX_HEARTPHIAL_LEVEL}
+                  ariaLabel={`${main.japaneseName} 心の器レベル`}
+                  onChange={(v) => onChangeMainGrowth({ heartphialLevel: v })}
+                />
               )}
             </div>
             {(() => {
@@ -638,88 +686,37 @@ export function SlotCard({
                     </div>
                     {supportGrowthOpen && (
                       <div className="support-growth-body">
-                        <div className={`growth-slider-row ${supLv < MAX_KIOKU_LEVEL ? 'is-modified' : ''}`}>
-                          <span className="growth-label">Lv</span>
-                          <input
-                            type="range"
-                            className="growth-range"
-                            min={MIN_KIOKU_LEVEL}
-                            max={MAX_KIOKU_LEVEL}
-                            value={supLv}
-                            aria-label={`${support.japaneseName} サポートレベル`}
-                            onChange={(e) =>
-                              onChangeSupportGrowth({ level: Number(e.target.value) })
-                            }
-                          />
-                          <input
-                            type="number"
-                            className="growth-num tabular"
-                            min={MIN_KIOKU_LEVEL}
-                            max={MAX_KIOKU_LEVEL}
-                            value={supLv}
-                            aria-label={`${support.japaneseName} サポートレベル数値`}
-                            onChange={(e) => {
-                              const v = clampNum(e.target.value, MIN_KIOKU_LEVEL, MAX_KIOKU_LEVEL);
-                              if (v !== null) onChangeSupportGrowth({ level: v });
-                            }}
-                          />
-                        </div>
-                        <div className={`growth-slider-row ${supMl < MAX_MAGIC_LEVEL ? 'is-modified' : ''}`}>
-                          <span className="growth-label">魔力</span>
-                          <input
-                            type="range"
-                            className="growth-range"
-                            min={MIN_MAGIC_LEVEL}
-                            max={MAX_MAGIC_LEVEL}
-                            value={supMl}
-                            aria-label={`${support.japaneseName} サポート魔力解放レベル`}
-                            onChange={(e) =>
-                              onChangeSupportGrowth({ magicLevel: Number(e.target.value) })
-                            }
-                          />
-                          <input
-                            type="number"
-                            className="growth-num tabular"
-                            min={MIN_MAGIC_LEVEL}
-                            max={MAX_MAGIC_LEVEL}
-                            value={supMl}
-                            aria-label={`${support.japaneseName} サポート魔力解放レベル数値`}
-                            onChange={(e) => {
-                              const v = clampNum(e.target.value, MIN_MAGIC_LEVEL, MAX_MAGIC_LEVEL);
-                              if (v !== null) onChangeSupportGrowth({ magicLevel: v });
-                            }}
-                          />
-                        </div>
-                        <div className={`growth-slider-row ${supHf < MAX_HEARTPHIAL_LEVEL ? 'is-modified' : ''}`}>
-                          <span className="growth-label">心</span>
-                          <input
-                            type="range"
-                            className="growth-range"
-                            min={MIN_HEARTPHIAL_LEVEL}
-                            max={MAX_HEARTPHIAL_LEVEL}
-                            value={supHf}
-                            aria-label={`${support.japaneseName} サポート心の器レベル`}
-                            onChange={(e) =>
-                              onChangeSupportGrowth({ heartphialLevel: Number(e.target.value) })
-                            }
-                          />
-                          <input
-                            type="number"
-                            className="growth-num tabular"
-                            min={MIN_HEARTPHIAL_LEVEL}
-                            max={MAX_HEARTPHIAL_LEVEL}
-                            value={supHf}
-                            aria-label={`${support.japaneseName} サポート心の器レベル数値`}
-                            onChange={(e) => {
-                              const v = clampNum(
-                                e.target.value,
-                                MIN_HEARTPHIAL_LEVEL,
-                                MAX_HEARTPHIAL_LEVEL,
-                              );
-                              if (v !== null) onChangeSupportGrowth({ heartphialLevel: v });
-                            }}
-                          />
-                        </div>
+                        <GrowthSliderRow
+                          label="Lv"
+                          value={supLv}
+                          min={MIN_KIOKU_LEVEL}
+                          max={MAX_KIOKU_LEVEL}
+                          ticks={[100, 120, 140]}
+                          datalistId={`lv-ticks-sup-${position}`}
+                          modified={supLv < MAX_KIOKU_LEVEL}
+                          ariaLabel={`${support.japaneseName} サポートレベル`}
+                          onChange={(v) => onChangeSupportGrowth({ level: v })}
+                        />
+                        <GrowthSliderRow
+                          label="魔力"
+                          value={supMl}
+                          min={MIN_MAGIC_LEVEL}
+                          max={MAX_MAGIC_LEVEL}
+                          ticks={[120]}
+                          datalistId={`ml-ticks-sup-${position}`}
+                          modified={supMl < MAX_MAGIC_LEVEL}
+                          ariaLabel={`${support.japaneseName} サポート魔力解放レベル`}
+                          onChange={(v) => onChangeSupportGrowth({ magicLevel: v })}
+                        />
+                        <GrowthSliderRow
+                          label="心"
+                          value={supHf}
+                          min={MIN_HEARTPHIAL_LEVEL}
+                          max={MAX_HEARTPHIAL_LEVEL}
+                          modified={supHf < MAX_HEARTPHIAL_LEVEL}
+                          ariaLabel={`${support.japaneseName} サポート心の器レベル`}
+                          onChange={(v) => onChangeSupportGrowth({ heartphialLevel: v })}
+                        />
                         <div className="asc-row support-asc-row">
                           {([0, 1, 2, 3, 4, 5] as AscensionLevel[]).map((a) => (
                             <button

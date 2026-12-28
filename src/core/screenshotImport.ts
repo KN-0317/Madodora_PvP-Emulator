@@ -1,9 +1,19 @@
+import {
+  inferSupportGrowthFromBlueDelta,
+  normalizeHeartphialLevel,
+  normalizeKiokuLevel,
+  normalizeMagicLevel,
+  verifyOrInferMainHeartphial,
+} from './kiokuGrowth';
 import type {
+  AscensionLevel,
   EquippedCrystal,
   GameDatabase,
+  GrowthStatTriple,
   Kioku,
   PartyPreset,
   PartySlot,
+  PartySlotSupport,
 } from './types';
 
 export type CrystalSlotHint = 'ex' | 'generic' | 'empty';
@@ -26,6 +36,11 @@ export interface ParsedCrystalSlot {
   isClippedBottom?: boolean;
 }
 
+export interface DetailScreenStats {
+  white: GrowthStatTriple | null;
+  blue: GrowthStatTriple | null;
+}
+
 export interface AnalyzedSlotDraft {
   position: 1 | 2 | 3 | 4 | 5;
   mainKiokuId: string | null;
@@ -40,6 +55,18 @@ export interface AnalyzedSlotDraft {
   supportCandidates: ImportCandidate[];
   supportConfidence: number;
   supportNeedsReview: boolean;
+  mainLevel?: number | null;
+  mainAscension?: AscensionLevel | null;
+  mainMagicLevel?: number | null;
+  mainHeartphialLevel?: number | null;
+  mainStatsVerified?: boolean | null;
+  supportLevel?: number | null;
+  supportAscension?: AscensionLevel | null;
+  supportMagicLevel?: number | null;
+  supportHeartphialLevel?: number | null;
+  supportGrowthInferred?: boolean;
+  supportGrowthNote?: string | null;
+  detailStats?: DetailScreenStats | null;
   crystalSlots: CrystalSlotHint[];
   parsedCrystals?: Array<ParsedCrystalSlot | null> | null;
   sourceFilename?: string;
@@ -247,6 +274,103 @@ export function buildCrystalsFromHints(
   );
 }
 
+function formatHeartphialRangeText(range: [number, number]): string {
+  return range[0] === range[1] ? `心${range[1]}` : `心${range[0]}–${range[1]}`;
+}
+
+export function enrichDraftGrowthWithInference(
+  draft: AnalyzedSlotDraft,
+  db: GameDatabase,
+): AnalyzedSlotDraft {
+  const mainKioku = draft.mainKiokuId ? db.charactersById.get(draft.mainKiokuId) ?? null : null;
+  const portrait = draft.portraitId ? db.portraitsById.get(draft.portraitId) ?? null : null;
+  const supportKioku =
+    draft.supportKiokuId ? db.charactersById.get(draft.supportKiokuId) ?? null : null;
+
+  let next: AnalyzedSlotDraft = { ...draft };
+  const warnings = (draft.warnings ?? []).filter(
+    (w) =>
+      !w.startsWith('メイン基礎値の検算が一致しません') &&
+      !w.startsWith('サポート育成値の逆算に一致する候補がありません'),
+  );
+
+  // 1. Main growth self-verification & Heartphial inference
+  if (
+    mainKioku &&
+    typeof draft.mainLevel === 'number' &&
+    typeof draft.mainMagicLevel === 'number' &&
+    draft.detailStats?.white
+  ) {
+    const asc = (
+      typeof draft.mainAscension === 'number'
+        ? Math.max(0, Math.min(5, Math.round(draft.mainAscension)))
+        : 5
+    ) as AscensionLevel;
+    const check = verifyOrInferMainHeartphial(
+      mainKioku,
+      {
+        level: draft.mainLevel,
+        ascension: asc,
+        magicLevel: draft.mainMagicLevel,
+      },
+      portrait?.statsMax ?? null,
+      draft.detailStats.white,
+      draft.detailStats.blue,
+      db.growthTables,
+    );
+    next.mainAscension = asc;
+    next.mainHeartphialLevel = check.heartphialLevel;
+    next.mainStatsVerified = check.verified;
+    if (!check.verified) {
+      warnings.push(
+        `メイン基礎値の検算が一致しません（OCR 値またはポトレ・凸数・心の器を確認してください）`,
+      );
+    }
+  } else {
+    next.mainStatsVerified = null;
+  }
+
+  // 2. Support growth inverse-solving from blue (+ΔHP, +ΔATK, +ΔDEF)
+  if (
+    supportKioku &&
+    typeof draft.supportLevel === 'number' &&
+    draft.detailStats?.blue
+  ) {
+    const inferred = inferSupportGrowthFromBlueDelta(
+      supportKioku,
+      draft.supportLevel,
+      draft.detailStats.blue,
+      db.growthTables,
+    );
+    if (inferred.matched) {
+      next.supportAscension = inferred.ascension;
+      next.supportMagicLevel = inferred.magicLevel;
+      next.supportHeartphialLevel = inferred.heartphialLevel;
+      next.supportGrowthInferred = true;
+      const hfText = formatHeartphialRangeText(inferred.heartphialRange);
+      const ambText = inferred.ambiguousCount > 1 && inferred.heartphialRange[0] === inferred.heartphialRange[1]
+        ? `（候補${inferred.ambiguousCount}）`
+        : '';
+      next.supportGrowthNote = `A${inferred.ascension} 魔${inferred.magicLevel} ${hfText}${ambText}`;
+    } else {
+      next.supportGrowthInferred = false;
+      next.supportGrowthNote = null;
+      warnings.push(
+        `サポート育成値の逆算に一致する候補がありません（サポLv: ${draft.supportLevel} / 青数字を確認してください）`,
+      );
+    }
+  } else if (!supportKioku) {
+    next.supportAscension = null;
+    next.supportMagicLevel = null;
+    next.supportHeartphialLevel = null;
+    next.supportGrowthInferred = false;
+    next.supportGrowthNote = null;
+  }
+
+  next.warnings = warnings;
+  return next;
+}
+
 export function buildPartySlotFromDraft(
   draft: AnalyzedSlotDraft,
   db: GameDatabase,
@@ -261,15 +385,42 @@ export function buildPartySlotFromDraft(
 
   const supportKioku =
     draft.supportKiokuId ? db.charactersById.get(draft.supportKiokuId) ?? null : null;
-  const validSupport =
-    supportKioku && supportKioku.characterId !== kioku.characterId
-      ? { kiokuId: supportKioku.id, ascension: 5 as const }
-      : null;
+
+  let validSupport: PartySlotSupport | null = null;
+  if (supportKioku && supportKioku.characterId !== kioku.characterId) {
+    const supAsc = (
+      typeof draft.supportAscension === 'number'
+        ? Math.max(0, Math.min(5, Math.round(draft.supportAscension)))
+        : 5
+    ) as AscensionLevel;
+    const supLv = normalizeKiokuLevel(draft.supportLevel ?? undefined);
+    const supMl = normalizeMagicLevel(draft.supportMagicLevel ?? undefined);
+    const supHf = normalizeHeartphialLevel(draft.supportHeartphialLevel ?? undefined);
+    validSupport = {
+      kiokuId: supportKioku.id,
+      ascension: supAsc,
+      ...(supLv !== undefined ? { level: supLv } : {}),
+      ...(supMl !== undefined ? { magicLevel: supMl } : {}),
+      ...(supHf !== undefined ? { heartphialLevel: supHf } : {}),
+    };
+  }
+
+  const mainAsc = (
+    typeof draft.mainAscension === 'number'
+      ? Math.max(0, Math.min(5, Math.round(draft.mainAscension)))
+      : 5
+  ) as AscensionLevel;
+  const mainLv = normalizeKiokuLevel(draft.mainLevel ?? undefined);
+  const mainMl = normalizeMagicLevel(draft.mainMagicLevel ?? undefined);
+  const mainHf = normalizeHeartphialLevel(draft.mainHeartphialLevel ?? undefined);
 
   return {
     position: draft.position,
     kiokuId: kioku.id,
-    ascension: 5,
+    ascension: mainAsc,
+    ...(mainLv !== undefined ? { level: mainLv } : {}),
+    ...(mainMl !== undefined ? { magicLevel: mainMl } : {}),
+    ...(mainHf !== undefined ? { heartphialLevel: mainHf } : {}),
     support: validSupport,
     portraitId: validPortraitId,
     crystals: buildCrystalsFromHints(
@@ -285,6 +436,7 @@ export function buildPartySlotFromDraft(
 export function mergeAnalyzeResultIntoDrafts(
   prevDrafts: Array<AnalyzedSlotDraft | null>,
   result: ScreenshotAnalyzeResult,
+  db?: GameDatabase,
 ): Array<AnalyzedSlotDraft | null> {
   if (result.screenType === 'party_overview') {
     const next: Array<AnalyzedSlotDraft | null> = [null, null, null, null, null];
@@ -310,11 +462,76 @@ export function mergeAnalyzeResultIntoDrafts(
       const mergedParsedCrystals = sameKioku
         ? mergeParsedCrystalSlots(existing?.parsedCrystals, sl.parsedCrystals)
         : sl.parsedCrystals ?? null;
-      next[idx] = {
+
+      // Preserve growth/detailStats when a crystal frame arrives after a detail frame (and vice versa)
+      const isDetailTab = result.activeTab === 'detail' || sl.detailStats != null || sl.mainLevel != null;
+      const sameSupport =
+        sameKioku && existing?.supportKiokuId === sl.supportKiokuId;
+
+      const mergedWarnings = isDetailTab
+        ? [...(sl.warnings ?? [])]
+        : [
+            ...((sameKioku ? existing?.warnings : []) ?? []).filter(
+              (w) =>
+                w.startsWith('メイン基礎値の検算が一致しません') ||
+                w.startsWith('サポート育成値の逆算に一致する候補がありません'),
+            ),
+            ...(sl.warnings ?? []),
+          ];
+
+      let merged: AnalyzedSlotDraft = {
         ...sl,
         position: (idx + 1) as 1 | 2 | 3 | 4 | 5,
         parsedCrystals: mergedParsedCrystals,
+        mainLevel:
+          sl.mainLevel ?? (sameKioku ? existing?.mainLevel ?? null : null),
+        mainAscension:
+          sl.mainAscension ?? (sameKioku ? existing?.mainAscension ?? null : null),
+        mainMagicLevel:
+          sl.mainMagicLevel ?? (sameKioku ? existing?.mainMagicLevel ?? null : null),
+        mainHeartphialLevel:
+          isDetailTab
+            ? sl.mainHeartphialLevel ?? null
+            : sameKioku
+              ? existing?.mainHeartphialLevel ?? null
+              : null,
+        mainStatsVerified:
+          isDetailTab
+            ? sl.mainStatsVerified ?? null
+            : sameKioku
+              ? existing?.mainStatsVerified ?? null
+              : null,
+        supportLevel:
+          sl.supportLevel ?? (sameSupport ? existing?.supportLevel ?? null : null),
+        supportAscension:
+          sl.supportAscension ?? (sameSupport ? existing?.supportAscension ?? null : null),
+        supportMagicLevel:
+          sl.supportMagicLevel ?? (sameSupport ? existing?.supportMagicLevel ?? null : null),
+        supportHeartphialLevel:
+          sl.supportHeartphialLevel ??
+          (sameSupport ? existing?.supportHeartphialLevel ?? null : null),
+        supportGrowthInferred:
+          isDetailTab
+            ? Boolean(sl.supportGrowthInferred)
+            : sameSupport
+              ? Boolean(existing?.supportGrowthInferred)
+              : false,
+        supportGrowthNote:
+          isDetailTab
+            ? sl.supportGrowthNote ?? null
+            : sameSupport
+              ? existing?.supportGrowthNote ?? null
+              : null,
+        detailStats:
+          sl.detailStats ?? (sameKioku ? existing?.detailStats ?? null : null),
+        warnings: mergedWarnings,
       };
+
+      if (db) {
+        merged = enrichDraftGrowthWithInference(merged, db);
+      }
+
+      next[idx] = merged;
     }
     return next.slice(0, 5);
   }

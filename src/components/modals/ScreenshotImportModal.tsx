@@ -5,6 +5,7 @@ import {
   buildCrystalSlotInfos,
   buildPartySlotFromDraft,
   DEFAULT_CRYSTAL_PRESETS,
+  enrichDraftGrowthWithInference,
   isDefaultPartyName,
   isPartyPresetEmpty,
   mergeAnalyzeResultIntoDrafts,
@@ -167,7 +168,7 @@ export function ScreenshotImportModal({
           if (res.warnings?.length) warns.push(...res.warnings);
           continue;
         }
-        nextDrafts = mergeAnalyzeResultIntoDrafts(nextDrafts, res);
+        nextDrafts = mergeAnalyzeResultIntoDrafts(nextDrafts, res, db);
         if (res.partyName) nextPartyName = res.partyName;
         if (res.warnings?.length) warns.push(...res.warnings);
         lastOkSummary = formatSlotSummary(res, db);
@@ -288,20 +289,28 @@ export function ScreenshotImportModal({
   }, [applyResultsToDrafts, saveDebugLog]);
 
   const handleCapturePartyTour = useCallback(
-    async (includeCrystals: boolean) => {
+    async (tourMode: 'detail' | 'crystal' | 'full') => {
       setIsBusy(true);
       setCapturePreviewUrl(null);
+      const modeWaitMsg =
+        tourMode === 'full'
+          ? 'ゲーム画面をクリックして前面にしてください（詳細 D×5 → Q → 能力晶花 D×5 で完全巡回します）'
+          : tourMode === 'crystal'
+            ? 'ゲーム画面をクリックして前面にしてください（最大 12 秒待機・前面化後 1 秒待って晶花まで自動巡回します）'
+            : 'ゲーム画面をクリックして前面にしてください（最大 12 秒待機・前面化後 1 秒待って詳細のみ自動巡回します）';
       setStatusMessage({
         kind: 'info',
-        text: includeCrystals
-          ? 'ゲーム画面をクリックして前面にしてください（最大 12 秒待機・前面化後 1 秒待って晶花まで自動巡回します）'
-          : 'ゲーム画面をクリックして前面にしてください（最大 12 秒待機・前面化後 1 秒待って詳細のみ自動巡回します）',
+        text: modeWaitMsg,
       });
       try {
         const res = await fetch('/api/import/capture-party-tour', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ includeCrystals, saveDebugLog }),
+          body: JSON.stringify({
+            tourMode,
+            includeCrystals: tourMode !== 'detail',
+            saveDebugLog,
+          }),
         });
         const data = (await res.json()) as {
           ok: boolean;
@@ -323,11 +332,15 @@ export function ScreenshotImportModal({
         }
         setLastDebugLogDir(data.debugLogDir ?? null);
         applyResultsToDrafts(data.results);
+        const frames = data.capturedFrames ?? data.results.length;
         setStatusMessage({
           kind: 'ok',
-          text: includeCrystals
-            ? `5 人の自動巡回（晶花まで完全）が完了しました（撮影 ${data.capturedFrames ?? data.results.length} 枚）`
-            : `5 人の自動巡回（詳細のみ）が完了しました（撮影 ${data.capturedFrames ?? data.results.length} 枚）`,
+          text:
+            tourMode === 'full'
+              ? `5 人の完全巡回（詳細＋晶花＋育成逆算）が完了しました（撮影 ${frames} 枚）`
+              : tourMode === 'crystal'
+                ? `5 人の自動巡回（晶花まで）が完了しました（撮影 ${frames} 枚）`
+                : `5 人の自動巡回（詳細のみ）が完了しました（撮影 ${frames} 枚）`,
         });
       } catch (err) {
         setStatusMessage({
@@ -371,7 +384,7 @@ export function ScreenshotImportModal({
       const current = prev[idx];
       if (!current) return prev;
       const next = [...prev];
-      next[idx] = updater(current);
+      next[idx] = enrichDraftGrowthWithInference(updater(current), db);
       return next;
     });
     setConfirmOverwrite(false);
@@ -534,7 +547,7 @@ export function ScreenshotImportModal({
                     type="button"
                     className="btn import-tour-btn"
                     disabled={isBusy || !importStatus.screenAiAvailable}
-                    onClick={() => void handleCapturePartyTour(false)}
+                    onClick={() => void handleCapturePartyTour('detail')}
                     title="パーティ詳細画面（味方・相手共通）で押すと、Dキーで5枠を高速巡回して取り込みます"
                   >
                     ⚡ 5 人一括（詳細のみ）
@@ -543,10 +556,19 @@ export function ScreenshotImportModal({
                     type="button"
                     className="btn import-tour-btn-full"
                     disabled={isBusy || !importStatus.screenAiAvailable}
-                    onClick={() => void handleCapturePartyTour(true)}
-                    title="パーティ詳細画面（味方・相手共通）で押すと、能力晶花タブへ自動切替し上下スクロールで実晶花・ブーストまで完全取込します"
+                    onClick={() => void handleCapturePartyTour('crystal')}
+                    title="パーティ詳細画面（味方・相手共通）で押すと、能力晶花タブへ自動切替し上下スクロールで実晶花・ブーストまで取込します"
                   >
-                    ⚡ 5 人一括（晶花まで完全）
+                    ⚡ 5 人一括（晶花まで）
+                  </button>
+                  <button
+                    type="button"
+                    className="btn import-tour-btn-complete"
+                    disabled={isBusy || !importStatus.screenAiAvailable}
+                    onClick={() => void handleCapturePartyTour('full')}
+                    title="詳細タブで D×5 巡回（Lv/魔力/凸/白・青数字＋サポLv逆算）→ Q で能力晶花タブへ移動 → D×5 巡回を1回で実行します"
+                  >
+                    🚀 5 人一括（詳細＋晶花＋育成完全）
                   </button>
                 </div>
                 <div className="import-capture-meta">
@@ -730,6 +752,45 @@ export function ScreenshotImportModal({
                     </div>
                   ) : (
                     <div className="import-slot-missing">メインキオク未認識</div>
+                  )}
+
+                  {/* Growth summary (read-only OCR + inverse-solve verification) */}
+                  {(draft.mainLevel != null ||
+                    draft.mainMagicLevel != null ||
+                    draft.supportLevel != null) && (
+                    <div className="import-growth-box tabular">
+                      {(draft.mainLevel != null || draft.mainMagicLevel != null) && (
+                        <div className="import-growth-row">
+                          <span className="import-growth-key">育成</span>
+                          <span className="import-growth-val">
+                            Lv.{draft.mainLevel ?? 160} / A{draft.mainAscension ?? 5} / 魔
+                            {draft.mainMagicLevel ?? 140} / 心{draft.mainHeartphialLevel ?? 50}
+                          </span>
+                          {draft.mainStatsVerified === true && (
+                            <span className="badge badge-ok import-growth-badge">✓検算OK</span>
+                          )}
+                          {draft.mainStatsVerified === false && (
+                            <span className="badge badge-warn import-growth-badge">⚠要確認</span>
+                          )}
+                        </div>
+                      )}
+                      {support && draft.supportLevel != null && (
+                        <div className="import-growth-row">
+                          <span className="import-growth-key">サポ</span>
+                          <span className="import-growth-val">
+                            Lv.{draft.supportLevel}
+                            {draft.supportGrowthNote
+                              ? ` / ${draft.supportGrowthNote}`
+                              : ` / A${draft.supportAscension ?? 5} 魔${
+                                  draft.supportMagicLevel ?? 140
+                                } 心${draft.supportHeartphialLevel ?? 50}`}
+                          </span>
+                          {draft.supportGrowthInferred && (
+                            <span className="badge badge-ok import-growth-badge">逆算済</span>
+                          )}
+                        </div>
+                      )}
+                    </div>
                   )}
 
                   {draft.mainNeedsReview && draft.mainCandidates.length > 1 && (

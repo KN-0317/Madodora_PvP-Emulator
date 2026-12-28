@@ -191,3 +191,230 @@ export function computeKiokuBaseStats(
     spd: kioku.stats.total.spd,
   };
 }
+
+export interface HeartphialMilestone {
+  minLevel: number;
+  maxLevel: number;
+  hp: number;
+  atk: number;
+  def: number;
+}
+
+/**
+ * Deduplicates Heartphial Lv.1..50 bonuses into ~15 unique stat states ordered descending
+ * (e.g. Lv.49..50 grouped into one milestone) for fast inverse solving.
+ */
+export function getHeartphialMilestones(
+  kioku: Kioku,
+  growthTables: GrowthTablesData,
+): HeartphialMilestone[] {
+  const table =
+    (kioku.stats.heartphial.hp ?? 270) >= 450
+      ? growthTables.heartphial.noPortrait
+      : growthTables.heartphial.standard;
+
+  const milestones: HeartphialMilestone[] = [];
+  for (let lv = 1; lv <= MAX_HEARTPHIAL_LEVEL; lv++) {
+    const entry = table[lv];
+    if (!entry) continue;
+    const prev = milestones[milestones.length - 1];
+    if (prev && prev.hp === entry.hp && prev.atk === entry.atk && prev.def === entry.def) {
+      prev.maxLevel = lv;
+    } else {
+      milestones.push({
+        minLevel: lv,
+        maxLevel: lv,
+        hp: entry.hp,
+        atk: entry.atk,
+        def: entry.def,
+      });
+    }
+  }
+  return milestones.reverse();
+}
+
+export interface SupportGrowthInferenceResult {
+  matched: boolean;
+  ascension: AscensionLevel;
+  magicLevel: number;
+  heartphialLevel: number;
+  heartphialRange: [number, number];
+  ambiguousCount: number;
+  pass: 1 | 2 | 3 | 4 | null;
+}
+
+function getInverse16Bounds(delta: number): [number, number] {
+  const minTotal = Math.ceil((delta * 100) / 16);
+  const maxTotal = Math.ceil(((delta + 1) * 100) / 16) - 1;
+  return [minTotal, maxTotal];
+}
+
+/**
+ * Fast tiered inverse-solver for Support Kioku (Ascension, Magic Level, Heartphial)
+ * from the game's blue (+ΔHP, +ΔATK, +ΔDEF) support 16% bonus display.
+ *
+ * Exact predicate: Math.floor((total * 16) / 100) === delta for HP, ATK, and DEF.
+ * Search order (stops at first pass with a match):
+ *   Pass 1: A5, top Heartphial milestone (49–50), Magic 140..120 (21 checks)
+ *   Pass 2: A4..A0, top Heartphial milestone, Magic 140..120
+ *   Pass 3: A5..A0, top Heartphial milestone, Magic 119..0
+ *   Pass 4: remaining Heartphial milestones descending × A5..A0 × Magic 140..0
+ */
+export function inferSupportGrowthFromBlueDelta(
+  supportKioku: Kioku,
+  supportLevel: number,
+  blueDelta: GrowthStatTriple,
+  growthTables: GrowthTablesData,
+): SupportGrowthInferenceResult {
+  const effLv = getEffectiveKiokuLevel(supportLevel);
+  const baseLvl = interpolateKiokuLevelStats(supportKioku, effLv, growthTables);
+  const mlTable =
+    supportKioku.rarity >= 5
+      ? growthTables.magicLevel.rarity5
+      : growthTables.magicLevel.rarity34;
+  const milestones = getHeartphialMilestones(supportKioku, growthTables);
+  const topMilestone = milestones[0] ?? {
+    minLevel: MAX_HEARTPHIAL_LEVEL,
+    maxLevel: MAX_HEARTPHIAL_LEVEL,
+    hp: supportKioku.stats.heartphial.hp ?? 270,
+    atk: supportKioku.stats.heartphial.atk ?? 120,
+    def: supportKioku.stats.heartphial.def ?? 120,
+  };
+  const restMilestones = milestones.slice(1);
+
+  const [hpLo, hpHi] = getInverse16Bounds(blueDelta.hp);
+  const [atkLo, atkHi] = getInverse16Bounds(blueDelta.atk);
+  const [defLo, defHi] = getInverse16Bounds(blueDelta.def);
+
+  const ascLvlStats = [0, 1, 2, 3, 4, 5].map((asc) => ({
+    hp: baseLvl.hp + Math.floor((baseLvl.hp * asc * 2) / 100),
+    atk: baseLvl.atk + Math.floor((baseLvl.atk * asc * 2) / 100),
+    def: baseLvl.def + Math.floor((baseLvl.def * asc * 2) / 100),
+  }));
+
+  const searchPass = (
+    ascList: AscensionLevel[],
+    milestoneList: HeartphialMilestone[],
+    mlMax: number,
+    mlMin: number,
+    passNum: 1 | 2 | 3 | 4,
+  ): SupportGrowthInferenceResult | null => {
+    const mlMaxEntry = mlTable[mlMax];
+    const mlMinEntry = mlTable[mlMin];
+    const matches: Array<{ asc: AscensionLevel; ml: number; ms: HeartphialMilestone }> = [];
+
+    for (const ms of milestoneList) {
+      for (const asc of ascList) {
+        const aStats = ascLvlStats[asc];
+        const baseHp = aStats.hp + ms.hp;
+        const baseAtk = aStats.atk + ms.atk;
+        const baseDef = aStats.def + ms.def;
+
+        // O(1) range pruning against monotonic Magic Level min/max bounds
+        if (baseHp + mlMaxEntry.hp < hpLo || baseHp + mlMinEntry.hp > hpHi) continue;
+        if (baseAtk + mlMaxEntry.atk < atkLo || baseAtk + mlMinEntry.atk > atkHi) continue;
+        if (baseDef + mlMaxEntry.def < defLo || baseDef + mlMinEntry.def > defHi) continue;
+
+        for (let ml = mlMax; ml >= mlMin; ml--) {
+          const mlEntry = mlTable[ml];
+          const totHp = baseHp + mlEntry.hp;
+          if (Math.floor((totHp * 16) / 100) !== blueDelta.hp) continue;
+          const totAtk = baseAtk + mlEntry.atk;
+          if (Math.floor((totAtk * 16) / 100) !== blueDelta.atk) continue;
+          const totDef = baseDef + mlEntry.def;
+          if (Math.floor((totDef * 16) / 100) !== blueDelta.def) continue;
+          matches.push({ asc, ml, ms });
+        }
+      }
+    }
+
+    if (matches.length === 0) return null;
+    // Matches are already ordered: highest Heartphial -> highest Ascension -> highest Magic Level
+    const best = matches[0];
+    return {
+      matched: true,
+      ascension: best.asc,
+      magicLevel: best.ml,
+      heartphialLevel: best.ms.maxLevel,
+      heartphialRange: [best.ms.minLevel, best.ms.maxLevel],
+      ambiguousCount: matches.length,
+      pass: passNum,
+    };
+  };
+
+  return (
+    searchPass([5], [topMilestone], 140, 120, 1) ??
+    searchPass([4, 3, 2, 1, 0], [topMilestone], 140, 120, 2) ??
+    searchPass([5, 4, 3, 2, 1, 0], [topMilestone], 119, 0, 3) ??
+    searchPass([5, 4, 3, 2, 1, 0], restMilestones, 140, 0, 4) ?? {
+      matched: false,
+      ascension: 5,
+      magicLevel: MAX_MAGIC_LEVEL,
+      heartphialLevel: MAX_HEARTPHIAL_LEVEL,
+      heartphialRange: [topMilestone.minLevel, topMilestone.maxLevel],
+      ambiguousCount: 0,
+      pass: null,
+    }
+  );
+}
+
+export interface MainGrowthVerificationResult {
+  verified: boolean;
+  heartphialLevel: number;
+  heartphialRange: [number, number];
+}
+
+/**
+ * Verifies main Kioku OCR readings (and infers Heartphial level if < 50) by comparing
+ * (whiteTotal - blueDelta - portraitStatsMax) against computeKiokuBaseStats across
+ * Heartphial milestones descending (50 first).
+ */
+export function verifyOrInferMainHeartphial(
+  mainKioku: Kioku,
+  config: { level: number; ascension: AscensionLevel; magicLevel: number },
+  portraitStatsMax: GrowthStatTriple | null,
+  whiteTotal: GrowthStatTriple,
+  blueDelta: GrowthStatTriple | null,
+  growthTables: GrowthTablesData,
+): MainGrowthVerificationResult {
+  const obsHp = whiteTotal.hp - (blueDelta?.hp ?? 0) - (portraitStatsMax?.hp ?? 0);
+  const obsAtk = whiteTotal.atk - (blueDelta?.atk ?? 0) - (portraitStatsMax?.atk ?? 0);
+  const obsDef = whiteTotal.def - (blueDelta?.def ?? 0) - (portraitStatsMax?.def ?? 0);
+
+  const milestones = getHeartphialMilestones(mainKioku, growthTables);
+  const baseLvl = interpolateKiokuLevelStats(
+    mainKioku,
+    getEffectiveKiokuLevel(config.level),
+    growthTables,
+  );
+  const ml = getMagicLevelBonus(
+    mainKioku,
+    getEffectiveMagicLevel(config.magicLevel),
+    growthTables,
+  );
+  const asc = Math.max(0, Math.min(5, Math.floor(config.ascension)));
+
+  const baseHp = baseLvl.hp + Math.floor((baseLvl.hp * asc * 2) / 100) + ml.hp;
+  const baseAtk = baseLvl.atk + Math.floor((baseLvl.atk * asc * 2) / 100) + ml.atk;
+  const baseDef = baseLvl.def + Math.floor((baseLvl.def * asc * 2) / 100) + ml.def;
+
+  for (const ms of milestones) {
+    if (
+      baseHp + ms.hp === obsHp &&
+      baseAtk + ms.atk === obsAtk &&
+      baseDef + ms.def === obsDef
+    ) {
+      return {
+        verified: true,
+        heartphialLevel: ms.maxLevel,
+        heartphialRange: [ms.minLevel, ms.maxLevel],
+      };
+    }
+  }
+
+  return {
+    verified: false,
+    heartphialLevel: MAX_HEARTPHIAL_LEVEL,
+    heartphialRange: [49, MAX_HEARTPHIAL_LEVEL],
+  };
+}

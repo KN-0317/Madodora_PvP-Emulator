@@ -4,8 +4,10 @@ import {
   computeKiokuBaseStats,
   getHeartphialBonus,
   getMagicLevelBonus,
+  inferSupportGrowthFromBlueDelta,
   interpolateKiokuLevelStats,
   isMaxGrowth,
+  verifyOrInferMainHeartphial,
 } from '../kiokuGrowth';
 import {
   clonePartyPreset,
@@ -420,5 +422,148 @@ describe('kiokuGrowth (TIP-15)', () => {
     expect(legacy.slots[0]?.level).toBeUndefined();
     expect(legacy.slots[0]?.support?.ascension).toBe(5);
     expect(isMaxGrowth(legacy.slots[0] ?? undefined)).toBe(true);
+  });
+
+  it('inverse-solves all 7 real party-detail screenshots accurately via tiered search (TIP-16)', () => {
+    const cases: Array<{
+      label: string;
+      supId: string;
+      supLv: number;
+      blue: { hp: number; atk: number; def: number };
+      expectedAsc: number;
+      expectedMl: number;
+      expectedHfRange: [number, number];
+      expectedPass: 1 | 2 | 3 | 4;
+    }> = [
+      {
+        label: 'homura + 水着杏子',
+        supId: '10050201',
+        supLv: 152,
+        blue: { hp: 1730, atk: 576, def: 610 },
+        expectedAsc: 5,
+        expectedMl: 139,
+        expectedHfRange: [49, 50],
+        expectedPass: 1,
+      },
+      {
+        label: 'kirika + ★4 こころ (心6-8)',
+        supId: '10720101',
+        supLv: 147,
+        blue: { hp: 1358, atk: 361, def: 571 },
+        expectedAsc: 5,
+        expectedMl: 122,
+        expectedHfRange: [6, 8],
+        expectedPass: 4,
+      },
+      {
+        label: 'koito + Nine Phases',
+        supId: '10210101',
+        supLv: 151,
+        blue: { hp: 1639, atk: 548, def: 581 },
+        expectedAsc: 5,
+        expectedMl: 130,
+        expectedHfRange: [49, 50],
+        expectedPass: 1,
+      },
+      {
+        label: 'tart + プルウィア☆マギカ',
+        supId: '10010701',
+        supLv: 147,
+        blue: { hp: 1682, atk: 536, def: 596 },
+        expectedAsc: 5,
+        expectedMl: 138,
+        expectedHfRange: [49, 50],
+        expectedPass: 1,
+      },
+      {
+        label: 'sana + ウワサの雷扇痺舞',
+        supId: '10100201',
+        supLv: 147,
+        blue: { hp: 1510, atk: 431, def: 660 },
+        expectedAsc: 5,
+        expectedMl: 122,
+        expectedHfRange: [49, 50],
+        expectedPass: 1,
+      },
+      {
+        label: 'sayaka + インフィニットポセイドン',
+        supId: '10150101',
+        supLv: 151,
+        blue: { hp: 1641, atk: 528, def: 582 },
+        expectedAsc: 5,
+        expectedMl: 130,
+        expectedHfRange: [49, 50],
+        expectedPass: 1,
+      },
+      {
+        label: 'enemy fuka + ウルトラグレートビッグハンマー',
+        supId: '10120101',
+        supLv: 145,
+        blue: { hp: 1649, atk: 583, def: 496 },
+        expectedAsc: 5,
+        expectedMl: 130,
+        expectedHfRange: [49, 50],
+        expectedPass: 1,
+      },
+    ];
+
+    for (const tc of cases) {
+      const sup = db.charactersById.get(tc.supId)!;
+      const res = inferSupportGrowthFromBlueDelta(sup, tc.supLv, tc.blue, db.growthTables);
+      expect(res.matched, tc.label).toBe(true);
+      expect(res.ascension, `${tc.label} asc`).toBe(tc.expectedAsc);
+      expect(res.magicLevel, `${tc.label} ml`).toBe(tc.expectedMl);
+      expect(res.heartphialRange, `${tc.label} hfRange`).toEqual(tc.expectedHfRange);
+      expect(res.pass, `${tc.label} pass`).toBe(tc.expectedPass);
+    }
+  });
+
+  it('verifies main Kioku OCR stats and detects Heartphial < 50 or OCR mismatch (TIP-16)', () => {
+    const fuka = db.charactersById.get('11460101')!;
+    const pot = db.portraitsById.get('116_the_savior_s_apostle')!;
+
+    // Exact enemy fuka screenshot (Heartphial 50)
+    const ok = verifyOrInferMainHeartphial(
+      fuka,
+      { level: 152, ascension: 5, magicLevel: 140 },
+      pot.statsMax,
+      { hp: 13021, atk: 4481, def: 4673 },
+      { hp: 1649, atk: 583, def: 496 },
+      db.growthTables,
+    );
+    expect(ok.verified).toBe(true);
+    expect(ok.heartphialLevel).toBe(50);
+
+    // Lower Heartphial (e.g. Lv.25) inferred cleanly
+    const fuka25 = computeKiokuBaseStats(
+      fuka,
+      { level: 152, ascension: 5, magicLevel: 140, heartphialLevel: 25 },
+      db.growthTables,
+    );
+    const low = verifyOrInferMainHeartphial(
+      fuka,
+      { level: 152, ascension: 5, magicLevel: 140 },
+      pot.statsMax,
+      {
+        hp: fuka25.hp + pot.statsMax.hp + 1649,
+        atk: fuka25.atk + pot.statsMax.atk + 583,
+        def: fuka25.def + pot.statsMax.def + 496,
+      },
+      { hp: 1649, atk: 583, def: 496 },
+      db.growthTables,
+    );
+    expect(low.verified).toBe(true);
+    expect(low.heartphialRange).toEqual([25, 26]);
+
+    // Corrupted OCR number flagged as unverified
+    const bad = verifyOrInferMainHeartphial(
+      fuka,
+      { level: 152, ascension: 5, magicLevel: 140 },
+      pot.statsMax,
+      { hp: 13022, atk: 4481, def: 4673 },
+      { hp: 1649, atk: 583, def: 496 },
+      db.growthTables,
+    );
+    expect(bad.verified).toBe(false);
   });
 });

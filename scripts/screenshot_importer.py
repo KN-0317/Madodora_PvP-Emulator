@@ -1041,6 +1041,192 @@ def parse_crystal_tab(
     return result
 
 
+def _parse_int_token(raw: str) -> int | None:
+    cleaned = raw.replace(",", "").strip()
+    if not cleaned:
+        return None
+    try:
+        return int(cleaned)
+    except ValueError:
+        return None
+
+
+def _detect_detail_ascension_count(bgr: np.ndarray, asc_label_cy: float | None = None) -> int:
+    """Count lit gold butterfly Ascension icons (A0..A5) inside the 限界突破 box."""
+    h, w = bgr.shape[:2]
+    if asc_label_cy is not None:
+        y1 = max(0, int(asc_label_cy + 15))
+        y2 = min(h, int(asc_label_cy + 95))
+    else:
+        y1 = max(0, 360)
+        y2 = min(h, 460)
+    x1, x2 = max(0, 45), min(w, 360)
+    if y2 <= y1 or x2 <= x1:
+        return 5
+
+    asc_box = bgr[y1:y2, x1:x2]
+    hsv = cv2.cvtColor(asc_box, cv2.COLOR_BGR2HSV)
+    mask = (
+        (hsv[:, :, 0] >= 10)
+        & (hsv[:, :, 0] <= 32)
+        & (hsv[:, :, 1] >= 90)
+        & (hsv[:, :, 2] >= 190)
+    ).astype(np.uint8) * 255
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
+    closed = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel)
+    num_labels, _labels_im, stats, _centroids = cv2.connectedComponentsWithStats(closed)
+    count = 0
+    for i in range(1, num_labels):
+        area = int(stats[i, cv2.CC_STAT_AREA])
+        bw = int(stats[i, cv2.CC_STAT_WIDTH])
+        bh = int(stats[i, cv2.CC_STAT_HEIGHT])
+        if area >= 150 and 12 <= bw <= 65 and 12 <= bh <= 60:
+            count += 1
+    return max(0, min(5, count))
+
+
+def _parse_detail_growth_and_stats(
+    bgr: np.ndarray,
+    lines: list[dict[str, Any]],
+    has_support: bool,
+) -> dict[str, Any]:
+    """Extract main Lv / Ascension / Magic Level, white+blue HP/ATK/DEF, and support Lv."""
+    asc_label_cy: float | None = None
+    ml_label_cy: float | None = None
+    for ln in lines:
+        txt = normalize_text(str(ln.get("text", "")))
+        cx = _line_cx(ln)
+        cy = _line_cy(ln)
+        if 80 <= cx <= 340 and 320 <= cy <= 420 and "限界突破" in txt:
+            asc_label_cy = cy
+        elif 400 <= cx <= 660 and 320 <= cy <= 420 and "魔力解放" in txt:
+            ml_label_cy = cy
+
+    # Main Level (e.g. "Lv.150/153(" or "Lv.152/160")
+    main_level: int | None = None
+    lv_y1 = 260
+    lv_y2 = int(asc_label_cy - 10) if asc_label_cy is not None else 360
+    for ln in _lines_in_box(lines, 45, lv_y1, 380, max(lv_y1 + 20, lv_y2)):
+        txt = str(ln.get("text", ""))
+        m = re.search(r"Lv\.?\s*(\d{1,3})\s*/", txt, re.IGNORECASE)
+        if m:
+            val = _parse_int_token(m.group(1))
+            if val is not None and 1 <= val <= 160:
+                main_level = val
+                break
+
+    # Main Ascension via HSV gold butterfly blobs
+    main_ascension = _detect_detail_ascension_count(bgr, asc_label_cy)
+
+    # Main Magic Level (e.g. "138/140" or truncated "130/14")
+    main_magic_level: int | None = None
+    ml_y1 = int(ml_label_cy + 15) if ml_label_cy is not None else 375
+    ml_y2 = int(ml_label_cy + 95) if ml_label_cy is not None else 465
+    for ln in _lines_in_box(lines, 370, ml_y1, 645, ml_y2):
+        txt = str(ln.get("text", ""))
+        m = re.search(r"(\d{1,3})\s*/", txt)
+        if m:
+            val = _parse_int_token(m.group(1))
+            if val is not None and 0 <= val <= 140:
+                main_magic_level = val
+                break
+
+    # Main White (total) & Blue (+support 16%) HP/ATK/DEF
+    label_cy_map: dict[str, float] = {}
+    for ln in _lines_in_box(lines, 40, 500, 220, 695):
+        txt = normalize_text(str(ln.get("text", ""))).upper()
+        cy = _line_cy(ln)
+        if "HP" in txt and "hp" not in label_cy_map:
+            label_cy_map["hp"] = cy
+        elif ("攻撃" in txt or "攻擊" in txt) and "atk" not in label_cy_map:
+            label_cy_map["atk"] = cy
+        elif "防御" in txt and "def" not in label_cy_map:
+            label_cy_map["def"] = cy
+
+    white_stats: dict[str, int] = {}
+    blue_stats: dict[str, int] = {}
+    for key, lcy in label_cy_map.items():
+        row_lines = [
+            ln
+            for ln in _lines_in_box(lines, 360, int(lcy - 22), 720, int(lcy + 22))
+        ]
+        row_lines.sort(key=lambda ln: float(ln.get("x", 0)))
+        for ln in row_lines:
+            txt = str(ln.get("text", "")).strip()
+            cx = _line_cx(ln)
+            m_blue = re.search(r"\(\s*\+?\s*([\d,]+)\s*\)", txt)
+            if m_blue:
+                bval = _parse_int_token(m_blue.group(1))
+                if bval is not None:
+                    blue_stats[key] = bval
+                # If combined on same line like "12,057 (+1358)"
+                before = txt[: m_blue.start()].strip()
+                m_w_before = re.search(r"([\d,]+)\s*$", before)
+                if m_w_before and key not in white_stats:
+                    wval = _parse_int_token(m_w_before.group(1))
+                    if wval is not None:
+                        white_stats[key] = wval
+                continue
+            m_plus = re.search(r"^\+\s*([\d,]+)\s*\)?$", txt)
+            if m_plus and cx >= 560:
+                bval = _parse_int_token(m_plus.group(1))
+                if bval is not None:
+                    blue_stats[key] = bval
+                continue
+            if cx < 595 and re.fullmatch(r"[\d,]+", txt) and key not in white_stats:
+                wval = _parse_int_token(txt)
+                if wval is not None:
+                    white_stats[key] = wval
+
+    detail_stats: dict[str, Any] | None = None
+    w_obj = (
+        {"hp": white_stats["hp"], "atk": white_stats["atk"], "def": white_stats["def"]}
+        if all(k in white_stats for k in ("hp", "atk", "def"))
+        else None
+    )
+    b_obj = (
+        {"hp": blue_stats["hp"], "atk": blue_stats["atk"], "def": blue_stats["def"]}
+        if all(k in blue_stats for k in ("hp", "atk", "def"))
+        else None
+    )
+    if w_obj is not None or b_obj is not None:
+        detail_stats = {"white": w_obj, "blue": b_obj}
+
+    # Support Level (prefer 3x cubic upscaled crop OCR, fallback to full-frame OCR)
+    support_level: int | None = None
+    if has_support:
+        h, w = bgr.shape[:2]
+        y1, y2 = max(0, 380), min(h, 445)
+        x1, x2 = max(0, 760), min(w, 875)
+        if y2 > y1 and x2 > x1:
+            sup_crop = bgr[y1:y2, x1:x2]
+            sup_up = cv2.resize(sup_crop, None, fx=3.0, fy=3.0, interpolation=cv2.INTER_CUBIC)
+            up_lines = screen_ai_ocr.ocr_pil_image_lines(bgr_to_pil(sup_up))
+            for uln in up_lines:
+                m = re.search(r"Lv\.?\s*(\d{1,3})", str(uln.get("text", "")), re.IGNORECASE)
+                if m:
+                    val = _parse_int_token(m.group(1))
+                    if val is not None and 1 <= val <= 160:
+                        support_level = val
+                        break
+        if support_level is None:
+            for ln in _lines_in_box(lines, 755, 380, 895, 450):
+                m = re.search(r"Lv\.?\s*(\d{1,3})", str(ln.get("text", "")), re.IGNORECASE)
+                if m:
+                    val = _parse_int_token(m.group(1))
+                    if val is not None and 1 <= val <= 160:
+                        support_level = val
+                        break
+
+    return {
+        "mainLevel": main_level,
+        "mainAscension": main_ascension,
+        "mainMagicLevel": main_magic_level,
+        "supportLevel": support_level,
+        "detailStats": detail_stats,
+    }
+
+
 def parse_party_detail(
     master: MasterIndex,
     bgr: np.ndarray,
@@ -1175,8 +1361,17 @@ def parse_party_detail(
             slot_warnings.append(f"サポートキオク判別要確認（サポアビOCR: {sup_name}）")
 
     parsed_crystals: list[dict[str, Any] | None] | None = None
+    growth_info: dict[str, Any] = {
+        "mainLevel": None,
+        "mainAscension": None,
+        "mainMagicLevel": None,
+        "supportLevel": None,
+        "detailStats": None,
+    }
     if active_tab == "crystal":
         parsed_crystals = parse_crystal_tab(master, lines, main_char, slot_warnings)
+    elif active_tab == "detail":
+        growth_info = _parse_detail_growth_and_stats(bgr, lines, has_support=(sup_id is not None))
 
     slot_obj = {
         "position": position,
@@ -1192,6 +1387,11 @@ def parse_party_detail(
         "supportCandidates": sup_cands,
         "supportConfidence": sup_conf,
         "supportNeedsReview": sup_review,
+        "mainLevel": growth_info["mainLevel"],
+        "mainAscension": growth_info["mainAscension"],
+        "mainMagicLevel": growth_info["mainMagicLevel"],
+        "supportLevel": growth_info["supportLevel"],
+        "detailStats": growth_info["detailStats"],
         "crystalSlots": ["generic", "generic", "generic"],
         "parsedCrystals": parsed_crystals,
         "warnings": slot_warnings,
@@ -1556,12 +1756,17 @@ def capture_game_window_pil(target_exe: str = TARGET_GAME_EXE) -> Image.Image:
 def capture_party_tour(
     master: MasterIndex,
     include_crystals: bool = False,
+    tour_mode: str | None = None,
     save_debug_log: bool = True,
     target_exe: str = TARGET_GAME_EXE,
 ) -> tuple[list[dict[str, Any]], str, str | None]:
     _set_dpi_awareness()
     if not is_capture_supported() or win32api is None:
         raise RuntimeError("この環境では自動巡回キャプチャに対応していません。")
+
+    resolved_mode = tour_mode if tour_mode in ("detail", "crystal", "full") else (
+        "crystal" if include_crystals else "detail"
+    )
 
     hwnd, err = _find_game_window(target_exe)
     if err or hwnd is None:
@@ -1572,7 +1777,7 @@ def capture_party_tour(
     orig_cursor = win32api.GetCursorPos()
     session_dir: str | None = None
     if save_debug_log:
-        session_dir = _create_debug_session_dir("tour_crystal" if include_crystals else "tour_detail")
+        session_dir = _create_debug_session_dir(f"tour_{resolved_mode}")
 
     results: list[dict[str, Any]] = []
     last_img: Image.Image | None = None
@@ -1591,6 +1796,102 @@ def capture_party_tour(
         win32api.SetCursorPos(park_pos)
         time.sleep(0.02)
 
+    def _switch_to_tab(target_tab: str, cur_res: dict[str, Any], cur_img: Image.Image) -> tuple[dict[str, Any], Image.Image, list[dict[str, Any]]]:
+        cur_lines: list[dict[str, Any]] = []
+        if cur_res.get("activeTab") == target_tab:
+            return cur_res, cur_img, cur_lines
+        first_vk = VK_Q
+        second_vk = VK_E
+        if target_tab == "crystal":
+            first_vk = VK_Q if cur_res.get("activeTab") == "detail" else VK_E
+            second_vk = VK_E if first_vk == VK_Q else VK_Q
+        elif target_tab == "detail":
+            first_vk = VK_E if cur_res.get("activeTab") == "crystal" else VK_Q
+            second_vk = VK_Q if first_vk == VK_E else VK_E
+
+        for attempt, vk in enumerate((first_vk, second_vk), start=1):
+            _assert_still_foreground(hwnd)
+            _send_key_press(vk)
+            time.sleep(0.25)
+            cur_img = _grab_client_pil(bbox)
+            cur_res, cur_lines = _analyze_pil_image_internal(master, cur_img, filename=f"tab_{target_tab}_{attempt}.webp")
+            if cur_res.get("activeTab") == target_tab:
+                return cur_res, cur_img, cur_lines
+
+        label_jp = "能力晶花" if target_tab == "crystal" else "詳細"
+        if session_dir:
+            _save_debug_step(session_dir, f"aborted_tab_{target_tab}", cur_img, cur_lines, cur_res)
+        raise RuntimeError(
+            f"「{label_jp}」タブへの自動切替に失敗しました。手動で{label_jp}タブを開いてからお試しください。"
+        )
+
+    def _run_detail_loop(start_res: dict[str, Any], start_img: Image.Image, start_lines: list[dict[str, Any]]) -> tuple[dict[str, Any], Image.Image]:
+        cur_res, cur_img, cur_lines = start_res, start_img, start_lines
+        nonlocal last_img
+        for step in range(5):
+            cur_pos = int(((cur_res.get("slots") or [{}])[0] or {}).get("position") or (step + 1))
+            fname = f"slot{cur_pos}_detail.webp"
+            cur_res["sourceFilename"] = fname
+            for sl in cur_res.get("slots") or []:
+                if sl is not None:
+                    sl["sourceFilename"] = fname
+            results.append(cur_res)
+            last_img = cur_img
+            if session_dir:
+                _save_debug_step(session_dir, f"slot{cur_pos}_detail", cur_img, cur_lines, cur_res)
+
+            if step < 4:
+                _assert_still_foreground(hwnd)
+                _send_key_press(VK_D)
+                _new_pos, next_img = _wait_for_slot_change(bbox, cur_pos)
+                cur_res, cur_lines = _analyze_pil_image_internal(master, next_img, filename=fname)
+                cur_img = next_img
+        return cur_res, cur_img
+
+    def _run_crystal_loop() -> None:
+        nonlocal last_img
+        for step in range(5):
+            # 上端へリセットして退避後に撮影
+            _scroll_and_park(+14)
+            img_top = _wait_for_region_stable(bbox)
+            res_top, lines_top = _analyze_pil_image_internal(master, img_top, filename="tour_top.webp")
+            cur_pos = int(((res_top.get("slots") or [{}])[0] or {}).get("position") or (step + 1))
+            fname_top = f"slot{cur_pos}_top.webp"
+            res_top["sourceFilename"] = fname_top
+            for sl in res_top.get("slots") or []:
+                if sl is not None:
+                    sl["sourceFilename"] = fname_top
+            results.append(res_top)
+            last_img = img_top
+            if session_dir:
+                _save_debug_step(session_dir, f"slot{cur_pos}_top", img_top, lines_top, res_top)
+
+            # 下端までスクロールして退避後に撮影
+            _scroll_and_park(-16)
+            img_bot = _wait_for_region_stable(bbox)
+            fname_bot = f"slot{cur_pos}_bot.webp"
+            res_bot, lines_bot = _analyze_pil_image_internal(master, img_bot, filename=fname_bot)
+            results.append(res_bot)
+            last_img = img_bot
+            if session_dir:
+                _save_debug_step(session_dir, f"slot{cur_pos}_bot", img_bot, lines_bot, res_bot)
+
+            # スロット2が上下で見切れた極端なケースのみ中間 3 枚目を追加撮影
+            if _needs_middle_crystal_frame(res_top, res_bot):
+                _scroll_and_park(+6)
+                img_mid = _wait_for_region_stable(bbox)
+                fname_mid = f"slot{cur_pos}_mid.webp"
+                res_mid, lines_mid = _analyze_pil_image_internal(master, img_mid, filename=fname_mid)
+                results.append(res_mid)
+                last_img = img_mid
+                if session_dir:
+                    _save_debug_step(session_dir, f"slot{cur_pos}_mid", img_mid, lines_mid, res_mid)
+
+            if step < 4:
+                _assert_still_foreground(hwnd)
+                _send_key_press(VK_D)
+                _wait_for_slot_change(bbox, cur_pos)
+
     try:
         # 初期撮影前にクリック位置のカーソルを右下の余白へ退避（詳細・晶花両モード共通）
         _assert_still_foreground(hwnd)
@@ -1608,93 +1909,22 @@ def capture_party_tour(
                 "ゲーム画面が「パーティ詳細」画面ではありません。対戦相手のパーティ詳細画面を開いてから実行してください。"
             )
 
-        if not include_crystals:
-            # モード A: 詳細のみ高速（D キーで 5 枠巡回）
-            cur_res, cur_img, cur_lines = init_res, init_img, init_lines
-            for step in range(5):
-                cur_pos = int(((cur_res.get("slots") or [{}])[0] or {}).get("position") or (step + 1))
-                fname = f"slot{cur_pos}_detail.webp"
-                cur_res["sourceFilename"] = fname
-                for sl in cur_res.get("slots") or []:
-                    if sl is not None:
-                        sl["sourceFilename"] = fname
-                results.append(cur_res)
-                last_img = cur_img
-                if session_dir:
-                    _save_debug_step(session_dir, f"slot{cur_pos}_detail", cur_img, cur_lines, cur_res)
-
-                if step < 4:
-                    _assert_still_foreground(hwnd)
-                    _send_key_press(VK_D)
-                    _new_pos, next_img = _wait_for_slot_change(bbox, cur_pos)
-                    cur_res, cur_lines = _analyze_pil_image_internal(master, next_img, filename=fname)
-                    cur_img = next_img
+        if resolved_mode == "detail":
+            cur_res, cur_img, cur_lines = _switch_to_tab("detail", init_res, init_img)
+            if init_res.get("activeTab") == "detail":
+                cur_lines = init_lines
+            _run_detail_loop(cur_res, cur_img, cur_lines)
+        elif resolved_mode == "crystal":
+            _switch_to_tab("crystal", init_res, init_img)
+            _run_crystal_loop()
         else:
-            # モード B: 能力晶花タブへ Q/E ループで切替後、適応型 2〜3 枚スクロールで 5 枠巡回
-            cur_res, cur_img = init_res, init_img
-            if cur_res.get("activeTab") != "crystal":
-                _assert_still_foreground(hwnd)
-                if cur_res.get("activeTab") == "detail":
-                    _send_key_press(VK_Q)
-                else:
-                    _send_key_press(VK_E)
-                time.sleep(0.25)
-                cur_img = _grab_client_pil(bbox)
-                cur_res, cur_lines = _analyze_pil_image_internal(master, cur_img, filename="tab_check.webp")
-                if cur_res.get("activeTab") != "crystal":
-                    _assert_still_foreground(hwnd)
-                    _send_key_press(VK_E)
-                    time.sleep(0.25)
-                    cur_img = _grab_client_pil(bbox)
-                    cur_res, cur_lines = _analyze_pil_image_internal(master, cur_img, filename="tab_check2.webp")
-                if cur_res.get("activeTab") != "crystal":
-                    if session_dir:
-                        _save_debug_step(session_dir, "aborted_tab_switch", cur_img, cur_lines, cur_res)
-                    raise RuntimeError(
-                        "「能力晶花」タブへの自動切替に失敗しました。手動で能力晶花タブを開いてからお試しください。"
-                    )
-
-            for step in range(5):
-                # 上端へリセットして退避後に撮影
-                _scroll_and_park(+14)
-                img_top = _wait_for_region_stable(bbox)
-                res_top, lines_top = _analyze_pil_image_internal(master, img_top, filename="tour_top.webp")
-                cur_pos = int(((res_top.get("slots") or [{}])[0] or {}).get("position") or (step + 1))
-                fname_top = f"slot{cur_pos}_top.webp"
-                res_top["sourceFilename"] = fname_top
-                for sl in res_top.get("slots") or []:
-                    if sl is not None:
-                        sl["sourceFilename"] = fname_top
-                results.append(res_top)
-                last_img = img_top
-                if session_dir:
-                    _save_debug_step(session_dir, f"slot{cur_pos}_top", img_top, lines_top, res_top)
-
-                # 下端までスクロールして退避後に撮影
-                _scroll_and_park(-16)
-                img_bot = _wait_for_region_stable(bbox)
-                fname_bot = f"slot{cur_pos}_bot.webp"
-                res_bot, lines_bot = _analyze_pil_image_internal(master, img_bot, filename=fname_bot)
-                results.append(res_bot)
-                last_img = img_bot
-                if session_dir:
-                    _save_debug_step(session_dir, f"slot{cur_pos}_bot", img_bot, lines_bot, res_bot)
-
-                # スロット2が上下で見切れた極端なケースのみ中間 3 枚目を追加撮影
-                if _needs_middle_crystal_frame(res_top, res_bot):
-                    _scroll_and_park(+6)
-                    img_mid = _wait_for_region_stable(bbox)
-                    fname_mid = f"slot{cur_pos}_mid.webp"
-                    res_mid, lines_mid = _analyze_pil_image_internal(master, img_mid, filename=fname_mid)
-                    results.append(res_mid)
-                    last_img = img_mid
-                    if session_dir:
-                        _save_debug_step(session_dir, f"slot{cur_pos}_mid", img_mid, lines_mid, res_mid)
-
-                if step < 4:
-                    _assert_still_foreground(hwnd)
-                    _send_key_press(VK_D)
-                    _wait_for_slot_change(bbox, cur_pos)
+            # resolved_mode == "full": 詳細タブ D×5 → Q で能力晶花へ → 能力晶花タブ D×5
+            cur_res, cur_img, cur_lines = _switch_to_tab("detail", init_res, init_img)
+            if init_res.get("activeTab") == "detail":
+                cur_lines = init_lines
+            last_detail_res, last_detail_img = _run_detail_loop(cur_res, cur_img, cur_lines)
+            _switch_to_tab("crystal", last_detail_res, last_detail_img)
+            _run_crystal_loop()
     finally:
         try:
             win32api.SetCursorPos(orig_cursor)
@@ -1824,10 +2054,14 @@ def run_worker() -> int:
                     )
                     continue
                 include_crystals = bool(req.get("includeCrystals"))
+                tour_mode = req.get("tourMode")
+                if tour_mode not in ("detail", "crystal", "full"):
+                    tour_mode = "crystal" if include_crystals else "detail"
                 save_debug = bool(req.get("saveDebugLog"))
                 tour_results, preview, debug_rel_dir = capture_party_tour(
                     master,
                     include_crystals=include_crystals,
+                    tour_mode=tour_mode,
                     save_debug_log=save_debug,
                 )
                 _emit_json_line(

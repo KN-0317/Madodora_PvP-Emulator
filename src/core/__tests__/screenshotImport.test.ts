@@ -513,4 +513,88 @@ describe('screenshotImport helpers', () => {
     expect(repairedValidation.valid).toBe(false);
     expect(repairedValidation.issues.map((i) => i.code)).toEqual(['INVALID_UNIQUE_CRYSTAL']);
   });
+
+  it('merges detail growth + crystal frames in either order and infers support growth (TIP-16)', () => {
+    const db = loadDbFromDisk();
+    const detailRes: ScreenshotAnalyzeResult = {
+      screenType: 'party_detail',
+      suggestedSide: 'ally',
+      activeTab: 'detail',
+      slots: [
+        makeDraft({
+          position: 1,
+          mainKiokuId: '11250101', // ヴァンパイアファング
+          portraitId: '117_home_sweet_homebound', // 帰ろう、わたしたちの家へ
+          supportKiokuId: '10720101', // ディスクリート・レーザー ★4
+          mainLevel: 150,
+          mainAscension: 5,
+          mainMagicLevel: 140,
+          supportLevel: 147,
+          detailStats: {
+            white: { hp: 12057, atk: 3519, def: 5304 },
+            blue: { hp: 1358, atk: 361, def: 571 },
+          },
+        }),
+      ],
+      warnings: [],
+    };
+    const crystalRes: ScreenshotAnalyzeResult = {
+      screenType: 'party_detail',
+      suggestedSide: 'ally',
+      activeTab: 'crystal',
+      slots: [
+        makeDraft({
+          position: 1,
+          mainKiokuId: '11250101',
+          portraitId: '117_home_sweet_homebound',
+          supportKiokuId: '10720101',
+          parsedCrystals: [
+            {
+              slotIndex: 1,
+              type: 'shared',
+              id: 'indomitable_guard_s',
+              rarity: 'S',
+              label: '不屈・堅++',
+              boosts: ['boost_def_flat_r10'],
+              confidence: 1,
+            },
+            null,
+            null,
+          ],
+        }),
+      ],
+      warnings: [],
+    };
+
+    // Order 1: detail -> crystal
+    let d1 = mergeAnalyzeResultIntoDrafts([null, null, null, null, null], detailRes, db);
+    d1 = mergeAnalyzeResultIntoDrafts(d1, crystalRes, db);
+    expect(d1[0]?.mainStatsVerified).toBe(true);
+    expect(d1[0]?.supportGrowthInferred).toBe(true);
+    expect(d1[0]?.supportMagicLevel).toBe(122);
+    expect(d1[0]?.supportHeartphialLevel).toBe(8);
+    expect(d1[0]?.parsedCrystals?.[0]?.id).toBe('indomitable_guard_s');
+
+    // Order 2: crystal -> detail
+    let d2 = mergeAnalyzeResultIntoDrafts([null, null, null, null, null], crystalRes, db);
+    d2 = mergeAnalyzeResultIntoDrafts(d2, detailRes, db);
+    expect(d2[0]?.mainStatsVerified).toBe(true);
+    expect(d2[0]?.supportMagicLevel).toBe(122);
+    expect(d2[0]?.supportHeartphialLevel).toBe(8);
+    expect(d2[0]?.parsedCrystals?.[0]?.id).toBe('indomitable_guard_s');
+
+    // Build PartySlot carries main & support growth fields cleanly
+    const built = buildPartySlotFromDraft(d1[0]!, db, 'none')!;
+    expect(built.level).toBe(150);
+    expect(built.ascension).toBe(5);
+    expect(built.magicLevel).toBeUndefined(); // 140 MAX omitted
+    expect(built.heartphialLevel).toBeUndefined(); // 50 MAX omitted
+    expect(built.support).toEqual({
+      kiokuId: '10720101',
+      ascension: 5,
+      level: 147,
+      magicLevel: 122,
+      heartphialLevel: 8,
+    });
+  });
 });
