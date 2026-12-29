@@ -2,22 +2,28 @@ export type ViewMode = 'ally' | 'enemy' | 'split' | 'simulate';
 
 interface HeaderBarProps {
   viewMode: ViewMode;
+  isNative?: boolean;
   onChangeViewMode: (mode: ViewMode) => void;
   onSwapSides: () => void;
   onSaveAllToServer: () => void;
   onTriggerImport: () => void;
   onOpenSavedList: () => void;
+  onLoadSampleMatchup?: () => void;
+  onShareAllNative?: () => void;
   onOpenScreenshotImport: () => void;
   lastSavedAt: string | null;
 }
 
 export function HeaderBar({
   viewMode,
+  isNative = false,
   onChangeViewMode,
   onSwapSides,
   onSaveAllToServer,
   onTriggerImport,
   onOpenSavedList,
+  onLoadSampleMatchup,
+  onShareAllNative,
   onOpenScreenshotImport,
   lastSavedAt,
 }: HeaderBarProps) {
@@ -70,21 +76,37 @@ export function HeaderBar({
       </div>
 
       <div className="header-actions">
-        <button type="button" className="btn btn-sm btn-accent-import" onClick={onOpenScreenshotImport}>
-          📷 スクショ取込
-        </button>
+        {!isNative && (
+          <button type="button" className="btn btn-sm btn-accent-import" onClick={onOpenScreenshotImport}>
+            📷 スクショ取込
+          </button>
+        )}
+        {isNative && onLoadSampleMatchup && (
+          <button type="button" className="btn btn-sm btn-primary" onClick={onLoadSampleMatchup}>
+            📦 サンプル読込
+          </button>
+        )}
         <button type="button" className="btn btn-sm" onClick={onSwapSides}>
           味方 ↔ 相手 入替
         </button>
-        <button type="button" className="btn btn-sm" onClick={onOpenSavedList}>
-          保存一覧
-        </button>
+        {!isNative && (
+          <button type="button" className="btn btn-sm" onClick={onOpenSavedList}>
+            保存一覧
+          </button>
+        )}
         <button type="button" className="btn btn-sm" onClick={onTriggerImport}>
           JSON 読込
         </button>
-        <button type="button" className="btn btn-sm btn-primary" onClick={onSaveAllToServer}>
-          全20枠 保存
-        </button>
+        {isNative && onShareAllNative && (
+          <button type="button" className="btn btn-sm btn-primary" onClick={onShareAllNative}>
+            📤 全20枠 共有
+          </button>
+        )}
+        {!isNative && (
+          <button type="button" className="btn btn-sm btn-primary" onClick={onSaveAllToServer}>
+            全20枠 保存
+          </button>
+        )}
       </div>
     </header>
   );

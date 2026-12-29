@@ -30,6 +30,7 @@ import {
   type LossSearchSummary,
 } from '../core/battle';
 import { getImageUrl } from '../data/loader';
+import { shareTextFileOnNative } from '../data/nativeShare';
 import { saveBattleLogToServer } from '../data/storage';
 import { formatBattleEventLine, formatModifierChip } from './battleLogFormatter';
 import {
@@ -42,6 +43,7 @@ import { ELEMENT_JP, ROLE_JP, formatNumber } from './labels';
 
 interface BattleSimulatorViewProps {
   db: GameDatabase;
+  isNative?: boolean;
   allyPresets: PartyPreset[];
   enemyPresets: PartyPreset[];
   activeAllyIndex: number;
@@ -222,6 +224,7 @@ function BattleUnitCard({
         <div className="sim-unit-meta">
           <div className="sim-unit-badges">
             <span className={`sim-pos-pill ${unit.side}`}>#{unit.position}</span>
+            {kioku?.unreleased && <span className="badge badge-unreleased">[未実装]</span>}
             <span className={`badge badge-el-${unit.element}`}>{ELEMENT_JP[unit.element]}</span>
             <span className="badge badge-role">{ROLE_JP[unit.role]}</span>
             {slot && <span className="sim-loadout-asc">A{slot.ascension}</span>}
@@ -452,6 +455,11 @@ function BattleUnitCard({
                   <div className="sim-loadout-eq-text">
                     <div className="sim-loadout-eq-name">
                       <span className="sim-loadout-eq-tag sup">サポ</span>
+                      {support.unreleased && (
+                        <span className="badge badge-unreleased" style={{ marginRight: 3 }}>
+                          [未実装]
+                        </span>
+                      )}
                       {support.japaneseName}
                     </div>
                     <div className="sim-loadout-eq-desc support">
@@ -566,6 +574,7 @@ function SpDots({ side, sp }: { side: BattleSide; sp: number }) {
 
 export function BattleSimulatorView({
   db,
+  isNative = false,
   allyPresets,
   enemyPresets,
   activeAllyIndex,
@@ -577,7 +586,7 @@ export function BattleSimulatorView({
   onShowToast,
 }: BattleSimulatorViewProps) {
   const [seed, setSeed] = useState(1);
-  const [stepIndex, setStepIndex] = useState(0);
+  const [stepIndex, setStepIndex] = useState<number | null>(null);
   const [showResourceLogs, setShowResourceLogs] = useState(true);
   const [showLoadout, setShowLoadout] = useState(true);
   const [savingLog, setSavingLog] = useState(false);
@@ -620,7 +629,11 @@ export function BattleSimulatorView({
 
   const steps: BattleStepSnapshot[] = result?.steps ?? [];
   const lastStepIndex = Math.max(0, steps.length - 1);
-  const clampedStepIndex = Math.min(stepIndex, lastStepIndex);
+  const openingStepIndex = useMemo(() => {
+    const found = steps.find((s) => s.kind === 'battle_start');
+    return found ? found.stepIndex : 0;
+  }, [steps]);
+  const clampedStepIndex = Math.min(stepIndex ?? openingStepIndex, lastStepIndex);
 
   const allyFinalHpPct = useMemo(
     () => (result ? calcAllyHpRatioPct(result.units) : 0),
@@ -650,9 +663,9 @@ export function BattleSimulatorView({
     [lossSearchSummary, pvpStreak],
   );
 
-  // Reset to opening step when matchup or seed changes
+  // Reset to opening (battle_start) step when matchup or seed changes
   useEffect(() => {
-    setStepIndex(0);
+    setStepIndex(null);
   }, [activeAllyIndex, activeEnemyIndex, seed, allyParty.updatedAt, enemyParty.updatedAt]);
 
   // Cancel any active loss-seed search when matchup changes or view unmounts
@@ -795,13 +808,13 @@ export function BattleSimulatorView({
       if (steps.length === 0) return;
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        setStepIndex((idx) => Math.max(0, idx - 1));
+        setStepIndex((idx) => Math.max(openingStepIndex, (idx ?? openingStepIndex) - 1));
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
-        setStepIndex((idx) => Math.min(steps.length - 1, idx + 1));
+        setStepIndex((idx) => Math.min(steps.length - 1, (idx ?? openingStepIndex) + 1));
       } else if (e.key === 'Home') {
         e.preventDefault();
-        setStepIndex(0);
+        setStepIndex(openingStepIndex);
       } else if (e.key === 'End') {
         e.preventDefault();
         setStepIndex(steps.length - 1);
@@ -809,7 +822,7 @@ export function BattleSimulatorView({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [steps.length]);
+  }, [steps.length, openingStepIndex]);
 
   // Keep active step visible in step list
   useEffect(() => {
@@ -910,6 +923,33 @@ export function BattleSimulatorView({
       onShowToast?.(
         'error',
         err instanceof Error ? err.message : '模擬戦ログの保存に失敗しました',
+      );
+    } finally {
+      setSavingLog(false);
+    }
+  };
+
+  const handleShareBattleLogNative = async () => {
+    setSavingLog(true);
+    try {
+      const now = new Date();
+      const filename = buildBattleLogFilename(allyParty.name, enemyParty.name, result.seed, now);
+      const md = buildBattleLogMarkdown({
+        db,
+        allyParty,
+        enemyParty,
+        result,
+        streak: pvpStreak,
+        savedAt: now,
+      });
+      const res = await shareTextFileOnNative(md, filename, '模擬戦ログ共有');
+      if (!res.cancelled) {
+        onShowToast?.('ok', `模擬戦ログを共有しました: ${res.filename}`);
+      }
+    } catch (err) {
+      onShowToast?.(
+        'error',
+        err instanceof Error ? err.message : '模擬戦ログの共有に失敗しました',
       );
     } finally {
       setSavingLog(false);
@@ -1019,15 +1059,26 @@ export function BattleSimulatorView({
                 ))}
               </select>
             </div>
-            <button
-              type="button"
-              className="btn btn-sm"
-              disabled={savingLog}
-              title="対戦パーティ・全ステップ手順・再現JSONを .local_logs/battle_logs/ に Markdown 保存"
-              onClick={() => void handleSaveBattleLog()}
-            >
-              {savingLog ? '保存中...' : '💾 ログ保存'}
-            </button>
+            {isNative ? (
+              <button
+                type="button"
+                className="btn btn-sm"
+                disabled={savingLog}
+                onClick={() => void handleShareBattleLogNative()}
+              >
+                {savingLog ? '準備中...' : '📤 ログ共有'}
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="btn btn-sm"
+                disabled={savingLog}
+                title="対戦パーティ・全ステップ手順・再現JSONを .local_logs/battle_logs/ に Markdown 保存"
+                onClick={() => void handleSaveBattleLog()}
+              >
+                {savingLog ? '保存中...' : '💾 ログ保存'}
+              </button>
+            )}
           </div>
 
           <div className={`sim-result-pill ${result.winner}`}>
@@ -1237,16 +1288,16 @@ export function BattleSimulatorView({
             <button
               type="button"
               className="btn btn-sm"
-              disabled={clampedStepIndex === 0}
-              onClick={() => setStepIndex(0)}
+              disabled={clampedStepIndex === openingStepIndex}
+              onClick={() => setStepIndex(openingStepIndex)}
             >
               ⏮ 開幕
             </button>
             <button
               type="button"
               className="btn btn-sm"
-              disabled={clampedStepIndex === 0}
-              onClick={() => setStepIndex((i) => Math.max(0, i - 1))}
+              disabled={clampedStepIndex <= openingStepIndex}
+              onClick={() => setStepIndex((i) => Math.max(openingStepIndex, (i ?? openingStepIndex) - 1))}
             >
               ◀ 1手戻す
             </button>
@@ -1257,7 +1308,7 @@ export function BattleSimulatorView({
               type="button"
               className="btn btn-sm btn-primary"
               disabled={isFinalStep}
-              onClick={() => setStepIndex((i) => Math.min(lastStepIndex, i + 1))}
+              onClick={() => setStepIndex((i) => Math.min(lastStepIndex, (i ?? openingStepIndex) + 1))}
             >
               1手進む ▶
             </button>
@@ -1274,9 +1325,9 @@ export function BattleSimulatorView({
           <input
             type="range"
             className="sim-step-slider"
-            min={0}
+            min={openingStepIndex}
             max={lastStepIndex}
-            value={clampedStepIndex}
+            value={Math.max(openingStepIndex, clampedStepIndex)}
             onChange={(e) => setStepIndex(Number(e.target.value))}
             aria-label="ステップ位置スライダー"
           />

@@ -4,6 +4,7 @@ import {
   normalizeKiokuLevel,
   normalizeMagicLevel,
 } from './core/kiokuGrowth';
+import { isNativeApp } from './core/runtimeEnv';
 import { getDefaultSpecialAttackLevel } from './core/specialAttackLevels';
 import type {
   AscensionLevel,
@@ -27,6 +28,7 @@ import {
   getUsedPortraitIds,
 } from './core/validation';
 import { loadGameDatabase } from './data/loader';
+import { shareJsonFileOnNative } from './data/nativeShare';
 import {
   loadPartyFromServer,
   loadWorkspaceFromLocalStorage,
@@ -63,6 +65,7 @@ interface ToastState {
 }
 
 export function App() {
+  const isNative = isNativeApp();
   const [db, setDb] = useState<GameDatabase | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [workspace, setWorkspace] = useState<PresetsWorkspaceState>(() =>
@@ -209,6 +212,75 @@ export function App() {
     }
   };
 
+  const handleLoadSampleMatchup = async () => {
+    try {
+      const res = await fetch('/data/samples/sample_pvp_matchup.json', { cache: 'no-store' });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const data = await res.json();
+      applyImportedPayload(data);
+    } catch (err) {
+      showToast(
+        'error',
+        err instanceof Error
+          ? `サンプル読込に失敗しました (${err.message})`
+          : 'サンプル読込に失敗しました',
+      );
+    }
+  };
+
+  const handleSharePartyNative = async (side: PartySide) => {
+    const party = getActiveParty(workspace, side);
+    const payload = serializeParty(party);
+    try {
+      const res = await shareJsonFileOnNative(
+        payload,
+        payload.name,
+        `編成共有: ${payload.name}`,
+      );
+      if (!res.cancelled) {
+        showToast('ok', `「${res.filename}」を共有しました`);
+      }
+    } catch (err) {
+      showToast('error', err instanceof Error ? err.message : '編成の共有に失敗しました');
+    }
+  };
+
+  const handleShareMatchupNative = async () => {
+    const ally = getActiveParty(workspace, 'ally');
+    const enemy = getActiveParty(workspace, 'enemy');
+    const matchup = serializeMatchup(ally, enemy);
+    try {
+      const res = await shareJsonFileOnNative(
+        matchup,
+        matchup.name,
+        `対戦セット共有: ${matchup.name}`,
+      );
+      if (!res.cancelled) {
+        showToast('ok', `「${res.filename}」を共有しました`);
+      }
+    } catch (err) {
+      showToast('error', err instanceof Error ? err.message : '対戦セットの共有に失敗しました');
+    }
+  };
+
+  const handleShareAllNative = async () => {
+    const payload = serializeAllPresets(workspace, 'all_presets_20');
+    try {
+      const res = await shareJsonFileOnNative(
+        payload,
+        'all_presets_20',
+        '全20枠 編成バックアップ',
+      );
+      if (!res.cancelled) {
+        showToast('ok', `「${res.filename}」を共有しました`);
+      }
+    } catch (err) {
+      showToast('error', err instanceof Error ? err.message : '全20枠の共有に失敗しました');
+    }
+  };
+
   const handleLoadFromServer = async (
     filename: string,
     folder: SavedFileFolder = 'parties',
@@ -291,6 +363,7 @@ export function App() {
     <PartyPanel
       db={db}
       side={side}
+      isNative={isNative}
       presets={side === 'ally' ? workspace.allies : workspace.enemies}
       activeIndex={side === 'ally' ? workspace.activeAllyIndex : workspace.activeEnemyIndex}
       onSelectPreset={(index) =>
@@ -301,6 +374,8 @@ export function App() {
       onRenameParty={(name) => updateActiveParty(side, (p) => ({ ...p, name }))}
       onSavePartyServer={() => void handleSavePartyServer(side)}
       onSaveMatchupServer={() => void handleSaveMatchupServer()}
+      onSharePartyNative={() => void handleSharePartyNative(side)}
+      onShareMatchupNative={() => void handleShareMatchupNative()}
       onCopyToOtherSide={() => handleCopyToOtherSide(side)}
       onOpenScreenshotImport={() => setModal({ kind: 'screenshotImport', initialSide: side })}
       onClearParty={() => updateActiveParty(side, (p) => createEmptyParty(p.name))}
@@ -614,11 +689,14 @@ export function App() {
 
       <HeaderBar
         viewMode={viewMode}
+        isNative={isNative}
         onChangeViewMode={setViewMode}
         onSwapSides={handleSwapSides}
         onSaveAllToServer={() => void handleSaveAllServer()}
         onTriggerImport={() => fileInputRef.current?.click()}
         onOpenSavedList={() => setModal({ kind: 'saved' })}
+        onLoadSampleMatchup={() => void handleLoadSampleMatchup()}
+        onShareAllNative={() => void handleShareAllNative()}
         onOpenScreenshotImport={() =>
           setModal({
             kind: 'screenshotImport',
@@ -632,6 +710,7 @@ export function App() {
         {viewMode === 'simulate' ? (
           <BattleSimulatorView
             db={db}
+            isNative={isNative}
             allyPresets={workspace.allies}
             enemyPresets={workspace.enemies}
             activeAllyIndex={workspace.activeAllyIndex}

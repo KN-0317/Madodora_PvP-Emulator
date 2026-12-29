@@ -24,6 +24,8 @@ node_modules/
 dist/
 build/
 release/
+android/
+*.apk
 .vite/
 coverage/
 *.tsbuildinfo

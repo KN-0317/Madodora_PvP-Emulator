@@ -3111,6 +3111,12 @@
   border-color: rgba(148, 163, 184, 0.4);
   color: var(--text-secondary);
 }
+.badge-unreleased {
+  color: #fda4af;
+  border-color: rgba(244, 63, 94, 0.55);
+  background: rgba(244, 63, 94, 0.18);
+  font-weight: 700;
+}
 
 /* TIP-15: Kioku Growth Controls (Level / Magic Level / Heartphial / Support) */
 .growth-controls {
@@ -3336,5 +3342,73 @@
   .growth-num {
     font-size: 10.5px;
     padding: 1px 2px;
+  }
+}
+
+/* Mobile / Android portrait layout */
+@media (max-width: 768px) {
+  .app-shell {
+    overflow-x: hidden;
+  }
+
+  .header-bar {
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
+    gap: 8px;
+  }
+
+  .header-left,
+  .header-actions {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .app-title {
+    font-size: 15px;
+  }
+
+  .view-toggle {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .view-toggle button {
+    flex: 1 1 auto;
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+
+  .header-actions {
+    flex-wrap: wrap;
+  }
+
+  .workspace-main {
+    padding: 10px 8px calc(16px + env(safe-area-inset-bottom, 0px));
+    overflow-x: hidden;
+  }
+
+  .workspace-grid.split-view {
+    grid-template-columns: 1fr;
+  }
+
+  .party-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .party-name-group,
+  .party-toolbar-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .party-name-input {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .preset-tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 }

@@ -15,12 +15,15 @@ export type PartySide = 'ally' | 'enemy';
 interface PartyPanelProps {
   db: GameDatabase;
   side: PartySide;
+  isNative?: boolean;
   presets: PartyPreset[];
   activeIndex: number;
   onSelectPreset: (index: number) => void;
   onRenameParty: (name: string) => void;
   onSavePartyServer: () => void;
   onSaveMatchupServer: () => void;
+  onSharePartyNative?: () => void;
+  onShareMatchupNative?: () => void;
   onCopyToOtherSide: () => void;
   onOpenScreenshotImport: () => void;
   onClearParty: () => void;
@@ -47,12 +50,15 @@ interface PartyPanelProps {
 export function PartyPanel({
   db,
   side,
+  isNative = false,
   presets,
   activeIndex,
   onSelectPreset,
   onRenameParty,
   onSavePartyServer,
   onSaveMatchupServer,
+  onSharePartyNative,
+  onShareMatchupNative,
   onCopyToOtherSide,
   onOpenScreenshotImport,
   onClearParty,
@@ -142,25 +148,51 @@ export function PartyPanel({
           />
         </div>
         <div className="party-toolbar-actions">
-          <button type="button" className="btn btn-sm btn-accent-import" onClick={onOpenScreenshotImport}>
-            📷 スクショ取込
-          </button>
-          <button
-            type="button"
-            className="btn btn-sm btn-primary"
-            title="data/parties/ に編成 JSON を保存"
-            onClick={onSavePartyServer}
-          >
-            💾 編成保存
-          </button>
-          <button
-            type="button"
-            className="btn btn-sm"
-            title="data/matchups/ に対戦セット JSON を保存"
-            onClick={onSaveMatchupServer}
-          >
-            💾 対戦セット保存
-          </button>
+          {!isNative && (
+            <>
+              <button type="button" className="btn btn-sm btn-accent-import" onClick={onOpenScreenshotImport}>
+                📷 スクショ取込
+              </button>
+              <button
+                type="button"
+                className="btn btn-sm btn-primary"
+                title="data/parties/ に編成 JSON を保存"
+                onClick={onSavePartyServer}
+              >
+                💾 編成保存
+              </button>
+              <button
+                type="button"
+                className="btn btn-sm"
+                title="data/matchups/ に対戦セット JSON を保存"
+                onClick={onSaveMatchupServer}
+              >
+                💾 対戦セット保存
+              </button>
+            </>
+          )}
+          {isNative && (
+            <>
+              {onSharePartyNative && (
+                <button
+                  type="button"
+                  className="btn btn-sm btn-primary"
+                  onClick={onSharePartyNative}
+                >
+                  📤 編成共有
+                </button>
+              )}
+              {onShareMatchupNative && (
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={onShareMatchupNative}
+                >
+                  📤 対戦セット共有
+                </button>
+              )}
+            </>
+          )}
           <button type="button" className="btn btn-sm" onClick={onCopyToOtherSide}>
             {otherLabel}
           </button>
