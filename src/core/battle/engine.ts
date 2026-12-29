@@ -159,16 +159,25 @@ interface PendingFollowUp {
   depth: number;
 }
 
+type ExtraTurnKind = 'additional_turn' | 're_action';
+
+interface PendingExtraTurn {
+  unit: BattleUnit;
+  kind: ExtraTurnKind;
+}
+
 interface PendingActionMeta {
   pendingFollowUps: PendingFollowUp[];
-  pendingExtraTurns: BattleUnit[];
+  pendingExtraTurns: PendingExtraTurn[];
   /** Keys `${unitUid}:${skillId}` already triggered this turn (1-per-turn cap per condition). */
   triggeredFollowUpKeys: Set<string>;
+  /** Sides that already fired a post-action interrupt Ultimate in this turn (including spawned Extra Turns). */
+  interruptUltUsedSides: Set<BattleSide>;
   turnActorUid: string;
   recordStep?: (
     kind: BattleStepKind,
     actor: BattleUnit | null,
-    pendingExtraTurns?: BattleUnit[],
+    pendingExtraTurns?: PendingExtraTurn[],
   ) => void;
 }
 
@@ -655,6 +664,7 @@ function applyDamageToUnit(
   target: BattleUnit,
   rawDamage: number,
   options: {
+    bypassBarrier?: boolean;
     bypassBarrierAndShield?: boolean;
     shieldAlreadyApplied?: boolean;
     isCrit?: boolean;
@@ -699,7 +709,7 @@ function applyDamageToUnit(
       if (options.isCrit) target.actionCritHit = true;
     }
 
-    if (target.barrier > 0) {
+    if (!options.bypassBarrier && target.barrier > 0) {
       if (!options.isReflection) target.actionBarrierAttacked = true;
       if (dmg <= target.barrier) {
         barrierAbsorbed = dmg;
@@ -784,6 +794,7 @@ function applyDamageToUnit(
   // Hits ALL living units on the attacking side (TIP-13); can be absorbed by barrier; grants 0 MP; non-lethal.
   if (
     !options.bypassBarrierAndShield &&
+    !options.bypassBarrier &&
     !options.isAdditional &&
     barrierBeforeHit > 0 &&
     attacker &&
@@ -1107,8 +1118,10 @@ function executeSingleEffect(
         const baseDep = getBreakDepletionForTarget(opts.skill, idx, opts.skillType, range, sourceUnit, params);
         const justBroke = !wasBroken && applyBreakGaugeDamage(state, sourceUnit, t, baseDep, opts.skillType);
 
-        // 2. Calculate & apply damage using pre-hit Break Bonus and unified SHIELD reduction (Ether Blow cannot crit)
-        const canCrit = opts.skillType !== 'Ether Blow';
+        // 2. Calculate & apply damage using pre-hit Break Bonus and unified SHIELD reduction
+        // (Ether Blow cannot crit and bypasses barriers, while still respecting DEF/SHIELD and granting on-hit MP)
+        const isEtherBlow = opts.skillType === 'Ether Blow';
+        const canCrit = !isEtherBlow;
         const critRate = canCrit ? getUnitCritRate(state, sourceUnit, t, opts.skillType) : 0;
         const isCrit = canCrit && state.rng.chance(critRate / 100);
         const baseStat = isDefScaling ? sourceUnit.baseDef : sourceUnit.baseAtk;
@@ -1137,6 +1150,7 @@ function executeSingleEffect(
           critDamage = isCrit ? dmg : altDmg;
         }
         applyDamageToUnit(state, sourceUnit, t, dmg, {
+          bypassBarrier: isEtherBlow,
           isCrit,
           shieldAlreadyApplied: true,
           nonCritDamage,
@@ -1375,9 +1389,11 @@ function executeSingleEffect(
 
   // --- Extra turns / Follow-ups / Switches ---
   if (opcode === 'ADDITIONAL_TURN_UNIT_ACT' || opcode === 'RE_ACTION_TURN_UNIT_ACT') {
+    const kind: ExtraTurnKind =
+      opcode === 'ADDITIONAL_TURN_UNIT_ACT' ? 'additional_turn' : 're_action';
     for (const t of targets) {
       if (t.alive && opts.meta.pendingExtraTurns.length < MAX_EXTRA_TURNS_PER_STEP) {
-        opts.meta.pendingExtraTurns.push(t);
+        opts.meta.pendingExtraTurns.push({ unit: t, kind });
       }
     }
     return;
@@ -1853,16 +1869,21 @@ function firePassivesByTrigger(
       if (opcodeFilter && !opcodeFilter(p.effect.opcode)) continue;
 
       if (p.effect.condition && p.effect.condition.length > 0) {
-        const ok = evaluateConditions(p.effect.condition, {
-          state,
-          self: unit,
-          actor: ctx?.actor ?? unit,
-          actorSkillType: ctx?.actorSkillType ?? null,
-          mainTarget: ctx?.mainTarget ?? null,
-          allTargets: ctx?.allTargets,
-          getUnitMaxHp: (u) => getUnitMaxHp(state, u),
-        });
-        if (!ok) continue;
+        const hasEachTargetCondition = p.effect.condition.some((group) =>
+          group.some((clause) => clause.includes('EachTarget.')),
+        );
+        if (!hasEachTargetCondition) {
+          const ok = evaluateConditions(p.effect.condition, {
+            state,
+            self: unit,
+            actor: ctx?.actor ?? unit,
+            actorSkillType: ctx?.actorSkillType ?? null,
+            mainTarget: ctx?.mainTarget ?? null,
+            allTargets: ctx?.allTargets,
+            getUnitMaxHp: (u) => getUnitMaxHp(state, u),
+          });
+          if (!ok) continue;
+        }
       }
 
       executeSingleEffect(state, unit, p.sourceLabel, p.effect, {
@@ -2118,21 +2139,27 @@ function fireInterruptUltimate(
 ): void {
   if (checkWinner(state)) return;
 
-  // Post-action interrupt: strictly Ally (offense) priority, at most 1 total (PVP_SPEC Q1-2)
+  // Post-action interrupt: strictly Ally (offense) priority, at most 1 per side per turn
+  // (including any Extra Turns spawned within that turn).
   let candidates: BattleUnit[] = [];
   if (restrictToSide) {
-    candidates = getReadyUltUnits(state, restrictToSide);
+    if (!meta.interruptUltUsedSides.has(restrictToSide)) {
+      candidates = getReadyUltUnits(state, restrictToSide);
+    }
   } else {
-    const allyReady = getReadyUltUnits(state, 'ally');
+    const allyReady = !meta.interruptUltUsedSides.has('ally')
+      ? getReadyUltUnits(state, 'ally')
+      : [];
     if (allyReady.length > 0) {
       candidates = allyReady;
-    } else {
+    } else if (!meta.interruptUltUsedSides.has('enemy')) {
       candidates = getReadyUltUnits(state, 'enemy');
     }
   }
 
   if (candidates.length === 0) return;
   const chosen = state.rng.pickOne(candidates);
+  meta.interruptUltUsedSides.add(chosen.side);
   executeSkillEffects(state, chosen, 'Special Attack', meta);
 }
 
@@ -2487,7 +2514,7 @@ function captureStepSnapshot(
   actor: BattleUnit | null,
   deltaAV: number,
   events: BattleEvent[],
-  pendingExtraTurns: BattleUnit[],
+  pendingExtraTurns: PendingExtraTurn[],
 ): BattleStepSnapshot {
   const units = [...state.units]
     .sort((a, b) => {
@@ -2502,8 +2529,8 @@ function captureStepSnapshot(
     .map((u) => u.uid);
 
   const pendingExtraTurnUids = pendingExtraTurns
-    .filter((u) => u.alive)
-    .map((u) => u.uid);
+    .filter((entry) => entry.unit.alive)
+    .map((entry) => entry.unit.uid);
 
   return {
     stepIndex,
@@ -2531,17 +2558,32 @@ function runExtraTurns(
   while (meta.pendingExtraTurns.length > 0 && guard < MAX_EXTRA_TURNS_PER_STEP) {
     if (checkWinner(state)) return;
     guard += 1;
-    const extraActor = meta.pendingExtraTurns.shift()!;
+    const entry = meta.pendingExtraTurns.shift()!;
+    const extraActor = entry.unit;
     if (!extraActor.alive) continue;
 
     meta.triggeredFollowUpKeys.clear();
 
-    // Special video-confirmed exception (PVP_SPEC Q1-2 step 5):
-    // Before an Extra Turn starts, opponent side gets 1 interrupt Ultimate check.
-    const oppSide: BattleSide = extraActor.side === 'ally' ? 'enemy' : 'ally';
-    fireInterruptUltimate(state, meta, oppSide);
-    if (checkWinner(state)) return;
+    // ADDITIONAL_TURN_UNIT_ACT (e.g. Attacker A4 BreakBonusMax extra turns) blocks ALL
+    // pre- and post-extra-turn interrupt Ultimates for both sides (PVP_SPEC Q1-2 / TIP-10).
+    // RE_ACTION_TURN_UNIT_ACT (e.g. Fuka Ult, Devil Homura A4) allows opponent pre-re-action
+    // interrupt Ultimates (Q1-2 step 5) and post-re-action interrupt checks (per-side 1/turn cap).
+    const allowsInterruptUlt = entry.kind === 're_action';
+
+    if (allowsInterruptUlt) {
+      const oppSide: BattleSide = extraActor.side === 'ally' ? 'enemy' : 'ally';
+      fireInterruptUltimate(state, meta, oppSide);
+      if (checkWinner(state)) return;
+    }
     if (!extraActor.alive || isUnitIncapacitated(extraActor)) continue;
+
+    // Re-acting side can fire unlimited ready Ultimates before the re-action itself
+    // (provisional order: opponent interrupt -> re-acting side pre-action ults -> re-action; see TIP-10).
+    if (allowsInterruptUlt) {
+      firePreActionAllUltimates(state, extraActor.side, meta);
+      if (checkWinner(state)) return;
+      if (!extraActor.alive || isUnitIncapacitated(extraActor)) continue;
+    }
 
     const prevTurnActorUid = meta.turnActorUid;
     meta.turnActorUid = extraActor.uid;
@@ -2554,7 +2596,9 @@ function runExtraTurns(
       firePassivesByTrigger(state, 'AFTER_PROCESS', meta, { actor: extraActor });
       resolvePendingFollowUps(state, meta);
       if (checkWinner(state)) return;
-      fireInterruptUltimate(state, meta);
+      if (allowsInterruptUlt) {
+        fireInterruptUltimate(state, meta);
+      }
     } finally {
       meta.turnActorUid = prevTurnActorUid;
     }
@@ -2584,7 +2628,7 @@ export function simulateBattle(
   const recordStep = (
     kind: BattleStepKind,
     actor: BattleUnit | null,
-    pendingExtraTurns: BattleUnit[] = [],
+    pendingExtraTurns: PendingExtraTurn[] = [],
   ) => {
     if (!recordSteps) return;
     const events = state.log.slice(stepLogCursor);
@@ -2621,6 +2665,7 @@ export function simulateBattle(
     pendingFollowUps: [],
     pendingExtraTurns: [],
     triggeredFollowUpKeys: new Set(),
+    interruptUltUsedSides: new Set(),
     turnActorUid: '',
     recordStep: recordSteps ? recordStep : undefined,
   };
@@ -2682,6 +2727,7 @@ export function simulateBattle(
       pendingFollowUps: [],
       pendingExtraTurns: [],
       triggeredFollowUpKeys: new Set(),
+      interruptUltUsedSides: new Set(),
       turnActorUid: actor.uid,
       recordStep: recordSteps ? recordStep : undefined,
     };

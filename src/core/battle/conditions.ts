@@ -124,6 +124,8 @@ function evaluateSingleClause(rawClause: string, ctx: ConditionEvalContext): boo
   if (clause === 'EachTarget.IsBarrierDestroyed') return ctx.eachTarget != null && ctx.eachTarget.actionBarrierDestroyed;
   if (clause === 'EachTarget.IsBreak') return ctx.eachTarget != null && ctx.eachTarget.isBroken;
   if (clause === 'EachTarget.IsOpponent') return ctx.eachTarget != null && ctx.eachTarget.side !== self.side;
+  if (clause === 'EachTarget.IsRecovery') return ctx.eachTarget != null && ctx.eachTarget.actionRecovered;
+  if (clause === 'EachTarget.IsMainTarget') return ctx.eachTarget != null && ctx.mainTarget != null && ctx.eachTarget.uid === ctx.mainTarget.uid;
 
   if (clause === 'MainTarget.IsActor') return ctx.mainTarget != null && actor != null && ctx.mainTarget.uid === actor.uid;
   if (clause === 'MainTarget.IsAttacked') return ctx.mainTarget != null && ctx.mainTarget.actionAttacked;

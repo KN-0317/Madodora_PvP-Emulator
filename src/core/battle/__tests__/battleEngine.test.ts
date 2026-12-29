@@ -1706,4 +1706,530 @@ describe('PvP Battle Engine integration tests', () => {
     expect(survivorAfter.activeModifiers.some((m) => m.opcode === 'DWN_DEF_RATIO')).toBe(false);
     expect(survivorAfter.activeModifiers.some((m) => m.opcode === 'UP_AIM_RCV_DMG_RATIO')).toBe(false);
   });
+
+  it('triggers Koito barrier-destruction HP recovery while broken and defers extra-turn Oriko Ult to pre-action (seed 89955)', () => {
+    const ally = deserializeParty({
+      schemaVersion: 1,
+      name: '味方編成 5',
+      updatedAt: '2026-12-29T08:29:50.466Z',
+      slots: [
+        {
+          position: 1,
+          kiokuId: '10030101',
+          ascension: 5,
+          level: 150,
+          magicLevel: 130,
+          support: { kiokuId: '10010301', ascension: 0, level: 147, magicLevel: 129 },
+          portraitId: '126_new_specs_to_a_new_perspective',
+          crystals: [
+            { type: 'shared', id: 'indomitable_guard_s', boosts: ['boost_spd_flat_r4', 'boost_debuff_res_percent_r10', 'boost_max_hp_flat_r10'] },
+            { type: 'shared', id: 'swift_grace_s', boosts: ['boost_max_hp_flat_r1', 'boost_spd_flat_r4', 'boost_crit_dmg_percent_r5'] },
+            { type: 'shared', id: 'heroic_grace_s', boosts: ['boost_spd_flat_r4', 'boost_debuff_res_percent_r10', 'boost_def_flat_r1'] },
+          ],
+        },
+        {
+          position: 2,
+          kiokuId: '11460101',
+          ascension: 5,
+          level: 153,
+          magicLevel: 139,
+          support: { kiokuId: '11550101', ascension: 0, level: 149, magicLevel: 129, heartphialLevel: 48 },
+          portraitId: '118_for_hope_that_lies_ahead',
+          crystals: [
+            { type: 'shared', id: 'mana_infusion_s', boosts: ['boost_crit_dmg_percent_r10', 'boost_spd_flat_r4', 'boost_crit_rate_percent_r10'] },
+            { type: 'shared', id: 'heroic_grace_s', boosts: ['boost_spd_flat_r4', 'boost_crit_dmg_percent_r10', 'boost_crit_rate_percent_r10'] },
+            { type: 'unique', id: 'unique:11460101', boosts: ['boost_spd_flat_r4', 'boost_crit_rate_percent_r10', 'boost_crit_dmg_percent_r10'] },
+          ],
+        },
+        {
+          position: 3,
+          kiokuId: '10020101',
+          ascension: 5,
+          level: 150,
+          magicLevel: 138,
+          support: { kiokuId: '10100101', ascension: 5, level: 149, magicLevel: 137 },
+          portraitId: '129_proof_of_friends_again',
+          crystals: [
+            { type: 'shared', id: 'towering_bulwark_s', boosts: ['boost_def_flat_r1', 'boost_debuff_res_percent_r1', 'boost_spd_flat_r4'] },
+            { type: 'shared', id: 'focused_guard_s', boosts: ['boost_spd_flat_r4', 'boost_max_hp_flat_r10', 'boost_def_flat_r1'] },
+            { type: 'shared', id: 'heroic_grace_s', boosts: ['boost_spd_flat_r4', 'boost_max_hp_flat_r10', 'boost_debuff_res_percent_r10'] },
+          ],
+        },
+        {
+          position: 4,
+          kiokuId: '10070101',
+          ascension: 5,
+          level: 143,
+          magicLevel: 130,
+          support: { kiokuId: '10050201', ascension: 5, level: 152, magicLevel: 139 },
+          portraitId: null,
+          crystals: [
+            { type: 'shared', id: 'focused_guard_s', boosts: ['boost_def_flat_r1', 'boost_spd_flat_r4', 'boost_max_hp_flat_r1'] },
+            { type: 'shared', id: 'quickstep_s', boosts: ['boost_atk_flat_r1', 'boost_spd_flat_r4', 'boost_debuff_res_percent_r10'] },
+            { type: 'shared', id: 'heroic_grace_s', boosts: ['boost_max_hp_flat_r5', 'boost_spd_flat_r4', 'boost_debuff_res_percent_r10'] },
+          ],
+        },
+        {
+          position: 5,
+          kiokuId: '11240101',
+          ascension: 5,
+          level: 147,
+          magicLevel: 139,
+          support: { kiokuId: '11450101', ascension: 3, level: 153, magicLevel: 139 },
+          portraitId: '096_farewell_to_a_future_unseen',
+          crystals: [
+            { type: 'shared', id: 'radiance_s', boosts: ['boost_spd_flat_r4', 'boost_crit_rate_percent_r10', 'boost_crit_dmg_percent_r10'] },
+            { type: 'shared', id: 'towering_offense_s', boosts: ['boost_crit_dmg_percent_r10', 'boost_spd_flat_r4', 'boost_crit_rate_percent_r10'] },
+            { type: 'shared', id: 'mana_infusion_s', boosts: ['boost_spd_flat_r4', 'boost_crit_dmg_percent_r10', 'boost_crit_rate_percent_r10'] },
+          ],
+        },
+      ],
+    });
+    const enemy = deserializeParty({
+      schemaVersion: 1,
+      name: 'よく見る弱いやつ２',
+      updatedAt: '2026-12-29T08:25:04.812Z',
+      slots: [
+        {
+          position: 1,
+          kiokuId: '10020101',
+          ascension: 5,
+          level: 156,
+          support: { kiokuId: '10210101', ascension: 5, level: 156, magicLevel: 135 },
+          portraitId: '129_proof_of_friends_again',
+          crystals: [
+            { type: 'shared', id: 'indomitable_guard_s', boosts: ['boost_def_flat_r2', 'boost_max_hp_flat_r5', 'boost_spd_flat_r4'] },
+            { type: 'shared', id: 'heroic_grace_s', boosts: ['boost_def_flat_r3', 'boost_atk_flat_r10', 'boost_spd_flat_r4'] },
+            { type: 'shared', id: 'swift_grace_s', boosts: ['boost_spd_flat_r4', 'boost_debuff_hit_rate_percent_r7', 'boost_atk_flat_r10'] },
+          ],
+        },
+        {
+          position: 2,
+          kiokuId: '11460101',
+          ascension: 5,
+          level: 156,
+          support: { kiokuId: '10070201', ascension: 5, level: 156, magicLevel: 136 },
+          portraitId: '118_for_hope_that_lies_ahead',
+          crystals: [
+            { type: 'shared', id: 'swift_grace_s', boosts: ['boost_break_effect_percent_r8', 'boost_spd_flat_r4', 'boost_crit_rate_percent_r1'] },
+            { type: 'unique', id: 'unique:11460101', boosts: ['boost_def_flat_r10', 'boost_atk_flat_r10', 'boost_spd_flat_r4'] },
+            { type: 'shared', id: 'indomitable_guard_s', boosts: ['boost_crit_dmg_percent_r3', 'boost_spd_flat_r4', 'boost_atk_flat_r10'] },
+          ],
+        },
+        {
+          position: 3,
+          kiokuId: '11330101',
+          ascension: 4,
+          level: 156,
+          magicLevel: 138,
+          support: { kiokuId: '10030601', ascension: 2, level: 156, magicLevel: 135 },
+          portraitId: '135_rose_garden_witch_minion',
+          crystals: [
+            { type: 'unique', id: 'unique:11330101', boosts: ['boost_spd_flat_r4', 'boost_def_flat_r9', 'boost_crit_dmg_percent_r2'] },
+            { type: 'shared', id: 'indomitable_guard_s', boosts: ['boost_break_effect_percent_r7', 'boost_def_flat_r10', 'boost_spd_flat_r4'] },
+            { type: 'shared', id: 'focused_guard_s', boosts: ['boost_spd_flat_r4', 'boost_break_effect_percent_r6', 'boost_def_flat_r10'] },
+          ],
+        },
+        {
+          position: 4,
+          kiokuId: '11250101',
+          ascension: 5,
+          level: 156,
+          support: { kiokuId: '10100201', ascension: 5, level: 156, magicLevel: 130 },
+          portraitId: '196_kyoko_s_everyday_life',
+          crystals: [
+            { type: 'shared', id: 'towering_bulwark_s', boosts: ['boost_def_flat_r10', 'boost_atk_flat_r9', 'boost_hp_recovery_amount_percent_r7'] },
+            { type: 'shared', id: 'indomitable_guard_s', boosts: ['boost_crit_rate_percent_r7', 'boost_def_flat_r9', 'boost_spd_flat_r4'] },
+            { type: 'shared', id: 'focused_guard_s', boosts: ['boost_def_flat_r10', 'boost_debuff_res_percent_r9', 'boost_spd_flat_r4'] },
+          ],
+        },
+        {
+          position: 5,
+          kiokuId: '10110101',
+          ascension: 5,
+          level: 156,
+          support: { kiokuId: '10720101', ascension: 5, level: 156, magicLevel: 130 },
+          portraitId: '108_best_friend_required',
+          crystals: [
+            { type: 'shared', id: 'indomitable_guard_s', boosts: ['boost_atk_flat_r2', 'boost_debuff_res_percent_r7', 'boost_spd_flat_r4'] },
+            { type: 'unique', id: 'unique:10110101', boosts: ['boost_def_flat_r10', 'boost_crit_rate_percent_r1', 'boost_spd_flat_r4'] },
+            { type: 'shared', id: 'focused_guard_s', boosts: ['boost_spd_flat_r4', 'boost_crit_dmg_percent_r1', 'boost_debuff_hit_rate_percent_r5'] },
+          ],
+        },
+      ],
+    });
+
+    const res = simulateBattle(db, ally, enemy, { seed: 89955, isPvp: true, recordSteps: true });
+    const steps = res.steps ?? [];
+    expect(res.winner).toBe('ally');
+    expect(res.endReason).toBe('elimination');
+    expect(steps).toHaveLength(12); // Step 0..11
+
+    // Step 8: Fuka 2nd Battle Skill breaks barriers on enemy-1, enemy-2, enemy-5 while Koito (enemy-3) is broken
+    const step8 = steps[8];
+    expect(step8.kind).toBe('action');
+    expect(step8.actorUid).toBe('ally-2');
+    const koitoBefore8 = steps[7].units.find((u) => u.uid === 'enemy-3')!;
+    expect(koitoBefore8.isBroken).toBe(true);
+    const heals8 = step8.events.filter((e) => e.type === 'heal' && e.actorUid === 'enemy-3');
+    expect(heals8.map((e) => e.targetUid)).toEqual(['enemy-1', 'enemy-2', 'enemy-5']);
+    for (const uid of ['enemy-1', 'enemy-2', 'enemy-5']) {
+      const u = step8.units.find((x) => x.uid === uid)!;
+      expect(u.hp).toBe(u.maxHp);
+    }
+    expect(heals8.find((e) => e.targetUid === 'enemy-1')?.value).toBe(599);
+    expect(heals8.find((e) => e.targetUid === 'enemy-2')?.value).toBe(400);
+    expect(heals8.find((e) => e.targetUid === 'enemy-5')?.value).toBe(97);
+
+    // Step 9: Fuka 2nd Ult breaks barriers on enemy-3 (Koito) and enemy-4 (Kirika)
+    const step9 = steps[9];
+    expect(step9.kind).toBe('ultimate');
+    expect(step9.actorUid).toBe('ally-2');
+    const heals9 = step9.events.filter((e) => e.type === 'heal' && e.actorUid === 'enemy-3');
+    expect(heals9.map((e) => e.targetUid)).toEqual(['enemy-3', 'enemy-4']);
+    // Koito heal cap = ceil(14148 * 0.1 * 0.5) = 708; enemy-3 took 24 (break) + 765 (ult) = 789
+    expect(heals9.find((e) => e.targetUid === 'enemy-3')?.value).toBe(708);
+    expect(heals9.find((e) => e.targetUid === 'enemy-4')?.value).toBe(319);
+    expect(step9.units.find((u) => u.uid === 'enemy-4')!.hp).toBe(step9.units.find((u) => u.uid === 'enemy-4')!.maxHp);
+
+    // Step 10: Oriko Extra Turn reaches 100/100 MP but does NOT interrupt (ally interrupt already used at Step 9)
+    const step10 = steps[10];
+    expect(step10.kind).toBe('extra_turn');
+    expect(step10.actorUid).toBe('ally-5');
+    expect(step10.totalAV).toBeCloseTo(14.649, 2);
+    expect(step10.units.find((u) => u.uid === 'ally-5')!.mp).toBe(100);
+
+    // Step 11: Oriko fires Ult in pre-action of her own turn after AV advances by ~0.860
+    const step11 = steps[11];
+    expect(step11.kind).toBe('ultimate');
+    expect(step11.actorUid).toBe('ally-5');
+    expect(step11.deltaAV).toBeCloseTo(0.860, 2);
+    expect(step11.totalAV).toBeCloseTo(15.509, 2);
+    expect(step11.units.find((u) => u.uid === 'ally-3')!.av).toBeCloseTo(24.65, 2);
+    expect(step11.units.find((u) => u.uid === 'ally-1')!.av).toBeCloseTo(26.46, 2);
+    expect(step11.units.find((u) => u.uid === 'ally-4')!.av).toBeCloseTo(27.72, 2);
+    expect(step11.units.find((u) => u.uid === 'ally-2')!.av).toBeCloseTo(30.52, 2);
+
+    const dmg11 = Object.fromEntries(
+      step11.events
+        .filter((e) => e.type === 'damage' && e.actorUid === 'ally-5')
+        .map((e) => [e.targetUid, e.value]),
+    );
+    expect(dmg11['enemy-1']).toBe(25744);
+    expect(dmg11['enemy-2']).toBe(14676);
+    expect(dmg11['enemy-3']).toBe(13091);
+    expect(dmg11['enemy-4']).toBe(11192);
+    expect(dmg11['enemy-5']).toBe(11709);
+  });
+
+  it('still allows opponent pre-extra-turn interrupt Ult after ally interrupt Ult queues an extra turn (per-side cap)', () => {
+    // Ally Fuka A5 (Lv.9): Skill -> interrupt Ult (ally interrupt used) -> Extra Turn queued.
+    // Enemy Kirika (195 BG) survives Fuka's Skill + Ult unbroken, with +75 starting MP so she is ready to interrupt.
+    const ally = makeParty('perside-ally', ['11460101']);
+    ally.slots[0]!.specialAttackLevel = 9;
+    const enemy = makeParty('perside-enemy', ['11250101']);
+
+    const kirika = db.charactersById.get('11250101')!;
+    const patchedKirika = {
+      ...kirika,
+      skills: {
+        ...kirika.skills,
+        ability: {
+          ...kirika.skills.ability,
+          logic: {
+            ...kirika.skills.ability.logic,
+            effects: [
+              ...(kirika.skills.ability.logic?.effects ?? []),
+              {
+                triggers: ['BATTLE_START'],
+                condition: null,
+                opcode: 'GAIN_EP_FIXED',
+                params: { Range: 'Self', Amount: '75' },
+                effectConditions: null,
+              },
+            ],
+          },
+        },
+      },
+    };
+    const byId = new Map(db.charactersById);
+    byId.set('11250101', patchedKirika);
+    const testDb = { ...db, charactersById: byId };
+
+    const res = simulateBattle(testDb, ally, enemy, { seed: 1, isPvp: true, recordSteps: true });
+    const steps = res.steps ?? [];
+
+    const fukaSkillIdx = steps.findIndex((s) => s.kind === 'action' && s.actorUid === 'ally-1');
+    expect(fukaSkillIdx).toBeGreaterThan(1);
+    const fukaUlt = steps[fukaSkillIdx + 1];
+    expect(fukaUlt?.kind).toBe('ultimate');
+    expect(fukaUlt?.actorUid).toBe('ally-1');
+    expect(fukaUlt?.pendingExtraTurnUids).toContain('ally-1');
+
+    // Enemy Kirika survived unbroken at full MP, so opponent interrupt fires BEFORE ally Fuka's extra turn
+    const enemyInterruptUlt = steps[fukaSkillIdx + 2];
+    expect(enemyInterruptUlt?.kind).toBe('ultimate');
+    expect(enemyInterruptUlt?.actorUid).toBe('enemy-1');
+
+    const fukaExtraTurn = steps[fukaSkillIdx + 3];
+    expect(fukaExtraTurn?.kind).toBe('extra_turn');
+    expect(fukaExtraTurn?.actorUid).toBe('ally-1');
+  });
+
+  it('blocks BOTH pre- and post-extra-turn interrupt Ultimates for ADDITIONAL_TURN_UNIT_ACT', () => {
+    // Case A: ADDITIONAL_TURN_UNIT_ACT queued by ally Fuka's interrupt Ult while enemy Kirika survives unbroken at full MP.
+    // Unlike RE_ACTION_TURN_UNIT_ACT, Kirika must NOT interrupt before Fuka's extra turn.
+    const fuka = db.charactersById.get('11460101')!;
+    const kirika = db.charactersById.get('11250101')!;
+    const patchedFuka = {
+      ...fuka,
+      skills: {
+        ...fuka.skills,
+        specialAttack: {
+          ...fuka.skills.specialAttack!,
+          logic: {
+            ...fuka.skills.specialAttack!.logic!,
+            effects: fuka.skills.specialAttack!.logic!.effects.map((eff) =>
+              eff.opcode === 'RE_ACTION_TURN_UNIT_ACT'
+                ? { ...eff, opcode: 'ADDITIONAL_TURN_UNIT_ACT' }
+                : eff,
+            ),
+          },
+        },
+      },
+    };
+    const patchedKirika = {
+      ...kirika,
+      skills: {
+        ...kirika.skills,
+        ability: {
+          ...kirika.skills.ability,
+          logic: {
+            ...kirika.skills.ability.logic!,
+            effects: [
+              ...(kirika.skills.ability.logic?.effects ?? []),
+              {
+                triggers: ['BATTLE_START'],
+                condition: null,
+                opcode: 'GAIN_EP_FIXED',
+                params: { Range: 'Self', Amount: '75' },
+                effectConditions: null,
+              },
+            ],
+          },
+        },
+      },
+    };
+    const byIdA = new Map(db.charactersById);
+    byIdA.set('11460101', patchedFuka);
+    byIdA.set('11250101', patchedKirika);
+    const dbA = { ...db, charactersById: byIdA };
+
+    const allyA = makeParty('addturn-a-ally', ['11460101']);
+    allyA.slots[0]!.specialAttackLevel = 9;
+    const enemyA = makeParty('addturn-a-enemy', ['11250101']);
+    const resA = simulateBattle(dbA, allyA, enemyA, { seed: 1, isPvp: true, recordSteps: true });
+    const stepsA = resA.steps ?? [];
+    const skillIdxA = stepsA.findIndex((s) => s.kind === 'action' && s.actorUid === 'ally-1');
+    expect(skillIdxA).toBeGreaterThan(1);
+    expect(stepsA[skillIdxA + 1]?.kind).toBe('ultimate');
+    expect(stepsA[skillIdxA + 1]?.actorUid).toBe('ally-1');
+    // Immediately enters extra_turn with NO enemy interrupt Ult in between
+    expect(stepsA[skillIdxA + 2]?.kind).toBe('extra_turn');
+    expect(stepsA[skillIdxA + 2]?.actorUid).toBe('ally-1');
+
+    // Case B: ADDITIONAL_TURN_UNIT_ACT queued by ally Battle Skill (no interrupt Ult used by either side in this turn).
+    // Ally reaches full MP during the extra turn, but must NOT interrupt at deltaAV === 0 after the extra turn.
+    const mami = db.charactersById.get('10030101')!;
+    const patchedMami = {
+      ...mami,
+      skills: {
+        ...mami.skills,
+        ability: {
+          ...mami.skills.ability,
+          logic: {
+            ...mami.skills.ability.logic!,
+            effects: [
+              ...(mami.skills.ability.logic?.effects ?? []),
+              {
+                triggers: ['BATTLE_START'],
+                condition: null,
+                opcode: 'GAIN_EP_FIXED',
+                params: { Range: 'Self', Amount: '20' },
+                effectConditions: null,
+              },
+            ],
+          },
+        },
+        battleSkill: {
+          ...mami.skills.battleSkill!,
+          logic: {
+            ...mami.skills.battleSkill!.logic!,
+            effects: [
+              {
+                triggers: null,
+                condition: [['Self.Magic == 2']],
+                opcode: 'ADDITIONAL_TURN_UNIT_ACT',
+                params: { Range: 'Self' },
+                effectConditions: null,
+              },
+              ...mami.skills.battleSkill!.logic!.effects,
+            ],
+          },
+        },
+      },
+    };
+    const byIdB = new Map(db.charactersById);
+    byIdB.set('10030101', patchedMami);
+    const dbB = { ...db, charactersById: byIdB };
+
+    const allyB = makeParty('addturn-b-ally', ['10030101']);
+    const enemyB = makeParty('addturn-b-enemy', ['11250101']);
+    const resB = simulateBattle(dbB, allyB, enemyB, { seed: 1, isPvp: true, recordSteps: true });
+    const stepsB = resB.steps ?? [];
+    const skillIdxB = stepsB.findIndex((s) => s.kind === 'action' && s.actorUid === 'ally-1');
+    expect(skillIdxB).toBeGreaterThan(1);
+    // Battle Skill leaves Mami at 20 + 30 = 50/75 MP; extra turn brings her to 75/75 (or >= 75)
+    expect(stepsB[skillIdxB + 1]?.kind).toBe('extra_turn');
+    expect(stepsB[skillIdxB + 1]?.actorUid).toBe('ally-1');
+    expect(stepsB[skillIdxB + 1]?.units.find((u) => u.uid === 'ally-1')!.mp).toBe(75);
+    // Next step must NOT be a deltaAV === 0 interrupt Ult from Mami
+    const afterExtraB = stepsB[skillIdxB + 2];
+    expect(afterExtraB).toBeDefined();
+    expect(afterExtraB.deltaAV).toBeGreaterThan(0);
+  });
+
+  it('bypasses barriers on Ether Blow while keeping SHIELD, non-crit, and Defender on-hit MP (+15)', () => {
+    const ally = makeParty('eb-barrier-ally', ['11460101', '11380101']);
+    ally.slots[0]!.specialAttackLevel = 9;
+    // Enemies: Moemura (broken by Fuka Ult -> triggers Akuma Homura Ether Blow 800102),
+    // Kirika (A2 opening barrier + A1/A4 MP+5/+5), Koito (A1/A4 MP+5/+5 + barrier-destruction heal)
+    const enemy = makeParty('eb-barrier-enemy', ['10020101', '11250101', '11330101']);
+
+    const res = simulateBattle(db, ally, enemy, { seed: 1, isPvp: true, recordSteps: true });
+    const steps = res.steps ?? [];
+    const ebIdx = steps.findIndex(
+      (s) =>
+        s.kind === 'follow_up' &&
+        s.actorUid === 'ally-2' &&
+        s.events.some((e) => e.type === 'follow_up' && e.skillType === 'Ether Blow'),
+    );
+    expect(ebIdx).toBeGreaterThan(1);
+
+    const beforeStep = steps[ebIdx - 1];
+    const ebStep = steps[ebIdx];
+
+    // All Ether Blow damage events are non-crit
+    const ebDmgEvents = ebStep.events.filter((e) => e.type === 'damage' && e.actorUid === 'ally-2');
+    expect(ebDmgEvents.length).toBeGreaterThan(0);
+    for (const ev of ebDmgEvents) {
+      expect(ev.isCrit).toBe(false);
+    }
+
+    // No Koito barrier-destruction heal fires during Ether Blow
+    expect(ebStep.events.some((e) => e.type === 'heal' && e.actorUid === 'enemy-3')).toBe(false);
+
+    // Kirika (enemy-2) and Koito (enemy-3) still have barrier > 0 before Ether Blow:
+    // barrier durability must stay untouched, HP must drop by dmg, and MP must gain +15 (5 hit + 5 A1 + 5 A4).
+    for (const uid of ['enemy-2', 'enemy-3']) {
+      const prev = beforeStep.units.find((u) => u.uid === uid)!;
+      const after = ebStep.units.find((u) => u.uid === uid)!;
+      const dmgEv = ebDmgEvents.find((e) => e.targetUid === uid)!;
+      expect(prev.barrier).toBeGreaterThan(0);
+      expect(after.barrier).toBe(prev.barrier);
+      expect(dmgEv.barrierAbsorbed).toBeUndefined();
+      expect(dmgEv.value).toBeGreaterThan(0);
+      expect(prev.hp - after.hp).toBe(dmgEv.value);
+      expect(after.mp - prev.mp).toBe(15);
+    }
+  });
+
+  it('fires opponent pre-re-action interrupt Ult first, then ALL ready re-acting-side Ultimates before RE_ACTION_TURN_UNIT_ACT', () => {
+    const fuka = db.charactersById.get('11460101')!;
+    const kirika = db.charactersById.get('11250101')!;
+    const patchedFuka = {
+      ...fuka,
+      skills: {
+        ...fuka.skills,
+        specialAttack: {
+          ...fuka.skills.specialAttack!,
+          logic: {
+            ...fuka.skills.specialAttack!.logic!,
+            effects: [
+              ...fuka.skills.specialAttack!.logic!.effects,
+              {
+                triggers: null,
+                condition: null,
+                opcode: 'GAIN_EP_FIXED',
+                params: { Range: 'All', Amount: '75' },
+                effectConditions: null,
+              },
+            ],
+          },
+        },
+      },
+    };
+    const patchedKirika = {
+      ...kirika,
+      skills: {
+        ...kirika.skills,
+        ability: {
+          ...kirika.skills.ability,
+          logic: {
+            ...kirika.skills.ability.logic!,
+            effects: [
+              ...(kirika.skills.ability.logic?.effects ?? []),
+              {
+                triggers: ['BATTLE_START'],
+                condition: null,
+                opcode: 'GAIN_EP_FIXED',
+                params: { Range: 'Self', Amount: '75' },
+                effectConditions: null,
+              },
+              {
+                triggers: ['BATTLE_START'],
+                condition: null,
+                opcode: 'UP_HP_RATIO',
+                params: { Range: 'Self', Amount: '500%' },
+                effectConditions: null,
+              },
+            ],
+          },
+        },
+      },
+    };
+    const byId = new Map(db.charactersById);
+    byId.set('11460101', patchedFuka);
+    byId.set('11250101', patchedKirika);
+    const testDb = { ...db, charactersById: byId };
+
+    const ally = makeParty('reaction-ult-ally', ['11460101', '10030101', '10020101']);
+    ally.slots[0]!.specialAttackLevel = 9;
+    const enemy = makeParty('reaction-ult-enemy', ['11250101']);
+
+    const res = simulateBattle(testDb, ally, enemy, { seed: 1, isPvp: true, recordSteps: true });
+    const steps = res.steps ?? [];
+
+    const skillIdx = steps.findIndex((s) => s.kind === 'action' && s.actorUid === 'ally-1');
+    expect(skillIdx).toBeGreaterThan(1);
+
+    // 1. Fuka interrupt Ult queues RE_ACTION_TURN_UNIT_ACT and charges ally-2 & ally-3 to full MP
+    expect(steps[skillIdx + 1]?.kind).toBe('ultimate');
+    expect(steps[skillIdx + 1]?.actorUid).toBe('ally-1');
+    expect(steps[skillIdx + 1]?.pendingExtraTurnUids).toContain('ally-1');
+
+    // 2. Provisional worst-case ordering: opponent interrupt Ult fires FIRST
+    expect(steps[skillIdx + 2]?.kind).toBe('ultimate');
+    expect(steps[skillIdx + 2]?.actorUid).toBe('enemy-1');
+
+    // 3. Re-acting side fires ALL ready Ultimates (ally-2 and ally-3, unlimited) before re-action
+    expect(steps[skillIdx + 3]?.kind).toBe('ultimate');
+    expect(steps[skillIdx + 4]?.kind).toBe('ultimate');
+    const preReActionAllyUlts = new Set([steps[skillIdx + 3]?.actorUid, steps[skillIdx + 4]?.actorUid]);
+    expect(preReActionAllyUlts).toEqual(new Set(['ally-2', 'ally-3']));
+
+    // 4. Fuka's re-action executes right after
+    expect(steps[skillIdx + 5]?.kind).toBe('extra_turn');
+    expect(steps[skillIdx + 5]?.actorUid).toBe('ally-1');
+  });
 });
