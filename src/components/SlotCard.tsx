@@ -330,6 +330,7 @@ export function SlotCard({
                   </div>
                 </div>
                 <div className="main-meta-right">
+                  {main.unreleased && <span className="badge badge-unreleased">[未実装]</span>}
                   <span className={`badge badge-el-${main.element}`}>
                     {ELEMENT_JP[main.element]}
                   </span>
@@ -635,7 +636,14 @@ export function SlotCard({
                       alt={support.japaneseName}
                     />
                     <div className="equip-text">
-                      <div className="equip-name">{support.japaneseName}</div>
+                      <div className="equip-name">
+                        {support.unreleased && (
+                          <span className="badge badge-unreleased" style={{ marginRight: 4 }}>
+                            [未実装]
+                          </span>
+                        )}
+                        {support.japaneseName}
+                      </div>
                       <div className="equip-sub support-eff">
                         {computed?.supportConditionMet === false ? (
                           <span style={{ color: '#fbbf24' }}>⚠ 条件不一致・無効</span>

@@ -147,6 +147,7 @@ export function SupportPickerModal({
                     {c.characterJapaneseName ?? c.character}
                   </div>
                   <div className="badges-row">
+                    {c.unreleased && <span className="badge badge-unreleased">[未実装]</span>}
                     <span className="badge badge-role">★{c.rarity}</span>
                     <span className={`badge badge-el-${c.element}`}>{ELEMENT_JP[c.element]}</span>
                     {matched ? (

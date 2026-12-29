@@ -80,6 +80,7 @@ export interface Kioku {
   role: RoleType;
   releaseDate?: string;
   howToObtain?: string;
+  unreleased?: boolean;
   breakGaugePvp: number;
   targetingWeight: number;
   image: {

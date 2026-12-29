@@ -1,0 +1,1114 @@
+{
+  "key": "5_11580101_Giant_Fist_Barrage",
+  "id": "11580101",
+  "characterId": "1158",
+  "rarity": 5,
+  "name": "Giant Fist Barrage",
+  "japaneseName": "巨拳連弾",
+  "character": "Akira Shinobu",
+  "characterJapaneseName": "志伸あきら",
+  "characterReading": "しのぶあきら",
+  "element": "Aqua",
+  "role": "Breaker",
+  "releaseDate": "2027-01-01",
+  "howToObtain": "Standard",
+  "unreleased": true,
+  "breakGaugePvp": 150,
+  "targetingWeight": 5,
+  "source": {
+    "rawFile": "unreleased/preview_2026_12_30",
+    "wikiUrl": "",
+    "oldid": "",
+    "lastModified": "2026年12月30日"
+  },
+  "image": {
+    "filename": "5_11580101_Giant_Fist_Barrage.png",
+    "localPath": "data/characters/images/5_11580101_Giant_Fist_Barrage.png",
+    "webpFilename": "5_11580101_Giant_Fist_Barrage.webp",
+    "webpPath": "data/characters/images/5_11580101_Giant_Fist_Barrage.webp"
+  },
+  "stats": {
+    "base": {
+      "hp": 320,
+      "atk": 94,
+      "def": 106,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 103
+    },
+    "level": {
+      "hp": 6609,
+      "atk": 2057,
+      "def": 2332,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 660,
+      "atk": 205,
+      "def": 233,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 10689,
+      "atk": 3618,
+      "def": 3921,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 103
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": null,
+      "name": "Giant Fist Barrage",
+      "japaneseName": "巨拳連弾",
+      "description": "Deals 280% aqua DMG to all enemies.\nIncreases all allies DMG dealt when targeting elemental weakness by 20% (2 turns).\nIncreases own Battle Skill break gauge depletion (2 turns), and increases charge by 30%.",
+      "breakGaugeDepletion": {
+        "raw": "113",
+        "mode": "all",
+        "values": [
+          113
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 75,
+      "effectTags": [
+        "Weakness DMG+",
+        "Break Gauge Depletion+",
+        "Charge+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "All",
+              "Damage": "280%",
+              "Break Gauge Depletion": "113"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_WEAK_ELEMENT_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "5"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Battle Skill",
+                "Self.IsActor"
+              ]
+            ]
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "300"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": null,
+      "name": "Seismic Fist",
+      "japaneseName": "烈震拳",
+      "description": "Deals 135% aqua DMG to all enemies.\nIncreases all allies critical rate by 10% (2 turns).\nIf own charge is 10% or higher: increases break gauge depletion (1 turn; scales per 10% charge), break bonus +10% (1 turn; scales per 10% charge, max +100%), and decreases charge by 100%.",
+      "breakGaugeDepletion": {
+        "raw": "42",
+        "mode": "all",
+        "values": [
+          42
+        ]
+      },
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "Crit Rate+",
+        "Break Gauge Depletion+",
+        "Break Multiplier UP"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 100",
+                "Self.Magic < 200"
+              ]
+            ],
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 100",
+                "Self.Magic < 200"
+              ]
+            ],
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 200",
+                "Self.Magic < 300"
+              ]
+            ],
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "2"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 200",
+                "Self.Magic < 300"
+              ]
+            ],
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 300",
+                "Self.Magic < 400"
+              ]
+            ],
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "3"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 300",
+                "Self.Magic < 400"
+              ]
+            ],
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 400",
+                "Self.Magic < 500"
+              ]
+            ],
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "4"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 400",
+                "Self.Magic < 500"
+              ]
+            ],
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "40%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 500",
+                "Self.Magic < 600"
+              ]
+            ],
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 500",
+                "Self.Magic < 600"
+              ]
+            ],
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "50%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 600",
+                "Self.Magic < 700"
+              ]
+            ],
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "6"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 600",
+                "Self.Magic < 700"
+              ]
+            ],
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "60%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 700",
+                "Self.Magic < 800"
+              ]
+            ],
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "7"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 700",
+                "Self.Magic < 800"
+              ]
+            ],
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "70%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 800",
+                "Self.Magic < 900"
+              ]
+            ],
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "8"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 800",
+                "Self.Magic < 900"
+              ]
+            ],
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "80%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 900",
+                "Self.Magic < 1000"
+              ]
+            ],
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "9"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 900",
+                "Self.Magic < 1000"
+              ]
+            ],
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "90%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 1000"
+              ]
+            ],
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "10"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 1000"
+              ]
+            ],
+            "opcode": "UP_BREAK_DAMAGE_RECEIVE_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "100%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "All",
+              "Damage": "135%",
+              "Break Gauge Depletion": "42"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic >= 100"
+              ]
+            ],
+            "opcode": "CONSUME_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1000"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": null,
+      "name": "Basic Attack",
+      "japaneseName": "通常攻撃",
+      "description": "Deals 100% aqua DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "24",
+        "mode": "single",
+        "values": [
+          24
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Aqua",
+              "Range": "Target",
+              "Damage": "100%",
+              "Break Gauge Depletion": "24"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Blast Haste",
+      "japaneseName": "ブラストヘイスト",
+      "description": "At battle start, sets charge to 50% (max 100%).\nOn allied critical hit (basic/skill/special), charge +10% (additional +10% if aqua).\nWhile charge is 10% or higher, SPD +5% per 10% charge (max +50%).\nOn attacking a broken enemy, Aqua allies DMG dealt +5% (2 turns / max 3 stacks).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Charge+",
+        "SPD+",
+        "DMG Dealt+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "CHARGE",
+            "params": {
+              "Range": "Self",
+              "Amount": "500",
+              "Max Stacks": "1000"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.IsFriend",
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "ActorSkillType == Basic Attack"
+              ],
+              [
+                "Actor.IsFriend",
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "ActorSkillType == Battle Skill"
+              ],
+              [
+                "Actor.IsFriend",
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "100"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.IsFriend",
+                "Actor.Element == Aqua",
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "ActorSkillType == Basic Attack"
+              ],
+              [
+                "Actor.IsFriend",
+                "Actor.Element == Aqua",
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "ActorSkillType == Battle Skill"
+              ],
+              [
+                "Actor.IsFriend",
+                "Actor.Element == Aqua",
+                "OpponentTeam.CritHitUnitCount >= 1",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "100"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 100"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 200"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 300"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 400"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 500"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 600"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 700"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 800"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 900"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "5%"
+            },
+            "effectConditions": [
+              [
+                "Self.Magic >= 1000"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "OpponentTeam.BrokenUnitsAttacked >= 1"
+              ]
+            ],
+            "opcode": "UP_GIV_DMG_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Element": "Aqua",
+              "Turn": "2",
+              "Amount": "5%",
+              "Max Stacks": "3"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Haste Accel",
+      "japaneseName": "ヘイストアクセル",
+      "description": "Equipped to Breaker:\nIncreases SPD by 20%.\nOn attacking a broken enemy (basic/skill/special), grants 2 MP.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Breaker",
+      "effectTags": [
+        "SPD+",
+        "MP Gained"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "OpponentTeam.BrokenUnitsAttacked >= 1",
+                "ActorSkillType == Basic Attack"
+              ],
+              [
+                "Self.IsActor",
+                "OpponentTeam.BrokenUnitsAttacked >= 1",
+                "ActorSkillType == Battle Skill"
+              ],
+              [
+                "Self.IsActor",
+                "OpponentTeam.BrokenUnitsAttacked >= 1",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "2"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "To See What Is Right and Not Do It Is Lack of Courage!",
+      "japaneseName": "義を見てせざるは勇無きなり！",
+      "description": "At battle start, increases charge by 20%.\nOn attacking a broken enemy, grants 5 MP.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "Charge+",
+        "MP Gained"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "200"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "OpponentTeam.BrokenUnitsAttacked >= 1"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases break gauge depletion (5), and on enemy break, increases SPD by 20% (2 turns).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Break Gauge Depletion+",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_BREAK_POINT_DMG_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nAt battle start, increases charge by 30%.\nOn allied aqua DMG (basic/skill/special), increases charge by 10%.\nOn battle skill use, grants 5 MP.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Charge+",
+        "MP Gained"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "300"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.Element == Aqua",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Basic Attack"
+              ],
+              [
+                "Actor.Element == Aqua",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Battle Skill"
+              ],
+              [
+                "Actor.Element == Aqua",
+                "Actor.IsFriend",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "100"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Battle Skill"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lv. cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nOn enemy break, advances all allies action order by 20%.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Haste"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "OpponentTeam.BreakUnitCount >= 1"
+              ]
+            ],
+            "opcode": "HASTE",
+            "params": {
+              "Range": "All",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lv. cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

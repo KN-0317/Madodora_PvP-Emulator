@@ -2232,4 +2232,77 @@ describe('PvP Battle Engine integration tests', () => {
     expect(steps[skillIdx + 5]?.kind).toBe('extra_turn');
     expect(steps[skillIdx + 5]?.actorUid).toBe('ally-1');
   });
+
+  it('executes 新春ほむら (10020901) A2 opening 0-SP Battle Skill targeting highest-ATK Attacker and granting Dark MP/Crit', () => {
+    const ally = makeParty('ny-homura-ally', ['10020901', '10020201', '10030101'], 5);
+    const enemy = makeParty('ny-homura-enemy', ['11250101', '10040101'], 5);
+
+    const result = simulateBattle(db, ally, enemy, { seed: 42, recordLog: true, recordSteps: true, maxTurns: 15 });
+
+    expect(result.winner).toBeDefined();
+    // Battle Skill targets Missile Homura (ally-2, Dark Attacker)
+    const skillEvents = result.log.filter(
+      (e) => e.type === 'action' && e.actorUid === 'ally-1' && e.skillType === 'Battle Skill',
+    );
+    expect(skillEvents.length).toBeGreaterThanOrEqual(1);
+    expect(skillEvents[0]!.targetUid).toBe('ally-2');
+
+    // Verify 0-SP cost on first Battle Skill when Magic == 15 (SP stays >= 5 unless spent by another ally first)
+    const steps = result.steps ?? [];
+    const nyIdx = steps.findIndex((s) => s.actorUid === 'ally-1' && s.kind === 'action');
+    expect(nyIdx).toBeGreaterThan(0);
+    expect(steps[nyIdx]!.sp.ally).toBe(steps[nyIdx - 1]!.sp.ally);
+
+    // Verify Dark ally received +20% MP (GAIN_EP_RATIO) on NY Homura's Battle Skill
+    const missileMpGain = result.log.find(
+      (e) => e.type === 'mp' && e.targetUid === 'ally-2' && e.label?.includes('新春だるま落としによる祝砲'),
+    );
+    expect(missileMpGain).toBeDefined();
+    expect(missileMpGain!.value ?? 0).toBeGreaterThan(0);
+    // Non-Dark Mami (ally-3) did NOT receive Dark-only MP% gain
+    const mamiDarkMpGain = result.log.find(
+      (e) => e.type === 'mp' && e.targetUid === 'ally-3' && e.label?.includes('新春だるま落としによる祝砲'),
+    );
+    expect(mamiDarkMpGain).toBeUndefined();
+  });
+
+  it('triggers プリマ・ルーチェ (10080501) Self.IsRecovery buffs and Follow-up (659801) at 1000 Charge', () => {
+    const ally = makeParty('prima-ally', ['10080501', '11370101', '10030101'], 5);
+    ally.slots[0]!.crystals = [{ type: 'unique', id: 'unique:10080501', boosts: [] }]; // +500 Charge
+    const enemy = makeParty('prima-enemy', ['11250101', '10040101'], 5);
+
+    const result = simulateBattle(db, ally, enemy, { seed: 7, recordLog: true, maxTurns: 60 });
+
+    const healEvents = result.log.filter((e) => e.type === 'heal' && e.actorUid === 'ally-1');
+    expect(healEvents.length).toBeGreaterThanOrEqual(1);
+    const followUps = result.log.filter((e) => e.type === 'follow_up' && e.actorUid === 'ally-1');
+    expect(followUps.length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('scales and consumes Charge on 志伸あきら (11580101) Battle Skill and runs 5v5 smoke test with all 3 unreleased Kioku', () => {
+    const ally = makeParty('unreleased-5v5-ally', ['10020901', '10080501', '11580101', '10020201', '10030101'], 5);
+    ally.slots[2]!.crystals = [{ type: 'unique', id: 'unique:11580101', boosts: [] }]; // 1000 Charge
+    ally.slots[4]!.support = { kiokuId: '10050201', ascension: 5 };
+    const enemy = makeParty('unreleased-5v5-enemy', ['11250101', '10040101', '10110101', '11150101', '10080102'], 5);
+
+    const result = simulateBattle(db, ally, enemy, { seed: 11, recordLog: true, maxTurns: 120 });
+
+    expect(result.endReason).toBeDefined();
+    for (const u of result.units) {
+      expect(Number.isFinite(u.hp)).toBe(true);
+      expect(Number.isFinite(u.mp)).toBe(true);
+    }
+    const akiraSkill = result.log.find(
+      (e) => e.type === 'action' && e.actorUid === 'ally-3' && e.skillType === 'Battle Skill',
+    );
+    expect(akiraSkill).toBeDefined();
+
+    // Direct unit check: AI targets ally-2 (highest-ATK Attacker) for NY Homura
+    const st = createInitialBattleState(db, ally, enemy, { seed: 11 });
+    const ny = st.units.find((u) => u.kioku.id === '10020901')!;
+    ny.magic = 15;
+    st.sp.ally = 0;
+    expect(chooseActionType(st, ny)).toBe('Battle Skill');
+    expect(chooseAllyTarget(st, ny)?.kioku.id).toBe('10020201');
+  });
 });

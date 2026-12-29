@@ -2012,7 +2012,10 @@ function executeSkillEffects(
     grantSp(state, actor.side, 1, 'basic_sp');
     grantMp(state, actor, skill?.mpGain ?? 15, 'basic_mp');
   } else if (skillType === 'Battle Skill') {
-    state.sp[actor.side] = Math.max(0, state.sp[actor.side] - 1);
+    const isFreeSkill = actor.kioku.id === '10020901' && actor.magic >= 15;
+    if (!isFreeSkill) {
+      state.sp[actor.side] = Math.max(0, state.sp[actor.side] - 1);
+    }
     grantMp(state, actor, skill?.mpGain ?? 30, 'skill_mp');
   } else if (skillType === 'Special Attack') {
     actor.mp = 0;

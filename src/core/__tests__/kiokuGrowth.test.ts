@@ -21,8 +21,8 @@ import { loadDatabaseFromDisk } from './testDb';
 const db = loadDatabaseFromDisk();
 
 describe('kiokuGrowth (TIP-15)', () => {
-  it('matches stats.total at default MAX (Lv.160 / Magic 140 / Heartphial 50 / A5) for all 125 Kioku', () => {
-    expect(db.characters.length).toBe(125);
+  it('matches stats.total at default MAX (Lv.160 / Magic 140 / Heartphial 50 / A5) for all 128 Kioku', () => {
+    expect(db.characters.length).toBe(128);
     for (const k of db.characters) {
       const max = computeKiokuBaseStats(k, { ascension: 5 }, db.growthTables);
       expect(max.hp).toBe(k.stats.total.hp);

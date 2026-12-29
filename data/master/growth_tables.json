@@ -2737,6 +2737,30 @@
       "source120": "kusodora_data",
       "source140": "kusodora_data"
     },
+    "10020901": {
+      "lv1": {
+        "hp": 333,
+        "atk": 96,
+        "def": 109
+      },
+      "lv120": {
+        "hp": 5999,
+        "atk": 1724,
+        "def": 1962
+      },
+      "lv140": {
+        "hp": 6444,
+        "atk": 1916,
+        "def": 2181
+      },
+      "lv160": {
+        "hp": 6888,
+        "atk": 2108,
+        "def": 2399
+      },
+      "source120": "unreleased_estimate",
+      "source140": "unreleased_estimate"
+    },
     "10030101": {
       "lv1": {
         "hp": 310,
@@ -3288,6 +3312,30 @@
       },
       "source120": "kusodora_data",
       "source140": "kusodora_data"
+    },
+    "10080501": {
+      "lv1": {
+        "hp": 381,
+        "atk": 91,
+        "def": 98
+      },
+      "lv120": {
+        "hp": 6858,
+        "atk": 1639,
+        "def": 1760
+      },
+      "lv140": {
+        "hp": 7366,
+        "atk": 1822,
+        "def": 1956
+      },
+      "lv160": {
+        "hp": 7874,
+        "atk": 2004,
+        "def": 2152
+      },
+      "source120": "unreleased_estimate",
+      "source140": "unreleased_estimate"
     },
     "10090101": {
       "lv1": {
@@ -5496,6 +5544,30 @@
       },
       "source120": "kusodora_data",
       "source140": "kusodora_data"
+    },
+    "11580101": {
+      "lv1": {
+        "hp": 320,
+        "atk": 94,
+        "def": 106
+      },
+      "lv120": {
+        "hp": 5756,
+        "atk": 1683,
+        "def": 1908
+      },
+      "lv140": {
+        "hp": 6183,
+        "atk": 1870,
+        "def": 2120
+      },
+      "lv160": {
+        "hp": 6609,
+        "atk": 2057,
+        "def": 2332
+      },
+      "source120": "unreleased_estimate",
+      "source140": "unreleased_estimate"
     }
   }
 }

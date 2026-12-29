@@ -32,6 +32,7 @@ export function matchesKiokuQuery(
     kioku.name,
     kioku.character,
     kioku.id,
+    ...(kioku.unreleased ? ['未実装', '[未実装]', 'unreleased'] : []),
   ];
   if (includeSupport) {
     parts.push(

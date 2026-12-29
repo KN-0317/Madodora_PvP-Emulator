@@ -1,0 +1,858 @@
+{
+  "key": "5_10020901_New_Year_Daruma_Cannon",
+  "id": "10020901",
+  "characterId": "1002",
+  "rarity": 5,
+  "name": "New Year Daruma Cannon",
+  "japaneseName": "新春だるま落としによる祝砲",
+  "character": "Homura Akemi",
+  "characterJapaneseName": "暁美ほむら",
+  "characterReading": "あけみほむら",
+  "element": "Dark",
+  "role": "Buffer",
+  "releaseDate": "2027-01-01",
+  "howToObtain": "Limited",
+  "unreleased": true,
+  "breakGaugePvp": 165,
+  "targetingWeight": 10,
+  "source": {
+    "rawFile": "unreleased/preview_2026_12_30",
+    "wikiUrl": "",
+    "oldid": "",
+    "lastModified": "2026年12月30日"
+  },
+  "image": {
+    "filename": "5_10020901_New_Year_Daruma_Cannon.png",
+    "localPath": "data/characters/images/5_10020901_New_Year_Daruma_Cannon.png",
+    "webpFilename": "5_10020901_New_Year_Daruma_Cannon.webp",
+    "webpPath": "data/characters/images/5_10020901_New_Year_Daruma_Cannon.webp"
+  },
+  "stats": {
+    "base": {
+      "hp": 333,
+      "atk": 96,
+      "def": 109,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": 124
+    },
+    "level": {
+      "hp": 6888,
+      "atk": 2108,
+      "def": 2399,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "ascension": {
+      "hp": 688,
+      "atk": 210,
+      "def": 239,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "heartphial": {
+      "hp": 270,
+      "atk": 120,
+      "def": 120,
+      "critRate": null,
+      "critDmg": null,
+      "spd": null
+    },
+    "magicLevel": {
+      "hp": 3150,
+      "atk": 1236,
+      "def": 1236,
+      "critRate": 5,
+      "critDmg": 10,
+      "spd": null
+    },
+    "total": {
+      "hp": 10996,
+      "atk": 3674,
+      "def": 3994,
+      "critRate": 10,
+      "critDmg": 20,
+      "spd": 124
+    }
+  },
+  "skills": {
+    "specialAttack": {
+      "type": "Special Attack",
+      "subtype": null,
+      "name": "New Year Daruma Cannon",
+      "japaneseName": "新春だるま落としによる祝砲",
+      "description": "Deals 300% dark DMG to all enemies.\nAdds 1 stack of Kyubey Daruma to allies that already have it.\nIncreases all allies ATK by 30% (2 turns) and weakness DMG dealt by 20% (2 turns). Dark allies gain an additional +25% weakness DMG dealt (2 turns).",
+      "breakGaugeDepletion": {
+        "raw": "25",
+        "mode": "all",
+        "values": [
+          25
+        ]
+      },
+      "mpGain": 5,
+      "mpCost": 75,
+      "effectTags": [
+        "ATK+",
+        "Weakness DMG+",
+        "Unique Buff"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "All",
+              "Damage": "300%",
+              "Break Gauge Depletion": "25"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Kyubey Daruma in EachTarget.UniqueState"
+              ]
+            ],
+            "opcode": "UNIQUE_BUFF_ACCUM",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Unique Skill ID": "43",
+              "Max Stacks": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_ATK_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_WEAK_ELEMENT_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "2",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "EachTarget.Element == Dark"
+              ]
+            ],
+            "opcode": "UP_WEAK_ELEMENT_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Element": "Dark",
+              "Turn": "2",
+              "Amount": "25%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "battleSkill": {
+      "type": "Battle Skill",
+      "subtype": null,
+      "name": "Red and White Prayer for Fortune",
+      "japaneseName": "紅白の招福祈願",
+      "description": "Grants 1 stack of Kyubey Daruma to a single ally (max 5 stacks / 2 turns).\nRemoves 2 debuffs and 2 ailments from target.\nIncreases own SPD by 20% (1 turn).\nAt 15 Magic: Dark allies Crit Rate +30% (2 turns), MP +20%, costs 0 SP, consumes 15 Magic.",
+      "breakGaugeDepletion": null,
+      "mpGain": 30,
+      "mpCost": null,
+      "effectTags": [
+        "Unique Buff",
+        "Debuff Cleanse",
+        "SPD+",
+        "Crit Rate+",
+        "MP Gained"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UNIQUE_BUFF_ACCUM",
+            "params": {
+              "Range": "Target",
+              "Turn": "2",
+              "Unique Skill ID": "43",
+              "Max Stacks": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "REMOVE_ALL_DEBUFF",
+            "params": {
+              "Range": "Target",
+              "Amount": "2"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "REMOVE_ALL_ABNORMAL",
+            "params": {
+              "Range": "Target",
+              "Amount": "2"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic == 15"
+              ]
+            ],
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "All",
+              "Element": "Dark",
+              "Turn": "2",
+              "Amount": "30%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic == 15"
+              ]
+            ],
+            "opcode": "GAIN_EP_RATIO",
+            "params": {
+              "Range": "All",
+              "Element": "Dark",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": null,
+            "condition": [
+              [
+                "Self.Magic == 15"
+              ]
+            ],
+            "opcode": "CONSUME_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "15"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "basicAttack": {
+      "type": "Basic Attack",
+      "subtype": null,
+      "name": "Basic Attack",
+      "japaneseName": "通常攻撃",
+      "description": "Deals 100% dark DMG to a single enemy.",
+      "breakGaugeDepletion": {
+        "raw": "10",
+        "mode": "single",
+        "values": [
+          10
+        ]
+      },
+      "mpGain": 15,
+      "mpCost": null,
+      "effectTags": [],
+      "logic": {
+        "effects": [
+          {
+            "triggers": null,
+            "condition": null,
+            "opcode": "DMG_ATK",
+            "params": {
+              "Element": "Dark",
+              "Range": "Target",
+              "Damage": "100%",
+              "Break Gauge Depletion": "10"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "ability": {
+      "type": "Ability",
+      "subtype": null,
+      "name": "Haste Accel",
+      "japaneseName": "ヘイストアクセル",
+      "description": "At battle start, sets Magic to 0/15, increases all allies SPD by 10% (additional +15% for Dark allies), and increases own SPD by 100% (1 turn).\nOn allied battle skill use, grants 1 Magic (additional +2 for Dark allies) and increases all allies ATK +3% / DMG dealt +2% (max 10 stacks).\nOn allied dark DMG (basic/skill/special), grants 3 MP to self.\nKyubey Daruma: SPD +20%, Crit Rate +10%, DMG dealt +30%, Dark additional DMG 50%, Special DMG +30% at 5 stacks.",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "SPD+",
+        "ATK+",
+        "DMG Dealt+",
+        "MP Gained",
+        "Additional DMG"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "CHARGE",
+            "params": {
+              "Range": "Self",
+              "Max Stacks": "15"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "All",
+              "Element": "Dark",
+              "Amount": "15%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "100%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.IsFriend",
+                "ActorSkillType == Battle Skill"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.IsFriend",
+                "Actor.Element == Dark",
+                "ActorSkillType == Battle Skill"
+              ]
+            ],
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "2"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.IsFriend",
+                "Actor.Element == Dark",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Basic Attack"
+              ],
+              [
+                "Actor.IsFriend",
+                "Actor.Element == Dark",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Battle Skill"
+              ],
+              [
+                "Actor.IsFriend",
+                "Actor.Element == Dark",
+                "OpponentTeam.TotalDamage >= 1",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "3"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.IsFriend",
+                "ActorSkillType == Battle Skill"
+              ]
+            ],
+            "opcode": "UP_ATK_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "3%",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Actor.IsFriend",
+                "ActorSkillType == Battle Skill"
+              ]
+            ],
+            "opcode": "UP_GIV_DMG_ACCUM_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "2%",
+              "Max Stacks": "10"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "20%"
+            },
+            "effectConditions": [
+              [
+                "Kyubey Daruma in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_CTR_FIXED",
+            "params": {
+              "Range": "All",
+              "Amount": "10%"
+            },
+            "effectConditions": [
+              [
+                "Kyubey Daruma in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "Kyubey Daruma in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ADDITIONAL_DAMAGE",
+            "params": {
+              "Range": "All",
+              "Element": "Dark",
+              "Damage": "50%"
+            },
+            "effectConditions": [
+              [
+                "Kyubey Daruma in Self.UniqueState"
+              ]
+            ]
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "30%"
+            },
+            "effectConditions": [
+              [
+                "Self.UniqueStateStacks(Kyubey Daruma) >= 5",
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "supportAbility": {
+      "type": "Support Ability",
+      "subtype": null,
+      "name": "Blast Haste",
+      "japaneseName": "ブラストヘイスト",
+      "description": "Equipped to Buffer:\nIncreases own SPD by 10% and all allies SPD by 5%.\nOn battle skill use, increases all allies special attack DMG dealt by 15% (1 turn).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "supportCondition": "Buffer",
+      "effectTags": [
+        "SPD+",
+        "Special Attack DMG+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "All",
+              "Amount": "5%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Battle Skill"
+              ]
+            ],
+            "opcode": "UP_GIV_DMG_RATIO",
+            "params": {
+              "Range": "All",
+              "Turn": "1",
+              "Amount": "15%"
+            },
+            "effectConditions": [
+              [
+                "ActorSkillType == Special Attack",
+                "Self.IsActor"
+              ]
+            ]
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    "uniqueCrystalis": {
+      "type": "Unique Crystalis Ability",
+      "subtype": null,
+      "name": "The Curtain Rises on a New Year",
+      "japaneseName": "新たな1年の幕開けね",
+      "description": "Increases SPD by 10%.\nWhen an ally with Kyubey Daruma uses a special attack, increases own SPD by 2% and DEF by 2% (max 5 stacks).",
+      "breakGaugeDepletion": null,
+      "mpGain": null,
+      "mpCost": null,
+      "effectTags": [
+        "SPD+",
+        "DEF+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "10%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Kyubey Daruma in Actor.UniqueState",
+                "Actor.IsFriend",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "UP_SPD_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "2%",
+              "Max Stacks": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Kyubey Daruma in Actor.UniqueState",
+                "Actor.IsFriend",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "UP_DEF_ACCUM_RATIO",
+            "params": {
+              "Range": "Self",
+              "Amount": "2%",
+              "Max Stacks": "5"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    }
+  },
+  "ascensions": [
+    {
+      "level": 1,
+      "description": "Increases HP/ATK/DEF by 2%.\nAdds 1 turn to the duration of buff effects applied.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Buff Duration+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "ADD_BUFF_TURN",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 2,
+      "description": "Increases HP/ATK/DEF by 2%.\nAt battle start, grants 15 Magic.\nOn battle skill use, grants 5 MP to Attacker allies.\nOn special attack, increases own SPD by 20% (1 turn).",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Magic Added",
+        "MP Gained",
+        "SPD+"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "GAIN_CHARGE_POINT",
+            "params": {
+              "Range": "Self",
+              "Amount": "15"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Battle Skill"
+              ]
+            ],
+            "opcode": "GAIN_EP_FIXED",
+            "params": {
+              "Range": "All",
+              "role": "Attacker",
+              "Amount": "5"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "UP_SPD_RATIO",
+            "params": {
+              "Range": "Self",
+              "Turn": "1",
+              "Amount": "20%"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 3,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lv. cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    },
+    {
+      "level": 4,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases buff effects applied by 50% (* excluding MP recovery and action order advance effects), and on special attack, grants 1 SP.",
+      "isSpecialCapIncrease": false,
+      "effectTags": [
+        "Buff Effect+",
+        "SP Gained"
+      ],
+      "logic": {
+        "effects": [
+          {
+            "triggers": [
+              "BATTLE_START"
+            ],
+            "condition": null,
+            "opcode": "UP_BUFF_EFFECT_VALUE",
+            "params": {
+              "Range": "Self",
+              "Amount": "50%"
+            },
+            "effectConditions": null
+          },
+          {
+            "triggers": [
+              "ATTACK_END"
+            ],
+            "condition": [
+              [
+                "Self.IsActor",
+                "ActorSkillType == Special Attack"
+              ]
+            ],
+            "opcode": "GAIN_SP_FIXED",
+            "params": {
+              "Range": "Self",
+              "Amount": "1"
+            },
+            "effectConditions": null
+          }
+        ],
+        "conditionalSkills": []
+      }
+    },
+    {
+      "level": 5,
+      "description": "Increases HP/ATK/DEF by 2%.\nIncreases Special Attack Lv. cap by 3.",
+      "isSpecialCapIncrease": true,
+      "effectTags": [],
+      "logic": null
+    }
+  ]
+}

@@ -124,6 +124,11 @@ export function CombinedTurnOrderBar({ db, allyParty, enemyParty }: CombinedTurn
                 <div className="turn-card-body">
                   <div className="turn-card-left">
                     <div className="turn-card-kioku" title={kioku.japaneseName}>
+                      {kioku.unreleased && (
+                        <span className="badge badge-unreleased" style={{ marginRight: 3 }}>
+                          [未実装]
+                        </span>
+                      )}
                       {kioku.japaneseName}
                     </div>
                     <div

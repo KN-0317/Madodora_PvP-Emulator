@@ -56,6 +56,7 @@ function formatSingleTriggerGroup(
   const isFriend = set.has('Actor.IsFriend');
   const hasDamage = set.has('OpponentTeam.TotalDamage >= 1');
   const hasBreak = set.has('OpponentTeam.BreakUnitCount >= 1');
+  const hasBrokenAttack = set.has('OpponentTeam.BrokenUnitsAttacked >= 1');
   const hasCrit = set.has('OpponentTeam.CritHitUnitCount >= 1');
   const hasMainTargetAttacked = set.has('MainTarget.IsAttacked');
 
@@ -94,6 +95,10 @@ function formatSingleTriggerGroup(
 
   if (hasBreak) {
     return { text: '敵ブレイク時', targetOverride };
+  }
+
+  if (hasBrokenAttack) {
+    return { text: isSelf ? 'ブレイク中の敵を攻撃時' : '味方がブレイク中の敵を攻撃時', targetOverride };
   }
 
   if (hasCrit) {

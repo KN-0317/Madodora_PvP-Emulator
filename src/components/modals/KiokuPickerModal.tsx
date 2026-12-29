@@ -36,22 +36,29 @@ export function KiokuPickerModal({
 
   const filtered = useMemo(() => {
     const list = db.characters.filter((c) => {
-      if (onlyPvp && !getPvpKiokuTier(c.id)) return false;
+      if (onlyPvp && !getPvpKiokuTier(c.id) && !c.unreleased) return false;
       if (element !== 'ALL' && c.element !== element) return false;
       if (role !== 'ALL' && c.role !== role) return false;
       if (rarity !== 'ALL' && c.rarity !== rarity) return false;
       if (!matchesKiokuQuery(c, query)) return false;
       return true;
     });
-    list.sort(compareKiokuByPvpTier);
+    list.sort((a, b) => {
+      if (!!a.unreleased !== !!b.unreleased) return a.unreleased ? -1 : 1;
+      return compareKiokuByPvpTier(a, b);
+    });
     return list;
   }, [db.characters, onlyPvp, query, element, role, rarity]);
 
   const groupedSections = useMemo(() => {
     if (!onlyPvp) return null;
     const sections: Array<{ id: string; label: string; entries: Kioku[] }> = [];
+    const unreleasedEntries = filtered.filter((c) => c.unreleased);
+    if (unreleasedEntries.length > 0) {
+      sections.push({ id: 'unreleased', label: '[未実装] 新規テスト追加', entries: unreleasedEntries });
+    }
     for (const group of PVP_KIOKU_TIER_GROUPS) {
-      const entries = filtered.filter((c) => getPvpKiokuTier(c.id)?.tier === group.id);
+      const entries = filtered.filter((c) => !c.unreleased && getPvpKiokuTier(c.id)?.tier === group.id);
       if (entries.length > 0) {
         sections.push({ id: group.id, label: group.label, entries });
       }
@@ -86,6 +93,7 @@ export function KiokuPickerModal({
             <strong className="stat-emph">{c.stats.total.spd}</strong>
           </div>
           <div className="badges-row" style={{ marginTop: 4 }}>
+            {c.unreleased && <span className="badge badge-lg badge-unreleased">[未実装]</span>}
             {tierInfo && (
               <span className={`badge badge-lg badge-${tierInfo.tier}`}>
                 {tierInfo.shortLabel}

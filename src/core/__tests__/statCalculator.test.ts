@@ -131,7 +131,7 @@ describe('statCalculator', () => {
     expect(stats2[1]!.hastePct).toBeGreaterThanOrEqual(60);
   });
 
-  it('matches stats.total at A5 for all 125 Kioku and applies support 16% & portrait statsMax to base', () => {
+  it('matches stats.total at A5 for all 128 Kioku and applies support 16% & portrait statsMax to base', () => {
     for (const k of db.characters) {
       const a5 = computeMainBaseStats(k, 5);
       expect(a5.hp).toBe(k.stats.total.hp);
@@ -678,5 +678,86 @@ describe('initial MP and left-to-right opening activation order', () => {
     expect(stats.isBpUnit).toBe(true);
     expect(stats.maxMp).toBe(0);
     expect(stats.initialMp).toBe(0);
+  });
+
+  it('computes opening SPD buffs accurately for 新春ほむら (10020901) main & support', () => {
+    const nyHomura = db.charactersById.get('10020901')!;
+    const fuuka = db.charactersById.get('11460101')!;
+    const mami = db.charactersById.get('10030101')!;
+    const tsuruno = db.charactersById.get('10100101')!;
+    expect(nyHomura.unreleased).toBe(true);
+
+    // A4: +15% all, +37.5% Dark (15 + 22.5), +150% self (+187.5% total on self!)
+    const party = createEmptyParty('新春ほむら検証');
+    party.slots[0] = { position: 1, kiokuId: nyHomura.id, ascension: 4, support: null, portraitId: null, crystals: [] };
+    party.slots[1] = { position: 2, kiokuId: fuuka.id, ascension: 5, support: null, portraitId: null, crystals: [] };
+    party.slots[2] = { position: 3, kiokuId: mami.id, ascension: 0, support: null, portraitId: null, crystals: [] };
+    const stats = calculatePartyStats(party, db);
+    expect(stats[0]!.spd.ratioPct).toBeCloseTo(187.5, 5);
+    expect(stats[1]!.spd.ratioPct).toBeCloseTo(37.5, 5);
+    expect(stats[2]!.spd.ratioPct).toBeCloseTo(45, 5); // Mami A0: own +30% + NY Homura +15% all (no Dark +22.5% leak!)
+
+    // With Tsuruno support (+30% buff amp & +15% SPD): total amp +80% => self +180%, Dark +45% (18+27), non-Dark +18% (+ Mami self +30% = 48%)
+    party.slots[0]!.support = { kiokuId: tsuruno.id, ascension: 5 };
+    const statsAmp = calculatePartyStats(party, db);
+    expect(statsAmp[0]!.spd.ratioPct).toBeCloseTo(18 + 27 + 180 + 15, 5);
+    expect(statsAmp[1]!.spd.ratioPct).toBeCloseTo(18 + 27, 5);
+    expect(statsAmp[2]!.spd.ratioPct).toBeCloseTo(48, 5);
+
+    // As support on a Buffer (Mami A0): +10% self SPD + +5% all-ally SPD
+    const supParty = createEmptyParty('新春ほむらサポ検証');
+    supParty.slots[0] = { position: 1, kiokuId: mami.id, ascension: 0, support: { kiokuId: nyHomura.id, ascension: 5 }, portraitId: null, crystals: [] };
+    supParty.slots[1] = { position: 2, kiokuId: fuuka.id, ascension: 5, support: null, portraitId: null, crystals: [] };
+    const supStats = calculatePartyStats(supParty, db);
+    expect(supStats[0]!.spd.ratioPct).toBeCloseTo(45, 5); // Mami self +30% + NY Homura support +10% self + +5% all
+    expect(supStats[1]!.spd.ratioPct).toBeCloseTo(5, 5);
+  });
+
+  it('computes opening HASTE accurately for プリマ・ルーチェ (10080501) with Doppel Iroha support', () => {
+    const prima = db.charactersById.get('10080501')!;
+    const doppel = db.charactersById.get('10080102')!;
+    const glassHomura = db.charactersById.get('10020101')!;
+    const mami = db.charactersById.get('10030101')!;
+    expect(prima.unreleased).toBe(true);
+
+    const solo = createEmptyParty('プリマ単体');
+    solo.slots[0] = { position: 1, kiokuId: prima.id, ascension: 5, support: null, portraitId: null, crystals: [] };
+    expect(calculatePartyStats(solo, db)[0]!.hastePct).toBeCloseTo(60, 5);
+
+    const fast = createEmptyParty('プリマ最速');
+    fast.slots[0] = { position: 1, kiokuId: glassHomura.id, ascension: 5, support: { kiokuId: '10100101', ascension: 5 }, portraitId: null, crystals: [] };
+    fast.slots[1] = { position: 2, kiokuId: mami.id, ascension: 5, support: { kiokuId: '10050201', ascension: 5 }, portraitId: null, crystals: [] };
+    fast.slots[2] = {
+      position: 3,
+      kiokuId: prima.id,
+      ascension: 5,
+      support: { kiokuId: doppel.id, ascension: 5 },
+      portraitId: '014_orbit_of_sora', // SPD +20%
+      crystals: [{ type: 'shared', id: 'swiftness_s', boosts: ['spd_3'] }, { type: 'shared', id: 'hp_s', boosts: ['spd_3'] }, { type: 'shared', id: 'def_s', boosts: ['spd_3'] }],
+    };
+    const fastStats = calculatePartyStats(fast, db)[2]!;
+    expect(fastStats.hastePct).toBeCloseTo(75, 5);
+    expect(fastStats.initialAV).toBeLessThan(11.267);
+  });
+
+  it('computes Charge-scaled opening SPD for 志伸あきら (11580101) across A0/A2/EX', () => {
+    const akira = db.charactersById.get('11580101')!;
+    expect(akira.unreleased).toBe(true);
+    const calc = (asc: 0 | 2, hasEx: boolean) => {
+      const p = createEmptyParty('あきら検証');
+      p.slots[0] = {
+        position: 1,
+        kiokuId: akira.id,
+        ascension: asc,
+        support: null,
+        portraitId: null,
+        crystals: hasEx ? [{ type: 'unique', id: `unique:${akira.id}`, boosts: [] }] : [],
+      };
+      return calculatePartyStats(p, db)[0]!.spd.ratioPct;
+    };
+    expect(calc(0, false)).toBeCloseTo(25, 5); // 50% Charge => 5 * 5%
+    expect(calc(0, true)).toBeCloseTo(35, 5);  // 70% Charge => 7 * 5%
+    expect(calc(2, false)).toBeCloseTo(40, 5); // 80% Charge => 8 * 5%
+    expect(calc(2, true)).toBeCloseTo(50, 5);  // 100% Charge => 10 * 5%
   });
 });

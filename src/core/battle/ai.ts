@@ -29,10 +29,14 @@ function isDamageDealerRole(u: BattleUnit): boolean {
  *  - All other units: always Battle Skill when SP >= 1.
  */
 export function chooseActionType(state: BattleState, actor: BattleUnit): ActionSkillType {
+  const id = actor.kioku.id;
+  // 新春だるま落としによる祝砲 (10020901): at 15 Magic, Battle Skill costs 0 SP
+  if (id === '10020901' && actor.magic >= 15) {
+    return 'Battle Skill';
+  }
   if (state.sp[actor.side] <= 0) {
     return 'Basic Attack';
   }
-  const id = actor.kioku.id;
   if (id === '11500101' || id === '11330101') {
     const allies = getLivingUnits(state, actor.side);
     const allHaveBarrier = allies.length > 0 && allies.every((u) => u.barrier > 0);
@@ -94,6 +98,24 @@ export function chooseAllyTarget(state: BattleState, actor: BattleUnit): BattleU
     return state.rng.pickOne(tied);
   }
 
+  // 新春だるま落としによる祝砲 (新春ほむら・未実装): exclude self when other allies exist;
+  // Attacker with Kyubey Daruma stacks < 5 with max baseAtk → else max baseAtk other ally
+  if (id === '10020901') {
+    const others = allies.filter((u) => u.uid !== actor.uid);
+    const candidates = others.length > 0 ? others : allies;
+    const attackersNeedingDaruma = candidates.filter((u) => {
+      if (u.kioku.role !== 'Attacker') return false;
+      const stacks = u.modifiers
+        .filter((m) => m.uniqueStateName === 'Kyubey Daruma')
+        .reduce((sum, m) => sum + m.stacks, 0);
+      return stacks < 5;
+    });
+    const pool = attackersNeedingDaruma.length > 0 ? attackersNeedingDaruma : candidates;
+    const maxAtk = Math.max(...pool.map((u) => u.baseAtk));
+    const tied = pool.filter((u) => u.baseAtk === maxAtk);
+    return state.rng.pickOne(tied);
+  }
+
   // 天翔ける語り部 (浅古小糸): Attacker/Breaker > others, lowest baseDef
   if (id === '11330101') {
     const dps = allies.filter(isDamageDealerRole);
@@ -128,6 +150,7 @@ export function isAllyTargetingSingleSkill(kiokuId: string): boolean {
   return (
     kiokuId === '10820101' || // サンダー・トレント
     kiokuId === '10070101' || // ホロウ・ウーマン
+    kiokuId === '10020901' || // 新春だるま落としによる祝砲
     kiokuId === '11330101' || // 天翔ける語り部
     kiokuId === '10860101'    // キラ盛りビーム
   );

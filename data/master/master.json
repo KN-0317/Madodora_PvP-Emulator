@@ -6,7 +6,7 @@
     "crystals": "data/crystals/crystals.json"
   },
   "counts": {
-    "characters": 125,
+    "characters": 128,
     "portraits": 216,
     "sharedCrystals": 87,
     "crystalBoosts": 94,
@@ -17,7 +17,7 @@
     "opcodes": 110,
     "mappedStats": 23,
     "fields": 5,
-    "uniqueStates": 46
+    "uniqueStates": 48
   },
   "elements": [
     {
@@ -28,7 +28,7 @@
     {
       "id": "Aqua",
       "japaneseName": "水",
-      "kiokuCount": 22
+      "kiokuCount": 23
     },
     {
       "id": "Forest",
@@ -38,12 +38,12 @@
     {
       "id": "Light",
       "japaneseName": "光",
-      "kiokuCount": 21
+      "kiokuCount": 22
     },
     {
       "id": "Dark",
       "japaneseName": "闇",
-      "kiokuCount": 22
+      "kiokuCount": 23
     },
     {
       "id": "Void",
@@ -61,16 +61,16 @@
     },
     {
       "id": "Breaker",
-      "kiokuCount": 30,
+      "kiokuCount": 31,
       "targetingWeights": {
-        "5": 30
+        "5": 31
       }
     },
     {
       "id": "Buffer",
-      "kiokuCount": 19,
+      "kiokuCount": 20,
       "targetingWeights": {
-        "10": 19
+        "10": 20
       }
     },
     {
@@ -89,9 +89,9 @@
     },
     {
       "id": "Healer",
-      "kiokuCount": 14,
+      "kiokuCount": 15,
       "targetingWeights": {
-        "10": 14
+        "10": 15
       }
     }
   ],
@@ -764,6 +764,24 @@
       "kind": "buff",
       "sourceKiokus": [
         "Quantum Collapse"
+      ]
+    },
+    "43": {
+      "id": "43",
+      "name": "Kyubey Daruma",
+      "conditionAlias": null,
+      "kind": "buff",
+      "sourceKiokus": [
+        "New Year Daruma Cannon"
+      ]
+    },
+    "44": {
+      "id": "44",
+      "name": "Bell Cord of Fortune",
+      "conditionAlias": null,
+      "kind": "buff",
+      "sourceKiokus": [
+        "Prima Luce"
       ]
     },
     "20001": {

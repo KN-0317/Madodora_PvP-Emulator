@@ -965,7 +965,11 @@ function finalizeTeamStats(
       const isAll = s.effect.params.Range === 'All';
 
       if (isAll) {
+        const elemFilter = s.effect.params.Element;
+        const roleFilter = s.effect.params.role;
         for (const target of activeInfos) {
+          if (elemFilter && target.main.element !== elemFilter) continue;
+          if (roleFilter && target.main.role !== roleFilter) continue;
           applyStatOpcode(
             accumulators.get(target.slotIndex)!,
             op,
