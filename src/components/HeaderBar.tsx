@@ -5,7 +5,6 @@ interface HeaderBarProps {
   onChangeViewMode: (mode: ViewMode) => void;
   onSwapSides: () => void;
   onSaveAllToServer: () => void;
-  onExportAll: () => void;
   onTriggerImport: () => void;
   onOpenSavedList: () => void;
   onOpenScreenshotImport: () => void;
@@ -17,7 +16,6 @@ export function HeaderBar({
   onChangeViewMode,
   onSwapSides,
   onSaveAllToServer,
-  onExportAll,
   onTriggerImport,
   onOpenSavedList,
   onOpenScreenshotImport,
@@ -83,9 +81,6 @@ export function HeaderBar({
         </button>
         <button type="button" className="btn btn-sm" onClick={onTriggerImport}>
           JSON 読込
-        </button>
-        <button type="button" className="btn btn-sm" onClick={onExportAll}>
-          全20枠 DL
         </button>
         <button type="button" className="btn btn-sm btn-primary" onClick={onSaveAllToServer}>
           全20枠 保存

@@ -10,6 +10,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const DATA_DIR = path.resolve(__dirname, 'data');
 const PARTIES_DIR = path.resolve(DATA_DIR, 'parties');
+const MATCHUPS_DIR = path.resolve(DATA_DIR, 'matchups');
 const BATTLE_LOGS_DIR = path.resolve(__dirname, '.local_logs', 'battle_logs');
 const screenshotBridge = new ScreenshotWorkerBridge(__dirname);
 
@@ -442,51 +443,42 @@ function attachMadodoraMiddleware(
       return;
     }
 
-    // CRUD API for data/parties/*.json
-    if (pathname === '/api/parties' && method === 'GET') {
-      try {
-        fs.mkdirSync(PARTIES_DIR, { recursive: true });
-        const entries = fs.readdirSync(PARTIES_DIR, { withFileTypes: true });
-        const files = entries
-          .filter((e) => e.isFile() && e.name.toLowerCase().endsWith('.json'))
-          .map((e) => {
-            const fullPath = path.join(PARTIES_DIR, e.name);
-            const stat = fs.statSync(fullPath);
-            let kind: 'party' | 'matchup' | 'all_presets' | 'unknown' = 'unknown';
-            let name = e.name.replace(/\.json$/i, '');
-            let updatedAt = stat.mtime.toISOString();
-            try {
-              const parsed = JSON.parse(fs.readFileSync(fullPath, 'utf8')) as Record<string, unknown>;
-              kind = detectFileKind(parsed);
-              if (typeof parsed.name === 'string' && parsed.name.trim()) {
-                name = parsed.name;
-              }
-              if (typeof parsed.updatedAt === 'string' && parsed.updatedAt.trim()) {
-                updatedAt = parsed.updatedAt;
-              }
-            } catch {
-              // keep defaults if JSON is malformed
+    // CRUD API for data/parties/*.json and data/matchups/*.json
+    const listJsonFilesInDir = (dirPath: string, folder: 'parties' | 'matchups') => {
+      fs.mkdirSync(dirPath, { recursive: true });
+      const entries = fs.readdirSync(dirPath, { withFileTypes: true });
+      return entries
+        .filter((e) => e.isFile() && e.name.toLowerCase().endsWith('.json'))
+        .map((e) => {
+          const fullPath = path.join(dirPath, e.name);
+          const stat = fs.statSync(fullPath);
+          let kind: 'party' | 'matchup' | 'all_presets' | 'unknown' = 'unknown';
+          let name = e.name.replace(/\.json$/i, '');
+          let updatedAt = stat.mtime.toISOString();
+          try {
+            const parsed = JSON.parse(fs.readFileSync(fullPath, 'utf8')) as Record<string, unknown>;
+            kind = detectFileKind(parsed);
+            if (typeof parsed.name === 'string' && parsed.name.trim()) {
+              name = parsed.name;
             }
-            return {
-              filename: e.name,
-              kind,
-              name,
-              updatedAt,
-              size: stat.size,
-            };
-          })
-          .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
-        sendJson(res, 200, { files });
-      } catch (err) {
-        sendJson(res, 500, {
-          error: err instanceof Error ? err.message : 'Failed to list parties',
+            if (typeof parsed.updatedAt === 'string' && parsed.updatedAt.trim()) {
+              updatedAt = parsed.updatedAt;
+            }
+          } catch {
+            // keep defaults if JSON is malformed
+          }
+          return {
+            filename: e.name,
+            folder,
+            kind,
+            name,
+            updatedAt,
+            size: stat.size,
+          };
         });
-      }
-      return;
-    }
+    };
 
-    if (pathname.startsWith('/api/parties/')) {
-      const rawFilename = pathname.slice('/api/parties/'.length);
+    const handleJsonFileCrud = (baseDir: string, rawFilename: string) => {
       if (rawFilename.includes('/')) {
         sendJson(res, 400, { error: 'Nested paths are not allowed' });
         return;
@@ -496,7 +488,7 @@ function attachMadodoraMiddleware(
         sendJson(res, 400, { error: 'Invalid filename' });
         return;
       }
-      const target = resolveInside(PARTIES_DIR, safeName);
+      const target = resolveInside(baseDir, safeName);
       if (!target) {
         sendJson(res, 403, { error: 'Forbidden path' });
         return;
@@ -504,7 +496,7 @@ function attachMadodoraMiddleware(
 
       if (method === 'GET') {
         if (!fs.existsSync(target) || !fs.statSync(target).isFile()) {
-          sendJson(res, 404, { error: 'Saved party not found' });
+          sendJson(res, 404, { error: 'Saved file not found' });
           return;
         }
         try {
@@ -513,7 +505,7 @@ function attachMadodoraMiddleware(
           sendJson(res, 200, { filename: safeName, data: parsed });
         } catch (err) {
           sendJson(res, 500, {
-            error: err instanceof Error ? err.message : 'Failed to read party',
+            error: err instanceof Error ? err.message : 'Failed to read file',
           });
         }
         return;
@@ -524,7 +516,7 @@ function attachMadodoraMiddleware(
           try {
             const rawBody = await readRequestBody(req);
             const parsed = JSON.parse(rawBody);
-            fs.mkdirSync(PARTIES_DIR, { recursive: true });
+            fs.mkdirSync(baseDir, { recursive: true });
             const formatted = JSON.stringify(parsed, null, 2) + '\n';
             fs.writeFileSync(target, formatted, 'utf8');
             const stat = fs.statSync(target);
@@ -536,7 +528,7 @@ function attachMadodoraMiddleware(
             });
           } catch (err) {
             sendJson(res, 400, {
-              error: err instanceof Error ? err.message : 'Failed to save party',
+              error: err instanceof Error ? err.message : 'Failed to save file',
             });
           }
         })();
@@ -545,7 +537,7 @@ function attachMadodoraMiddleware(
 
       if (method === 'DELETE') {
         if (!fs.existsSync(target)) {
-          sendJson(res, 404, { error: 'Saved party not found' });
+          sendJson(res, 404, { error: 'Saved file not found' });
           return;
         }
         try {
@@ -553,13 +545,51 @@ function attachMadodoraMiddleware(
           sendJson(res, 200, { ok: true, filename: safeName });
         } catch (err) {
           sendJson(res, 500, {
-            error: err instanceof Error ? err.message : 'Failed to delete party',
+            error: err instanceof Error ? err.message : 'Failed to delete file',
           });
         }
         return;
       }
 
       sendJson(res, 405, { error: 'Method not allowed' });
+    };
+
+    if (pathname === '/api/parties' && method === 'GET') {
+      try {
+        const files = [
+          ...listJsonFilesInDir(PARTIES_DIR, 'parties'),
+          ...listJsonFilesInDir(MATCHUPS_DIR, 'matchups'),
+        ].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+        sendJson(res, 200, { files });
+      } catch (err) {
+        sendJson(res, 500, {
+          error: err instanceof Error ? err.message : 'Failed to list saved files',
+        });
+      }
+      return;
+    }
+
+    if (pathname === '/api/matchups' && method === 'GET') {
+      try {
+        const files = listJsonFilesInDir(MATCHUPS_DIR, 'matchups').sort((a, b) =>
+          b.updatedAt.localeCompare(a.updatedAt),
+        );
+        sendJson(res, 200, { files });
+      } catch (err) {
+        sendJson(res, 500, {
+          error: err instanceof Error ? err.message : 'Failed to list matchups',
+        });
+      }
+      return;
+    }
+
+    if (pathname.startsWith('/api/parties/')) {
+      handleJsonFileCrud(PARTIES_DIR, pathname.slice('/api/parties/'.length));
+      return;
+    }
+
+    if (pathname.startsWith('/api/matchups/')) {
+      handleJsonFileCrud(MATCHUPS_DIR, pathname.slice('/api/matchups/'.length));
       return;
     }
 

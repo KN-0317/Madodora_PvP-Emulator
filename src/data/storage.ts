@@ -33,21 +33,7 @@ export function saveWorkspaceToLocalStorage(state: PresetsWorkspaceState): boole
   }
 }
 
-export function downloadJsonFile(data: unknown, rawName: string): string {
-  const filename = sanitizeFilename(rawName);
-  const blob = new Blob([JSON.stringify(data, null, 2) + '\n'], {
-    type: 'application/json;charset=utf-8',
-  });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-  return filename;
-}
+export type SavedFileFolder = 'parties' | 'matchups';
 
 export async function listSavedParties(): Promise<SavedPartyFileSummary[]> {
   const res = await fetch('/api/parties', { cache: 'no-store' });
@@ -58,9 +44,13 @@ export async function listSavedParties(): Promise<SavedPartyFileSummary[]> {
   return json.files ?? [];
 }
 
-export async function savePartyToServer(rawName: string, payload: unknown): Promise<string> {
+async function saveJsonToFolder(
+  folder: SavedFileFolder,
+  rawName: string,
+  payload: unknown,
+): Promise<string> {
   const filename = sanitizeFilename(rawName);
-  const res = await fetch(`/api/parties/${encodeURIComponent(filename)}`, {
+  const res = await fetch(`/api/${folder}/${encodeURIComponent(filename)}`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
@@ -79,8 +69,19 @@ export async function savePartyToServer(rawName: string, payload: unknown): Prom
   return json.filename;
 }
 
-export async function loadPartyFromServer(filename: string): Promise<unknown> {
-  const res = await fetch(`/api/parties/${encodeURIComponent(filename)}`, { cache: 'no-store' });
+export async function savePartyToServer(rawName: string, payload: unknown): Promise<string> {
+  return saveJsonToFolder('parties', rawName, payload);
+}
+
+export async function saveMatchupToServer(rawName: string, payload: unknown): Promise<string> {
+  return saveJsonToFolder('matchups', rawName, payload);
+}
+
+export async function loadPartyFromServer(
+  filename: string,
+  folder: SavedFileFolder = 'parties',
+): Promise<unknown> {
+  const res = await fetch(`/api/${folder}/${encodeURIComponent(filename)}`, { cache: 'no-store' });
   if (!res.ok) {
     throw new Error(`読込に失敗しました (HTTP ${res.status})`);
   }
@@ -88,30 +89,16 @@ export async function loadPartyFromServer(filename: string): Promise<unknown> {
   return json.data;
 }
 
-export async function deletePartyFromServer(filename: string): Promise<void> {
-  const res = await fetch(`/api/parties/${encodeURIComponent(filename)}`, {
+export async function deletePartyFromServer(
+  filename: string,
+  folder: SavedFileFolder = 'parties',
+): Promise<void> {
+  const res = await fetch(`/api/${folder}/${encodeURIComponent(filename)}`, {
     method: 'DELETE',
   });
   if (!res.ok) {
     throw new Error(`削除に失敗しました (HTTP ${res.status})`);
   }
-}
-
-export function downloadTextFile(
-  content: string,
-  filename: string,
-  mimeType = 'text/markdown;charset=utf-8',
-): string {
-  const blob = new Blob([content], { type: mimeType });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-  return filename;
 }
 
 export async function saveBattleLogToServer(

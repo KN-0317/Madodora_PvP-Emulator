@@ -20,8 +20,7 @@ interface PartyPanelProps {
   onSelectPreset: (index: number) => void;
   onRenameParty: (name: string) => void;
   onSavePartyServer: () => void;
-  onExportParty: () => void;
-  onExportMatchup: () => void;
+  onSaveMatchupServer: () => void;
   onCopyToOtherSide: () => void;
   onOpenScreenshotImport: () => void;
   onClearParty: () => void;
@@ -53,8 +52,7 @@ export function PartyPanel({
   onSelectPreset,
   onRenameParty,
   onSavePartyServer,
-  onExportParty,
-  onExportMatchup,
+  onSaveMatchupServer,
   onCopyToOtherSide,
   onOpenScreenshotImport,
   onClearParty,
@@ -147,14 +145,21 @@ export function PartyPanel({
           <button type="button" className="btn btn-sm btn-accent-import" onClick={onOpenScreenshotImport}>
             📷 スクショ取込
           </button>
-          <button type="button" className="btn btn-sm btn-primary" onClick={onSavePartyServer}>
-            data/parties/ 保存
+          <button
+            type="button"
+            className="btn btn-sm btn-primary"
+            title="data/parties/ に編成 JSON を保存"
+            onClick={onSavePartyServer}
+          >
+            💾 編成保存
           </button>
-          <button type="button" className="btn btn-sm" onClick={onExportParty}>
-            JSON DL
-          </button>
-          <button type="button" className="btn btn-sm" onClick={onExportMatchup}>
-            対戦セット DL
+          <button
+            type="button"
+            className="btn btn-sm"
+            title="data/matchups/ に対戦セット JSON を保存"
+            onClick={onSaveMatchupServer}
+          >
+            💾 対戦セット保存
           </button>
           <button type="button" className="btn btn-sm" onClick={onCopyToOtherSide}>
             {otherLabel}

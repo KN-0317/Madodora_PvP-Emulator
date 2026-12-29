@@ -442,6 +442,7 @@ export interface PartyValidationResult {
 
 export interface SavedPartyFileSummary {
   filename: string;
+  folder?: 'parties' | 'matchups';
   kind: 'party' | 'matchup' | 'all_presets' | 'unknown';
   name: string;
   updatedAt: string;

@@ -44,6 +44,12 @@ __pycache__/
 # --- Local Debug Logs (screenshot importer WebP + OCR JSON) ---
 .local_logs/
 
+# --- Local User Presets & Editor Workspace ---
+data/parties/
+data/matchups/
+data/match-up/
+.obsidian/
+
 # --- OS / Editor ---
 .DS_Store
 Thumbs.db

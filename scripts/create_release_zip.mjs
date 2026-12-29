@@ -3,7 +3,7 @@
  * 配布用クリーン ZIP 作成スクリプト（git archive + WebP 画像のみ同梱）.
  *
  * Git 追跡ファイルのみをベースにするため、.obsidian/、data/parties/、
- * data/match-up/、.local_logs/、node_modules/ 等のローカル専用ファイルは
+ * data/matchups/、data/match-up/、.local_logs/、node_modules/ 等のローカル専用ファイルは
  * 絶対に混入しません。画像アセットは軽量な .webp のみ追加します。
  *
  * Usage:
@@ -34,6 +34,7 @@ const FORBIDDEN_RULES = [
   { label: '.local_logs/', test: (p) => /(^|\/)\.local_logs(\/|$)/.test(p) },
   { label: 'node_modules/', test: (p) => /(^|\/)node_modules(\/|$)/.test(p) },
   { label: 'data/parties/', test: (p) => p.includes('/data/parties/') || p.endsWith('/data/parties') },
+  { label: 'data/matchups/', test: (p) => p.includes('/data/matchups/') || p.endsWith('/data/matchups') },
   { label: 'data/match-up/', test: (p) => p.includes('/data/match-up/') || p.endsWith('/data/match-up') },
   { label: '.git/', test: (p) => /(^|\/)\.git(\/|$)/.test(p) },
   { label: '無題のファイル.md', test: (p) => p.includes('無題のファイル.md') },

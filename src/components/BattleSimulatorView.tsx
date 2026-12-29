@@ -30,7 +30,7 @@ import {
   type LossSearchSummary,
 } from '../core/battle';
 import { getImageUrl } from '../data/loader';
-import { downloadTextFile, saveBattleLogToServer } from '../data/storage';
+import { saveBattleLogToServer } from '../data/storage';
 import { formatBattleEventLine, formatModifierChip } from './battleLogFormatter';
 import {
   buildBattleLogFilename,
@@ -692,26 +692,37 @@ export function BattleSimulatorView({
     }
   };
 
-  const handleDownloadLossSearchLog = () => {
+  const handleSaveLossSearchLog = async () => {
     if (!lossSearchSummary) return;
-    const now = new Date();
-    const filename = buildLossSearchLogFilename(
-      allyParty.name,
-      enemyParty.name,
-      lossSearchSummary.tried,
-      lossSearchSummary.status,
-      now,
-    );
-    const md = buildLossSearchLogMarkdown({
-      db,
-      allyParty,
-      enemyParty,
-      summary: lossSearchSummary,
-      streak: pvpStreak,
-      savedAt: now,
-    });
-    downloadTextFile(md, filename);
-    onShowToast?.('ok', `${filename} をダウンロードしました`);
+    setSavingLog(true);
+    try {
+      const now = new Date();
+      const filename = buildLossSearchLogFilename(
+        allyParty.name,
+        enemyParty.name,
+        lossSearchSummary.tried,
+        lossSearchSummary.status,
+        now,
+      );
+      const md = buildLossSearchLogMarkdown({
+        db,
+        allyParty,
+        enemyParty,
+        summary: lossSearchSummary,
+        streak: pvpStreak,
+        savedAt: now,
+      });
+      const saved = await saveBattleLogToServer(filename, md);
+      setLastSavedLogPath(saved.relativePath);
+      onShowToast?.('ok', `敗北探索ログを保存しました: ${saved.relativePath}`);
+    } catch (err) {
+      onShowToast?.(
+        'error',
+        err instanceof Error ? err.message : '敗北探索ログの保存に失敗しました',
+      );
+    } finally {
+      setSavingLog(false);
+    }
   };
 
   const handleStartLossSearch = () => {
@@ -905,21 +916,6 @@ export function BattleSimulatorView({
     }
   };
 
-  const handleDownloadBattleLog = () => {
-    const now = new Date();
-    const filename = buildBattleLogFilename(allyParty.name, enemyParty.name, result.seed, now);
-    const md = buildBattleLogMarkdown({
-      db,
-      allyParty,
-      enemyParty,
-      result,
-      streak: pvpStreak,
-      savedAt: now,
-    });
-    downloadTextFile(md, filename);
-    onShowToast?.('ok', `${filename} をダウンロードしました`);
-  };
-
   const handleCopySavedPath = async () => {
     if (!lastSavedLogPath) return;
     try {
@@ -1031,14 +1027,6 @@ export function BattleSimulatorView({
               onClick={() => void handleSaveBattleLog()}
             >
               {savingLog ? '保存中...' : '💾 ログ保存'}
-            </button>
-            <button
-              type="button"
-              className="btn btn-sm"
-              title="模擬戦ログ (.md) をブラウザからダウンロード"
-              onClick={handleDownloadBattleLog}
-            >
-              ⬇ MD DL
             </button>
           </div>
 
@@ -1191,10 +1179,11 @@ export function BattleSimulatorView({
             <button
               type="button"
               className="btn btn-xs"
-              title="探索サマリーログ (.md) をダウンロード"
-              onClick={handleDownloadLossSearchLog}
+              disabled={savingLog}
+              title="探索サマリーログ (.md) を .local_logs/battle_logs/ に保存"
+              onClick={() => void handleSaveLossSearchLog()}
             >
-              ⬇ MD
+              {savingLog ? '保存中...' : '💾 保存'}
             </button>
             <button
               type="button"

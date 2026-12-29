@@ -28,11 +28,12 @@ import {
 } from './core/validation';
 import { loadGameDatabase } from './data/loader';
 import {
-  downloadJsonFile,
   loadPartyFromServer,
   loadWorkspaceFromLocalStorage,
+  saveMatchupToServer,
   savePartyToServer,
   saveWorkspaceToLocalStorage,
+  type SavedFileFolder,
 } from './data/storage';
 import { HeaderBar, type ViewMode } from './components/HeaderBar';
 import { PartyPanel, type PartySide } from './components/PartyPanel';
@@ -196,9 +197,24 @@ export function App() {
     }
   };
 
-  const handleLoadFromServer = async (filename: string) => {
+  const handleSaveMatchupServer = async () => {
+    const ally = getActiveParty(workspace, 'ally');
+    const enemy = getActiveParty(workspace, 'enemy');
+    const matchup = serializeMatchup(ally, enemy);
     try {
-      const data = await loadPartyFromServer(filename);
+      const filename = await saveMatchupToServer(matchup.name, matchup);
+      showToast('ok', `data/matchups/${filename} に対戦セットを保存しました`);
+    } catch (err) {
+      showToast('error', err instanceof Error ? err.message : '対戦セットの保存に失敗しました');
+    }
+  };
+
+  const handleLoadFromServer = async (
+    filename: string,
+    folder: SavedFileFolder = 'parties',
+  ) => {
+    try {
+      const data = await loadPartyFromServer(filename, folder);
       applyImportedPayload(data);
       setModal(null);
     } catch (err) {
@@ -284,18 +300,7 @@ export function App() {
       }
       onRenameParty={(name) => updateActiveParty(side, (p) => ({ ...p, name }))}
       onSavePartyServer={() => void handleSavePartyServer(side)}
-      onExportParty={() => {
-        const party = getActiveParty(workspace, side);
-        const filename = downloadJsonFile(serializeParty(party), party.name);
-        showToast('ok', `${filename} をダウンロードしました`);
-      }}
-      onExportMatchup={() => {
-        const ally = getActiveParty(workspace, 'ally');
-        const enemy = getActiveParty(workspace, 'enemy');
-        const matchup = serializeMatchup(ally, enemy);
-        const filename = downloadJsonFile(matchup, matchup.name);
-        showToast('ok', `${filename} をダウンロードしました`);
-      }}
+      onSaveMatchupServer={() => void handleSaveMatchupServer()}
       onCopyToOtherSide={() => handleCopyToOtherSide(side)}
       onOpenScreenshotImport={() => setModal({ kind: 'screenshotImport', initialSide: side })}
       onClearParty={() => updateActiveParty(side, (p) => createEmptyParty(p.name))}
@@ -612,11 +617,6 @@ export function App() {
         onChangeViewMode={setViewMode}
         onSwapSides={handleSwapSides}
         onSaveAllToServer={() => void handleSaveAllServer()}
-        onExportAll={() => {
-          const bundle = serializeAllPresets(workspace, 'all_presets_20');
-          const filename = downloadJsonFile(bundle, 'all_presets_20');
-          showToast('ok', `${filename} をダウンロードしました`);
-        }}
         onTriggerImport={() => fileInputRef.current?.click()}
         onOpenSavedList={() => setModal({ kind: 'saved' })}
         onOpenScreenshotImport={() =>
